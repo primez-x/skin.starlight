@@ -112,6 +112,22 @@ def search_listing(handle, args):
     xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
 
 
+def music_listing(handle):
+    rows = []
+    if xbmc.getCondVisibility('System.HasAddon(plugin.audio.spotifykodiconnect)'):
+        rows.extend(((31439, 'plugin://plugin.audio.spotifykodiconnect/?action=browse_main_library', 'music'),
+                     (31462, 'plugin://plugin.audio.spotifykodiconnect/?action=search', 'search')))
+    rows.extend(((31460, 'musicdb://', 'music'), (31461, 'addons://sources/audio/', 'music')))
+    for label, path, icon in rows:
+        item = xbmcgui.ListItem(label=xbmc.getLocalizedString(label), path=path)
+        item.setArt({'thumb': 'special://skin/media/icons/' + icon + '.png'})
+        item.setProperty('IsPlayable', 'false')
+        xbmcplugin.addDirectoryItem(handle, path, item, isFolder=True)
+    xbmcplugin.setContent(handle, 'files')
+    xbmcplugin.setPluginCategory(handle, xbmc.getLocalizedString(31400))
+    xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
+
+
 def search_keyboard():
     home = xbmcgui.Window(10000)
     if home.getProperty('Starlight.Search.Keyboard'):
@@ -123,14 +139,14 @@ def search_keyboard():
     keyboard = xbmc.Keyboard(home.getProperty('Starlight.Search.Query'), '')
     try:
         keyboard.doModal()
-        home.setProperty('Starlight.Search.Query', keyboard.getText()[:256])
+        if keyboard.isConfirmed():
+            home.setProperty('Starlight.Search.Query', keyboard.getText()[:256])
     finally:
         home.clearProperty('Starlight.Search.Keyboard')
         window = xbmcgui.Window(SEARCH)
         if window.getProperty('Starlight.Search.ReturnResults'):
             window.clearProperty('Starlight.Search.ReturnResults')
-            target = 610 if int(home.getProperty('Starlight.Search.Count.top') or 0) else 30
-            window.setFocusId(target)
+            search_results()
         else:
             window.setFocusId(30)
 
@@ -156,9 +172,8 @@ def keyboard_results():
         xbmc.executebuiltin('SetFocus(312)')
 
 
-def search_key(key=None):
+def search_key(key):
     home = xbmcgui.Window(10000)
-    key = key or selected(40, 'Property(Key)')
     home.setProperty('Starlight.Search.Query', edit_query(home.getProperty('Starlight.Search.Query'), key))
 
 
@@ -404,7 +419,7 @@ if __name__ == '__main__':
     actions = {'search-monitor': search_monitor, 'search-keyboard': search_keyboard,
                'search-results': search_results,
                'keyboard-ready': keyboard_ready, 'keyboard-results': keyboard_results,
-               'search-key': search_key, 'search-recent': search_recent,
+               'search-recent': search_recent,
                'search-source': search_source, 'discover-tab': discover_tab,
                'discover-open': discover_open, 'views': views,
                'library-monitor': lambda: page_monitor('library'),
@@ -412,7 +427,7 @@ if __name__ == '__main__':
     try:
         if len(sys.argv) == 2 and sys.argv[1] in actions:
             actions[sys.argv[1]]()
-        elif len(sys.argv) == 3 and sys.argv[1] == 'search-key' and sys.argv[2] in ('space', 'delete'):
+        elif len(sys.argv) == 3 and sys.argv[1] == 'search-key':
             search_key(sys.argv[2])
         elif len(sys.argv) == 3 and sys.argv[1] == 'category' and sys.argv[2] in ('700', '701'):
             category(int(sys.argv[2]))

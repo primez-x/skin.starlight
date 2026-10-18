@@ -27,7 +27,7 @@ class LibraryPreview(WindowPreview):
                                 'Starlight.Search.Query':'' if empty and name.startswith('search') else 'a',
                                 'Starlight.Search.Keyboard':'true' if name=='search-keyboard' else '',
                                 'Starlight.Library.Blurred':blurred_art(str(art/'Blade_Runner-fanart.jpg'))})
-        self.active = {'musicnav' if name=='music' else 'videos' if name=='video' else '11100' if name.startswith('search') else '11101'}
+        self.active = {'music' if name=='music' else 'videos' if name=='video' else '11100' if name.startswith('search') else '11101'}
         self.focus = 901 if rail else 165 if name=='search-keyboard' else 40 if name=='search' else 620 if name=='search-wall' else 510 if name=='discover' else view
         movies = deepcopy(self.samples['continue'] + self.samples['movies'])
         movies[0].update({'Label':'Blade Runner', 'Year':'1982', 'Genre':'Science fiction, thriller', 'DBTYPE':'movie',

@@ -838,7 +838,7 @@
             <width>300</width>
             <height>169</height>
             <texture diffuse="home_landscape_mask.png">$VAR[PVRProgrammeArt]</texture>
-            <aspectratio>scale</aspectratio>
+            <aspectratio scalediffuse="false">scale</aspectratio>
           </control>
           <control type="image">
             <left>0</left>
@@ -918,7 +918,7 @@
             <width>300</width>
             <height>169</height>
             <texture diffuse="home_landscape_mask.png">$VAR[PVRProgrammeArt]</texture>
-            <aspectratio>scale</aspectratio>
+            <aspectratio scalediffuse="false">scale</aspectratio>
           </control>
           <control type="image">
             <left>0</left>

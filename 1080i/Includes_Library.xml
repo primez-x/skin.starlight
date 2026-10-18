@@ -51,7 +51,7 @@
           <width>$PARAM[width]</width>
           <height>$PARAM[height]</height>
           <texture diffuse="$PARAM[mask]">$PARAM[art]</texture>
-          <aspectratio>scale</aspectratio>
+          <aspectratio scalediffuse="false">scale</aspectratio>
         </control>
         <control type="image">
           <left>0</left>
@@ -184,13 +184,13 @@
   </variable>
   <variable name="LibraryDetail">
     <value condition="!String.IsEmpty(ListItem.Artist)">$INFO[ListItem.Artist]</value>
-    <value condition="Window.IsActive(musicnav)">$INFO[ListItem.Label2]</value>
+    <value condition="Window.IsActive(music)">$INFO[ListItem.Label2]</value>
     <value condition="Integer.IsGreater(ListItem.Year,0)">$INFO[ListItem.Year]</value>
     <value />
   </variable>
   <variable name="LibraryTitle">
     <value condition="!String.IsEmpty(Container.FolderName)">$INFO[Container.FolderName]</value>
-    <value condition="Window.IsActive(musicnav)">$LOCALIZE[31400]</value>
+    <value condition="Window.IsActive(music)">$LOCALIZE[31400]</value>
     <value>$LOCALIZE[31401]</value>
   </variable>
   <variable name="LibraryBlur">
@@ -198,7 +198,7 @@
     <value>background_void.png</value>
   </variable>
   <variable name="LibraryCategoryPath">
-    <value condition="Window.IsActive(musicnav)">musicdb://genres/</value>
+    <value condition="Window.IsActive(music)">musicdb://genres/</value>
     <value condition="String.IsEqual(Window(home).Property(Starlight.Hub),tv)">videodb://tvshows/genres/</value>
     <value>videodb://movies/genres/</value>
   </variable>
@@ -307,7 +307,7 @@
         <height>645</height>
         <visible>Control.IsVisible($PARAM[id]) + $PARAM[poster] + !$PARAM[square]</visible>
         <texture diffuse="library/preview-poster_mask.png">$INFO[Container($PARAM[id]).ListItem.Art(poster)]</texture>
-        <aspectratio>scale</aspectratio>
+        <aspectratio scalediffuse="false">scale</aspectratio>
       </control>
       <control type="image">
         <left>$PARAM[poster_x]</left>
@@ -316,7 +316,7 @@
         <height>430</height>
         <visible>Control.IsVisible($PARAM[id]) + $PARAM[poster] + $PARAM[square]</visible>
         <texture diffuse="library/preview-album_mask.png">$INFO[Container($PARAM[id]).ListItem.Art(thumb)]</texture>
-        <aspectratio>scale</aspectratio>
+        <aspectratio scalediffuse="false">scale</aspectratio>
       </control>
     </definition>
     <param name="title" default="$INFO[Container($PARAM[id]).ListItem.Label]" />
@@ -816,7 +816,7 @@
               <width>96</width>
               <height>54</height>
               <texture diffuse="library/list-thumb_mask.png">$VAR[LibraryLandscape]</texture>
-              <aspectratio>scale</aspectratio>
+              <aspectratio scalediffuse="false">scale</aspectratio>
             </control>
             <control type="label">
               <left>126</left>
@@ -882,7 +882,7 @@
               <width>96</width>
               <height>54</height>
               <texture diffuse="library/list-thumb_mask.png">$VAR[LibraryLandscape]</texture>
-              <aspectratio>scale</aspectratio>
+              <aspectratio scalediffuse="false">scale</aspectratio>
             </control>
             <control type="label">
               <left>126</left>
@@ -975,7 +975,7 @@
               <width>56</width>
               <height>56</height>
               <texture diffuse="library/list-album_mask.png">$VAR[LibrarySquare]</texture>
-              <aspectratio>scale</aspectratio>
+              <aspectratio scalediffuse="false">scale</aspectratio>
             </control>
             <control type="label">
               <left>90</left>
@@ -1059,7 +1059,7 @@
               <width>56</width>
               <height>56</height>
               <texture diffuse="library/list-album_mask.png">$VAR[LibrarySquare]</texture>
-              <aspectratio>scale</aspectratio>
+              <aspectratio scalediffuse="false">scale</aspectratio>
             </control>
             <control type="label">
               <left>90</left>
@@ -1176,7 +1176,7 @@
               <width>284</width>
               <height>160</height>
               <texture diffuse="library/list-expanded_mask.png">$VAR[LibraryLandscape]</texture>
-              <aspectratio>scale</aspectratio>
+              <aspectratio scalediffuse="false">scale</aspectratio>
             </control>
             <control type="label">
               <left>332</left>
@@ -1251,7 +1251,7 @@
               <width>284</width>
               <height>160</height>
               <texture diffuse="library/list-expanded_mask.png">$VAR[LibraryLandscape]</texture>
-              <aspectratio>scale</aspectratio>
+              <aspectratio scalediffuse="false">scale</aspectratio>
             </control>
             <control type="label">
               <left>332</left>
@@ -1730,8 +1730,8 @@
               <width>56</width>
               <height>56</height>
               <texture diffuse="library/list-album_mask.png">$VAR[LibrarySquare]</texture>
-              <aspectratio>scale</aspectratio>
-              <visible>Window.IsActive(musicnav)</visible>
+              <aspectratio scalediffuse="false">scale</aspectratio>
+              <visible>Window.IsActive(music)</visible>
             </control>
             <control type="label">
               <left>90</left>
@@ -1741,7 +1741,7 @@
               <label>$INFO[ListItem.Label]</label>
               <font>font_label_large</font>
               <textcolor>frost</textcolor>
-              <animation effect="slide" start="0,0" end="-74,0" time="0" condition="!Window.IsActive(musicnav)">Conditional</animation>
+              <animation effect="slide" start="0,0" end="-74,0" time="0" condition="!Window.IsActive(music)">Conditional</animation>
             </control>
             <control type="label">
               <left>90</left>
@@ -1751,7 +1751,7 @@
               <label>$INFO[ListItem.Artist]</label>
               <font>font_label</font>
               <textcolor>mist</textcolor>
-              <visible>Window.IsActive(musicnav)</visible>
+              <visible>Window.IsActive(music)</visible>
             </control>
             <control type="label">
               <left>1200</left>
@@ -1761,7 +1761,7 @@
               <label>$INFO[ListItem.Album]</label>
               <font>font_label</font>
               <textcolor>mist</textcolor>
-              <visible>Window.IsActive(musicnav)</visible>
+              <visible>Window.IsActive(music)</visible>
             </control>
             <control type="label">
               <left>1554</left>
@@ -1780,7 +1780,7 @@
               <label>$INFO[ListItem.Year]</label>
               <font>font_label</font>
               <textcolor>mist</textcolor>
-              <visible>!Window.IsActive(musicnav)</visible>
+              <visible>!Window.IsActive(music)</visible>
             </control>
             <control type="label">
               <left>1160</left>
@@ -1790,7 +1790,7 @@
               <label>$INFO[ListItem.Mpaa]</label>
               <font>font_label</font>
               <textcolor>mist</textcolor>
-              <visible>!Window.IsActive(musicnav)</visible>
+              <visible>!Window.IsActive(music)</visible>
             </control>
             <control type="label">
               <left>1320</left>
@@ -1800,7 +1800,7 @@
               <label>$VAR[HomeVideoQuality]</label>
               <font>font_label</font>
               <textcolor>mist</textcolor>
-              <visible>!Window.IsActive(musicnav)</visible>
+              <visible>!Window.IsActive(music)</visible>
             </control>
           </control>
         </itemlayout>
@@ -1848,8 +1848,8 @@
               <width>56</width>
               <height>56</height>
               <texture diffuse="library/list-album_mask.png">$VAR[LibrarySquare]</texture>
-              <aspectratio>scale</aspectratio>
-              <visible>Window.IsActive(musicnav)</visible>
+              <aspectratio scalediffuse="false">scale</aspectratio>
+              <visible>Window.IsActive(music)</visible>
             </control>
             <control type="label">
               <left>90</left>
@@ -1859,7 +1859,7 @@
               <label>$INFO[ListItem.Label]</label>
               <font>font_label_large</font>
               <textcolor>frost</textcolor>
-              <animation effect="slide" start="0,0" end="-74,0" time="0" condition="!Window.IsActive(musicnav)">Conditional</animation>
+              <animation effect="slide" start="0,0" end="-74,0" time="0" condition="!Window.IsActive(music)">Conditional</animation>
             </control>
             <control type="label">
               <left>90</left>
@@ -1869,7 +1869,7 @@
               <label>$INFO[ListItem.Artist]</label>
               <font>font_label</font>
               <textcolor>mist</textcolor>
-              <visible>Window.IsActive(musicnav)</visible>
+              <visible>Window.IsActive(music)</visible>
             </control>
             <control type="label">
               <left>1200</left>
@@ -1879,7 +1879,7 @@
               <label>$INFO[ListItem.Album]</label>
               <font>font_label</font>
               <textcolor>mist</textcolor>
-              <visible>Window.IsActive(musicnav)</visible>
+              <visible>Window.IsActive(music)</visible>
             </control>
             <control type="label">
               <left>1554</left>
@@ -1898,7 +1898,7 @@
               <label>$INFO[ListItem.Year]</label>
               <font>font_label</font>
               <textcolor>mist</textcolor>
-              <visible>!Window.IsActive(musicnav)</visible>
+              <visible>!Window.IsActive(music)</visible>
             </control>
             <control type="label">
               <left>1160</left>
@@ -1908,7 +1908,7 @@
               <label>$INFO[ListItem.Mpaa]</label>
               <font>font_label</font>
               <textcolor>mist</textcolor>
-              <visible>!Window.IsActive(musicnav)</visible>
+              <visible>!Window.IsActive(music)</visible>
             </control>
             <control type="label">
               <left>1320</left>
@@ -1918,7 +1918,7 @@
               <label>$VAR[HomeVideoQuality]</label>
               <font>font_label</font>
               <textcolor>mist</textcolor>
-              <visible>!Window.IsActive(musicnav)</visible>
+              <visible>!Window.IsActive(music)</visible>
             </control>
           </control>
         </focusedlayout>
@@ -1995,7 +1995,7 @@
               <width>336</width>
               <height>189</height>
               <texture diffuse="library/list-large_mask.png">$VAR[LibraryLandscape]</texture>
-              <aspectratio>scale</aspectratio>
+              <aspectratio scalediffuse="false">scale</aspectratio>
             </control>
             <control type="label">
               <left>384</left>
@@ -2070,7 +2070,7 @@
               <width>336</width>
               <height>189</height>
               <texture diffuse="library/list-large_mask.png">$VAR[LibraryLandscape]</texture>
-              <aspectratio>scale</aspectratio>
+              <aspectratio scalediffuse="false">scale</aspectratio>
             </control>
             <control type="label">
               <left>384</left>
@@ -2514,7 +2514,7 @@
               <width>284</width>
               <height>160</height>
               <texture diffuse="library/list-expanded_mask.png">$VAR[LibraryLandscape]</texture>
-              <aspectratio>scale</aspectratio>
+              <aspectratio scalediffuse="false">scale</aspectratio>
             </control>
             <control type="label">
               <left>332</left>
@@ -2589,7 +2589,7 @@
               <width>284</width>
               <height>160</height>
               <texture diffuse="library/list-expanded_mask.png">$VAR[LibraryLandscape]</texture>
-              <aspectratio>scale</aspectratio>
+              <aspectratio scalediffuse="false">scale</aspectratio>
             </control>
             <control type="label">
               <left>332</left>
@@ -2744,7 +2744,7 @@
               <width>284</width>
               <height>160</height>
               <texture diffuse="library/list-expanded_mask.png">$VAR[LibraryLandscape]</texture>
-              <aspectratio>scale</aspectratio>
+              <aspectratio scalediffuse="false">scale</aspectratio>
             </control>
             <control type="label">
               <left>332</left>
@@ -2819,7 +2819,7 @@
               <width>284</width>
               <height>160</height>
               <texture diffuse="library/list-expanded_mask.png">$VAR[LibraryLandscape]</texture>
-              <aspectratio>scale</aspectratio>
+              <aspectratio scalediffuse="false">scale</aspectratio>
             </control>
             <control type="label">
               <left>332</left>
@@ -2924,7 +2924,7 @@
               <width>336</width>
               <height>189</height>
               <texture diffuse="library/list-large_mask.png">$VAR[LibraryLandscape]</texture>
-              <aspectratio>scale</aspectratio>
+              <aspectratio scalediffuse="false">scale</aspectratio>
             </control>
             <control type="label">
               <left>384</left>
@@ -2999,7 +2999,7 @@
               <width>336</width>
               <height>189</height>
               <texture diffuse="library/list-large_mask.png">$VAR[LibraryLandscape]</texture>
-              <aspectratio>scale</aspectratio>
+              <aspectratio scalediffuse="false">scale</aspectratio>
             </control>
             <control type="label">
               <left>384</left>

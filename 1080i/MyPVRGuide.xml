@@ -75,7 +75,7 @@
         <height>270</height>
         <texture diffuse="home_landscape_mask.png">$VAR[PVRProgrammeArt]</texture>
         <visible>!Player.HasVideo</visible>
-        <aspectratio>scale</aspectratio>
+        <aspectratio scalediffuse="false">scale</aspectratio>
       </control>
       <control type="image">
         <left>1380</left>

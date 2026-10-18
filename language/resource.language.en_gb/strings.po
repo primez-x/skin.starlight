@@ -1205,3 +1205,15 @@ msgstr ""
 msgctxt "#31459"
 msgid "Watchlist update failed"
 msgstr ""
+
+msgctxt "#31460"
+msgid "Music library"
+msgstr ""
+
+msgctxt "#31461"
+msgid "Music add-ons"
+msgstr ""
+
+msgctxt "#31462"
+msgid "Search Spotify"
+msgstr ""
