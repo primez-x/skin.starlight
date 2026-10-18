@@ -47,6 +47,10 @@ def listing():
         from library import search_listing
         search_listing(handle, args)
         return
+    if source == 'music':
+        from library import music_listing
+        music_listing(handle)
+        return
     if source == 'discover':
         from library import discover_listing
         discover_listing(handle, args)

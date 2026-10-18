@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.starlight" name="Starlight" version="2.0.2" provider-name="primez-x">
+<addon id="skin.starlight" name="Starlight" version="2.1.0" provider-name="primez-x">
   <requires>
     <import addon="xbmc.gui" version="5.17.0"/>
     <import addon="xbmc.python" version="3.0.0"/>
-    <import addon="script.starlight" version="1.0.0"/>
+    <import addon="script.starlight" version="1.0.1"/>
   </requires>
   <extension point="xbmc.gui.skin" effectslowdown="1.0" debugging="false">
     <res width="1920" height="1080" aspect="16:9" default="true" folder="1080i"/>
@@ -16,7 +16,10 @@
     <description lang="en_GB">Starlight brings smoked glass, warm gold focus, and Manrope type to Kodi. Home presents a library board and a shared hub rail.</description>
     <platform>all</platform>
     <license>GPL-2.0-or-later</license>
-    <news>v2.0.2
+    <news>v2.1.0
+Open Spotify, Spotify search, the music library, and music add-ons from Music. Preserve Search text and selected keys. Return the keyboard to available results. Correct music window conditions and keep image masks fixed during artwork crops. Requires Starlight helpers 1.0.1.
+
+v2.0.2
 Show text in add-on dialogs such as the Plex Skip intro button and Up Next.
 
 v2.0.1

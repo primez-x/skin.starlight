@@ -175,7 +175,7 @@
             <param name="return" value="$PARAM[return]" />
             <param name="onup" value="904" />
             <param name="ondown" value="906" />
-            <param name="onclick" value="ActivateWindow(Music,musicdb://)" />
+            <param name="onclick" value="ActivateWindow(Music,plugin://skin.starlight/?source=music)" />
           </include>
           <include content="HubRailItem">
             <param name="y" value="376" />
@@ -367,7 +367,7 @@
             <onup>$PARAM[return]</onup>
             <ondown>$PARAM[return]</ondown>
             <onclick>SetProperty(Starlight.Hub,music,home)</onclick>
-            <onclick>ActivateWindow(Music,musicdb://)</onclick>
+            <onclick>ActivateWindow(Music,plugin://skin.starlight/?source=music)</onclick>
           </control>
           <control type="image">
             <left>1020</left>
@@ -637,7 +637,7 @@
           <top>0</top>
           <width>$PARAM[width]</width>
           <height>$PARAM[height]</height>
-          <aspectratio>scale</aspectratio>
+          <aspectratio scalediffuse="false">scale</aspectratio>
           <background>true</background>
           <texture diffuse="$PARAM[mask]">$PARAM[art]</texture>
         </control>
@@ -1082,7 +1082,7 @@
           <width>1144</width>
           <height>360</height>
           <texture diffuse="art_falloff.png">$INFO[Container($PARAM[row]).ListItem.Art(fanart)]</texture>
-          <aspectratio>scale</aspectratio>
+          <aspectratio scalediffuse="false">scale</aspectratio>
         </control>
         <control type="label">
           <left>0</left>

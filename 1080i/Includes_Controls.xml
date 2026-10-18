@@ -116,7 +116,7 @@
           <control type="image">
             <width>300</width><height>168</height>
             <texture diffuse="card_mask.png">$PARAM[image]</texture>
-            <aspectratio>scale</aspectratio>
+            <aspectratio scalediffuse="false">scale</aspectratio>
           </control>
           <control type="button" id="$PARAM[id]">
             <width>300</width><height>168</height><label/>

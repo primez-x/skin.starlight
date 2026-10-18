@@ -56,7 +56,7 @@
         <ondown>RunScript(special://skin/resources/library.py,search-results)</ondown>
         <onleft>9000</onleft>
         <onright>41</onright>
-        <onclick>RunScript(special://skin/resources/library.py,search-key)</onclick>
+        <onclick>RunScript(special://skin/resources/library.py,search-key,$INFO[Container(40).ListItem.Property(Key)])</onclick>
         <itemlayout width="38" height="72">
           <include content="SearchStripKey">
             <param name="selected" value="false" />

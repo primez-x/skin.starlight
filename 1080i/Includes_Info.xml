@@ -70,7 +70,7 @@
         <width>1500</width>
         <height>900</height>
         <visible>$PARAM[bound]</visible>
-        <aspectratio>scale</aspectratio>
+        <aspectratio scalediffuse="false">scale</aspectratio>
         <texture diffuse="art_falloff.png">$PARAM[art]</texture>
       </control>
       <control type="image">
