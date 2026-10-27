@@ -33,10 +33,51 @@ def nine_slice(image, size, border):
     return result
 
 
+DEFAULT_HUBS = [{'id': name, 'label': label, 'icon': icon, 'subs': False}
+                for name, label, icon in (('movies', 'Movies', 'movies'), ('tv', 'TV shows', 'tv'),
+                                          ('music', 'Music', 'music'), ('discover', 'Discover', 'discover'),
+                                          ('livetv', 'Live TV', 'livetv'))]
+
+
+def adapter_widget(identity, title, layout='row', shape='landscape'):
+    base = f'plugin://skin.starlight/?source={identity}'
+    return {'id': identity, 'title': title, 'layout': layout, 'shape': shape, 'mode': 'adapter', 'target': 'videos',
+            'path': base + '&part=row', 'feature_path': base + '&part=feature', 'tiles_path': base + '&part=tiles'}
+
+
+DEFAULT_WIDGETS = [adapter_widget('continue', 'Continue watching', 'board'),
+                   adapter_widget('movies', 'Recently added movies', shape='poster'),
+                   adapter_widget('next', 'Next up'),
+                   adapter_widget('episodes', 'Recently added episodes'),
+                   {'id': 'livetv', 'title': 'Recent channels', 'layout': 'row', 'shape': 'landscape',
+                    'mode': 'native', 'target': 'tvchannels', 'feature_path': '', 'tiles_path': '',
+                    'path': 'pvr://channels/tv/All channels/?view=lastplayed'}]
+
+
+def configured_settings(hubs=None, widgets=None, navigation='rail', applied=True):
+    """Skin strings the helper derives from the configuration document (compact, enabled entries only)."""
+    settings = {'Hub.Navigation': navigation}
+    if applied:
+        settings['Starlight.Config.Applied'] = '1'
+    for slot, record in enumerate(DEFAULT_HUBS if hubs is None else hubs, 1):
+        settings.update({f'Hub.{slot}.Id': record['id'], f'Hub.{slot}.Label': record['label'],
+                         f'Hub.{slot}.Icon': record['icon'], f'Hub.{slot}.HasSubs': 'true' if record['subs'] else ''})
+    for slot, record in enumerate(DEFAULT_WIDGETS if widgets is None else widgets, 1):
+        prefix = f'Home.Widget.{slot}.'
+        settings.update({prefix + 'Id': record['id'], prefix + 'Title': record['title'],
+                         prefix + 'Shape': record['shape'], prefix + 'Layout': record['layout'],
+                         prefix + 'Path': record['path'], prefix + 'Target': record['target'],
+                         prefix + 'FeaturePath': record['feature_path'], prefix + 'TilesPath': record['tiles_path'],
+                         prefix + 'BoardMode': record['mode']})
+    return settings
+
+
 class HomePreview:
-    def __init__(self, art, rail=False, settings=None):
-        self.focus = 902 if rail else 510
-        self.settings = settings or {}
+    def __init__(self, art, rail=False, settings=None, properties=None):
+        self.focus = 902 if rail else 6011
+        self.settings = settings if settings is not None else configured_settings()
+        self.properties = {'Starlight.Container': '6011', 'Starlight.Hub': 'home',
+                           **getattr(self, 'properties', {}), **(properties or {})}
         self.item = {}
         self.includes, self.defaults, self.constants, self.variables = {}, {}, {}, {}
         for path in (ROOT / '1080i').glob('Includes*.xml'):
@@ -57,13 +98,20 @@ class HomePreview:
             if node.get('id'):
                 self.groups[int(node.get('id'))] = {int(c.get('id')) for c in node.iter('control') if c.get('id')}
             if node.find('content') is not None:
-                args = parse_qs(urlsplit(node.findtext('content')).query)
-                if 'source' not in args:
-                    self.containers[int(node.get('id'))] = []
-                    continue
-                rows = self.samples[args['source'][0]]
+                content = node.find('content')
+                url = self.resolve(content.text or '')
+                args = parse_qs(urlsplit(url).query)
+                rows = self.samples.get(args['source'][0], []) if 'source' in args else self.native_rows(url)
                 part = args.get('part', ['row'])[0]
-                self.containers[int(node.get('id'))] = rows[:1] if part == 'feature' else rows[1:5] if part == 'tiles' else rows
+                if 'source' in args:
+                    rows = rows[:1] if part == 'feature' else rows[1:5] if part == 'tiles' else rows
+                start = int(content.get('offset') or 0)
+                stop = start + int(content.get('limit')) if content.get('limit') and 'source' not in args else None
+                self.containers[int(node.get('id'))] = rows[start:stop]
+
+    def native_rows(self, url):
+        """Provider folders keep their own FileItems; the preview shows library samples for library paths."""
+        return self.samples['movies'] if url.startswith(('videodb://', 'musicdb://', 'library://')) else []
 
     def sample_rows(self, art):
         def row(key, title, progress=0, minutes=117, base='disc'):
@@ -114,8 +162,8 @@ class HomePreview:
         if text == 'System.Time': return '1:01 PM'
         if text == 'Weather.Temperature': return '64°'
         if text == 'Weather.Conditions': return 'Clear'
-        if text == 'Window(home).Property(Starlight.Container)': return '510'
-        if text == 'Window(home).Property(Starlight.Hub)': return 'home'
+        match = re.fullmatch(r'Window\(home\)\.Property\(([^)]+)\)', text)
+        if match: return self.properties.get(match[1], '')
         match = re.fullmatch(r'Skin.String\(([^,)]+)\)', text)
         if match: return self.settings.get(match[1], '')
         match = re.fullmatch(r'Container\((\d+)\)\.(.*)', text)
@@ -156,6 +204,7 @@ class HomePreview:
         match = re.fullmatch(r'ControlGroup\((\d+)\).HasFocus', expression)
         if match: return self.focus in self.groups.get(int(match[1]), set())
         if expression.startswith('System.Time('): return expression == 'System.Time(12:00,18:00)'
+        if expression.startswith('System.HasAddon('): return True
         match = re.fullmatch(r'Skin.HasSetting\(([^)]+)\)', expression)
         if match: return self.settings.get(match[1]) == 'true'
         match = re.fullmatch(r'Skin.String\(([^,]+),([^)]+)\)', expression)
@@ -312,4 +361,4 @@ if __name__ == '__main__':
     parser.add_argument('--rail-open',action='store_true')
     parser.add_argument('--setting',action='append',default=[],metavar='KEY=VALUE')
     args=parser.parse_args()
-    HomePreview(args.art,args.rail_open,dict(s.split('=',1) for s in args.setting)).save(args.output)
+    HomePreview(args.art,args.rail_open,{**configured_settings(),**dict(s.split('=',1) for s in args.setting)}).save(args.output)

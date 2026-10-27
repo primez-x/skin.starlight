@@ -670,8 +670,6 @@
     </control>
     <include content="HubRail">
       <param name="return" value="SetFocus($VAR[InfoReturn])" />
-      <param name="sidefocus" value="903" />
-      <param name="topfocus" value="913" />
     </include>
   </controls>
   <onload>ClearProperty(Starlight.Info.Cast)</onload>

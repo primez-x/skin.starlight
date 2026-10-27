@@ -7,8 +7,6 @@
     <include content="SettingsBackdrop" />
     <include content="HubRail">
       <param name="return" value="700" />
-      <param name="sidefocus" value="907" />
-      <param name="topfocus" value="917" />
     </include>
     <control type="group" id="8050">
       <include content="InfoContentMotion" />
@@ -36,45 +34,19 @@
           <onclick>SetProperty(Starlight.Settings.Title,$LOCALIZE[31636],home)</onclick>
           <onclick>ActivateWindow(11106)</onclick>
         </control>
+        <control type="button" id="719">
+          <label>$LOCALIZE[31463]</label>
+          <visible>String.IsEqual(Window.Property(Starlight.Settings.Section),Hub)</visible>
+          <onfocus>SetProperty(Starlight.Settings.Help,$LOCALIZE[31467])</onfocus>
+          <include>SettingsRowStyle</include>
+          <onclick>RunScript(script.starlight,config.hubs)</onclick>
+        </control>
         <control type="button" id="711">
-          <label>$LOCALIZE[31643]</label>
-          <label2>$VAR[SettingValue1]</label2>
+          <label>$LOCALIZE[31464]</label>
           <visible>String.IsEqual(Window.Property(Starlight.Settings.Section),Widgets)</visible>
-          <onfocus>SetProperty(Starlight.Settings.Help,$LOCALIZE[31637])</onfocus>
+          <onfocus>SetProperty(Starlight.Settings.Help,$LOCALIZE[31468])</onfocus>
           <include>SettingsRowStyle</include>
-          <onclick>SetProperty(Starlight.Settings.Key,Home.Continue.Layout,home)</onclick>
-          <onclick>SetProperty(Starlight.Settings.Title,$LOCALIZE[31643],home)</onclick>
-          <onclick>ActivateWindow(11106)</onclick>
-        </control>
-        <control type="button" id="712">
-          <label>$LOCALIZE[31645]</label>
-          <label2>$VAR[SettingValue2]</label2>
-          <visible>String.IsEqual(Window.Property(Starlight.Settings.Section),Widgets)</visible>
-          <onfocus>SetProperty(Starlight.Settings.Help,$LOCALIZE[31644])</onfocus>
-          <include>SettingsRowStyle</include>
-          <onclick>SetProperty(Starlight.Settings.Key,Home.Movies.Layout,home)</onclick>
-          <onclick>SetProperty(Starlight.Settings.Title,$LOCALIZE[31645],home)</onclick>
-          <onclick>ActivateWindow(11106)</onclick>
-        </control>
-        <control type="button" id="713">
-          <label>$LOCALIZE[31647]</label>
-          <label2>$VAR[SettingValue3]</label2>
-          <visible>String.IsEqual(Window.Property(Starlight.Settings.Section),Widgets)</visible>
-          <onfocus>SetProperty(Starlight.Settings.Help,$LOCALIZE[31646])</onfocus>
-          <include>SettingsRowStyle</include>
-          <onclick>SetProperty(Starlight.Settings.Key,Home.Next.Layout,home)</onclick>
-          <onclick>SetProperty(Starlight.Settings.Title,$LOCALIZE[31647],home)</onclick>
-          <onclick>ActivateWindow(11106)</onclick>
-        </control>
-        <control type="button" id="714">
-          <label>$LOCALIZE[31649]</label>
-          <label2>$VAR[SettingValue4]</label2>
-          <visible>String.IsEqual(Window.Property(Starlight.Settings.Section),Widgets)</visible>
-          <onfocus>SetProperty(Starlight.Settings.Help,$LOCALIZE[31648])</onfocus>
-          <include>SettingsRowStyle</include>
-          <onclick>SetProperty(Starlight.Settings.Key,Home.Episodes.Layout,home)</onclick>
-          <onclick>SetProperty(Starlight.Settings.Title,$LOCALIZE[31649],home)</onclick>
-          <onclick>ActivateWindow(11106)</onclick>
+          <onclick>RunScript(script.starlight,config.widgets)</onclick>
         </control>
         <control type="button" id="715">
           <label>$LOCALIZE[31653]</label>

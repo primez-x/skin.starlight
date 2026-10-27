@@ -6,8 +6,6 @@
     <include content="SettingsBackdrop" />
     <include content="HubRail">
       <param name="return" value="2" />
-      <param name="sidefocus" value="907" />
-      <param name="topfocus" value="917" />
     </include>
     <control type="group" id="8050">
       <include content="InfoContentMotion" />

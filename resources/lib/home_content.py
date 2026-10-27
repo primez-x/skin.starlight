@@ -1,6 +1,48 @@
 """Native Kodi library selection shared by the two board containers."""
+import json
 import math
+from pathlib import Path
 from urllib.parse import quote, unquote
+
+CONFIGURATION = Path(__file__).resolve().parents[1] / 'configuration.json'
+ADAPTERS = (('continue', 31011), ('movies', 31012), ('next', 31013), ('episodes', 31014))
+DISCOVER = {'trending': 31450, 'movies': 31436, 'tvshows': 31437, 'upcoming': 31451, 'top_rated': 31452}
+
+
+def capacity():
+    """Hub and widget slots that the XML declares. The helper counts enabled entries against these."""
+    value = json.loads(CONFIGURATION.read_text())
+    if value.get('v') != 1:
+        raise ValueError('Unsupported configuration capacity')
+    return value['hub_slots'], value['widget_slots']
+
+
+def widget_controls(slot):
+    """Fixed native control IDs of one Home widget slot: 6nn0 group through 6nn4 empty button."""
+    if type(slot) is not int or not 1 <= slot <= capacity()[1]:
+        raise ValueError('Unknown widget slot')
+    base = 6000 + slot * 10
+    return dict(zip(('group', 'feature', 'tiles', 'row', 'empty'), range(base, base + 5)))
+
+
+def home_context_ids():
+    """Card containers that can hold focus on Home, for context menu placement."""
+    return tuple(widget_controls(slot)[name] for slot in range(1, capacity()[1] + 1)
+                 for name in ('feature', 'tiles', 'row'))
+
+
+def adapter_registry(plex, hubs=()):
+    """Skin-owned sources that a widget can name instead of a native path."""
+    def entry(identity, query, label, discover=False):
+        base = 'plugin://skin.starlight/?' + query
+        return {'id': identity, 'label': label, 'discover': discover, 'target': 'videos',
+                'path': base + '&part=row', 'feature_path': base + '&part=feature',
+                'tiles_path': base + '&part=tiles'}
+    entries = [entry(name, 'source=' + name, label) for name, label in ADAPTERS]
+    if plex:
+        entries += [entry('discover' + hub.replace('_', ''), 'source=discover&hub=' + hub,
+                          DISCOVER[hub], True) for hub in hubs]
+    return entries
 
 
 def continue_items(movies, episodes):

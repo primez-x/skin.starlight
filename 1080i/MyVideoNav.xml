@@ -7,8 +7,6 @@
   <controls>
     <include content="LibraryWindowControls">
       <param name="bound" value="Control.IsVisible(4212) | Control.IsVisible(4207) | Control.IsVisible(4208) | Control.IsVisible(4209) | Control.IsVisible(4210) | Control.IsVisible(4211) | Control.IsVisible(4218) | Control.IsVisible(4219) | Control.IsVisible(4220) | Control.IsVisible(4221)" />
-      <param name="sidefocus" value="903" />
-      <param name="topfocus" value="913" />
     </include>
   </controls>
 </window>

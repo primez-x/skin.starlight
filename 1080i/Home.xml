@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
-  <defaultcontrol always="true">1510</defaultcontrol>
+  <defaultcontrol always="true">6900</defaultcontrol>
   <onload>SetProperty(Starlight.Hub,home,home)</onload>
-  <onload>SetProperty(Starlight.Container,510,home)</onload>
+  <onload>SetProperty(Starlight.Container,6011,home)</onload>
+  <onload condition="String.IsEmpty(Skin.String(Starlight.Config.Applied))">RunScript(script.starlight,config.repair)</onload>
   <onload>ClearProperty(Starlight.Source.continue,home)</onload>
   <onload>ClearProperty(Starlight.Source.next,home)</onload>
   <onload>ClearProperty(Starlight.Source.movies,home)</onload>
@@ -97,62 +98,189 @@
         <usecontrolcoords>true</usecontrolcoords>
         <onleft>9000</onleft>
         <onup>9000</onup>
+        <onright condition="String.IsEmpty(Skin.String(Home.Widget.1.Id))">6901</onright>
+        <ondown condition="String.IsEmpty(Skin.String(Home.Widget.1.Id))">6901</ondown>
         <ondown>9000</ondown>
         <include content="HomeWidget">
-          <param name="source" value="continue" />
-          <param name="setting" value="Home.Continue.Layout" />
-          <param name="default_board" value="true" />
-          <param name="default_landscape" value="false" />
-          <param name="label" value="$LOCALIZE[31011]" />
-          <param name="group" value="1510" />
-          <param name="feature" value="510" />
-          <param name="tiles" value="511" />
-          <param name="row" value="512" />
-          <param name="empty" value="513" />
+          <param name="n" value="1" />
+          <param name="group" value="6010" />
+          <param name="feature" value="6011" />
+          <param name="tiles" value="6012" />
+          <param name="row" value="6013" />
+          <param name="empty" value="6014" />
           <param name="up" value="9000" />
-          <param name="down" value="1520" />
+          <param name="down" value="6020" />
         </include>
         <include content="HomeWidget">
-          <param name="source" value="movies" />
-          <param name="setting" value="Home.Movies.Layout" />
-          <param name="default_poster" value="true" />
-          <param name="default_landscape" value="false" />
-          <param name="label" value="$LOCALIZE[31012]" />
-          <param name="group" value="1520" />
-          <param name="feature" value="520" />
-          <param name="tiles" value="521" />
-          <param name="row" value="522" />
-          <param name="empty" value="523" />
-          <param name="up" value="1510" />
-          <param name="down" value="1530" />
+          <param name="n" value="2" />
+          <param name="group" value="6020" />
+          <param name="feature" value="6021" />
+          <param name="tiles" value="6022" />
+          <param name="row" value="6023" />
+          <param name="empty" value="6024" />
+          <param name="up" value="6010" />
+          <param name="down" value="6030" />
         </include>
         <include content="HomeWidget">
-          <param name="source" value="next" />
-          <param name="setting" value="Home.Next.Layout" />
-          <param name="default_landscape" value="true" />
-          <param name="label" value="$LOCALIZE[31013]" />
-          <param name="group" value="1530" />
-          <param name="feature" value="530" />
-          <param name="tiles" value="531" />
-          <param name="row" value="532" />
-          <param name="empty" value="533" />
-          <param name="up" value="1520" />
-          <param name="down" value="1540" />
+          <param name="n" value="3" />
+          <param name="group" value="6030" />
+          <param name="feature" value="6031" />
+          <param name="tiles" value="6032" />
+          <param name="row" value="6033" />
+          <param name="empty" value="6034" />
+          <param name="up" value="6020" />
+          <param name="down" value="6040" />
         </include>
         <include content="HomeWidget">
-          <param name="source" value="episodes" />
-          <param name="setting" value="Home.Episodes.Layout" />
-          <param name="default_landscape" value="true" />
-          <param name="label" value="$LOCALIZE[31014]" />
-          <param name="group" value="1540" />
-          <param name="feature" value="540" />
-          <param name="tiles" value="541" />
-          <param name="row" value="542" />
-          <param name="empty" value="543" />
-          <param name="up" value="1530" />
-          <param name="down" value="1550" />
+          <param name="n" value="4" />
+          <param name="group" value="6040" />
+          <param name="feature" value="6041" />
+          <param name="tiles" value="6042" />
+          <param name="row" value="6043" />
+          <param name="empty" value="6044" />
+          <param name="up" value="6030" />
+          <param name="down" value="6050" />
         </include>
-        <include content="LiveTVHomeWidget" />
+        <include content="HomeWidget">
+          <param name="n" value="5" />
+          <param name="group" value="6050" />
+          <param name="feature" value="6051" />
+          <param name="tiles" value="6052" />
+          <param name="row" value="6053" />
+          <param name="empty" value="6054" />
+          <param name="up" value="6040" />
+          <param name="down" value="6060" />
+        </include>
+        <include content="HomeWidget">
+          <param name="n" value="6" />
+          <param name="group" value="6060" />
+          <param name="feature" value="6061" />
+          <param name="tiles" value="6062" />
+          <param name="row" value="6063" />
+          <param name="empty" value="6064" />
+          <param name="up" value="6050" />
+          <param name="down" value="6070" />
+        </include>
+        <include content="HomeWidget">
+          <param name="n" value="7" />
+          <param name="group" value="6070" />
+          <param name="feature" value="6071" />
+          <param name="tiles" value="6072" />
+          <param name="row" value="6073" />
+          <param name="empty" value="6074" />
+          <param name="up" value="6060" />
+          <param name="down" value="6080" />
+        </include>
+        <include content="HomeWidget">
+          <param name="n" value="8" />
+          <param name="group" value="6080" />
+          <param name="feature" value="6081" />
+          <param name="tiles" value="6082" />
+          <param name="row" value="6083" />
+          <param name="empty" value="6084" />
+          <param name="up" value="6070" />
+          <param name="down" value="6090" />
+        </include>
+        <include content="HomeWidget">
+          <param name="n" value="9" />
+          <param name="group" value="6090" />
+          <param name="feature" value="6091" />
+          <param name="tiles" value="6092" />
+          <param name="row" value="6093" />
+          <param name="empty" value="6094" />
+          <param name="up" value="6080" />
+          <param name="down" value="6100" />
+        </include>
+        <include content="HomeWidget">
+          <param name="n" value="10" />
+          <param name="group" value="6100" />
+          <param name="feature" value="6101" />
+          <param name="tiles" value="6102" />
+          <param name="row" value="6103" />
+          <param name="empty" value="6104" />
+          <param name="up" value="6090" />
+          <param name="down" value="6110" />
+        </include>
+        <include content="HomeWidget">
+          <param name="n" value="11" />
+          <param name="group" value="6110" />
+          <param name="feature" value="6111" />
+          <param name="tiles" value="6112" />
+          <param name="row" value="6113" />
+          <param name="empty" value="6114" />
+          <param name="up" value="6100" />
+          <param name="down" value="6120" />
+        </include>
+        <include content="HomeWidget">
+          <param name="n" value="12" />
+          <param name="group" value="6120" />
+          <param name="feature" value="6121" />
+          <param name="tiles" value="6122" />
+          <param name="row" value="6123" />
+          <param name="empty" value="6124" />
+          <param name="up" value="6110" />
+          <param name="down" value="6130" />
+        </include>
+        <include content="HomeWidget">
+          <param name="n" value="13" />
+          <param name="group" value="6130" />
+          <param name="feature" value="6131" />
+          <param name="tiles" value="6132" />
+          <param name="row" value="6133" />
+          <param name="empty" value="6134" />
+          <param name="up" value="6120" />
+          <param name="down" value="6140" />
+        </include>
+        <include content="HomeWidget">
+          <param name="n" value="14" />
+          <param name="group" value="6140" />
+          <param name="feature" value="6141" />
+          <param name="tiles" value="6142" />
+          <param name="row" value="6143" />
+          <param name="empty" value="6144" />
+          <param name="up" value="6130" />
+          <param name="down" value="6150" />
+        </include>
+        <include content="HomeWidget">
+          <param name="n" value="15" />
+          <param name="group" value="6150" />
+          <param name="feature" value="6151" />
+          <param name="tiles" value="6152" />
+          <param name="row" value="6153" />
+          <param name="empty" value="6154" />
+          <param name="up" value="6140" />
+          <param name="down" value="6160" />
+        </include>
+        <include content="HomeWidget">
+          <param name="n" value="16" />
+          <param name="group" value="6160" />
+          <param name="feature" value="6161" />
+          <param name="tiles" value="6162" />
+          <param name="row" value="6163" />
+          <param name="empty" value="6164" />
+          <param name="up" value="6150" />
+          <param name="down" value="6170" />
+        </include>
+        <include content="HomeWidget">
+          <param name="n" value="17" />
+          <param name="group" value="6170" />
+          <param name="feature" value="6171" />
+          <param name="tiles" value="6172" />
+          <param name="row" value="6173" />
+          <param name="empty" value="6174" />
+          <param name="up" value="6160" />
+          <param name="down" value="6180" />
+        </include>
+        <include content="HomeWidget">
+          <param name="n" value="18" />
+          <param name="group" value="6180" />
+          <param name="feature" value="6181" />
+          <param name="tiles" value="6182" />
+          <param name="row" value="6183" />
+          <param name="empty" value="6184" />
+          <param name="up" value="6170" />
+          <param name="down" value="9000" />
+        </include>
         <pagecontrol>5500</pagecontrol>
       </control>
     </control>
@@ -196,6 +324,66 @@
       <height>1</height>
       <visible>false</visible>
       <label>$INFO[Control.GetLabel(5500)]</label>
+    </control>
+    <control type="button" id="6900">
+      <left>0</left>
+      <top>0</top>
+      <width>1</width>
+      <height>1</height>
+      <texturefocus />
+      <texturenofocus />
+      <onleft>9000</onleft>
+      <onfocus condition="String.IsEmpty(Skin.String(Starlight.Config.Applied))">SetFocus(9000)</onfocus>
+      <onfocus condition="!String.IsEmpty(Skin.String(Starlight.Config.Applied)) + !String.IsEmpty(Skin.String(Home.Widget.1.Id))">SetFocus(6010)</onfocus>
+      <onfocus condition="!String.IsEmpty(Skin.String(Starlight.Config.Applied)) + String.IsEmpty(Skin.String(Home.Widget.1.Id))">SetFocus(6901)</onfocus>
+    </control>
+    <control type="group">
+      <left>196</left>
+      <top>300</top>
+      <width>1644</width>
+      <height>300</height>
+      <animation effect="slide" start="0,0" end="204,0" time="220" condition="ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)">Conditional</animation>
+      <animation effect="slide" start="0,0" end="-116,0" time="220" condition="Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)">Conditional</animation>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>88</width>
+        <height>88</height>
+        <texture>busy_horizon.png</texture>
+        <visible>String.IsEmpty(Skin.String(Starlight.Config.Applied))</visible>
+      </control>
+      <control type="label" id="6902">
+        <left>112</left>
+        <top>16</top>
+        <width>1200</width>
+        <height>54</height>
+        <label>$LOCALIZE[31466]</label>
+        <font>font_body</font>
+        <textcolor>mist</textcolor>
+        <visible>String.IsEmpty(Skin.String(Starlight.Config.Applied))</visible>
+      </control>
+      <control type="label">
+        <left>0</left>
+        <top>0</top>
+        <width>1200</width>
+        <height>54</height>
+        <label>$LOCALIZE[31469]</label>
+        <font>font_body</font>
+        <textcolor>mist</textcolor>
+        <visible>!String.IsEmpty(Skin.String(Starlight.Config.Applied)) + String.IsEmpty(Skin.String(Home.Widget.1.Id))</visible>
+      </control>
+      <control type="button" id="6901">
+        <left>0</left>
+        <top>72</top>
+        <width>320</width>
+        <height>64</height>
+        <label>$LOCALIZE[31465]</label>
+        <visible>!String.IsEmpty(Skin.String(Starlight.Config.Applied)) + String.IsEmpty(Skin.String(Home.Widget.1.Id))</visible>
+        <onleft>9000</onleft>
+        <onup>9000</onup>
+        <ondown>9000</ondown>
+        <onclick>RunScript(script.starlight,config.widgets)</onclick>
+      </control>
     </control>
     <control type="button" id="5502">
       <left>0</left>

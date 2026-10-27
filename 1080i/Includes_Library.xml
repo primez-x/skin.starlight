@@ -199,7 +199,7 @@
   </variable>
   <variable name="LibraryCategoryPath">
     <value condition="Window.IsActive(music)">musicdb://genres/</value>
-    <value condition="String.IsEqual(Window(home).Property(Starlight.Hub),tv)">videodb://tvshows/genres/</value>
+    <value condition="String.StartsWith(Container.FolderPath,videodb://tvshows)">videodb://tvshows/genres/</value>
     <value>videodb://movies/genres/</value>
   </variable>
   <variable name="DiscoverKicker">
@@ -3455,8 +3455,6 @@
   </variable>
   <include name="LibraryWindowControls">
     <param name="bound" default="true" />
-    <param name="sidefocus" default="903" />
-    <param name="topfocus" default="913" />
     <definition>
       <include content="InfoBackground">
         <param name="art" value="$INFO[ListItem.Art(fanart)]" />
@@ -3547,8 +3545,6 @@
       </control>
       <include content="HubRail">
         <param name="return" value="SetFocus($INFO[Window.Property(Starlight.Library.Container)])" />
-        <param name="sidefocus" value="$PARAM[sidefocus]" />
-        <param name="topfocus" value="$PARAM[topfocus]" />
       </include>
       <control type="button" id="6501">
         <left>0</left>

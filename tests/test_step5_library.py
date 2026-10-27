@@ -47,10 +47,8 @@ class LibraryTests(unittest.TestCase):
         routes = [value for node in tree.iter()
                   for value in [node.text or '', node.get('value', '')]
                   if re.match(r'ActivateWindow\((Videos|Music),', value)]
-        self.assertEqual(len(routes), 6)
-        for route in routes:
-            with self.subTest(route=route):
-                self.assertNotRegex(route, r',\s*return\s*\)')
+        # Hub destinations come from the configuration document. Only fixed Search, Home and Settings remain.
+        self.assertEqual(len(routes), 0)
 
     def test_genre_selection_uses_native_folder_paths_and_rejects_commands(self):
         from types import SimpleNamespace
