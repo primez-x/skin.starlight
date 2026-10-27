@@ -5,14 +5,14 @@ from pathlib import Path
 from urllib.parse import quote, unquote
 
 CONFIGURATION = Path(__file__).resolve().parents[1] / 'configuration.json'
-ADAPTERS = (('continue', 31011), ('movies', 31012), ('next', 31013), ('episodes', 31014))
-DISCOVER = {'trending': 31450, 'movies': 31436, 'tvshows': 31437, 'upcoming': 31451, 'top_rated': 31452}
 
 
 def capacity():
-    """Hub and widget slots that the XML declares. The helper counts enabled entries against these."""
+    """Hub and widget slots that the XML declares. The helper counts enabled entries against these.
+
+    The same manifest lists the adapter sources. The helper reads the adapters from the file."""
     value = json.loads(CONFIGURATION.read_text())
-    if value.get('v') != 1:
+    if value.get('v') != 2:
         raise ValueError('Unsupported configuration capacity')
     return value['hub_slots'], value['widget_slots']
 
@@ -29,20 +29,6 @@ def home_context_ids():
     """Card containers that can hold focus on Home, for context menu placement."""
     return tuple(widget_controls(slot)[name] for slot in range(1, capacity()[1] + 1)
                  for name in ('feature', 'tiles', 'row'))
-
-
-def adapter_registry(plex, hubs=()):
-    """Skin-owned sources that a widget can name instead of a native path."""
-    def entry(identity, query, label, discover=False):
-        base = 'plugin://skin.starlight/?' + query
-        return {'id': identity, 'label': label, 'discover': discover, 'target': 'videos',
-                'path': base + '&part=row', 'feature_path': base + '&part=feature',
-                'tiles_path': base + '&part=tiles'}
-    entries = [entry(name, 'source=' + name, label) for name, label in ADAPTERS]
-    if plex:
-        entries += [entry('discover' + hub.replace('_', ''), 'source=discover&hub=' + hub,
-                          DISCOVER[hub], True) for hub in hubs]
-    return entries
 
 
 def continue_items(movies, episodes):

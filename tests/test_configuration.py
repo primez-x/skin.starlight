@@ -4,14 +4,18 @@ Failure cases, written before the implementation:
 - capacity: asset missing, slot counts differ from the asset, duplicate control IDs.
 - navigation: targets missing, hidden slots blocking a Kodi move, zero hubs or widgets,
   four navigation layouts, focus router landing on a hidden hub.
-- first use: data shown while Applied is empty, repair called when Applied is set.
+- first use: data shown while Applied is empty, repair gated on anything but native batch support.
 - providers: native rows built in Python, skin actions replacing the provider click,
   adapter Board losing partition paths, generic Board offsets and snapshot key.
-- adapters: registry items without the five custom properties.
+- adapters: a second Python copy of the adapter metadata, a plugin route that lists adapters, a manifest that
+  differs from the locked v2 document.
 - boundaries: user text in skin actions, free-form builtins, obsolete layout keys.
 - states: old core, damaged document, unavailable and unsupported slots, native Board without contentoffset.
 - identity: configured hub selection by stable ID after reorder, directional return with submenu entries.
 - empty data: every layout keeps a focusable empty button; native Live TV keeps native order and every item.
+- empty text: source-neutral text, Edit widget with the captured slot ID, spinner only while the container updates,
+  Discover keeps a separate message and action.
+- obsolete fields: Info.Hub and Person.Hub producers, fixtures and contract text.
 - cards: native icon, progress and Hero art fallbacks; one geometry definition per row shape.
 The preview applies Kodi's move rule from guilib/GUIWindow.cpp OnMove and the
 grouplist wiring from guilib/GUIControlGroupList.cpp AddControl.
@@ -24,6 +28,7 @@ import sys
 from types import ModuleType, SimpleNamespace
 import unittest
 from unittest.mock import patch
+from urllib.parse import parse_qs, urlsplit
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,6 +45,21 @@ NAVIGATION_LAYOUTS = ('rail', 'icons', 'top_left', 'top_centre')
 
 def capacity():
     return json.loads((ROOT / 'resources/configuration.json').read_text())
+
+
+def adapter_entry(identity, label, query, prefix=0, requires=''):
+    base = 'plugin://skin.starlight/?source=' + query
+    return {'id': identity, 'label': label, 'label_prefix': prefix, 'requires': requires, 'target': 'videos',
+            'path': base + '&part=row', 'feature': base + '&part=feature', 'tiles': base + '&part=tiles'}
+
+
+MANIFEST = {'v': 2, 'hub_slots': 10, 'widget_slots': 18, 'adapters': [
+    adapter_entry('continue', 31011, 'continue'), adapter_entry('movies', 31012, 'movies'),
+    adapter_entry('next', 31013, 'next'), adapter_entry('episodes', 31014, 'episodes'),
+    *(adapter_entry('discover' + name.replace('_', ''), label, 'discover&hub=' + name, 31006,
+                    'plugin.video.plexkodiconnect')
+      for name, label in (('trending', 31450), ('movies', 31436), ('tvshows', 31437), ('upcoming', 31451),
+                          ('top_rated', 31452)))]}
 
 
 def slot_ids(slot):
@@ -219,8 +239,12 @@ def top_ids():
 
 
 class CapacityTests(unittest.TestCase):
-    def test_asset_declares_the_test_capacities(self):
-        self.assertEqual(capacity(), {'v': 1, 'hub_slots': 10, 'widget_slots': 18})
+    def test_asset_declares_the_locked_v2_manifest(self):
+        self.assertEqual(capacity(), MANIFEST)
+        self.assertEqual(list(capacity()), ['v', 'hub_slots', 'widget_slots', 'adapters'])
+        for adapter in capacity()['adapters']:
+            self.assertEqual(list(adapter), ['id', 'label', 'label_prefix', 'requires', 'target', 'path',
+                                             'feature', 'tiles'])
 
     def test_home_declares_every_widget_and_hub_slot_once(self):
         slots = range(1, capacity()['widget_slots'] + 1)
@@ -504,12 +528,11 @@ class NavigationTests(unittest.TestCase):
 
 
 class FirstUseTests(unittest.TestCase):
-    def test_home_repair_needs_native_batch_support_and_an_empty_applied_value(self):
+    def test_every_home_entry_repairs_when_native_batch_is_supported(self):
         window = ET.parse(ROOT / '1080i/Home.xml').getroot()
         calls = [n for n in window.findall('onload') if 'config.repair' in (n.text or '')]
         self.assertEqual(len(calls), 1)
-        self.assertEqual(calls[0].get('condition'),
-                         'String.IsEmpty(Skin.String(Starlight.Config.Applied)) + System.HasCoreFeature(skinsettingsbatch)')
+        self.assertEqual(calls[0].get('condition'), 'System.HasCoreFeature(skinsettingsbatch)')
         self.assertEqual(calls[0].text, 'RunScript(script.starlight,config.repair)')
 
     def test_startup_never_repairs(self):
@@ -1030,10 +1053,139 @@ class EmptyFallbackTests(unittest.TestCase):
                 self.assertFalse(kodi.visible(kodi.controls[slot_ids(1)['empty']]))
                 self.assertIn(kodi.leaf('6900'), {slot_ids(1)['feature'], slot_ids(1)['row']})
 
-    def test_an_empty_live_tv_widget_keeps_its_message_and_adds_the_button(self):
-        kodi = Kodi(scenario(widgets=[widget('tv', 'row', target='tvchannels', path=self.TV)]))
-        self.assertIn('$LOCALIZE[31705]', visible_labels(kodi))
-        self.assertEqual(kodi.controls[slot_ids(1)['empty']].findtext('label'), '$LOCALIZE[31022]')
+
+class EmptyStateTests(unittest.TestCase):
+    """A ready Home widget with zero records: neutral text, Edit widget, spinner only while loading."""
+    TV = 'pvr://channels/tv/'
+    EDIT = 'RunScript(script.starlight,config.widgets,id=$INFO[Skin.String(Home.Widget.%d.Id)])'
+    SOURCE_TEXT = ('$LOCALIZE[31021]', '$LOCALIZE[31705]', '$LOCALIZE[31022]')
+
+    def cases(self):
+        return {
+            'board adapter': (widget('nothing', 'board', mode='adapter'), 'feature'),
+            'board native': (widget('b', 'board', path='plugin://nothing/'), 'feature'),
+            'hero adapter': (widget('nothing', 'hero', mode='adapter'), 'row'),
+            'hero native': (widget('h', 'hero', path='plugin://nothing/'), 'row'),
+            'row adapter': (widget('nothing', 'row', mode='adapter'), 'row'),
+            'row native': (widget('r', 'row', path='plugin://nothing/'), 'row'),
+            'poster adapter': (widget('nothing', 'row', 'poster', 'adapter'), 'row'),
+            'poster native': (widget('r', 'row', 'poster', path='plugin://nothing/'), 'row'),
+            'square adapter': (widget('nothing', 'row', 'square', 'adapter'), 'row'),
+            'square native': (widget('r', 'row', 'square', path='plugin://nothing/'), 'row'),
+            'music row': (widget('m', 'row', path='plugin://music.nothing/', target='albums'), 'row'),
+            'music hero': (widget('m', 'hero', path='plugin://music.nothing/', target='albums'), 'row'),
+            'live tv': (widget('tv', 'row', target='tvchannels', path=self.TV + 'All channels/'), 'row'),
+            'channel group': (widget('tv', 'row', target='tvchannels', path=self.TV + 'Movies/'), 'row'),
+        }
+
+    @staticmethod
+    def spinners(kodi, group):
+        return [n for n in group.iter('control') if n.get('type') == 'image' and kodi.visible(n)
+                and 'busy' in (n.findtext('texture') or '')]
+
+    def test_settled_empty_widgets_say_so_neutrally_and_offer_edit(self):
+        for name, (first, container) in self.cases().items():
+            for slot in (1, 3):
+                with self.subTest(widget=name, slot=slot):
+                    others = [widget('other')] * (slot - 1)
+                    kodi = Kodi(scenario(widgets=others + [first, widget('last')]))
+                    ids = slot_ids(slot)
+                    group = kodi.controls[ids['group']]
+                    labels = visible_labels(kodi, group)
+                    self.assertEqual(labels.count('$LOCALIZE[31477]'), 1)
+                    for source_text in self.SOURCE_TEXT:
+                        self.assertNotIn(source_text, labels)
+                    self.assertEqual(self.spinners(kodi, group), [])
+                    button = kodi.controls[ids['empty']]
+                    self.assertTrue(kodi.visible(button))
+                    self.assertEqual(button.findtext('label'), '$LOCALIZE[31473]')
+                    self.assertEqual([n.text for n in button.findall('onclick')], [self.EDIT % slot])
+                    self.assertEqual(kodi.leaf(ids['group']), ids['empty'])
+
+    def test_native_providers_keep_the_provider_click_bindings(self):
+        for name, (first, container) in self.cases().items():
+            with self.subTest(widget=name):
+                kodi = Kodi(scenario(widgets=[first]))
+                ids = slot_ids(1)
+                for node in kodi.controls[ids['group']].iter('control'):
+                    if node.get('id') in (ids['empty'],):
+                        continue
+                    for action in node.findall('onclick'):
+                        self.assertNotIn('config.widgets', action.text or '')
+                self.assertEqual(len(kodi.controls[ids['empty']].findall('onclick')), 1)
+
+    def test_a_loading_container_shows_the_spinner_and_a_settled_one_does_not(self):
+        for name, (first, container) in self.cases().items():
+            with self.subTest(widget=name):
+                ids = slot_ids(1)
+                loading = Kodi(scenario(widgets=[first, widget('last')], updating=[ids[container]]))
+                group = loading.controls[ids['group']]
+                self.assertEqual(len(self.spinners(loading, group)), 1)
+                self.assertNotIn('$LOCALIZE[31477]', visible_labels(loading, group))
+                self.assertTrue(loading.visible(loading.controls[ids['empty']]))
+                self.assertEqual(loading.leaf('6900'), ids['empty'])
+                settled = Kodi(scenario(widgets=[first, widget('last')]))
+                self.assertEqual(self.spinners(settled, settled.controls[ids['group']]), [])
+                self.assertIn('$LOCALIZE[31477]', visible_labels(settled, settled.controls[ids['group']]))
+
+    def test_records_hide_every_empty_control(self):
+        url = self.TV + 'All channels/'
+        natives = {url: [{'Label': 'Channel'}], 'plugin://nothing/': [{'Label': 'Record'}],
+                   'plugin://music.nothing/': [{'Label': 'Album'}]}
+        for name, (first, container) in self.cases().items():
+            if first['mode'] == 'adapter' and first['id'] == 'nothing':
+                first = widget('continue', first['layout'], first['shape'], 'adapter')
+            elif first['path'] == self.TV + 'Movies/':
+                first = widget('tv', 'row', target='tvchannels', path=url)
+            with self.subTest(widget=name):
+                kodi = Kodi(scenario(widgets=[first], natives=natives, updating=[slot_ids(1)[container]]))
+                group = kodi.controls[slot_ids(1)['group']]
+                labels = visible_labels(kodi, group)
+                self.assertNotIn('$LOCALIZE[31477]', labels)
+                self.assertEqual(self.spinners(kodi, group), [])
+                self.assertFalse(kodi.visible(kodi.controls[slot_ids(1)['empty']]))
+
+    def test_music_and_channel_group_text_never_names_videos_or_recent_channels(self):
+        base = scenario(widgets=[self.cases()['music row'][0]])
+        strings = base.strings
+        self.assertNotRegex(strings['31477'], r'(?i)video|recent|channel|movie')
+        self.assertNotRegex(strings['31477'], r'\b(?:it|its|he|she|his|her|him|they|their)\b')
+
+    def test_discover_keeps_a_separate_message_and_action(self):
+        base = scenario()
+        tree = base.expand(ET.parse(ROOT / '1080i/Custom_1101.xml').getroot())
+        self.assertNotIn('config.widgets', ET.tostring(tree, encoding='unicode'))
+        self.assertNotIn('31477', ET.tostring(tree, encoding='unicode'))
+        for updating in ((), (510,)):
+            base = scenario(updating=updating)
+            base.home = tree
+            kodi = Kodi(base)
+            group = kodi.controls['1510']
+            button = kodi.controls['513']
+            labels = visible_labels(kodi, group)
+            with self.subTest(updating=bool(updating)):
+                self.assertEqual(button.findtext('label'), '$LOCALIZE[31022]')
+                self.assertEqual([n.text for n in button.findall('onclick')], ['SetFocus(9000)'])
+                self.assertTrue(kodi.visible(button))
+                self.assertEqual('$LOCALIZE[31021]' in labels, not updating)
+                self.assertEqual(len(self.spinners(kodi, group)), 1 if updating else 0)
+
+    def test_the_shared_board_hardcodes_no_home_behaviour(self):
+        source = (ROOT / '1080i/Includes_Home.xml').read_text()
+        board = source[source.index('<include name="HomeBoardWidget">'):source.index('<include name="HomeHeroWidget">')]
+        self.assertNotIn('config.widgets', board)
+        self.assertNotIn('31477', board)
+
+    def test_live_tv_page_shows_load_feedback_only_while_the_provider_updates(self):
+        for count in (0, 1):
+            for updating in (False, True):
+                with self.subTest(count=count, updating=updating):
+                    base = scenario(updating=(610,) if updating else ())
+                    base.home = base.expand(ET.parse(ROOT / '1080i/Custom_1107.xml').getroot())
+                    base.containers[610] = [{'Label': 'Example channel'}] * count
+                    kodi = Kodi(base)
+                    self.assertEqual(len(self.spinners(kodi, kodi.tree)), int(count == 0 and updating))
+                    self.assertEqual('$LOCALIZE[31705]' in visible_labels(kodi), count == 0 and not updating)
 
 
 class NativeCardTests(unittest.TestCase):
@@ -1165,6 +1317,14 @@ class ContractDocumentTests(unittest.TestCase):
                        'Starlight.Hub.Id', 'config.focus', 'config.reset'):
             self.assertIn(needle, text)
 
+    def test_agents_describe_the_manifest_repair_and_empty_state_rules(self):
+        text = (ROOT / 'AGENTS.md').read_text()
+        self.assertNotIn('and an empty Applied value', text)
+        self.assertNotIn('Hub, and Request', text)
+        for needle in ('Every Home entry runs `config.repair`', 'Container(id).IsUpdating', '"v":2',
+                       'Helper stores `ready` for a native Board', 'Discover Board'):
+            self.assertIn(needle, text)
+
     def test_candidate_versions_are_preserved_with_the_new_requirements_in_the_news(self):
         addon = ET.parse(ROOT / 'addon.xml').getroot()
         self.assertEqual(addon.get('version'), '2.1.0')
@@ -1183,86 +1343,77 @@ def load(name):
     return module
 
 
-class AdapterRegistryTests(unittest.TestCase):
-    PROPERTIES = ('Starlight.Adapter', 'Starlight.Path', 'Starlight.Target',
-                  'Starlight.FeaturePath', 'Starlight.TilesPath')
+class ManifestTests(unittest.TestCase):
+    """The static manifest is the only adapter metadata. The helper reads the file in-process."""
 
-    def listing(self, plex):
-        added = []
-
-        class Item:
-            def __init__(self, label='', label2='', path=''):
-                self.label, self.properties, self.path = label, {}, path
-
-            def setProperty(self, key, value):
-                self.properties[key] = value
-
-            def setArt(self, art):
-                pass
-
-            def getVideoInfoTag(self):
-                return SimpleNamespace(**{name: (lambda *a, **k: None) for name in
-                                          ('setTitle', 'setMediaType', 'setPlot')})
-
-        xbmc = SimpleNamespace(
-            LOGERROR=4, log=lambda *a, **k: None,
-            getLocalizedString=lambda number: f'string-{number}',
-            getCondVisibility=lambda expression: plex and 'plugin.video.plexkodiconnect' in expression,
-            executeJSONRPC=lambda request: '{"result": {}}', VideoStreamDetail=lambda **k: None)
+    def route(self, query):
+        calls = []
         modules = {
-            'xbmc': xbmc,
-            'xbmcgui': SimpleNamespace(ListItem=Item, Window=lambda identity: SimpleNamespace(
+            'xbmc': SimpleNamespace(LOGERROR=4, log=lambda *a, **k: None, getLocalizedString=lambda n: str(n),
+                                    getCondVisibility=lambda e: False, executeJSONRPC=lambda r: '{"result": {}}',
+                                    VideoStreamDetail=lambda **k: None),
+            'xbmcgui': SimpleNamespace(ListItem=object, Window=lambda identity: SimpleNamespace(
                 getProperty=lambda key: '', setProperty=lambda *a: None, clearProperty=lambda *a: None)),
             'xbmcplugin': SimpleNamespace(
-                addDirectoryItem=lambda handle, url, item, isFolder=False: added.append((url, item, isFolder)),
-                setContent=lambda *a: None,
-                endOfDirectory=lambda handle, succeeded=True, cacheToDisc=True: added.append(('end', succeeded))),
+                addDirectoryItem=lambda *a, **k: calls.append(('item',)), setContent=lambda *a: None,
+                endOfDirectory=lambda handle, succeeded=True, cacheToDisc=True: calls.append(('end', succeeded))),
             'xbmcvfs': SimpleNamespace(File=lambda path: SimpleNamespace(close=lambda: None)),
         }
         spec = importlib.util.spec_from_file_location('starlight_home_under_test', ROOT / 'resources/home.py')
         module = importlib.util.module_from_spec(spec)
         with patch.dict(sys.modules, modules):
             spec.loader.exec_module(module)
-            with patch.object(sys, 'argv', ['plugin://skin.starlight/', '7', '?source=adapters']):
+            with patch.object(sys, 'argv', ['plugin://skin.starlight/', '7', query]):
                 module.listing()
-        return added
+        return calls
 
-    def test_registry_items_carry_every_adapter_property(self):
-        added = self.listing(plex=False)
-        items = [entry for entry in added if entry[0] != 'end']
-        self.assertEqual(added[-1], ('end', True))
-        self.assertEqual({item.properties['Starlight.Adapter'] for _, item, _ in items},
-                         {'continue', 'movies', 'next', 'episodes'})
-        for url, item, folder in items:
-            with self.subTest(adapter=item.properties.get('Starlight.Adapter')):
-                self.assertEqual(set(self.PROPERTIES) <= set(item.properties), True)
-                self.assertEqual(item.properties['Starlight.Target'], 'videos')
-                source = item.properties['Starlight.Adapter']
-                self.assertEqual(item.properties['Starlight.Path'], f'plugin://skin.starlight/?source={source}&part=row')
-                self.assertEqual(item.properties['Starlight.FeaturePath'], f'plugin://skin.starlight/?source={source}&part=feature')
-                self.assertEqual(item.properties['Starlight.TilesPath'], f'plugin://skin.starlight/?source={source}&part=tiles')
-                self.assertFalse(folder)
-
-    def test_discover_sources_appear_only_with_the_provider(self):
-        without = {i.properties['Starlight.Adapter'] for e, i, _ in self.listing(False)[:-1]}
-        with_plex = [i for e, i, _ in self.listing(True)[:-1]]
-        names = {i.properties['Starlight.Adapter'] for i in with_plex}
-        self.assertEqual(names - without, {'discover' + hub.replace('_', '') for hub in
-                                           ('trending', 'movies', 'tvshows', 'upcoming', 'top_rated')})
-        for item in with_plex:
-            for key in self.PROPERTIES:
-                self.assertTrue(item.properties[key], (item.properties['Starlight.Adapter'], key))
-        row = next(i for i in with_plex if i.properties['Starlight.Adapter'] == 'discovertrending')
-        self.assertEqual(row.properties['Starlight.Path'],
-                         'plugin://skin.starlight/?source=discover&hub=trending&part=row')
-
-    def test_registry_entries_are_the_only_adapter_source(self):
+    def test_capacity_reads_v2_and_rejects_every_other_version(self):
+        import tempfile
         module = load('home_content')
-        entries = module.adapter_registry(True, ('trending', 'movies', 'tvshows', 'upcoming', 'top_rated'))
-        self.assertEqual(len({entry['id'] for entry in entries}), len(entries))
-        for entry in entries:
-            self.assertRegex(entry['id'], r'^[a-z0-9]{1,16}$')
-            self.assertRegex(entry['path'], r'^plugin://skin\.starlight/\?source=[a-z]+(&hub=[a-z_]+)?&part=row$')
+        self.assertEqual(module.capacity(), (10, 18))
+        for version in (1, 3, None):
+            with tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / 'configuration.json'
+                path.write_text(json.dumps({**MANIFEST, 'v': version}))
+                with patch.object(module, 'CONFIGURATION', path):
+                    with self.subTest(version=version), self.assertRaises(ValueError):
+                        module.capacity()
+
+    def test_python_keeps_no_second_copy_of_the_adapter_metadata(self):
+        source = (ROOT / 'resources/lib/home_content.py').read_text()
+        for needle in ('ADAPTERS', 'DISCOVER', 'adapter_registry'):
+            self.assertNotIn(needle, source)
+        home = (ROOT / 'resources/home.py').read_text()
+        for needle in ('adapter_listing', 'adapter_registry', "'adapters'"):
+            self.assertNotIn(needle, home)
+        self.assertNotIn('source=adapters', ''.join(path.read_text() for path in (ROOT / '1080i').glob('*.xml')))
+
+    def test_the_adapters_plugin_route_is_gone(self):
+        self.assertEqual(self.route('?source=adapters'), [('end', False)])
+
+    def test_every_manifest_path_is_served_by_a_real_route(self):
+        from library_content import HUBS
+        served = {'continue', 'next', 'movies', 'episodes'}
+        discover = []
+        for adapter in capacity()['adapters']:
+            query = parse_qs(urlsplit(adapter['path']).query)
+            with self.subTest(adapter=adapter['id']):
+                if query['source'][0] == 'discover':
+                    discover.append(query['hub'][0])
+                    self.assertEqual(adapter['id'], 'discover' + query['hub'][0].replace('_', ''))
+                else:
+                    self.assertIn(query['source'][0], served)
+                    self.assertEqual(adapter['id'], query['source'][0])
+                for part, key in (('row', 'path'), ('feature', 'feature'), ('tiles', 'tiles')):
+                    self.assertEqual(parse_qs(urlsplit(adapter[key]).query)['part'], [part])
+        self.assertEqual(discover, list(HUBS))
+
+    def test_manifest_labels_exist_in_the_string_table(self):
+        strings = set(re.findall(r'msgctxt "#(\d+)"', (ROOT / 'language/resource.language.en_gb/strings.po').read_text()))
+        for adapter in capacity()['adapters']:
+            for key in ('label', 'label_prefix'):
+                if adapter[key]:
+                    self.assertIn(str(adapter[key]), strings, (adapter['id'], key))
 
 
 if __name__ == '__main__':

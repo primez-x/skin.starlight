@@ -33,8 +33,6 @@ def initialize():
                 'Provider', 'ProviderKey', 'ProviderType', 'ProviderIdentity'):
         window.clearProperty('Starlight.Info.' + key)
     window.setProperty('Starlight.Info.Blurred', cached_blurred_art(xbmc.getInfoLabel('ListItem.Art(fanart)')))
-    window.setProperty('Starlight.Info.Hub', xbmcgui.Window(10000).getProperty('Starlight.Hub') or
-                       ('tv' if media in ('tvshow', 'season', 'episode') else 'movies'))
     if xbmc.getInfoLabel('ListItem.Property(Starlight.InLibrary)') == 'false':
         window.setProperty('Starlight.Info.Provider', 'true')
         key = xbmc.getInfoLabel('ListItem.Property(Starlight.ProviderKey)')
@@ -170,7 +168,6 @@ def open_person():
     person.setProperty('Starlight.Person.Blurred', info.getProperty('Starlight.Info.Blurred'))
     person.setProperty('Starlight.Person.Tab', 'library')
     person.setProperty('Starlight.Person.Request', str(time.monotonic_ns()))
-    person.setProperty('Starlight.Person.Hub', info.getProperty('Starlight.Info.Hub'))
     # Close the modal info dialog before opening a normal custom window.
     xbmc.executebuiltin('Dialog.Close(movieinformation)')
     xbmc.executebuiltin('ActivateWindow(11103)')

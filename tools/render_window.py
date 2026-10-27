@@ -85,7 +85,7 @@ class WindowPreview(HomePreview):
                                      'and Rick Deckard in Blade Runner. He also played Jack Ryan in Patriot Games and Clear and Present Danger, '
                                      'and he received an Academy Award nomination for Witness (1985).',
                                     'Starlight.Person.Blurred':blurred_art(str(art / 'ford/Blade_Runner-fanart.jpg')),
-                                    'Starlight.Person.Tab':'library', 'Starlight.Person.Hub':'movies'})
+                                    'Starlight.Person.Tab':'library'})
             films = [('Captain_America_Brave_New_World','Captain America: Brave New World','President Ross · 2025'),
                      ('Blade_Runner_2049','Blade Runner 2049','Rick Deckard · 2017'),
                      ('Star_Wars_Episode_VII_The_Force_Awakens','The Force Awakens','Han Solo · 2015'),

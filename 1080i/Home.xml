@@ -3,7 +3,7 @@
   <defaultcontrol always="true">6900</defaultcontrol>
   <onload>SetProperty(Starlight.Hub,home,home)</onload>
   <onload>SetProperty(Starlight.Container,6011,home)</onload>
-  <onload condition="String.IsEmpty(Skin.String(Starlight.Config.Applied)) + System.HasCoreFeature(skinsettingsbatch)">RunScript(script.starlight,config.repair)</onload>
+  <onload condition="System.HasCoreFeature(skinsettingsbatch)">RunScript(script.starlight,config.repair)</onload>
   <onload>ClearProperty(Starlight.Source.continue,home)</onload>
   <onload>ClearProperty(Starlight.Source.next,home)</onload>
   <onload>ClearProperty(Starlight.Source.movies,home)</onload>

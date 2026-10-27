@@ -1040,36 +1040,27 @@
           <param name="up" value="$PARAM[up]" />
           <param name="down" value="$PARAM[down]" />
         </include>
-        <control type="image">
-          <left>48</left>
-          <top>96</top>
-          <width>88</width>
-          <height>88</height>
-          <texture>busy_horizon.png</texture>
-          <visible>Integer.IsEqual(Container($PARAM[row]).NumItems,0)</visible>
-        </control>
-        <control type="label">
-          <left>160</left>
-          <top>118</top>
-          <width>1350</width>
-          <height>54</height>
-          <font>font_body</font>
-          <textcolor>mist</textcolor>
-          <label>$LOCALIZE[31705]</label>
-          <visible>Integer.IsEqual(Container($PARAM[row]).NumItems,0)</visible>
-        </control>
-        <control type="button" id="$PARAM[empty]">
-          <left>48</left>
-          <top>204</top>
-          <width>320</width>
-          <height>64</height>
-          <label>$LOCALIZE[31022]</label>
-          <visible>Integer.IsEqual(Container($PARAM[row]).NumItems,0)</visible>
-          <onleft>9000</onleft>
-          <onup>$PARAM[up]</onup>
-          <ondown>$PARAM[down]</ondown>
-          <onclick>SetFocus(9000)</onclick>
-        </control>
+        <include content="HomeEmptyState">
+          <param name="container" value="$PARAM[row]" />
+          <param name="empty" value="$PARAM[empty]" />
+          <param name="up" value="$PARAM[up]" />
+          <param name="down" value="$PARAM[down]" />
+          <param name="right" value="$PARAM[empty]" />
+          <param name="spinner" value="busy_horizon.png" />
+          <param name="spinner_left" value="48" />
+          <param name="spinner_top" value="96" />
+          <param name="spinner_size" value="88" />
+          <param name="text" value="$LOCALIZE[31477]" />
+          <param name="text_left" value="48" />
+          <param name="text_top" value="118" />
+          <param name="text_width" value="1350" />
+          <param name="text_height" value="54" />
+          <param name="textcolor" value="mist" />
+          <param name="button" value="$LOCALIZE[31473]" />
+          <param name="button_left" value="48" />
+          <param name="button_top" value="204" />
+          <param name="action" value="$PARAM[empty_action]" />
+        </include>
       </control>
     </definition>
   </include>
