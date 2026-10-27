@@ -5,6 +5,10 @@ Kodi owns native navigation. Static checks do not replace a Kodi session.
 """
 import ast
 import json
+import sqlite3
+import tempfile
+import threading
+from contextlib import contextmanager
 from pathlib import Path
 import re
 import sys
@@ -113,7 +117,6 @@ class LibraryTests(unittest.TestCase):
             self.assertIn('source=searchresults', controls[identity].findtext('content'))
             self.assertIn('window=11100', controls[identity].findtext('onclick'))
         source = (ROOT / 'resources/library.py').read_text()
-        self.assertIn('Starlight.Search.Keyboard', source)
         self.assertIn('getText()', source)
         self.assertIn('search.select', ET.tostring(tree, encoding='unicode'))
 
@@ -247,6 +250,8 @@ class SearchInputTests(unittest.TestCase):
         self.keyboard_visible = False
         self.keyboard_text = ''
         self.helper_present = True
+        self.temp = tempfile.TemporaryDirectory(prefix='starlight-search-tests-')
+        self.addCleanup(self.temp.cleanup)
         self.home = SimpleNamespace(getProperty=lambda key: self.properties.get(key, ''),
                                     setProperty=lambda key, value: self.properties.__setitem__(key, str(value)),
                                     clearProperty=lambda key: self.properties.pop(key, None))
@@ -257,7 +262,10 @@ class SearchInputTests(unittest.TestCase):
                                     setFocusId=lambda key: self.focus.append((key, self.query)))
         self.keyboard_window = SimpleNamespace(
             getControl=lambda key: SimpleNamespace(getText=lambda: self.keyboard_text))
-        self.keyboard = SimpleNamespace(doModal=lambda: None, isConfirmed=lambda: False,
+        def modal():
+            token = self.home.getProperty('Starlight.Search.Keyboard')
+            self.home.setProperty('Starlight.Search.Keyboard.Opened.' + token, 'true')
+        self.keyboard = SimpleNamespace(doModal=modal, isConfirmed=lambda: False,
                                         getText=lambda: 'original text')
         windows = {10000: self.home, 11100: self.page, 10103: self.keyboard_window}
         self.sources = ('top', 'movies', 'tvshows', 'episodes', 'music', 'spotify',
@@ -271,6 +279,8 @@ class SearchInputTests(unittest.TestCase):
                 self.native_focus.append((target, self.query, self.home.getProperty('Starlight.Search.Keyboard')))
                 self.focus.append((target, self.query))
         self.namespace = {'json': json, 'time': time, 're': re, 'SEARCH': 11100,
+                          'sqlite3': sqlite3, 'contextmanager': contextmanager, 'Path': Path,
+                          'xbmcvfs': SimpleNamespace(translatePath=lambda path: str(Path(self.temp.name) / 'search.db')),
                           'SOURCES': self.sources, 'SEARCH_PREFIX': 'Starlight.Search.',
                           'helper': dispatch, 'edit_query': edit_query,
                           'selected': lambda *args: '', 'cached_blurred_art': lambda art: '',
@@ -281,7 +291,7 @@ class SearchInputTests(unittest.TestCase):
                               getInfoLabel=lambda value: ''),
                           'xbmcgui': SimpleNamespace(Window=windows.__getitem__,
                                                     getCurrentWindowId=lambda: self.current_window)}
-        names = {'SearchMonitor', 'search_keyboard', 'search_results', 'search_monitor'}
+        names = {'SearchMonitor', 'search_keyboard', 'search_results', 'search_monitor', 'search_state', 'search_art', 'keyboard_ready'}
         nodes = [node for node in ast.parse((ROOT / 'resources/library.py').read_text()).body
                  if isinstance(node, (ast.FunctionDef, ast.ClassDef)) and node.name in names]
         exec(compile(ast.Module(body=nodes, type_ignores=[]), '<search-input>', 'exec'), self.namespace)
@@ -316,7 +326,7 @@ class SearchInputTests(unittest.TestCase):
         request = snapshot['Starlight.Search.Request']
         self.assertRegex(request, r'^[0-9]+\.[1-9][0-9]*$')
         self.assertIn('request=' + request, args)
-        self.assertEqual(snapshot['Starlight.Search.Busy'], 'true')
+        self.assertEqual(snapshot['Starlight.Search.Busy'], request)
         self.event(controller, 'key.a')
         controller.refresh()
         newer = self.home.getProperty('Starlight.Search.Request')
@@ -333,7 +343,7 @@ class SearchInputTests(unittest.TestCase):
         self.event(controller, 'keyboard')
         self.event(controller, 'key.x')
         self.assertEqual(self.query, 'star z')
-        self.assertEqual(self.home.getProperty('Starlight.Search.Keyboard'), 'true')
+        self.assertEqual(self.home.getProperty('Starlight.Search.Keyboard'), controller.token)
         self.assertEqual(len(self.actions), 1)
 
     def test_recent_uses_absolute_one_based_index_and_rejects_invalid_indexes(self):
@@ -374,13 +384,14 @@ class SearchInputTests(unittest.TestCase):
                 self.assertEqual(self.dispatches[-1][1]['Starlight.Search.Query'], 'alien ')
                 self.event(controller, 'keyboard')
                 self.assertEqual(self.query, 'alien ')
-                self.assertEqual(self.home.getProperty('Starlight.Search.Keyboard'), 'true')
+                self.assertEqual(self.home.getProperty('Starlight.Search.Keyboard'), controller.token)
 
     def test_keyboard_up_commits_before_result_focus(self):
         controller = self.controller()
         self.event(controller, 'keyboard')
         token = self.home.getProperty('Starlight.Search.Monitor')
         self.keyboard_text = 'alien'
+        self.home.setProperty('Starlight.Search.Keyboard.Opened.' + controller.token, 'true')
         self.page.setProperty('Starlight.Search.ReturnResults', 'true')
         self.home.setProperty('Starlight.Search.Count.plex', '1')
         self.event(controller, 'keyboard.closed.' + token)
@@ -392,14 +403,16 @@ class SearchInputTests(unittest.TestCase):
         self.event(controller, 'keyboard')
         token = self.home.getProperty('Starlight.Search.Monitor')
         self.keyboard_text = 'alien'
+        self.home.setProperty('Starlight.Search.Keyboard.Opened.' + token, 'true')
         self.event(controller, 'keyboard.closed.' + token)
-        self.assertEqual(self.native_focus, [(30, 'alien', 'true')])
+        self.assertEqual(self.native_focus, [(30, 'alien', controller.token)])
         self.assertFalse(self.home.getProperty('Starlight.Search.Keyboard'))
 
     def test_keyboard_live_text_uses_the_same_query_owner(self):
         controller = self.controller()
         self.event(controller, 'keyboard')
         self.keyboard_visible = True
+        self.home.setProperty('Starlight.Search.Keyboard.Opened.' + controller.token, 'true')
         self.keyboard_text = 'live '
         controller.refresh()
         self.assertEqual(self.query, 'live ')
@@ -413,14 +426,14 @@ class SearchInputTests(unittest.TestCase):
         self.response(old, 'partial', False)
         controller.refresh()
         self.assertEqual(json.loads(self.home.getProperty('Starlight.Search.Results'))['top'][0]['title'], 'partial')
-        self.assertEqual(self.home.getProperty('Starlight.Search.Busy'), 'true')
+        self.assertEqual(self.home.getProperty('Starlight.Search.Busy'), self.home.getProperty('Starlight.Search.Request'))
         self.event(controller, 'key.b')
         controller.refresh()
         current = self.home.getProperty('Starlight.Search.Request')
         self.response(old, 'stale', True)
         controller.refresh()
         self.assertEqual(json.loads(self.home.getProperty('Starlight.Search.Results'))['top'][0]['title'], 'partial')
-        self.assertEqual(self.home.getProperty('Starlight.Search.Busy'), 'true')
+        self.assertEqual(self.home.getProperty('Starlight.Search.Busy'), self.home.getProperty('Starlight.Search.Request'))
         self.response(current, 'current', True)
         controller.refresh()
         self.assertEqual(json.loads(self.home.getProperty('Starlight.Search.Results'))['top'][0]['title'], 'current')
@@ -447,8 +460,141 @@ class SearchInputTests(unittest.TestCase):
         self.event(newer, 'keyboard.closed.' + token)
         controller.close()
         self.assertEqual(self.query, 'a')
-        self.assertEqual(self.home.getProperty('Starlight.Search.Keyboard'), 'true')
+        self.assertEqual(self.home.getProperty('Starlight.Search.Keyboard'), newer.token)
         self.assertEqual(self.home.getProperty('Starlight.Search.Monitor'), newer.token)
+
+    def unload(self):
+        for name in ('Monitor', 'Request', 'Busy', 'Keyboard'):
+            self.home.clearProperty('Starlight.Search.' + name)
+        self.current_window = 10000
+
+    def test_unload_between_keyboard_guard_and_write_cleans_owned_state(self):
+        controller = self.controller()
+        original = self.home.getProperty
+        fired = []
+        def read(key):
+            if key == 'Starlight.Search.Keyboard' and not fired:
+                fired.append(True)
+                self.unload()
+            return original(key)
+        self.home.getProperty = read
+        self.event(controller, 'keyboard')
+        self.home.getProperty = original
+        controller.close()
+        self.assertFalse(self.home.getProperty('Starlight.Search.Keyboard'))
+        self.current_window = 11100
+        newer = self.controller()
+        self.event(newer, 'key.z')
+        self.assertEqual(self.query, 'z')
+
+    def test_unload_during_request_cleans_owned_tags_and_response(self):
+        controller = self.controller()
+        self.event(controller, 'key.a')
+        original = self.home.getProperty
+        fired = []
+        def read(key):
+            if key == 'Starlight.Search.Query' and not fired:
+                fired.append(True)
+                self.unload()
+            return original(key)
+        self.home.getProperty = read
+        controller.refresh()
+        self.home.getProperty = original
+        controller.close()
+        for name in ('Request', 'Busy', 'Monitor', 'Keyboard'):
+            self.assertFalse(self.home.getProperty('Starlight.Search.' + name), name)
+        self.assertFalse(self.home.getProperty('Starlight.Search.Response.' + controller.request))
+
+    def test_delayed_constructor_preserves_the_active_keyboard_owner(self):
+        controller = self.controller()
+        self.event(controller, 'keyboard')
+        delayed = self.controller()
+        self.assertFalse(delayed.active())
+        delayed.close()
+        self.assertTrue(controller.active())
+        self.assertEqual(self.home.getProperty('Starlight.Search.Keyboard'), controller.token)
+        self.keyboard_text = 'final'
+        self.home.setProperty('Starlight.Search.Keyboard.Opened.' + controller.token, 'true')
+        self.event(controller, 'keyboard.closed.' + controller.token)
+        self.assertEqual(self.query, 'final')
+        self.event(controller, 'key.z')
+        self.assertEqual(self.query, 'finalz')
+
+    def test_simultaneous_constructors_claim_exactly_one_owner(self):
+        barrier = threading.Barrier(2)
+        controllers, errors = [], []
+        def start():
+            try:
+                barrier.wait(timeout=2)
+                controllers.append(self.controller())
+            except BaseException as error:
+                errors.append(error)
+        threads = [threading.Thread(target=start) for index in range(2)]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join(timeout=3)
+            self.assertFalse(thread.is_alive())
+        self.assertFalse(errors)
+        active = [controller for controller in controllers if controller.active()]
+        self.assertEqual(len(active), 1)
+        for controller in controllers:
+            if controller is not active[0]:
+                controller.close()
+        self.assertTrue(active[0].active())
+        active[0].close()
+
+    def test_keyboard_guard_and_setup_failures_always_signal_closed(self):
+        controller = self.controller()
+        self.event(controller, 'keyboard')
+        token = controller.token
+        self.current_window = 10000
+        self.namespace['search_keyboard'](token)
+        self.assertIn('search.keyboard.closed.' + token, self.actions[-1])
+        self.current_window = 11100
+        def fail(identity):
+            raise RuntimeError('Setup failed')
+        self.page.getControl = fail
+        with self.assertRaisesRegex(RuntimeError, 'Setup failed'):
+            self.namespace['search_keyboard'](token)
+        self.assertIn('search.keyboard.closed.' + token, self.actions[-1])
+        self.keyboard_text = 'stale generic keyboard text'
+        self.event(controller, 'keyboard.closed.' + token)
+        self.assertEqual(self.query, '')
+        self.assertFalse(self.home.getProperty('Starlight.Search.Keyboard'))
+
+    def test_stale_keyboard_tag_cannot_change_a_generic_keyboard(self):
+        self.current_window = 10000
+        self.home.setProperty('Starlight.Search.Keyboard', 'old')
+        self.home.setProperty('Starlight.Search.Monitor', 'old')
+        changes = []
+        field = SimpleNamespace(setPosition=lambda *args: changes.append(args),
+                                setWidth=lambda value: changes.append(value))
+        self.keyboard_window.getControl = lambda identity: field
+        self.namespace['keyboard_ready']()
+        self.assertEqual(changes, [(196, 154), 1644])
+
+    def test_art_fetch_never_runs_on_the_input_owner(self):
+        controller = self.controller()
+        self.namespace['selected'] = lambda *args: 'http://example.com/uncached.jpg'
+        def forbidden(art):
+            self.fail('The input owner fetched artwork')
+        self.namespace['cached_blurred_art'] = forbidden
+        controller.refresh()
+        self.assertEqual(self.home.getProperty('Starlight.Search.Art.' + controller.token),
+                         'http://example.com/uncached.jpg')
+        self.event(controller, 'key.a')
+        self.assertEqual(self.query, 'a')
+        key = 'Starlight.Search.ArtResponse.' + controller.token
+        self.home.setProperty(key, json.dumps({'art': 'old', 'blur': 'old-blur'}))
+        controller.refresh()
+        self.assertNotEqual(self.page.getProperty('Starlight.Library.Blurred'), 'old-blur')
+        self.home.setProperty(key, json.dumps({'art': 'http://example.com/uncached.jpg', 'blur': 'current-blur'}))
+        controller.refresh()
+        self.assertEqual(self.page.getProperty('Starlight.Library.Blurred'), 'current-blur')
+        controller.close()
+        self.assertFalse(self.home.getProperty(key))
+        self.assertFalse(self.home.getProperty('Starlight.Search.Art.' + controller.token))
 
     def test_gui_actions_use_ordered_events_and_synchronous_keyboard_up(self):
         page = ET.parse(ROOT / '1080i/Custom_1100.xml')
@@ -478,3 +624,9 @@ class SearchInputTests(unittest.TestCase):
         for key in top:
             self.assertEqual(key.find("param[@name='searchreturn']").get('value'), 'true')
         self.assertNotIn('keyboard-results', ET.tostring(keyboard.getroot(), encoding='unicode'))
+        opened = next(node for node in keyboard.findall('onload') if 'Keyboard.Opened.' in (node.text or ''))
+        self.assertIn('Window.IsActive(11100)', opened.get('condition'))
+        for name in ('Custom_1100.xml', 'Includes_Dialogs.xml', 'Includes_Library.xml'):
+            source = (ROOT / '1080i' / name).read_text()
+            self.assertNotIn('Property(Starlight.Search.Keyboard),true)', source)
+            self.assertNotIn('Property(Starlight.Search.Busy),true)', source)

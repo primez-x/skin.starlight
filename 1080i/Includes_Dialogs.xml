@@ -373,9 +373,9 @@
           <font>font_heading_small</font>
           <onleft>$PARAM[left]</onleft>
           <onright>$PARAM[right]</onright>
-          <onup condition="$PARAM[searchreturn] + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),true)">SetProperty(Starlight.Search.ReturnResults,true,11100)</onup>
-          <onup condition="$PARAM[searchreturn] + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),true)">SendClick(10103,300)</onup>
-          <onup condition="![$PARAM[searchreturn] + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),true)]">$PARAM[up]</onup>
+          <onup condition="$PARAM[searchreturn] + [Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))]">SetProperty(Starlight.Search.ReturnResults,true,11100)</onup>
+          <onup condition="$PARAM[searchreturn] + [Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))]">SendClick(10103,300)</onup>
+          <onup condition="![$PARAM[searchreturn] + [Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))]]">$PARAM[up]</onup>
           <ondown>$PARAM[down]</ondown>
           <textcolor>$PARAM[color]</textcolor>
           <focusedcolor>$PARAM[color]</focusedcolor>

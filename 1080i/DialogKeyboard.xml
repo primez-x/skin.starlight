@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
   <zorder>20</zorder>
+  <onload condition="[Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))]">SetProperty(Starlight.Search.Keyboard.Opened.$INFO[Window(home).Property(Starlight.Search.Keyboard)],true,home)</onload>
   <onload>RunScript(special://skin/resources/library.py,keyboard-ready)</onload>
   <defaultcontrol>165</defaultcontrol>
   <controls>

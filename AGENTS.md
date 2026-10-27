@@ -235,10 +235,15 @@
 - Search requires `script.starlight` 1.0.1. Native selection commands pass `window=11100` explicitly.
 - Search controls 610–619 hold native cached source rows. Control 620 holds the source wall.
 - The Search monitor owns query edits, request tokens, Busy, and visible results. Native `NotifyAll` events preserve input order.
+- A short SQLite transaction serializes owner claims, state changes, and cleanup across Python interpreters.
+- Keyboard carries the monitor token. Busy carries the request token. Page conditions require matching tags.
+- Each monitor clears only owned tags after the final state change, including late changes after page unload.
+- A separate Search script fetches backdrop art. The input monitor promotes only art that matches the current selection.
 - Search workers write only `Starlight.Search.Response.<request>` JSON with rows, counts, errors, and done. The monitor promotes the current response.
 - Request tokens contain the numeric monitor token, a period, and an increasing positive counter. Superseded workers clear only their response slots.
 - Search text travels through the Home query property. Never interpolate query text into Kodi command strings.
-- The page controller reads native keyboard edit 312 during Search and after keyboard closure. Generic keyboard callers keep their original field position.
+- Native keyboard onload records the Search owner before the page controller reads edit 312.
+- The page controller preserves final text after keyboard closure. Generic keyboard callers keep their original field position and Up action.
 - Up from the keyboard top row confirms text and returns focus to Top results. The native sheet remains the sole keyboard.
 - Keyboard completion acknowledges native focus before the monitor clears Keyboard. Search return targets allow focus before the next visibility update.
 - Discover uses `HomeBoardWidget`. New Board parameters preserve the Home defaults.
