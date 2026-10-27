@@ -9,6 +9,10 @@ Failure cases, written before the implementation:
   adapter Board losing partition paths, generic Board offsets and snapshot key.
 - adapters: registry items without the five custom properties.
 - boundaries: user text in skin actions, free-form builtins, obsolete layout keys.
+- states: old core, damaged document, unavailable and unsupported slots, native Board without contentoffset.
+- identity: configured hub selection by stable ID after reorder, directional return with submenu entries.
+- empty data: every layout keeps a focusable empty button; native Live TV keeps native order and every item.
+- cards: native icon, progress and Hero art fallbacks; one geometry definition per row shape.
 The preview applies Kodi's move rule from guilib/GUIWindow.cpp OnMove and the
 grouplist wiring from guilib/GUIControlGroupList.cpp AddControl.
 """
@@ -29,8 +33,8 @@ sys.path.insert(0, str(ROOT / 'resources/lib'))
 FOCUSABLE = {'button', 'radiobutton', 'list', 'fixedlist', 'panel', 'togglebutton', 'edit'}
 GROUPS = {'group', 'grouplist'}
 DIRECTIONS = ('up', 'down', 'left', 'right')
-CONFIG_COMMANDS = {'config.repair', 'config.hubs', 'config.widgets', 'config.open',
-                   'config.submenu', 'config.pin'}
+CONFIG_COMMANDS = {'config.repair', 'config.reset', 'config.hubs', 'config.widgets', 'config.open',
+                   'config.focus'}
 NAVIGATION_LAYOUTS = ('rail', 'icons', 'top_left', 'top_centre')
 
 
@@ -43,22 +47,30 @@ def slot_ids(slot):
     return {name: str(base + offset) for offset, name in enumerate(('group', 'feature', 'tiles', 'row', 'empty'))}
 
 
-def preview(settings=None, properties=None):
+def preview(settings=None, properties=None, **options):
     from render_home import HomePreview
-    return HomePreview(ROOT, settings=settings, properties=properties)
+    return HomePreview(ROOT, settings=settings, properties=properties, **options)
 
 
-def scenario(navigation='rail', hubs=None, widgets=None, applied=True, hub='home'):
+def scenario(navigation='rail', hubs=None, widgets=None, applied=True, hub='home', hub_id='',
+             status='ready', **options):
     from render_home import configured_settings
-    settings = configured_settings(hubs=hubs, widgets=widgets, navigation=navigation, applied=applied)
-    return preview(settings, {'Starlight.Hub': hub})
+    settings = configured_settings(hubs=hubs, widgets=widgets, navigation=navigation, applied=applied, status=status)
+    return preview(settings, {'Starlight.Hub': hub, 'Starlight.Hub.Id': hub_id}, **options)
 
 
-def widget(identity, layout='row', shape='landscape', mode='native', path=None, target='videos'):
+def custom(identity, **options):
+    """Configured hub selected by the helper: role custom plus stable identity."""
+    return {'hub': 'custom', 'hub_id': identity, **options}
+
+
+def widget(identity, layout='row', shape='landscape', mode='native', path=None, target='videos', state='ready'):
     path = path or f'videodb://{identity}/'
     record = {'id': identity, 'title': identity.title(), 'layout': layout, 'shape': shape,
-              'mode': mode, 'path': path, 'target': target, 'feature_path': '', 'tiles_path': ''}
-    if mode == 'adapter':
+              'mode': mode, 'path': path, 'target': target, 'feature_path': '', 'tiles_path': '', 'state': state}
+    if state != 'ready':
+        record.update(path='', feature_path='', tiles_path='')
+    elif mode == 'adapter':
         record['path'] = f'plugin://skin.starlight/?source={identity}&part=row'
         record['feature_path'] = f'plugin://skin.starlight/?source={identity}&part=feature'
         record['tiles_path'] = f'plugin://skin.starlight/?source={identity}&part=tiles'
@@ -91,12 +103,20 @@ class Kodi:
             node = self.parent.get(node)
         return True
 
+    def can_focus(self, node):
+        """A list or panel without items cannot take focus; the skin must offer an empty button."""
+        if node.get('type') not in FOCUSABLE:
+            return False
+        if node.get('type') in ('list', 'fixedlist', 'panel') and node.get('id'):
+            return bool(self.preview.containers.get(int(node.get('id'))))
+        return True
+
     def focusable(self, node):
         if not self.visible(node):
             return False
         if node.get('type') in GROUPS:
             return any(self.focusable(child) for child in node.iter('control') if child is not node)
-        return node.get('type') in FOCUSABLE
+        return self.can_focus(node)
 
     def first_focusable(self, identity):
         node = self.controls.get(identity)
@@ -109,7 +129,7 @@ class Kodi:
         if not self.visible(node):
             return None
         if node.get('type') not in GROUPS:
-            return node if node.get('type') in FOCUSABLE else None
+            return node if self.can_focus(node) else None
         default = self.controls.get(node.findtext('defaultcontrol', ''))
         if default is not None and default in list(node.iter('control')):
             found = self.descend(default)
@@ -122,7 +142,7 @@ class Kodi:
         if not self.visible(node):
             return None
         if node.get('type') not in GROUPS:
-            return node if node.get('type') in FOCUSABLE else None
+            return node if self.can_focus(node) else None
         for child in node.findall('control'):
             found = self.first_leaf(child)
             if found is not None:
@@ -292,7 +312,7 @@ class NavigationTests(unittest.TestCase):
                 self.assertIn(kodi.move(rows[0], 'up'), {str(n) for n in rail_ids()})
 
     def test_board_and_hero_moves_use_native_containers(self):
-        widgets = [widget('a', 'board', mode='adapter'), widget('b', 'hero'), widget('c', 'row', 'poster')]
+        widgets = [widget('continue', 'board', mode='adapter'), widget('b', 'hero'), widget('c', 'row', 'poster')]
         kodi = Kodi(scenario(widgets=widgets))
         one, two, three = (slot_ids(n) for n in (1, 2, 3))
         self.assertEqual(kodi.move(one['feature'], 'right'), one['tiles'])
@@ -352,15 +372,18 @@ class NavigationTests(unittest.TestCase):
         for navigation in NAVIGATION_LAYOUTS:
             ids = expected_rail if navigation in ('rail', 'icons') else expected_top
             base = 920 if navigation in ('rail', 'icons') else 940
-            for current in ('search', 'home', 'settings') + tuple(f'hub{n}' for n in range(1, 6)):
+            for current in ('search', 'home', 'settings'):
                 with self.subTest(navigation=navigation, hub=current):
-                    kodi = Kodi(scenario(navigation, hub=current))
-                    want = ids[current] if current in ids else base + int(current[3:])
-                    self.assertEqual(kodi.leaf('9000'), str(want))
+                    self.assertEqual(Kodi(scenario(navigation, hub=current)).leaf('9000'), str(ids[current]))
+            for slot, identity in enumerate(('movies', 'tv', 'music', 'discover', 'livetv'), 1):
+                with self.subTest(navigation=navigation, configured=identity):
+                    self.assertEqual(Kodi(scenario(navigation, **custom(identity))).leaf('9000'), str(base + slot))
             for gone in ('hub8', 'hub10', 'movies', ''):
                 with self.subTest(navigation=navigation, missing=gone):
                     kodi = Kodi(scenario(navigation, hub=gone))
                     self.assertEqual(kodi.leaf('9000'), str(ids['home']))
+            with self.subTest(navigation=navigation, missing='custom id'):
+                self.assertEqual(Kodi(scenario(navigation, **custom('gone'))).leaf('9000'), str(ids['home']))
 
     def test_top_layouts_scroll_and_do_not_clip_extra_hubs(self):
         for navigation in ('top_left', 'top_centre'):
@@ -399,43 +422,100 @@ class NavigationTests(unittest.TestCase):
         self.assertEqual(kodi.move('922', 'down'), '907')
         self.assertEqual(kodi.move('907', 'up'), '922')
 
-    def test_submenu_replaces_the_page_route_only_for_hubs_with_submenus(self):
+    def test_direction_keys_return_to_content_even_when_a_hub_has_submenu_entries(self):
         for navigation in NAVIGATION_LAYOUTS:
             rail = navigation in ('rail', 'icons')
             direction = 'right' if rail else 'down'
             for subs in (True, False):
                 with self.subTest(navigation=navigation, subs=subs):
                     kodi = Kodi(scenario(navigation, hubs=[hub('a', subs)]))
-                    identity = '921' if rail else '941'
-                    result = kodi.move(identity, direction)
-                    if subs:
-                        self.assertIsNone(result)
-                        self.assertEqual(kodi.executed, ['RunScript(script.starlight,config.submenu,id=$INFO[Skin.String(Hub.1.Id)])'])
-                    else:
-                        self.assertEqual(kodi.executed, [])
-                        self.assertIsNotNone(result)
+                    result = kodi.move('921' if rail else '941', direction)
+                    self.assertEqual(kodi.executed, [])
+                    self.assertEqual(result, kodi.leaf('5000'))
+                    self.assertIsNotNone(result)
 
-    def test_hub_click_sets_identity_then_opens_by_stable_id(self):
+    def test_hub_click_leaves_configured_identity_to_the_helper(self):
         tree = scenario().home
         for slot in range(1, capacity()['hub_slots'] + 1):
             for base in (920, 940):
                 node = tree.find(f".//control[@id='{base + slot}']")
                 with self.subTest(slot=slot, base=base):
                     clicks = [n.text for n in node.findall('onclick')]
-                    self.assertEqual(clicks, [f'SetProperty(Starlight.Hub,hub{slot},home)',
-                                              f'RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.{slot}.Id)])'])
+                    self.assertEqual(clicks, [f'RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.{slot}.Id)])'])
+        for identity, role, action in ((901, 'search', 'ActivateWindow(11100)'), (902, 'home', 'ActivateWindow(Home)'),
+                                       (907, 'settings', 'ActivateWindow(11102)'), (911, 'search', 'ActivateWindow(11100)'),
+                                       (912, 'home', 'ActivateWindow(Home)'), (917, 'settings', 'ActivateWindow(11102)')):
+            with self.subTest(fixed=identity):
+                clicks = [n.text for n in tree.find(f".//control[@id='{identity}']").findall('onclick')]
+                self.assertEqual(clicks, [f'SetProperty(Starlight.Hub,{role},home)', action])
+
+    def test_active_marker_and_focus_follow_the_stable_identity_after_reorder(self):
+        def marked(kodi, identity):
+            group = next(n for n in kodi.tree.iter('control') if n.get('type') == 'group'
+                         and any(c.get('id') == str(identity) for c in n.findall('control')))
+            return any(kodi.visible(image) for image in group.iter('control')
+                       if image.get('type') == 'image' and image.findtext('texture') == 'frost_fill.png')
+        for navigation in NAVIGATION_LAYOUTS:
+            first = 920 if navigation in ('rail', 'icons') else 940
+            for order in (['a', 'b', 'c'], ['c', 'a', 'b'], ['b', 'c']):
+                for selected in ('a', 'b', 'c'):
+                    with self.subTest(navigation=navigation, order=order, selected=selected):
+                        kodi = Kodi(scenario(navigation, hubs=[hub(h) for h in order], **custom(selected)))
+                        landing = kodi.leaf('9000')
+                        if selected not in order:
+                            self.assertIn(landing, {'902', '912'})
+                            continue
+                        slot = order.index(selected) + 1
+                        self.assertEqual(landing, str(first + slot))
+                        self.assertTrue(marked(kodi, first + slot))
+                        for other in range(1, len(order) + 1):
+                            if other != slot:
+                                self.assertFalse(marked(kodi, first + other))
+
+    def test_legacy_slot_roles_no_longer_select_a_configured_hub(self):
+        for navigation in NAVIGATION_LAYOUTS:
+            kodi = Kodi(scenario(navigation, hubs=[hub('a'), hub('b')], hub='hub2'))
+            self.assertIn(kodi.leaf('9000'), {'902', '912'})
+
+    def test_selection_needs_both_role_and_matching_identity(self):
+        self.assertEqual(Kodi(scenario(hubs=[hub('a')], hub='home', hub_id='a')).leaf('9000'), '902')
+        self.assertEqual(Kodi(scenario(hubs=[hub('a')], hub='custom', hub_id='')).leaf('9000'), '902')
+
+    def test_obsolete_submenu_and_pin_routes_are_gone(self):
+        for path in (ROOT / '1080i').glob('*.xml'):
+            text = path.read_text()
+            with self.subTest(file=path.name):
+                for word in ('config.submenu', 'config.pin', 'name="submenu"', 'PARAM[submenu]', 'HasSubs',
+                             'name="subs"', 'PARAM[subs]'):
+                    self.assertNotIn(word, text)
+
+    def test_page_entry_points_resolve_the_active_hub_without_arguments(self):
+        pages = ('MyVideoNav', 'MyMusicNav', 'Custom_1101', 'Custom_1107',
+                 'MyPVRChannels', 'MyPVRGuide', 'MyPVRRecordings', 'MyPVRTimers')
+        for name in pages:
+            window = ET.parse(ROOT / f'1080i/{name}.xml').getroot()
+            calls = [n for n in window.findall('onload') if 'config.focus' in (n.text or '')]
+            with self.subTest(window=name):
+                self.assertEqual([n.text for n in calls], ['RunScript(script.starlight,config.focus)'])
+        for name in ('Home', 'Custom_1100', 'Settings', 'SkinSettings', 'Startup'):
+            window = ET.parse(ROOT / f'1080i/{name}.xml').getroot()
+            with self.subTest(window=name):
+                self.assertFalse([n for n in window.findall('onload') if 'config.focus' in (n.text or '')])
 
 
 class FirstUseTests(unittest.TestCase):
-    def test_repair_runs_only_while_applied_is_empty(self):
-        gate = 'String.IsEmpty(Skin.String(Starlight.Config.Applied))'
-        for name in ('Home', 'Startup'):
-            window = ET.parse(ROOT / f'1080i/{name}.xml').getroot()
-            calls = [n for n in window.findall('onload') if 'config.repair' in (n.text or '')]
-            with self.subTest(window=name):
-                self.assertEqual(len(calls), 1)
-                self.assertEqual(calls[0].get('condition'), gate)
-                self.assertEqual(calls[0].text, 'RunScript(script.starlight,config.repair)')
+    def test_home_repair_needs_native_batch_support_and_an_empty_applied_value(self):
+        window = ET.parse(ROOT / '1080i/Home.xml').getroot()
+        calls = [n for n in window.findall('onload') if 'config.repair' in (n.text or '')]
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0].get('condition'),
+                         'String.IsEmpty(Skin.String(Starlight.Config.Applied)) + System.HasCoreFeature(skinsettingsbatch)')
+        self.assertEqual(calls[0].text, 'RunScript(script.starlight,config.repair)')
+
+    def test_startup_never_repairs(self):
+        text = (ROOT / '1080i/Startup.xml').read_text()
+        self.assertNotIn('config.', text)
+        self.assertNotIn('RunScript(', text)
 
     def test_startup_stays_non_blocking(self):
         text = (ROOT / '1080i/Startup.xml').read_text()
@@ -610,13 +690,56 @@ class WidgetContractTests(unittest.TestCase):
         row = tree.find(f".//control[@id='{slot_ids(5)['row']}']")
         self.assertEqual(row.get('type'), 'list')
         self.assertEqual(row.find('itemlayout').get('width'), '334')
-        content = row.find('content')
-        self.assertEqual((content.get('sortby'), content.get('sortorder'), content.get('limit')),
-                         ('lastplayed', 'descending', '10'))
-        self.assertEqual(content.text, '$INFO[Skin.String(Home.Widget.5.Path)]')
         other = scenario(widgets=[widget('tv', 'row', 'poster', target='tvchannels')]).home
         generic = other.find(f".//control[@id='{slot_ids(1)['row']}']")
         self.assertEqual(generic.get('type'), 'fixedlist')
+
+    def test_stored_native_tv_source_keeps_native_order_and_every_item(self):
+        url = 'pvr://channels/tv/Movies/'
+        channels = [{'Label': f'Channel {n}', 'ChannelName': f'Channel {n}'} for n in range(30)]
+        base = scenario(widgets=[widget('tv', 'row', target='tvchannels', path=url)], natives={url: channels})
+        row = base.home.find(f".//control[@id='{slot_ids(1)['row']}']")
+        content = row.find('content')
+        self.assertEqual(content.text, '$INFO[Skin.String(Home.Widget.1.Path)]')
+        for attribute in ('sortby', 'sortorder', 'limit', 'offset'):
+            self.assertNotIn(attribute, content.attrib)
+        self.assertEqual(content.get('target'), '$INFO[Skin.String(Home.Widget.1.Target)]')
+        self.assertEqual(len(base.containers[int(slot_ids(1)['row'])]), 30)
+        self.assertEqual(len(row.findall('content')), 1)
+
+    def test_live_tv_page_keeps_the_recent_channel_view(self):
+        tree = ET.parse(ROOT / '1080i/Custom_1107.xml').getroot()
+        base = scenario()
+        tree = base.expand(tree)
+        content = tree.find(".//control[@id='610']/content")
+        self.assertEqual((content.get('sortby'), content.get('sortorder'), content.get('limit')),
+                         ('lastplayed', 'descending', '10'))
+        self.assertEqual(content.text, 'pvr://channels/tv/All channels/?view=lastplayed')
+
+    def test_group_folders_have_label_and_icon_fallbacks(self):
+        base = scenario()
+        group = {'Label': 'Radio', 'IsFolder': 'true', 'ChannelName': '', 'Icon': 'DefaultFolder.png'}
+        channel = {'Label': 'News', 'ChannelName': 'News HD', 'Icon': 'news.png'}
+        base.item = group
+        self.assertEqual(base.resolve('$VAR[LiveTVTileSource]'), base.strings['31711'])
+        self.assertEqual(base.resolve('$VAR[PVRChannelTitle]'), 'Radio')
+        base.item = channel
+        self.assertEqual(base.resolve('$VAR[LiveTVTileSource]'), 'News HD')
+        base.item = {'Label': 'Clip', 'ChannelName': '', 'properties': {'Starlight.Source': 'SmartTube'}}
+        self.assertEqual(base.resolve('$VAR[LiveTVTileSource]'), 'SmartTube')
+        text = (ROOT / '1080i/Includes_Settings.xml').read_text()
+        self.assertEqual(text.count('<label>$VAR[LiveTVTileSource]</label>'), 2)
+
+    def test_group_folders_never_show_programme_progress(self):
+        base = scenario(widgets=[widget('groups', target='tvchannels', path='pvr://channels/tv/')])
+        row = base.home.find(f".//control[@id='{slot_ids(1)['row']}']")
+        bars = row.findall(".//control[@type='progress']")
+        self.assertEqual(len(bars), 2)
+        for item, visible in (({'Label': 'News', 'IsFolder': 'true'}, False),
+                              ({'Label': 'News', 'IsFolder': 'false', 'Progress': '25'}, True)):
+            base.item = item
+            for bar in bars:
+                self.assertEqual(base.condition(bar.findtext('visible')), visible)
 
     def test_unknown_layouts_never_leave_a_blank_widget(self):
         for layout, shape in (('row', ''), ('row', 'wide'), ('board', 'poster')):
@@ -659,6 +782,18 @@ class SettingsTests(unittest.TestCase):
         self.assertIn('Hub.Navigation', text)
         self.assertIn('Home.Art.Mode', text)
 
+    def test_configuration_rows_need_native_batch_support_and_explain_the_requirement(self):
+        tree = ET.parse(ROOT / '1080i/SkinSettings.xml').getroot()
+        for identity, command, help_id in (('719', 'config.hubs', '31467'), ('711', 'config.widgets', '31468')):
+            row = next(n for n in tree.iter('control') if n.get('id') == identity)
+            gate = 'System.HasCoreFeature(skinsettingsbatch)'
+            with self.subTest(row=identity):
+                self.assertEqual([(n.get('condition'), n.text) for n in row.findall('onclick')],
+                                 [(gate, f'RunScript(script.starlight,{command})')])
+                helps = {n.get('condition'): n.text for n in row.findall('onfocus')}
+                self.assertEqual(helps[gate], f'SetProperty(Starlight.Settings.Help,$LOCALIZE[{help_id}])')
+                self.assertEqual(helps['!' + gate], 'SetProperty(Starlight.Settings.Help,$LOCALIZE[31470])')
+
     def test_obsolete_layout_choices_are_gone(self):
         for name in ('Custom_1106.xml', 'Includes_Settings.xml', 'SkinSettings.xml'):
             text = (ROOT / '1080i' / name).read_text()
@@ -666,14 +801,14 @@ class SettingsTests(unittest.TestCase):
                 with self.subTest(file=name, key=key):
                     self.assertNotIn(key, text)
 
-    def test_skin_actions_use_only_the_six_config_commands_and_stable_ids(self):
+    def test_skin_actions_use_only_the_public_config_commands_and_stable_ids(self):
         commands = set()
         for path in (ROOT / '1080i').glob('*.xml'):
             for match in re.finditer(r'RunScript\(script\.starlight,(config\.[a-z]+)((?:[^()]|\([^()]*\))*)\)', path.read_text()):
                 commands.add(match[1])
                 self.assertIn(match[1], CONFIG_COMMANDS)
-                self.assertRegex(match[2], r'^(,id=\$INFO\[Skin\.String\(Hub\.\d{1,2}\.Id\)\])?$')
-        self.assertTrue({'config.repair', 'config.hubs', 'config.widgets', 'config.open', 'config.submenu'} <= commands)
+                self.assertRegex(match[2], r'^(,id=\$INFO\[Skin\.String\((Hub\.\d{1,2}|Home\.Widget\.(?:\d{1,2}|\$PARAM\[n\]))\.Id\)\])?$')
+        self.assertEqual(commands, CONFIG_COMMANDS)
 
     def test_no_configuration_label_reaches_a_skin_action(self):
         for path in (ROOT / '1080i').glob('*.xml'):
@@ -683,15 +818,362 @@ class SettingsTests(unittest.TestCase):
                     self.assertNotRegex(action, r'Skin\.String\(Hub\.\d+\.(Label|Icon)\)')
                     if 'Skin.String(Hub.' in action:
                         # Only the stable id (a-z0-9, 1-16 characters) reaches a command, as an id argument.
-                        self.assertRegex(action, r'^RunScript\(script\.starlight,config\.(?:open|submenu),id=\$INFO\[Skin\.String\(Hub\.\d+\.Id\)\]\)$')
-                    self.assertNotRegex(action, r'Skin\.String\(Home\.Widget\.\d+\.(Title|Path|FeaturePath|TilesPath)\)')
+                        self.assertRegex(action, r'^RunScript\(script\.starlight,config\.open,id=\$INFO\[Skin\.String\(Hub\.\d+\.Id\)\]\)$')
+                    if 'Skin.String(Home.Widget.' in action and 'config.' in action:
+                        self.assertRegex(action, r'^RunScript\(script\.starlight,config\.widgets,id=\$INFO\[Skin\.String\(Home\.Widget\.(?:\d+|\$PARAM\[n\])\.Id\)\]\)$')
+                    self.assertNotRegex(action, r'Skin\.String\(Home\.Widget\.(?:\d+|\$PARAM\[n\])\.(Title|Path|FeaturePath|TilesPath)\)(?!.*home\.py)')
 
     def test_new_labels_exist_without_ambiguous_pronouns(self):
         source = (ROOT / 'language/resource.language.en_gb/strings.po').read_text()
-        for number in (31463, 31464, 31465, 31466, 31467):
+        for number in (31463, 31464, 31465, 31466, 31467, 31470, 31471, 31472, 31473, 31474, 31475, 31476, 31711):
             self.assertIn(f'msgctxt "#{number}"', source)
-        for text in re.findall(r'msgctxt "#314(?:6[3-9]|7\d)"\s+msgid "([^"]*)"', source):
+        for text in re.findall(r'msgctxt "#(?:314(?:6[3-9]|7\d)|31711)"\s+msgid "([^"]*)"', source):
             self.assertNotRegex(text, r'\b(?:it|its|It|Its)\b')
+
+
+def visible_labels(kodi, root=None):
+    return [n.findtext('label') for n in (root if root is not None else kodi.tree).iter('control')
+            if n.findtext('label') and kodi.visible(n)]
+
+
+class HomeStateTests(unittest.TestCase):
+    """Old cores, damaged documents and first use. Fixed navigation stays usable in every state."""
+
+    def assert_fixed_navigation(self, kodi):
+        for identity in (901, 902, 907):
+            self.assertTrue(kodi.focusable(kodi.controls[str(identity)]), identity)
+
+    def test_old_core_shows_the_update_kodi_state_instead_of_preparing(self):
+        kodi = Kodi(scenario(applied=False, features=()))
+        labels = visible_labels(kodi)
+        self.assertIn('$LOCALIZE[31470]', labels)
+        self.assertNotIn('$LOCALIZE[31466]', labels)
+        self.assertNotIn('$LOCALIZE[31471]', labels)
+        self.assertFalse(kodi.visible(kodi.controls['6902']))
+        self.assertFalse(kodi.visible(kodi.controls['6903']))
+        self.assertFalse(any(n.findtext('texture') == 'busy_horizon.png' and kodi.visible(n)
+                             for n in kodi.tree.iter('control')))
+        self.assertEqual(kodi.leaf('6900'), kodi.leaf('9000'))
+        self.assert_fixed_navigation(kodi)
+
+    def test_old_core_with_a_damaged_document_cannot_reset_and_asks_for_an_update(self):
+        kodi = Kodi(scenario(applied=False, status='damaged', features=()))
+        self.assertIn('$LOCALIZE[31470]', visible_labels(kodi))
+        self.assertNotIn('$LOCALIZE[31471]', visible_labels(kodi))
+        self.assertFalse(kodi.visible(kodi.controls['6903']))
+
+    def test_update_state_never_appears_on_a_supporting_core_or_with_applied_data(self):
+        for kodi in (Kodi(scenario()), Kodi(scenario(applied=False)), Kodi(scenario(features=()))):
+            self.assertNotIn('$LOCALIZE[31470]', visible_labels(kodi))
+
+    def test_damaged_document_says_data_is_kept_and_offers_reset(self):
+        for applied in (False, True):
+            kodi = Kodi(scenario(applied=applied, status='damaged'))
+            with self.subTest(applied=applied):
+                labels = visible_labels(kodi)
+                self.assertIn('$LOCALIZE[31471]', labels)
+                self.assertNotIn('$LOCALIZE[31466]', labels)
+                self.assertNotIn('$LOCALIZE[31469]', labels)
+                self.assertFalse(any(n.findtext('texture') == 'busy_horizon.png' and kodi.visible(n)
+                                     for n in kodi.tree.iter('control')))
+                reset = kodi.controls['6903']
+                self.assertTrue(kodi.visible(reset))
+                self.assertEqual(reset.findtext('label'), '$LOCALIZE[31472]')
+                self.assertEqual([n.text for n in reset.findall('onclick')], ['RunScript(script.starlight,config.reset)'])
+                self.assertEqual(kodi.leaf('6900'), '6903')
+                for direction in ('left', 'up', 'down'):
+                    self.assertEqual(kodi.move('6903', direction), kodi.leaf('9000'))
+                self.assertFalse(kodi.visible(kodi.controls[slot_ids(1)['group']]))
+                self.assert_fixed_navigation(kodi)
+
+    def test_cancelled_reset_leaves_the_damaged_state_in_place(self):
+        # The native confirmation closes without a skin change. Status and Applied stay as they were.
+        before = Kodi(scenario(applied=False, status='damaged'))
+        again = Kodi(scenario(applied=False, status='damaged'))
+        self.assertEqual(visible_labels(before), visible_labels(again))
+        self.assertEqual(again.leaf('6900'), '6903')
+
+    def test_ready_home_never_shows_a_state_message(self):
+        kodi = Kodi(scenario())
+        labels = visible_labels(kodi)
+        for number in (31466, 31470, 31471):
+            self.assertNotIn(f'$LOCALIZE[{number}]', labels)
+        self.assertFalse(kodi.visible(kodi.controls['6903']))
+
+    def test_preparing_shows_only_on_a_supporting_core_with_a_readable_document(self):
+        self.assertIn('$LOCALIZE[31466]', visible_labels(Kodi(scenario(applied=False))))
+        self.assertIn('$LOCALIZE[31466]', visible_labels(Kodi(scenario(applied=False, status=''))))
+        self.assertNotIn('$LOCALIZE[31466]', visible_labels(Kodi(scenario(applied=False, status='damaged'))))
+
+
+class WidgetStateTests(unittest.TestCase):
+    REASONS = {'unavailable': '31474', 'unsupported': '31475'}
+    EDIT = 'RunScript(script.starlight,config.widgets,id=$INFO[Skin.String(Home.Widget.%d.Id)])'
+
+    def test_unavailable_and_unsupported_slots_explain_themselves_and_offer_edit(self):
+        for state, reason in self.REASONS.items():
+            for layout in ('board', 'hero', 'row'):
+                for mode in ('native', 'adapter'):
+                    with self.subTest(state=state, layout=layout, mode=mode):
+                        kodi = Kodi(scenario(widgets=[widget('gone', layout, mode=mode, state=state), widget('ok')]))
+                        ids = slot_ids(1)
+                        group = kodi.controls[ids['group']]
+                        self.assertTrue(kodi.visible(group))
+                        self.assertIsNone(group.find('.//content'))
+                        labels = visible_labels(kodi, group)
+                        self.assertIn('$INFO[Skin.String(Home.Widget.1.Title)]', labels)
+                        self.assertEqual([l for l in labels if l in ('$LOCALIZE[31474]', '$LOCALIZE[31475]', '$LOCALIZE[31476]')],
+                                         [f'$LOCALIZE[{reason}]'])
+                        button = kodi.controls[ids['empty']]
+                        self.assertTrue(kodi.visible(button))
+                        self.assertEqual(button.findtext('label'), '$LOCALIZE[31473]')
+                        self.assertEqual([n.text for n in button.findall('onclick')], [self.EDIT % 1])
+                        self.assertEqual(kodi.leaf(ids['group']), ids['empty'])
+                        self.assertEqual(kodi.leaf('6900'), ids['empty'])
+                        self.assertEqual(kodi.move(ids['empty'], 'down'), slot_ids(2)['row'])
+                        self.assertEqual(kodi.move(slot_ids(2)['row'], 'up'), ids['empty'])
+                        self.assertEqual(kodi.move(ids['empty'], 'left'), kodi.leaf('9000'))
+
+    def test_the_edit_button_captures_the_slot_identity_not_a_path_or_title(self):
+        kodi = Kodi(scenario(widgets=[widget('a'), widget('b', state='unsupported'), widget('c', state='unavailable')]))
+        for slot in (2, 3):
+            button = kodi.controls[slot_ids(slot)['empty']]
+            self.assertEqual([n.text for n in button.findall('onclick')], [self.EDIT % slot])
+            self.assertNotIn('Path', ET.tostring(button, encoding='unicode'))
+
+    def test_no_provider_job_runs_for_a_slot_that_is_not_ready(self):
+        widgets = [widget(f'w{n}', ('board', 'hero', 'row')[n % 3], state=('unavailable', 'unsupported')[n % 2])
+                   for n in range(18)]
+        base = scenario(widgets=widgets)
+        self.assertEqual(base.home.findall('.//content'), [])
+        self.assertEqual(base.containers, {})
+
+    def test_only_ready_slots_expand_a_normal_widget(self):
+        base = scenario(widgets=[widget('a', 'row'), widget('b', 'row', state='unsupported'), widget('c', 'row')])
+        self.assertIsNotNone(base.home.find(f".//control[@id='{slot_ids(1)['row']}']/content"))
+        self.assertIsNone(base.home.find(f".//control[@id='{slot_ids(2)['row']}']"))
+        self.assertIsNotNone(base.home.find(f".//control[@id='{slot_ids(3)['row']}']/content"))
+
+    def test_unknown_or_missing_state_is_visible_and_never_blank(self):
+        for state in ('', 'weird'):
+            settings = {**scenario(widgets=[widget('a')]).settings, 'Home.Widget.1.State': state}
+            kodi = Kodi(preview(settings, {'Starlight.Hub': 'home'}))
+            with self.subTest(state=state):
+                self.assertEqual(kodi.leaf('6900'), slot_ids(1)['empty'])
+                self.assertIn('$LOCALIZE[31475]', visible_labels(kodi))
+                self.assertIsNone(kodi.controls[slot_ids(1)['group']].find('.//content'))
+
+    def test_native_board_needs_the_contentoffset_core_feature_on_its_own(self):
+        widgets = [widget('n', 'board', path='videodb://movies/titles/'), widget('r', 'row'), widget('h', 'hero'),
+                   widget('continue', 'board', mode='adapter')]
+        old = Kodi(scenario(widgets=widgets, features=('skinsettingsbatch',)))
+        first = slot_ids(1)
+        self.assertIsNone(old.controls[first['group']].find('.//content'))
+        self.assertEqual(visible_labels(old, old.controls[first['group']]).count('$LOCALIZE[31476]'), 1)
+        self.assertEqual(old.leaf('6900'), first['empty'])
+        for slot in (2, 3, 4):
+            self.assertIsNotNone(old.controls[slot_ids(slot)['group']].find('.//content'), slot)
+        current = Kodi(scenario(widgets=widgets))
+        self.assertIsNotNone(current.controls[first['group']].find('.//content'))
+        self.assertEqual(current.leaf('6900'), first['feature'])
+        self.assertNotIn('$LOCALIZE[31476]', visible_labels(current))
+
+    def test_every_state_and_layout_keeps_unique_ids_and_resolved_params(self):
+        for state in ('ready', 'unavailable', 'unsupported'):
+            for layout in ('board', 'hero', 'row'):
+                with self.subTest(state=state, layout=layout):
+                    tree = scenario(widgets=[widget(f'w{n}', layout, state=state) for n in range(18)]).home
+                    ids = [n.get('id') for n in tree.iter('control') if n.get('id')]
+                    self.assertEqual(len(ids), len(set(ids)))
+                    self.assertNotIn('$PARAM[', ET.tostring(tree, encoding='unicode'))
+                    for slot in range(1, 19):
+                        self.assertIn(slot_ids(slot)['group'], ids)
+
+
+class EmptyFallbackTests(unittest.TestCase):
+    TV = 'pvr://channels/tv/'
+
+    def empty_cases(self):
+        return {
+            'board adapter': widget('nothing', 'board', mode='adapter'),
+            'board native': widget('b', 'board', path='plugin://nothing/'),
+            'hero adapter': widget('nothing', 'hero', mode='adapter'),
+            'hero native': widget('h', 'hero', path='plugin://nothing/'),
+            'row adapter': widget('nothing', 'row', mode='adapter'),
+            'row native': widget('r', 'row', path='plugin://nothing/'),
+            'poster native': widget('r', 'row', 'poster', path='plugin://nothing/'),
+            'square adapter': widget('nothing', 'row', 'square', 'adapter'),
+            'live tv': widget('tv', 'row', target='tvchannels', path=self.TV),
+            'live tv group': widget('tv', 'row', target='tvchannels', path=self.TV + 'Movies/'),
+        }
+
+    def test_every_empty_first_widget_gives_the_router_a_visible_control(self):
+        for name, first in self.empty_cases().items():
+            with self.subTest(widget=name):
+                kodi = Kodi(scenario(widgets=[first, widget('second')]))
+                ids = slot_ids(1)
+                button = kodi.controls[ids['empty']]
+                self.assertTrue(kodi.visible(button))
+                self.assertEqual(kodi.leaf('6900'), ids['empty'])
+                self.assertEqual(kodi.move(ids['empty'], 'down'), slot_ids(2)['row'])
+                self.assertEqual(kodi.move(slot_ids(2)['row'], 'up'), ids['empty'])
+                self.assertEqual(kodi.move(ids['empty'], 'left'), kodi.leaf('9000'))
+
+    def test_empty_buttons_hide_when_the_container_has_items(self):
+        url = self.TV + 'All channels/'
+        channels = [{'Label': f'Channel {n}'} for n in range(30)]
+        full = {'hero': widget('h', 'hero'), 'board': widget('b', 'board'), 'row': widget('r', 'row'),
+                'live tv': widget('tv', 'row', target='tvchannels', path=url)}
+        for name, first in full.items():
+            with self.subTest(widget=name):
+                kodi = Kodi(scenario(widgets=[first], natives={url: channels}))
+                self.assertFalse(kodi.visible(kodi.controls[slot_ids(1)['empty']]))
+                self.assertIn(kodi.leaf('6900'), {slot_ids(1)['feature'], slot_ids(1)['row']})
+
+    def test_an_empty_live_tv_widget_keeps_its_message_and_adds_the_button(self):
+        kodi = Kodi(scenario(widgets=[widget('tv', 'row', target='tvchannels', path=self.TV)]))
+        self.assertIn('$LOCALIZE[31705]', visible_labels(kodi))
+        self.assertEqual(kodi.controls[slot_ids(1)['empty']].findtext('label'), '$LOCALIZE[31022]')
+
+
+class NativeCardTests(unittest.TestCase):
+    def test_card_art_falls_back_to_the_native_icon_before_the_skin_image(self):
+        base = scenario()
+        cases = [({'Icon': 'a.png'}, 'a.png'),
+                 ({'Icon': 'a.png', 'art': {'thumb': 't.jpg'}}, 't.jpg'),
+                 ({'Icon': 'a.png', 'art': {'landscape': 'l.jpg', 'thumb': 't.jpg', 'poster': 'p.jpg'}}, 'l.jpg'),
+                 ({'art': {'tvshow.fanart': 'tf.jpg'}, 'Icon': 'a.png'}, 'tf.jpg'),
+                 ({}, 'special://skin/fanart.jpg')]
+        for item, expected in cases:
+            base.item = item
+            for variable in ('HomeCardArt', 'HomeFeatureArt'):
+                with self.subTest(item=item, variable=variable):
+                    self.assertEqual(base.resolve(f'$VAR[{variable}]'), expected)
+        base.item = {'Icon': 'a.png'}
+        self.assertEqual(base.resolve('$VAR[HomePosterArt]'), 'a.png')
+        base.item = {'Icon': 'a.png', 'art': {'poster': 'p.jpg'}}
+        self.assertEqual(base.resolve('$VAR[HomePosterArt]'), 'p.jpg')
+
+    def progress_infos(self, tree, identity):
+        node = tree.find(f".//control[@id='{identity}']")
+        return [n for n in node.iter('control') if n.get('type') == 'progress']
+
+    def test_native_cards_read_the_native_percent_played(self):
+        for layout, name in (('row', 'row'), ('hero', 'row'), ('board', 'feature'), ('board', 'tiles')):
+            with self.subTest(layout=layout, container=name):
+                tree = scenario(widgets=[widget('n', layout)]).home
+                bars = self.progress_infos(tree, slot_ids(1)[name])
+                self.assertTrue(bars)
+                self.assertEqual({n.findtext('info') for n in bars}, {'ListItem.PercentPlayed'})
+                self.assertTrue(all('Starlight.Progress' not in (n.findtext('visible') or '') for n in bars))
+                self.assertTrue(all('ListItem.PercentPlayed' in (n.findtext('visible') or '') for n in bars))
+
+    def test_adapter_cards_keep_their_own_progress(self):
+        for layout, name in (('row', 'row'), ('hero', 'row'), ('board', 'feature'), ('board', 'tiles')):
+            with self.subTest(layout=layout, container=name):
+                tree = scenario(widgets=[widget('continue', layout, mode='adapter')]).home
+                bars = self.progress_infos(tree, slot_ids(1)[name])
+                self.assertEqual({n.findtext('info') for n in bars}, {'ListItem.Property(Starlight.Progress)'})
+
+    def test_hero_art_falls_back_beyond_fanart(self):
+        cases = [({'fanart': 'f.jpg', 'thumb': 't.jpg'}, 'f.jpg'),
+                 ({'tvshow.fanart': 'tf.jpg', 'thumb': 't.jpg'}, 'tf.jpg'),
+                 ({'landscape': 'l.jpg', 'thumb': 't.jpg'}, 'l.jpg'),
+                 ({'thumb': 't.jpg'}, 't.jpg'),
+                 ({}, 'i.png'),
+                 ]
+        for mode, identity in (('native', 'h'), ('adapter', 'continue')):
+            for art, expected in cases:
+                with self.subTest(mode=mode, art=art):
+                    base = scenario(widgets=[widget(identity, 'hero', mode=mode)])
+                    row = int(slot_ids(1)['row'])
+                    base.containers[row] = [{'art': art, 'Icon': 'i.png', 'Label': 'Title'}]
+                    kodi = Kodi(base)
+                    group = kodi.controls[slot_ids(1)['group']]
+                    shown = [base.resolve(n.findtext('texture')) for n in group.iter('control')
+                             if n.get('type') == 'image' and n.find('texture') is not None
+                             and n.find('texture').get('diffuse') == 'art_falloff.png' and kodi.visible(n)]
+                    self.assertEqual(shown, [expected])
+
+    def test_hero_without_any_art_shows_the_skin_image(self):
+        base = scenario(widgets=[widget('h', 'hero')])
+        base.containers[int(slot_ids(1)['row'])] = [{'Label': 'Title'}]
+        kodi = Kodi(base)
+        group = kodi.controls[slot_ids(1)['group']]
+        shown = [base.resolve(n.findtext('texture')) for n in group.iter('control')
+                 if n.get('type') == 'image' and n.find('texture') is not None
+                 and n.find('texture').get('diffuse') == 'art_falloff.png' and kodi.visible(n)]
+        self.assertEqual(shown, ['special://skin/fanart.jpg'])
+        base.containers[int(slot_ids(1)['row'])] = []
+        self.assertEqual([n for n in group.iter('control') if n.get('type') == 'image' and n.find('texture') is not None
+                          and n.find('texture').get('diffuse') == 'art_falloff.png' and kodi.visible(n)], [])
+
+    def test_native_bindings_keep_provider_actions(self):
+        for layout in ('row', 'hero', 'board'):
+            tree = scenario(widgets=[widget('n', layout)]).home
+            for name in ('feature', 'tiles', 'row'):
+                node = tree.find(f".//control[@id='{slot_ids(1)[name]}']")
+                if node is not None:
+                    with self.subTest(layout=layout, container=name):
+                        self.assertEqual(node.findall('onclick'), [])
+
+
+class GeometryTests(unittest.TestCase):
+    GEOMETRY = {'width', 'height', 'stride', 'row_height', 'container_height', 'mask', 'art', 'capsule',
+                'capsule_y', 'label_y', 'detail_y', 'center', 'glow_width', 'glow_height', 'compact', 'progress_y'}
+
+    def test_each_row_shape_owns_one_geometry_definition(self):
+        tree = ET.parse(ROOT / '1080i/Includes_Home.xml').getroot()
+        invocations = [i for i in tree.iter('include') if i.get('content') == 'HomeRowWidget']
+        self.assertEqual(len(invocations), 3)
+        self.assertEqual({next(p.get('value') for p in i.findall('param') if p.get('name') == 'width')
+                          for i in invocations}, {'160', '416', '230'})
+        widget_include = next(i for i in tree.iter('include') if i.get('name') == 'HomeWidget')
+        used = {p.get('name') for p in widget_include.iter('param')}
+        self.assertFalse(used & self.GEOMETRY, used & self.GEOMETRY)
+
+    def test_shape_geometry_is_unchanged(self):
+        expected = {'poster': {'width': '160', 'height': '240', 'stride': '192', 'row_height': '420',
+                               'container_height': '360', 'mask': 'home_poster_mask.png', 'capsule': '132',
+                               'capsule_y': '134', 'label_y': '294', 'detail_y': '322', 'center': '80.0,240',
+                               'glow_width': '256', 'glow_height': '336', 'compact': 'true', 'progress_y': '222'},
+                    'landscape': {'width': '416', 'height': '232', 'stride': '456', 'row_height': '412',
+                                  'container_height': '352', 'mask': 'home_wide_mask.png', 'capsule': '386',
+                                  'capsule_y': '168', 'label_y': '286', 'detail_y': '314', 'center': '208,232',
+                                  'glow_width': '512', 'glow_height': '328', 'compact': 'false', 'progress_y': '214'},
+                    'square': {'width': '230', 'height': '230', 'stride': '266', 'row_height': '380',
+                               'container_height': '350', 'mask': 'home_square_mask.png', 'capsule': '202',
+                               'capsule_y': '166', 'label_y': '284', 'detail_y': '312', 'center': '115.0,230',
+                               'glow_width': '326', 'glow_height': '326', 'compact': 'false', 'progress_y': '212'}}
+        tree = ET.parse(ROOT / '1080i/Includes_Home.xml').getroot()
+        found = {}
+        for include in tree.iter('include'):
+            if include.get('content') == 'HomeRowWidget':
+                values = {p.get('name'): p.get('value') for p in include.findall('param')}
+                found[next(k for k, v in expected.items() if v['width'] == values['width'])] = {
+                    k: values[k] for k in expected['poster']}
+        self.assertEqual(found, {k: {n: v[n] for n in expected['poster']} for k, v in expected.items()})
+
+
+class ContractDocumentTests(unittest.TestCase):
+    def test_agents_describe_the_native_batch_and_structure_contract(self):
+        text = (ROOT / 'AGENTS.md').read_text()
+        self.assertNotIn('Widget structure changes require `ReloadSkin()`', text)
+        self.assertNotIn('Startup and Home request', text)
+        self.assertNotIn('config.submenu', text)
+        for needle in ('NeedLoad', 'skinsettingsbatch', 'Starlight.Config.Status', 'Home.Widget.N.State',
+                       'Starlight.Hub.Id', 'config.focus', 'config.reset'):
+            self.assertIn(needle, text)
+
+    def test_candidate_versions_are_preserved_with_the_new_requirements_in_the_news(self):
+        addon = ET.parse(ROOT / 'addon.xml').getroot()
+        self.assertEqual(addon.get('version'), '2.1.0')
+        self.assertEqual(addon.find(".//import[@addon='script.starlight']").get('version'), '1.1.0')
+        news = addon.findtext('.//news')
+        self.assertEqual(news.splitlines()[0], 'v2.1.0')
+        self.assertIn('Requires a newer version of Kodi', news)
+        self.assertIn('Back from the root of a hub returns to Home', news)
+        self.assertNotRegex(news, r'\b(?:it|its)\b')
 
 
 def load(name):

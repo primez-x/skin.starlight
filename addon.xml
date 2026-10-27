@@ -17,7 +17,7 @@
     <platform>all</platform>
     <license>GPL-2.0-or-later</license>
     <news>v2.1.0
-Configure hub labels, icons, actions, order and submenus. Choose Home widget sources, titles, order, shapes and layouts. Preserve native source actions and context menus. Open Spotify, Spotify search, the music library, and music add-ons from Music. Keep rapid Search keys in order and preserve the final keyboard text. Keep Search responsive while artwork loads. Clear Search state after page closure. Ignore superseded results. Return the keyboard to available results. Correct music window conditions and keep image masks fixed during artwork crops. Requires Starlight helpers 1.1.0.
+Configure hub labels, icons, actions, order and submenus. Choose Home widget sources, titles, order, shapes and layouts. Preserve native source actions and context menus. Open Spotify, Spotify search, the music library, and music add-ons from Music. Keep rapid Search keys in order and preserve the final keyboard text. Keep Search responsive while artwork loads. Clear Search state after page closure. Ignore superseded results. Return the keyboard to available results. Correct music window conditions and keep image masks fixed during artwork crops. Show widgets that are unavailable or unsupported with an Edit widget button. Show native Live TV sources in their stored order with every item. Hide programme progress on channel group folders. Add icon, progress and hero artwork fallbacks to native cards. Back from the root of a hub returns to Home. Requires a newer version of Kodi that supports skin setting batches, and Starlight helpers 1.1.0.
 
 v2.0.2
 Show text in add-on dialogs such as the Plex Skip intro button and Up Next.

@@ -30,6 +30,9 @@ def digest_tree(path):
             for p in sorted(path.rglob('*.png'))}
 
 
+sys.path.insert(0, str(ROOT / 'tools'))
+
+
 class FoundationTests(unittest.TestCase):
     def test_preview_native_resolution_comparison(self):
         from render_home import HomePreview
@@ -112,7 +115,8 @@ class FoundationTests(unittest.TestCase):
         for path in (ROOT / '1080i').glob('*.xml'):
             for match in pattern.finditer(path.read_text()):
                 with self.subTest(path=path.name, argument=match[1]):
-                    self.assertRegex(match[1], r'^(?:ListItem\.|Container(?:\(|\.)|Window(?:\(|\.)|Skin\.String\(|Control\.|System\.|Player\.|MusicPlayer\.|VideoPlayer\.|Weather\.)')
+                    # `$PARAM[progress]` always carries the info label of the card progress source.
+                    self.assertRegex(match[1], r'^(?:ListItem\.|Container(?:\(|\.)|Window(?:\(|\.)|Skin\.String\(|Control\.|System\.|Player\.|MusicPlayer\.|VideoPlayer\.|Weather\.|\$PARAM\[progress\]$)')
 
     def test_item_layouts_use_fixed_controls(self):
         import sys
@@ -210,7 +214,7 @@ class FoundationTests(unittest.TestCase):
         addon = ET.parse(ROOT / 'addon.xml').getroot()
         self.assertEqual(addon.get('id'), 'skin.starlight')
         self.assertEqual({n.get('addon'): n.get('version') for n in addon.findall('requires/import')},
-                         {'xbmc.gui': '5.17.0', 'xbmc.python': '3.0.0', 'script.starlight': '1.0.1'})
+                         {'xbmc.gui': '5.17.0', 'xbmc.python': '3.0.0', 'script.starlight': '1.1.0'})
         resolution = addon.find("extension[@point='xbmc.gui.skin']/res")
         self.assertEqual((resolution.get('width'), resolution.get('height')), ('1920', '1080'))
         metadata = addon.find("extension[@point='xbmc.addon.metadata']")

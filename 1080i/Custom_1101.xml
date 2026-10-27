@@ -3,6 +3,7 @@
   <defaultcontrol always="true">510</defaultcontrol>
   <onload>SetProperty(Starlight.Discover.Hub,trending)</onload>
   <onload>RunScript(special://skin/resources/library.py,discover-monitor)</onload>
+  <onload condition="!String.IsEmpty(Skin.String(Starlight.Config.Applied))">RunScript(script.starlight,config.focus)</onload>
   <controls>
     <include content="InfoBackground">
       <param name="art" value="$INFO[Container(510).ListItem.Art(fanart)]" />

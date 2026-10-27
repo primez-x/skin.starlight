@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
   <defaultcontrol always="true">0</defaultcontrol>
-  <onload condition="String.IsEmpty(Skin.String(Starlight.Config.Applied))">RunScript(script.starlight,config.repair)</onload>
   <onload>AlarmClock(StarlightStartup,ReplaceWindow(Home),00:00:02,silent)</onload>
   <onunload>CancelAlarm(StarlightStartup,true)</onunload>
   <controls>

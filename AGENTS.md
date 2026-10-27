@@ -35,7 +35,7 @@
 ## Home contracts
 
 - `HubRail` is shared by Home and the temporary Search, Discover, and Settings windows.
-- `HomeWidget` chooses Board, Hero, or a row at window load. Reload the skin after a layout change.
+- `HomeWidget` chooses a ready widget, a state slot, or a hidden placeholder at window load. A ready widget is a Board, Hero, or row.
 - Board containers share one native library source. The feature uses record 1. The grid uses records 2–5.
 - The skin's content extension reads Kodi JSON-RPC. No server login or external helper is required.
 - Continue watching merges in-progress movies and episodes by last play time.
@@ -53,17 +53,33 @@
 - `Skin.String(Hub.Navigation)`: `rail` (default), `icons`, `top_left`, or `top_centre`.
 - `script.starlight` 1.1.0 owns the JSON document in `Skin.String(Starlight.Config)` and the default hubs and widgets.
 - The helper derives `Hub.N.*` and `Home.Widget.N.*`. `Starlight.Config.Applied` gates the native controls.
+- The helper saves each change with the native `Skin.SetStrings` batch. `System.HasCoreFeature(skinsettingsbatch)` reports support.
+- Without that core feature, Home shows "Update Kodi" and the settings rows explain the same requirement. No per-field fallback exists.
+- `Starlight.Config.Status` is `ready` or `damaged`. A damaged Home says the saved data is kept and offers `config.reset`.
+- `Home.Widget.N.State` is `ready`, `unavailable`, or `unsupported`. Only `ready` expands a provider. Other states show the title, the reason, and an Edit widget button.
+- A saved native Board also needs `System.HasCoreFeature(contentoffset)`. Without that feature the slot shows an explicit update-Kodi reason.
 - `resources/configuration.json` declares the native slot counts. Disabled entries retain data without a visible slot.
-- Hub and submenu actions capture stable IDs through `config.open,id=ID` and `config.submenu,id=ID`.
+- A hub click runs `config.open,id=ID`. The helper opens the action, or a native menu with the hub first, then the submenu entries.
+- Direction keys always return to content. No directional submenu command exists.
+- Fixed hubs set `Starlight.Hub` to `home`, `search`, or `settings`. A configured hub is `Starlight.Hub=custom` with `Starlight.Hub.Id=ID`.
+- The helper owns configured identity. Markers and focus compare `Starlight.Hub.Id` with `Skin.String(Hub.N.Id)`, so reorder keeps the selection.
+- Music, Discover, Live TV, and video pages run `config.focus` at load. The command takes no argument and resolves the active hub.
+- The Edit widget button runs `config.widgets,id=ID` with `Home.Widget.N.Id` captured at click time.
+- Back from a hub root returns to Home.
 - Widget layouts are `board`, `hero`, and `row`. Shapes are `poster`, `landscape`, and `square`.
 - Native sources bind directly to the provider. Native Board parts require the Kodi `contentoffset` feature and a shared snapshot.
-- Widget structure changes require `ReloadSkin()` after the complete configuration save. Labels and paths update directly.
+- Native cards read `ListItem.PercentPlayed` for progress and fall back to `ListItem.Icon` for art. Hero art falls back from fanart to the show fanart, landscape, thumb, icon, and the skin image.
+- Every layout owns a focusable empty button 6nn4: Board, Hero, row, state slot, and native Live TV.
+- Home Live TV binds the stored native path with the stored target. No sort or limit applies. The Live TV page keeps the last-played view with a limit of 10.
+- Each row shape owns one geometry definition: `HomeRowPoster`, `HomeRowWide`, and `HomeRowSquare`.
+- Structure edits outside Home need no `ReloadSkin()`. Kodi evaluates conditional includes again when Home opens (`GUIWindow.cpp` NeedLoad, `GUIIncludes.cpp` conditions).
+- Over Home, the helper defers one reload until the public editor, pin, or repair command exits. The helper never reloads inside the select loop.
 - `Skin.String(Home.Art.Mode)`: `blurred` (default) or `bound`.
 - `bound` adds sharp art at the upper right, with elliptical falloff over the blurred background.
 - `Skin.HasSetting(AmbientEffects.Disabled)`: false by default. Present the inverse as “Ambient effects”.
 - Disable “Ambient effects” to stop the arrival glint and the three faint background twinkles.
 - Progress feedback remains visible when ambient effects are disabled.
-- Startup and Home request local configuration repair when Applied is empty. No permanent configuration service runs.
+- Only Home runs `config.repair`, and only with native batch support and an empty Applied value. Startup starts no script. No permanent configuration service runs.
 
 ## Info and dialog contracts
 

@@ -95,7 +95,8 @@ class Step6Tests(unittest.TestCase):
         self.assertIn('plugin://plugin.video.smarttube/live_now',contents)
         text=ET.tostring(tree,encoding='unicode')
         self.assertIn('System.HasAddon(plugin.video.smarttube)',text)
-        self.assertIn('ListItem.Property(Starlight.Source)',text)
+        self.assertIn('$VAR[LiveTVTileSource]',text)
+        self.assertIn('ListItem.Property(Starlight.Source)',(ROOT / '1080i/Includes_Settings.xml').read_text())
         self.assertIn('ListItem.ChannelNumberLabel',text)
         widget=(ROOT / '1080i/Includes_Home.xml').read_text()
         self.assertIn('LiveTVHomeWidget',widget)
@@ -120,9 +121,8 @@ class Step6Tests(unittest.TestCase):
         text=ET.tostring(tree,encoding='unicode')
         self.assertIn('AlarmClock(StarlightStartup,ReplaceWindow(Home),00:00:02,silent)',text)
         self.assertNotIn('Sleep(',text)
-        # RunScript starts asynchronously. Only the Applied-gated local repair runs here.
-        self.assertEqual(text.count('RunScript('),1)
-        self.assertIn('<onload condition="String.IsEmpty(Skin.String(Starlight.Config.Applied))">RunScript(script.starlight,config.repair)</onload>',text)
+        # Home owns the only automatic repair. The splash starts no script.
+        self.assertEqual(text.count('RunScript('),0)
         self.assertIn('CancelAlarm(StarlightStartup,true)',text)
         ids={int(n.get('id')) for n in expanded('Pointer').iter('control') if n.get('id')}
         self.assertLessEqual(set(range(1,5)),ids)

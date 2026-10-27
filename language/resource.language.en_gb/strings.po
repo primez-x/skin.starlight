@@ -1213,3 +1213,35 @@ msgstr ""
 msgctxt "#31469"
 msgid "Home has no widgets. Add widgets in Settings."
 msgstr ""
+
+msgctxt "#31470"
+msgid "Home setup needs a newer version of Kodi. Update Kodi to continue."
+msgstr ""
+
+msgctxt "#31471"
+msgid "Starlight cannot read the saved Home layout. The saved data is kept."
+msgstr ""
+
+msgctxt "#31472"
+msgid "Reset Home"
+msgstr ""
+
+msgctxt "#31473"
+msgid "Edit widget"
+msgstr ""
+
+msgctxt "#31474"
+msgid "The source of this widget is unavailable. Edit the widget to choose another source."
+msgstr ""
+
+msgctxt "#31475"
+msgid "This widget is not supported. Edit the widget to choose another source or layout."
+msgstr ""
+
+msgctxt "#31476"
+msgid "This board needs a newer version of Kodi. Update Kodi or choose another layout."
+msgstr ""
+
+msgctxt "#31711"
+msgid "Channel group"
+msgstr ""
