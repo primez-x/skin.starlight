@@ -3,7 +3,7 @@
   <defaultcontrol always="true">6900</defaultcontrol>
   <onload>SetProperty(Starlight.Hub,home,home)</onload>
   <onload>SetProperty(Starlight.Container,6011,home)</onload>
-  <onload condition="String.IsEmpty(Skin.String(Starlight.Config.Applied))">RunScript(script.starlight,config.repair)</onload>
+  <onload condition="String.IsEmpty(Skin.String(Starlight.Config.Applied)) + System.HasCoreFeature(skinsettingsbatch)">RunScript(script.starlight,config.repair)</onload>
   <onload>ClearProperty(Starlight.Source.continue,home)</onload>
   <onload>ClearProperty(Starlight.Source.next,home)</onload>
   <onload>ClearProperty(Starlight.Source.movies,home)</onload>
@@ -98,8 +98,10 @@
         <usecontrolcoords>true</usecontrolcoords>
         <onleft>9000</onleft>
         <onup>9000</onup>
-        <onright condition="String.IsEmpty(Skin.String(Home.Widget.1.Id))">6901</onright>
-        <ondown condition="String.IsEmpty(Skin.String(Home.Widget.1.Id))">6901</ondown>
+        <onright condition="Skin.String(Starlight.Config.Status,damaged) + System.HasCoreFeature(skinsettingsbatch)">6903</onright>
+        <onright condition="!Skin.String(Starlight.Config.Status,damaged) + !String.IsEmpty(Skin.String(Starlight.Config.Applied)) + String.IsEmpty(Skin.String(Home.Widget.1.Id)) + System.HasCoreFeature(skinsettingsbatch)">6901</onright>
+        <ondown condition="Skin.String(Starlight.Config.Status,damaged) + System.HasCoreFeature(skinsettingsbatch)">6903</ondown>
+        <ondown condition="!Skin.String(Starlight.Config.Status,damaged) + !String.IsEmpty(Skin.String(Starlight.Config.Applied)) + String.IsEmpty(Skin.String(Home.Widget.1.Id)) + System.HasCoreFeature(skinsettingsbatch)">6901</ondown>
         <ondown>9000</ondown>
         <include content="HomeWidget">
           <param name="n" value="1" />
@@ -333,9 +335,12 @@
       <texturefocus />
       <texturenofocus />
       <onleft>9000</onleft>
-      <onfocus condition="String.IsEmpty(Skin.String(Starlight.Config.Applied))">SetFocus(9000)</onfocus>
-      <onfocus condition="!String.IsEmpty(Skin.String(Starlight.Config.Applied)) + !String.IsEmpty(Skin.String(Home.Widget.1.Id))">SetFocus(6010)</onfocus>
-      <onfocus condition="!String.IsEmpty(Skin.String(Starlight.Config.Applied)) + String.IsEmpty(Skin.String(Home.Widget.1.Id))">SetFocus(6901)</onfocus>
+      <onfocus condition="!Skin.String(Starlight.Config.Status,damaged) + String.IsEmpty(Skin.String(Starlight.Config.Applied))">SetFocus(9000)</onfocus>
+      <onfocus condition="Skin.String(Starlight.Config.Status,damaged) + !System.HasCoreFeature(skinsettingsbatch)">SetFocus(9000)</onfocus>
+      <onfocus condition="Skin.String(Starlight.Config.Status,damaged) + System.HasCoreFeature(skinsettingsbatch)">SetFocus(6903)</onfocus>
+      <onfocus condition="!Skin.String(Starlight.Config.Status,damaged) + !String.IsEmpty(Skin.String(Starlight.Config.Applied)) + !String.IsEmpty(Skin.String(Home.Widget.1.Id))">SetFocus(6010)</onfocus>
+      <onfocus condition="!Skin.String(Starlight.Config.Status,damaged) + !String.IsEmpty(Skin.String(Starlight.Config.Applied)) + String.IsEmpty(Skin.String(Home.Widget.1.Id)) + System.HasCoreFeature(skinsettingsbatch)">SetFocus(6901)</onfocus>
+      <onfocus condition="!Skin.String(Starlight.Config.Status,damaged) + !String.IsEmpty(Skin.String(Starlight.Config.Applied)) + String.IsEmpty(Skin.String(Home.Widget.1.Id)) + !System.HasCoreFeature(skinsettingsbatch)">SetFocus(9000)</onfocus>
     </control>
     <control type="group">
       <left>196</left>
@@ -350,7 +355,7 @@
         <width>88</width>
         <height>88</height>
         <texture>busy_horizon.png</texture>
-        <visible>String.IsEmpty(Skin.String(Starlight.Config.Applied))</visible>
+        <visible>String.IsEmpty(Skin.String(Starlight.Config.Applied)) + System.HasCoreFeature(skinsettingsbatch) + !Skin.String(Starlight.Config.Status,damaged)</visible>
       </control>
       <control type="label" id="6902">
         <left>112</left>
@@ -360,7 +365,39 @@
         <label>$LOCALIZE[31466]</label>
         <font>font_body</font>
         <textcolor>mist</textcolor>
-        <visible>String.IsEmpty(Skin.String(Starlight.Config.Applied))</visible>
+        <visible>String.IsEmpty(Skin.String(Starlight.Config.Applied)) + System.HasCoreFeature(skinsettingsbatch) + !Skin.String(Starlight.Config.Status,damaged)</visible>
+      </control>
+      <control type="label">
+        <left>0</left>
+        <top>0</top>
+        <width>1500</width>
+        <height>54</height>
+        <label>$LOCALIZE[31470]</label>
+        <font>font_body</font>
+        <textcolor>mist</textcolor>
+        <visible>!System.HasCoreFeature(skinsettingsbatch) + [String.IsEmpty(Skin.String(Starlight.Config.Applied)) | Skin.String(Starlight.Config.Status,damaged) | String.IsEmpty(Skin.String(Home.Widget.1.Id))]</visible>
+      </control>
+      <control type="label">
+        <left>0</left>
+        <top>0</top>
+        <width>1500</width>
+        <height>54</height>
+        <label>$LOCALIZE[31471]</label>
+        <font>font_body</font>
+        <textcolor>mist</textcolor>
+        <visible>Skin.String(Starlight.Config.Status,damaged) + System.HasCoreFeature(skinsettingsbatch)</visible>
+      </control>
+      <control type="button" id="6903">
+        <left>0</left>
+        <top>72</top>
+        <width>320</width>
+        <height>64</height>
+        <label>$LOCALIZE[31472]</label>
+        <visible>Skin.String(Starlight.Config.Status,damaged) + System.HasCoreFeature(skinsettingsbatch)</visible>
+        <onleft>9000</onleft>
+        <onup>9000</onup>
+        <ondown>9000</ondown>
+        <onclick>RunScript(script.starlight,config.reset)</onclick>
       </control>
       <control type="label">
         <left>0</left>
@@ -370,7 +407,7 @@
         <label>$LOCALIZE[31469]</label>
         <font>font_body</font>
         <textcolor>mist</textcolor>
-        <visible>!String.IsEmpty(Skin.String(Starlight.Config.Applied)) + String.IsEmpty(Skin.String(Home.Widget.1.Id))</visible>
+        <visible>!String.IsEmpty(Skin.String(Starlight.Config.Applied)) + !Skin.String(Starlight.Config.Status,damaged) + String.IsEmpty(Skin.String(Home.Widget.1.Id)) + System.HasCoreFeature(skinsettingsbatch)</visible>
       </control>
       <control type="button" id="6901">
         <left>0</left>
@@ -378,7 +415,7 @@
         <width>320</width>
         <height>64</height>
         <label>$LOCALIZE[31465]</label>
-        <visible>!String.IsEmpty(Skin.String(Starlight.Config.Applied)) + String.IsEmpty(Skin.String(Home.Widget.1.Id))</visible>
+        <visible>!String.IsEmpty(Skin.String(Starlight.Config.Applied)) + !Skin.String(Starlight.Config.Status,damaged) + String.IsEmpty(Skin.String(Home.Widget.1.Id)) + System.HasCoreFeature(skinsettingsbatch)</visible>
         <onleft>9000</onleft>
         <onup>9000</onup>
         <ondown>9000</ondown>

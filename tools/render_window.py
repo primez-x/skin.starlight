@@ -9,8 +9,8 @@ import xml.etree.ElementTree as ET
 
 from PIL import Image
 
-from render_home import HomePreview, ROOT
-from home_content import blurred_art, duration_label
+from render_home import HomePreview, ROOT, configured_settings
+from home_content import blurred_art, duration_label, widget_controls
 
 
 WINDOWS = {
@@ -173,24 +173,17 @@ class WindowPreview(HomePreview):
 
     def save(self, output):
         if self.name == 'keyboard':
-            # Search arrives in step 5. Reuse the real widget row as the context
-            # fixture, with the native keyboard edit above the actual sheet.
-            controls = ET.Element('controls')
-            for name,params in [('InfoBackground',{}),('InfoClock',{}),
-                                ('HubRail',{'current':'search','return':'902'})]:
-                include = ET.SubElement(controls,'include',content=name)
-                for key,value in params.items(): ET.SubElement(include,'param',name=key,value=value)
-            for node in self.expand(controls): self.draw(node)
-            include = ET.Element('controls')
-            widget = ET.SubElement(include,'include',content='HomeWidget')
-            params = {'source':'movies','setting':'Home.Movies.Layout','layout':'landscape',
-                      'label':'Top results','group':'1520','feature':'520','tiles':'521',
-                      'row':'522','empty':'523','up':'9000','down':'9000','x':'196'}
-            for key,value in params.items(): ET.SubElement(widget,'param',name=key,value=value)
-            for node in self.expand(include): self.draw(node,origin=(0,233))
+            from render_library import LibraryPreview
+            background = LibraryPreview(self.art, 'search-keyboard', settings=self.settings)
+            background.properties.update(self.properties)
+            background.properties.update({'Starlight.Hub': 'search',
+                                          'Starlight.Search.Query': self.native_labels.get(312, '')})
+            background.focus = self.focus
+            background.save(output)
+            return
         elif self.name in ('context','options','yesno','toast-volume','busy'):
             background = HomePreview(self.art, settings=self.settings)
-            if self.name == 'context': background.focus = 511
+            if self.name == 'context': background.focus = widget_controls(1)['tiles']
             for node in background.home.findall('controls/control'): background.draw(node)
             self.canvas = background.canvas
         if self.name == 'toast-volume':
@@ -212,7 +205,8 @@ if __name__ == '__main__':
     parser.add_argument('--setting',action='append',default=[],metavar='KEY=VALUE')
     args=parser.parse_args()
     for name in [args.window] if args.window else WINDOWS:
-        preview=WindowPreview(args.art,name,dict(value.split('=',1) for value in args.setting))
+        preview=WindowPreview(args.art,name,{**configured_settings(),
+                                            **dict(value.split('=',1) for value in args.setting)})
         if args.focus is not None: preview.focus=args.focus
         preview.properties.update(dict(value.split('=',1) for value in args.property))
         preview.save(args.output / (name+'.png'))

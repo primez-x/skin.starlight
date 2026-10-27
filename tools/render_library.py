@@ -17,8 +17,8 @@ VIEW_IDS = tuple(range(4200, 4226))
 
 
 class LibraryPreview(WindowPreview):
-    def __init__(self, art, name, view=4212, rail=False, empty=False):
-        super().__init__(art, 'movie-info')
+    def __init__(self, art, name, view=4212, rail=False, empty=False, settings=None):
+        super().__init__(art, 'movie-info', settings)
         self.name, self.view, self.empty = name, view, empty
         self.native_labels = {}
         self.properties.update({'Starlight.Hub': 'search' if name.startswith('search') else 'discover' if name=='discover' else 'music' if name=='music' else 'movies',
@@ -137,7 +137,7 @@ class LibraryPreview(WindowPreview):
             keyboard=WindowPreview(self.art,'keyboard')
             keyboard.properties.update(self.properties)
             keyboard.native_labels[311]=''
-            keyboard.native_labels[312]='a'
+            keyboard.native_labels[312]=self.properties['Starlight.Search.Query']
             keyboard.home=keyboard.document('DialogKeyboard.xml')
             for field in keyboard.home.findall("controls/control[@id='312']"):
                 field.find('top').text='46';field.find('width').text='1424'

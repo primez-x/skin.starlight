@@ -585,6 +585,11 @@
     <value condition="!String.IsEmpty(ListItem.EpgEventTitle)">$INFO[ListItem.EpgEventTitle]</value>
     <value>$INFO[ListItem.Label]</value>
   </variable>
+  <variable name="LiveTVTileSource">
+    <value condition="!String.IsEmpty(ListItem.ChannelName)">$INFO[ListItem.ChannelName]$INFO[ListItem.Property(Starlight.Source)]</value>
+    <value condition="!String.IsEmpty(ListItem.Property(Starlight.Source))">$INFO[ListItem.Property(Starlight.Source)]</value>
+    <value condition="ListItem.IsFolder">$LOCALIZE[31711]</value>
+  </variable>
   <include name="LiveTVGroups">
     <definition>
       <control type="list" id="11">
@@ -832,7 +837,7 @@
             <label>$INFO[ListItem.ChannelNumberLabel]</label>
           </control>
           <control type="progress">
-            <visible>$PARAM[native]</visible>
+            <visible>$PARAM[native] + !ListItem.IsFolder</visible>
             <left>16</left>
             <top>151</top>
             <width>268</width>
@@ -860,7 +865,7 @@
             <height>30</height>
             <font>font_label_small</font>
             <textcolor>mist</textcolor>
-            <label>$INFO[ListItem.ChannelName]$INFO[ListItem.Property(Starlight.Source)]</label>
+            <label>$VAR[LiveTVTileSource]</label>
           </control>
           <animation effect="fade" start="100" end="40" time="180" condition="!Control.HasFocus($PARAM[id])">Conditional</animation>
         </control>
@@ -912,7 +917,7 @@
             <label>$INFO[ListItem.ChannelNumberLabel]</label>
           </control>
           <control type="progress">
-            <visible>$PARAM[native]</visible>
+            <visible>$PARAM[native] + !ListItem.IsFolder</visible>
             <left>16</left>
             <top>151</top>
             <width>268</width>
@@ -948,7 +953,7 @@
             <height>30</height>
             <font>font_label_small</font>
             <textcolor>mist</textcolor>
-            <label>$INFO[ListItem.ChannelName]$INFO[ListItem.Property(Starlight.Source)]</label>
+            <label>$VAR[LiveTVTileSource]</label>
           </control>
           <animation effect="fade" start="100" end="80" time="180" condition="!Control.HasFocus($PARAM[id])">Conditional</animation>
           <control type="image">
@@ -965,8 +970,20 @@
       </focusedlayout>
     </definition>
   </include>
+  <include name="LiveTVRecentContent">
+    <definition>
+      <content sortby="lastplayed" sortorder="descending" limit="10">$PARAM[path]</content>
+    </definition>
+  </include>
+  <include name="LiveTVNativeContent">
+    <definition>
+      <content target="$PARAM[target]">$PARAM[path]</content>
+    </definition>
+  </include>
   <include name="LiveTVRecentRow">
     <param name="path" default="pvr://channels/tv/All channels/?view=lastplayed" />
+    <param name="recent" default="true" />
+    <param name="target" default="" />
     <param name="id" default="610" />
     <param name="x" default="196" />
     <param name="y" default="386" />
@@ -986,7 +1003,13 @@
         <include content="LiveTVTileLayouts">
           <param name="id" value="$PARAM[id]" />
         </include>
-        <content sortby="lastplayed" sortorder="descending" limit="10">$PARAM[path]</content>
+        <include content="LiveTVRecentContent" condition="$PARAM[recent]">
+          <param name="path" value="$PARAM[path]" />
+        </include>
+        <include content="LiveTVNativeContent" condition="!$PARAM[recent]">
+          <param name="path" value="$PARAM[path]" />
+          <param name="target" value="$PARAM[target]" />
+        </include>
         <onfocus>SetProperty(Starlight.Container,$PARAM[id],home)</onfocus>
       </control>
     </definition>
@@ -1010,6 +1033,8 @@
         <include content="LiveTVRecentRow">
           <param name="id" value="$PARAM[row]" />
           <param name="path" value="$PARAM[path]" />
+          <param name="recent" value="false" />
+          <param name="target" value="$PARAM[target]" />
           <param name="x" value="48" />
           <param name="y" value="96" />
           <param name="up" value="$PARAM[up]" />
@@ -1032,6 +1057,18 @@
           <textcolor>mist</textcolor>
           <label>$LOCALIZE[31705]</label>
           <visible>Integer.IsEqual(Container($PARAM[row]).NumItems,0)</visible>
+        </control>
+        <control type="button" id="$PARAM[empty]">
+          <left>48</left>
+          <top>204</top>
+          <width>320</width>
+          <height>64</height>
+          <label>$LOCALIZE[31022]</label>
+          <visible>Integer.IsEqual(Container($PARAM[row]).NumItems,0)</visible>
+          <onleft>9000</onleft>
+          <onup>$PARAM[up]</onup>
+          <ondown>$PARAM[down]</ondown>
+          <onclick>SetFocus(9000)</onclick>
         </control>
       </control>
     </definition>

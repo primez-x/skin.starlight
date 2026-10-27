@@ -54,26 +54,38 @@ DEFAULT_WIDGETS = [adapter_widget('continue', 'Continue watching', 'board'),
                     'path': 'pvr://channels/tv/All channels/?view=lastplayed'}]
 
 
-def configured_settings(hubs=None, widgets=None, navigation='rail', applied=True):
-    """Skin strings the helper derives from the configuration document (compact, enabled entries only)."""
+CORE_FEATURES = ('skinsettingsbatch', 'contentoffset')
+
+
+def configured_settings(hubs=None, widgets=None, navigation='rail', applied=True, status='ready'):
+    """Skin strings the helper derives from the configuration document (compact, enabled entries only).
+
+    `status` is Starlight.Config.Status: ready or damaged. A widget record carries `state`:
+    ready, unavailable or unsupported. Unavailable and unsupported records keep their identity and
+    title and project empty paths.
+    """
     settings = {'Hub.Navigation': navigation}
     if applied:
         settings['Starlight.Config.Applied'] = '1'
+    if status:
+        settings['Starlight.Config.Status'] = status
     for slot, record in enumerate(DEFAULT_HUBS if hubs is None else hubs, 1):
         settings.update({f'Hub.{slot}.Id': record['id'], f'Hub.{slot}.Label': record['label'],
-                         f'Hub.{slot}.Icon': record['icon'], f'Hub.{slot}.HasSubs': 'true' if record['subs'] else ''})
+                         f'Hub.{slot}.Icon': record['icon']})
     for slot, record in enumerate(DEFAULT_WIDGETS if widgets is None else widgets, 1):
         prefix = f'Home.Widget.{slot}.'
         settings.update({prefix + 'Id': record['id'], prefix + 'Title': record['title'],
                          prefix + 'Shape': record['shape'], prefix + 'Layout': record['layout'],
                          prefix + 'Path': record['path'], prefix + 'Target': record['target'],
                          prefix + 'FeaturePath': record['feature_path'], prefix + 'TilesPath': record['tiles_path'],
-                         prefix + 'BoardMode': record['mode']})
+                         prefix + 'BoardMode': record['mode'], prefix + 'State': record.get('state', 'ready')})
     return settings
 
 
 class HomePreview:
-    def __init__(self, art, rail=False, settings=None, properties=None):
+    def __init__(self, art, rail=False, settings=None, properties=None, features=CORE_FEATURES, natives=None):
+        self.features = set(features)
+        self.natives = natives or {}
         self.focus = 902 if rail else 6011
         self.settings = settings if settings is not None else configured_settings()
         self.properties = {'Starlight.Container': '6011', 'Starlight.Hub': 'home',
@@ -111,6 +123,8 @@ class HomePreview:
 
     def native_rows(self, url):
         """Provider folders keep their own FileItems; the preview shows library samples for library paths."""
+        if url in self.natives:
+            return self.natives[url]
         return self.samples['movies'] if url.startswith(('videodb://', 'musicdb://', 'library://')) else []
 
     def sample_rows(self, art):
@@ -205,6 +219,10 @@ class HomePreview:
         if match: return self.focus in self.groups.get(int(match[1]), set())
         if expression.startswith('System.Time('): return expression == 'System.Time(12:00,18:00)'
         if expression.startswith('System.HasAddon('): return True
+        match = re.fullmatch(r'System.HasCoreFeature\(([^)]+)\)', expression)
+        if match: return match[1] in self.features
+        match = re.fullmatch(r'ListItem\.(IsFolder|IsPlayable)', expression)
+        if match: return self.item.get(match[1]) == 'true'
         match = re.fullmatch(r'Skin.HasSetting\(([^)]+)\)', expression)
         if match: return self.settings.get(match[1]) == 'true'
         match = re.fullmatch(r'Skin.String\(([^,]+),([^)]+)\)', expression)
@@ -312,7 +330,8 @@ class HomePreview:
                 image.putalpha(image.getchannel('A').point(lambda a: round(a * opacity)))
                 self.canvas.alpha_composite(image, (x, y))
                 if kind == 'progress':
-                    value = float(self.info(node.findtext('info')) or 0)
+                    source = node.findtext('info')
+                    value = float((self.info(source) if source else self.resolve(node.findtext('percent', '0'))) or 0)
                     if value:
                         fill = self.texture(node.findtext('midtexture')).resize((max(1, round(w*value/100)), h))
                         self.canvas.alpha_composite(fill, (x,y))
@@ -360,5 +379,9 @@ if __name__ == '__main__':
     parser.add_argument('--art',type=Path,required=True)
     parser.add_argument('--rail-open',action='store_true')
     parser.add_argument('--setting',action='append',default=[],metavar='KEY=VALUE')
+    parser.add_argument('--without-feature',action='append',default=[],choices=CORE_FEATURES,
+                        help='Render as a Kodi core that lacks this feature.')
     args=parser.parse_args()
-    HomePreview(args.art,args.rail_open,{**configured_settings(),**dict(s.split('=',1) for s in args.setting)}).save(args.output)
+    features=[name for name in CORE_FEATURES if name not in args.without_feature]
+    HomePreview(args.art,args.rail_open,{**configured_settings(),**dict(s.split('=',1) for s in args.setting)},
+                features=features).save(args.output)

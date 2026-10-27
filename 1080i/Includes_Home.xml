@@ -125,6 +125,7 @@
     <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
     <value condition="!String.IsEmpty(ListItem.Art(tvshow.fanart))">$INFO[ListItem.Art(tvshow.fanart)]</value>
     <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+    <value condition="!String.IsEmpty(ListItem.Icon)">$INFO[ListItem.Icon]</value>
     <value>special://skin/fanart.jpg</value>
   </variable>
   <variable name="HomePosterArt">
@@ -202,26 +203,26 @@
           <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),search) + [Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(911)</onfocus>
           <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),settings) + ![Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(907)</onfocus>
           <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),settings) + [Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(917)</onfocus>
-          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),hub1) + !String.IsEmpty(Skin.String(Hub.1.Id)) + ![Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(921)</onfocus>
-          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),hub1) + !String.IsEmpty(Skin.String(Hub.1.Id)) + [Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(941)</onfocus>
-          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),hub2) + !String.IsEmpty(Skin.String(Hub.2.Id)) + ![Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(922)</onfocus>
-          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),hub2) + !String.IsEmpty(Skin.String(Hub.2.Id)) + [Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(942)</onfocus>
-          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),hub3) + !String.IsEmpty(Skin.String(Hub.3.Id)) + ![Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(923)</onfocus>
-          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),hub3) + !String.IsEmpty(Skin.String(Hub.3.Id)) + [Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(943)</onfocus>
-          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),hub4) + !String.IsEmpty(Skin.String(Hub.4.Id)) + ![Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(924)</onfocus>
-          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),hub4) + !String.IsEmpty(Skin.String(Hub.4.Id)) + [Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(944)</onfocus>
-          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),hub5) + !String.IsEmpty(Skin.String(Hub.5.Id)) + ![Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(925)</onfocus>
-          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),hub5) + !String.IsEmpty(Skin.String(Hub.5.Id)) + [Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(945)</onfocus>
-          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),hub6) + !String.IsEmpty(Skin.String(Hub.6.Id)) + ![Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(926)</onfocus>
-          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),hub6) + !String.IsEmpty(Skin.String(Hub.6.Id)) + [Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(946)</onfocus>
-          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),hub7) + !String.IsEmpty(Skin.String(Hub.7.Id)) + ![Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(927)</onfocus>
-          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),hub7) + !String.IsEmpty(Skin.String(Hub.7.Id)) + [Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(947)</onfocus>
-          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),hub8) + !String.IsEmpty(Skin.String(Hub.8.Id)) + ![Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(928)</onfocus>
-          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),hub8) + !String.IsEmpty(Skin.String(Hub.8.Id)) + [Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(948)</onfocus>
-          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),hub9) + !String.IsEmpty(Skin.String(Hub.9.Id)) + ![Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(929)</onfocus>
-          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),hub9) + !String.IsEmpty(Skin.String(Hub.9.Id)) + [Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(949)</onfocus>
-          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),hub10) + !String.IsEmpty(Skin.String(Hub.10.Id)) + ![Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(930)</onfocus>
-          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),hub10) + !String.IsEmpty(Skin.String(Hub.10.Id)) + [Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(950)</onfocus>
+          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.1.Id)) + !String.IsEmpty(Skin.String(Hub.1.Id)) + ![Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(921)</onfocus>
+          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.1.Id)) + !String.IsEmpty(Skin.String(Hub.1.Id)) + [Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(941)</onfocus>
+          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.2.Id)) + !String.IsEmpty(Skin.String(Hub.2.Id)) + ![Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(922)</onfocus>
+          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.2.Id)) + !String.IsEmpty(Skin.String(Hub.2.Id)) + [Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(942)</onfocus>
+          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.3.Id)) + !String.IsEmpty(Skin.String(Hub.3.Id)) + ![Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(923)</onfocus>
+          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.3.Id)) + !String.IsEmpty(Skin.String(Hub.3.Id)) + [Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(943)</onfocus>
+          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.4.Id)) + !String.IsEmpty(Skin.String(Hub.4.Id)) + ![Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(924)</onfocus>
+          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.4.Id)) + !String.IsEmpty(Skin.String(Hub.4.Id)) + [Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(944)</onfocus>
+          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.5.Id)) + !String.IsEmpty(Skin.String(Hub.5.Id)) + ![Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(925)</onfocus>
+          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.5.Id)) + !String.IsEmpty(Skin.String(Hub.5.Id)) + [Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(945)</onfocus>
+          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.6.Id)) + !String.IsEmpty(Skin.String(Hub.6.Id)) + ![Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(926)</onfocus>
+          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.6.Id)) + !String.IsEmpty(Skin.String(Hub.6.Id)) + [Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(946)</onfocus>
+          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.7.Id)) + !String.IsEmpty(Skin.String(Hub.7.Id)) + ![Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(927)</onfocus>
+          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.7.Id)) + !String.IsEmpty(Skin.String(Hub.7.Id)) + [Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(947)</onfocus>
+          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.8.Id)) + !String.IsEmpty(Skin.String(Hub.8.Id)) + ![Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(928)</onfocus>
+          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.8.Id)) + !String.IsEmpty(Skin.String(Hub.8.Id)) + [Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(948)</onfocus>
+          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.9.Id)) + !String.IsEmpty(Skin.String(Hub.9.Id)) + ![Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(929)</onfocus>
+          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.9.Id)) + !String.IsEmpty(Skin.String(Hub.9.Id)) + [Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(949)</onfocus>
+          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.10.Id)) + !String.IsEmpty(Skin.String(Hub.10.Id)) + ![Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(930)</onfocus>
+          <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.10.Id)) + !String.IsEmpty(Skin.String(Hub.10.Id)) + [Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(950)</onfocus>
         </control>
         <control type="group">
           <control type="image">
@@ -250,6 +251,7 @@
             <param name="y" value="26" />
             <param name="id" value="901" />
             <param name="hub" value="search" />
+            <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),search)" />
             <param name="label" value="$LOCALIZE[31001]" />
             <param name="icon" value="icons/search.png" />
             <param name="return" value="$PARAM[return]" />
@@ -261,6 +263,7 @@
             <param name="y" value="96" />
             <param name="id" value="902" />
             <param name="hub" value="home" />
+            <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),home)" />
             <param name="label" value="$LOCALIZE[31002]" />
             <param name="icon" value="icons/home.png" />
             <param name="return" value="$PARAM[return]" />
@@ -271,7 +274,8 @@
           <include content="HubRailItem">
             <param name="y" value="166" />
             <param name="id" value="921" />
-            <param name="hub" value="hub1" />
+            <param name="fixed" value="false" />
+            <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.1.Id))" />
             <param name="label" value="$INFO[Skin.String(Hub.1.Label)]" />
             <param name="icon" value="icons/$INFO[Skin.String(Hub.1.Icon)].png" />
             <param name="return" value="$PARAM[return]" />
@@ -279,13 +283,12 @@
             <param name="ondown" value="922" />
             <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.1.Id)])" />
             <param name="visible" value="!String.IsEmpty(Skin.String(Hub.1.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
-            <param name="subs" value="Skin.String(Hub.1.HasSubs,true)" />
-            <param name="submenu" value="RunScript(script.starlight,config.submenu,id=$INFO[Skin.String(Hub.1.Id)])" />
           </include>
           <include content="HubRailItem">
             <param name="y" value="236" />
             <param name="id" value="922" />
-            <param name="hub" value="hub2" />
+            <param name="fixed" value="false" />
+            <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.2.Id))" />
             <param name="label" value="$INFO[Skin.String(Hub.2.Label)]" />
             <param name="icon" value="icons/$INFO[Skin.String(Hub.2.Icon)].png" />
             <param name="return" value="$PARAM[return]" />
@@ -293,13 +296,12 @@
             <param name="ondown" value="923" />
             <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.2.Id)])" />
             <param name="visible" value="!String.IsEmpty(Skin.String(Hub.2.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
-            <param name="subs" value="Skin.String(Hub.2.HasSubs,true)" />
-            <param name="submenu" value="RunScript(script.starlight,config.submenu,id=$INFO[Skin.String(Hub.2.Id)])" />
           </include>
           <include content="HubRailItem">
             <param name="y" value="306" />
             <param name="id" value="923" />
-            <param name="hub" value="hub3" />
+            <param name="fixed" value="false" />
+            <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.3.Id))" />
             <param name="label" value="$INFO[Skin.String(Hub.3.Label)]" />
             <param name="icon" value="icons/$INFO[Skin.String(Hub.3.Icon)].png" />
             <param name="return" value="$PARAM[return]" />
@@ -307,13 +309,12 @@
             <param name="ondown" value="924" />
             <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.3.Id)])" />
             <param name="visible" value="!String.IsEmpty(Skin.String(Hub.3.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
-            <param name="subs" value="Skin.String(Hub.3.HasSubs,true)" />
-            <param name="submenu" value="RunScript(script.starlight,config.submenu,id=$INFO[Skin.String(Hub.3.Id)])" />
           </include>
           <include content="HubRailItem">
             <param name="y" value="376" />
             <param name="id" value="924" />
-            <param name="hub" value="hub4" />
+            <param name="fixed" value="false" />
+            <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.4.Id))" />
             <param name="label" value="$INFO[Skin.String(Hub.4.Label)]" />
             <param name="icon" value="icons/$INFO[Skin.String(Hub.4.Icon)].png" />
             <param name="return" value="$PARAM[return]" />
@@ -321,13 +322,12 @@
             <param name="ondown" value="925" />
             <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.4.Id)])" />
             <param name="visible" value="!String.IsEmpty(Skin.String(Hub.4.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
-            <param name="subs" value="Skin.String(Hub.4.HasSubs,true)" />
-            <param name="submenu" value="RunScript(script.starlight,config.submenu,id=$INFO[Skin.String(Hub.4.Id)])" />
           </include>
           <include content="HubRailItem">
             <param name="y" value="446" />
             <param name="id" value="925" />
-            <param name="hub" value="hub5" />
+            <param name="fixed" value="false" />
+            <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.5.Id))" />
             <param name="label" value="$INFO[Skin.String(Hub.5.Label)]" />
             <param name="icon" value="icons/$INFO[Skin.String(Hub.5.Icon)].png" />
             <param name="return" value="$PARAM[return]" />
@@ -335,13 +335,12 @@
             <param name="ondown" value="926" />
             <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.5.Id)])" />
             <param name="visible" value="!String.IsEmpty(Skin.String(Hub.5.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
-            <param name="subs" value="Skin.String(Hub.5.HasSubs,true)" />
-            <param name="submenu" value="RunScript(script.starlight,config.submenu,id=$INFO[Skin.String(Hub.5.Id)])" />
           </include>
           <include content="HubRailItem">
             <param name="y" value="516" />
             <param name="id" value="926" />
-            <param name="hub" value="hub6" />
+            <param name="fixed" value="false" />
+            <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.6.Id))" />
             <param name="label" value="$INFO[Skin.String(Hub.6.Label)]" />
             <param name="icon" value="icons/$INFO[Skin.String(Hub.6.Icon)].png" />
             <param name="return" value="$PARAM[return]" />
@@ -349,13 +348,12 @@
             <param name="ondown" value="927" />
             <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.6.Id)])" />
             <param name="visible" value="!String.IsEmpty(Skin.String(Hub.6.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
-            <param name="subs" value="Skin.String(Hub.6.HasSubs,true)" />
-            <param name="submenu" value="RunScript(script.starlight,config.submenu,id=$INFO[Skin.String(Hub.6.Id)])" />
           </include>
           <include content="HubRailItem">
             <param name="y" value="586" />
             <param name="id" value="927" />
-            <param name="hub" value="hub7" />
+            <param name="fixed" value="false" />
+            <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.7.Id))" />
             <param name="label" value="$INFO[Skin.String(Hub.7.Label)]" />
             <param name="icon" value="icons/$INFO[Skin.String(Hub.7.Icon)].png" />
             <param name="return" value="$PARAM[return]" />
@@ -363,13 +361,12 @@
             <param name="ondown" value="928" />
             <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.7.Id)])" />
             <param name="visible" value="!String.IsEmpty(Skin.String(Hub.7.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
-            <param name="subs" value="Skin.String(Hub.7.HasSubs,true)" />
-            <param name="submenu" value="RunScript(script.starlight,config.submenu,id=$INFO[Skin.String(Hub.7.Id)])" />
           </include>
           <include content="HubRailItem">
             <param name="y" value="656" />
             <param name="id" value="928" />
-            <param name="hub" value="hub8" />
+            <param name="fixed" value="false" />
+            <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.8.Id))" />
             <param name="label" value="$INFO[Skin.String(Hub.8.Label)]" />
             <param name="icon" value="icons/$INFO[Skin.String(Hub.8.Icon)].png" />
             <param name="return" value="$PARAM[return]" />
@@ -377,13 +374,12 @@
             <param name="ondown" value="929" />
             <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.8.Id)])" />
             <param name="visible" value="!String.IsEmpty(Skin.String(Hub.8.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
-            <param name="subs" value="Skin.String(Hub.8.HasSubs,true)" />
-            <param name="submenu" value="RunScript(script.starlight,config.submenu,id=$INFO[Skin.String(Hub.8.Id)])" />
           </include>
           <include content="HubRailItem">
             <param name="y" value="726" />
             <param name="id" value="929" />
-            <param name="hub" value="hub9" />
+            <param name="fixed" value="false" />
+            <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.9.Id))" />
             <param name="label" value="$INFO[Skin.String(Hub.9.Label)]" />
             <param name="icon" value="icons/$INFO[Skin.String(Hub.9.Icon)].png" />
             <param name="return" value="$PARAM[return]" />
@@ -391,13 +387,12 @@
             <param name="ondown" value="930" />
             <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.9.Id)])" />
             <param name="visible" value="!String.IsEmpty(Skin.String(Hub.9.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
-            <param name="subs" value="Skin.String(Hub.9.HasSubs,true)" />
-            <param name="submenu" value="RunScript(script.starlight,config.submenu,id=$INFO[Skin.String(Hub.9.Id)])" />
           </include>
           <include content="HubRailItem">
             <param name="y" value="796" />
             <param name="id" value="930" />
-            <param name="hub" value="hub10" />
+            <param name="fixed" value="false" />
+            <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.10.Id))" />
             <param name="label" value="$INFO[Skin.String(Hub.10.Label)]" />
             <param name="icon" value="icons/$INFO[Skin.String(Hub.10.Icon)].png" />
             <param name="return" value="$PARAM[return]" />
@@ -405,13 +400,12 @@
             <param name="ondown" value="907" />
             <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.10.Id)])" />
             <param name="visible" value="!String.IsEmpty(Skin.String(Hub.10.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
-            <param name="subs" value="Skin.String(Hub.10.HasSubs,true)" />
-            <param name="submenu" value="RunScript(script.starlight,config.submenu,id=$INFO[Skin.String(Hub.10.Id)])" />
           </include>
           <include content="HubRailItem">
             <param name="y" value="910" />
             <param name="id" value="907" />
             <param name="hub" value="settings" />
+            <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),settings)" />
             <param name="label" value="$LOCALIZE[31010]" />
             <param name="icon" value="icons/settings.png" />
             <param name="return" value="$PARAM[return]" />
@@ -457,6 +451,7 @@
               <include content="HubTopItem">
                 <param name="id" value="911" />
                 <param name="hub" value="search" />
+                <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),search)" />
                 <param name="label" value="$LOCALIZE[31001]" />
                 <param name="onleft" value="917" />
                 <param name="onright" value="912" />
@@ -466,6 +461,7 @@
               <include content="HubTopItem">
                 <param name="id" value="912" />
                 <param name="hub" value="home" />
+                <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),home)" />
                 <param name="label" value="$LOCALIZE[31002]" />
                 <param name="onleft" value="911" />
                 <param name="onright" value="941" />
@@ -474,127 +470,118 @@
               </include>
               <include content="HubTopItem">
                 <param name="id" value="941" />
-                <param name="hub" value="hub1" />
+                <param name="fixed" value="false" />
+                <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.1.Id))" />
                 <param name="label" value="$INFO[Skin.String(Hub.1.Label)]" />
                 <param name="onleft" value="912" />
                 <param name="onright" value="942" />
                 <param name="return" value="$PARAM[return]" />
                 <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.1.Id)])" />
                 <param name="visible" value="!String.IsEmpty(Skin.String(Hub.1.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
-                <param name="subs" value="Skin.String(Hub.1.HasSubs,true)" />
-                <param name="submenu" value="RunScript(script.starlight,config.submenu,id=$INFO[Skin.String(Hub.1.Id)])" />
               </include>
               <include content="HubTopItem">
                 <param name="id" value="942" />
-                <param name="hub" value="hub2" />
+                <param name="fixed" value="false" />
+                <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.2.Id))" />
                 <param name="label" value="$INFO[Skin.String(Hub.2.Label)]" />
                 <param name="onleft" value="941" />
                 <param name="onright" value="943" />
                 <param name="return" value="$PARAM[return]" />
                 <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.2.Id)])" />
                 <param name="visible" value="!String.IsEmpty(Skin.String(Hub.2.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
-                <param name="subs" value="Skin.String(Hub.2.HasSubs,true)" />
-                <param name="submenu" value="RunScript(script.starlight,config.submenu,id=$INFO[Skin.String(Hub.2.Id)])" />
               </include>
               <include content="HubTopItem">
                 <param name="id" value="943" />
-                <param name="hub" value="hub3" />
+                <param name="fixed" value="false" />
+                <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.3.Id))" />
                 <param name="label" value="$INFO[Skin.String(Hub.3.Label)]" />
                 <param name="onleft" value="942" />
                 <param name="onright" value="944" />
                 <param name="return" value="$PARAM[return]" />
                 <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.3.Id)])" />
                 <param name="visible" value="!String.IsEmpty(Skin.String(Hub.3.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
-                <param name="subs" value="Skin.String(Hub.3.HasSubs,true)" />
-                <param name="submenu" value="RunScript(script.starlight,config.submenu,id=$INFO[Skin.String(Hub.3.Id)])" />
               </include>
               <include content="HubTopItem">
                 <param name="id" value="944" />
-                <param name="hub" value="hub4" />
+                <param name="fixed" value="false" />
+                <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.4.Id))" />
                 <param name="label" value="$INFO[Skin.String(Hub.4.Label)]" />
                 <param name="onleft" value="943" />
                 <param name="onright" value="945" />
                 <param name="return" value="$PARAM[return]" />
                 <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.4.Id)])" />
                 <param name="visible" value="!String.IsEmpty(Skin.String(Hub.4.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
-                <param name="subs" value="Skin.String(Hub.4.HasSubs,true)" />
-                <param name="submenu" value="RunScript(script.starlight,config.submenu,id=$INFO[Skin.String(Hub.4.Id)])" />
               </include>
               <include content="HubTopItem">
                 <param name="id" value="945" />
-                <param name="hub" value="hub5" />
+                <param name="fixed" value="false" />
+                <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.5.Id))" />
                 <param name="label" value="$INFO[Skin.String(Hub.5.Label)]" />
                 <param name="onleft" value="944" />
                 <param name="onright" value="946" />
                 <param name="return" value="$PARAM[return]" />
                 <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.5.Id)])" />
                 <param name="visible" value="!String.IsEmpty(Skin.String(Hub.5.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
-                <param name="subs" value="Skin.String(Hub.5.HasSubs,true)" />
-                <param name="submenu" value="RunScript(script.starlight,config.submenu,id=$INFO[Skin.String(Hub.5.Id)])" />
               </include>
               <include content="HubTopItem">
                 <param name="id" value="946" />
-                <param name="hub" value="hub6" />
+                <param name="fixed" value="false" />
+                <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.6.Id))" />
                 <param name="label" value="$INFO[Skin.String(Hub.6.Label)]" />
                 <param name="onleft" value="945" />
                 <param name="onright" value="947" />
                 <param name="return" value="$PARAM[return]" />
                 <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.6.Id)])" />
                 <param name="visible" value="!String.IsEmpty(Skin.String(Hub.6.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
-                <param name="subs" value="Skin.String(Hub.6.HasSubs,true)" />
-                <param name="submenu" value="RunScript(script.starlight,config.submenu,id=$INFO[Skin.String(Hub.6.Id)])" />
               </include>
               <include content="HubTopItem">
                 <param name="id" value="947" />
-                <param name="hub" value="hub7" />
+                <param name="fixed" value="false" />
+                <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.7.Id))" />
                 <param name="label" value="$INFO[Skin.String(Hub.7.Label)]" />
                 <param name="onleft" value="946" />
                 <param name="onright" value="948" />
                 <param name="return" value="$PARAM[return]" />
                 <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.7.Id)])" />
                 <param name="visible" value="!String.IsEmpty(Skin.String(Hub.7.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
-                <param name="subs" value="Skin.String(Hub.7.HasSubs,true)" />
-                <param name="submenu" value="RunScript(script.starlight,config.submenu,id=$INFO[Skin.String(Hub.7.Id)])" />
               </include>
               <include content="HubTopItem">
                 <param name="id" value="948" />
-                <param name="hub" value="hub8" />
+                <param name="fixed" value="false" />
+                <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.8.Id))" />
                 <param name="label" value="$INFO[Skin.String(Hub.8.Label)]" />
                 <param name="onleft" value="947" />
                 <param name="onright" value="949" />
                 <param name="return" value="$PARAM[return]" />
                 <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.8.Id)])" />
                 <param name="visible" value="!String.IsEmpty(Skin.String(Hub.8.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
-                <param name="subs" value="Skin.String(Hub.8.HasSubs,true)" />
-                <param name="submenu" value="RunScript(script.starlight,config.submenu,id=$INFO[Skin.String(Hub.8.Id)])" />
               </include>
               <include content="HubTopItem">
                 <param name="id" value="949" />
-                <param name="hub" value="hub9" />
+                <param name="fixed" value="false" />
+                <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.9.Id))" />
                 <param name="label" value="$INFO[Skin.String(Hub.9.Label)]" />
                 <param name="onleft" value="948" />
                 <param name="onright" value="950" />
                 <param name="return" value="$PARAM[return]" />
                 <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.9.Id)])" />
                 <param name="visible" value="!String.IsEmpty(Skin.String(Hub.9.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
-                <param name="subs" value="Skin.String(Hub.9.HasSubs,true)" />
-                <param name="submenu" value="RunScript(script.starlight,config.submenu,id=$INFO[Skin.String(Hub.9.Id)])" />
               </include>
               <include content="HubTopItem">
                 <param name="id" value="950" />
-                <param name="hub" value="hub10" />
+                <param name="fixed" value="false" />
+                <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.10.Id))" />
                 <param name="label" value="$INFO[Skin.String(Hub.10.Label)]" />
                 <param name="onleft" value="949" />
                 <param name="onright" value="917" />
                 <param name="return" value="$PARAM[return]" />
                 <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.10.Id)])" />
                 <param name="visible" value="!String.IsEmpty(Skin.String(Hub.10.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
-                <param name="subs" value="Skin.String(Hub.10.HasSubs,true)" />
-                <param name="submenu" value="RunScript(script.starlight,config.submenu,id=$INFO[Skin.String(Hub.10.Id)])" />
               </include>
               <include content="HubTopItem">
                 <param name="id" value="917" />
                 <param name="hub" value="settings" />
+                <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),settings)" />
                 <param name="label" value="$LOCALIZE[31010]" />
                 <param name="onleft" value="950" />
                 <param name="onright" value="911" />
@@ -613,10 +600,15 @@
       </control>
     </definition>
   </include>
+  <include name="HubRoleClick">
+    <definition>
+      <onclick>SetProperty(Starlight.Hub,$PARAM[hub],home)</onclick>
+    </definition>
+  </include>
   <include name="HubTopItem">
     <param name="visible" default="true" />
-    <param name="subs" default="false" />
-    <param name="submenu" default="" />
+    <param name="fixed" default="true" />
+    <param name="hub" default="" />
     <definition>
       <control type="group">
         <left>0</left>
@@ -630,7 +622,7 @@
           <width>196</width>
           <height>64</height>
           <texture border="capsule_border">frost_fill.png</texture>
-          <visible>String.IsEqual(Window(home).Property(Starlight.Hub),$PARAM[hub])</visible>
+          <visible>$PARAM[active]</visible>
         </control>
         <control type="image">
           <left>-48</left>
@@ -649,9 +641,10 @@
           <onleft>$PARAM[onleft]</onleft>
           <onright>$PARAM[onright]</onright>
           <onup>$PARAM[return]</onup>
-          <ondown condition="$PARAM[subs]">$PARAM[submenu]</ondown>
-          <ondown condition="!$PARAM[subs]">$PARAM[return]</ondown>
-          <onclick>SetProperty(Starlight.Hub,$PARAM[hub],home)</onclick>
+          <ondown>$PARAM[return]</ondown>
+          <include content="HubRoleClick" condition="$PARAM[fixed]">
+            <param name="hub" value="$PARAM[hub]" />
+          </include>
           <onclick>$PARAM[onclick]</onclick>
         </control>
       </control>
@@ -802,6 +795,7 @@
     <param name="center" default="167,189" />
     <param name="glow_width" default="431" />
     <param name="glow_height" default="285" />
+    <param name="progress" default="ListItem.Property(Starlight.Progress)" />
     <definition>
       <control type="group">
         <left>$PARAM[x]</left>
@@ -955,8 +949,8 @@
           <top>$PARAM[progress_y]</top>
           <width>$PARAM[capsule]</width>
           <height>5</height>
-          <info>ListItem.Property(Starlight.Progress)</info>
-          <visible>Integer.IsGreater(ListItem.Property(Starlight.Progress),0) + ![Control.HasFocus($PARAM[id]) + $PARAM[selected]] + !$PARAM[feature]</visible>
+          <info>$PARAM[progress]</info>
+          <visible>Integer.IsGreater($PARAM[progress],0) + ![Control.HasFocus($PARAM[id]) + $PARAM[selected]] + !$PARAM[feature]</visible>
           <texturebg border="progress_border">progress_track.png</texturebg>
           <lefttexture />
           <midtexture border="progress_border">progress_frost.png</midtexture>
@@ -1015,9 +1009,220 @@
       </control>
     </definition>
   </include>
-  <include name="HomeWidget">
-    <param name="x" default="48" />
-    <param name="visible" default="!String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
+  <include name="HomeWidgetState">
+    <definition>
+      <control type="group" id="$PARAM[group]">
+        <visible>$PARAM[visible]</visible>
+        <left>$PARAM[x]</left>
+        <top>0</top>
+        <width>1644</width>
+        <height>260</height>
+        <control type="label">
+          <left>0</left>
+          <top>0</top>
+          <width>1500</width>
+          <height>40</height>
+          <label>$INFO[Skin.String(Home.Widget.$PARAM[n].Title)]</label>
+          <font>font_heading_small</font>
+        </control>
+        <control type="label">
+          <left>0</left>
+          <top>100</top>
+          <width>1500</width>
+          <height>40</height>
+          <label>$LOCALIZE[31474]</label>
+          <font>font_body</font>
+          <textcolor>mist</textcolor>
+          <visible>Skin.String(Home.Widget.$PARAM[n].State,unavailable)</visible>
+        </control>
+        <control type="label">
+          <left>0</left>
+          <top>100</top>
+          <width>1500</width>
+          <height>40</height>
+          <label>$LOCALIZE[31476]</label>
+          <font>font_body</font>
+          <textcolor>mist</textcolor>
+          <visible>Skin.String(Home.Widget.$PARAM[n].State,ready) + Skin.String(Home.Widget.$PARAM[n].Layout,board) + Skin.String(Home.Widget.$PARAM[n].BoardMode,native) + !System.HasCoreFeature(contentoffset)</visible>
+        </control>
+        <control type="label">
+          <left>0</left>
+          <top>100</top>
+          <width>1500</width>
+          <height>40</height>
+          <label>$LOCALIZE[31475]</label>
+          <font>font_body</font>
+          <textcolor>mist</textcolor>
+          <visible>!Skin.String(Home.Widget.$PARAM[n].State,unavailable) + ![Skin.String(Home.Widget.$PARAM[n].State,ready) + Skin.String(Home.Widget.$PARAM[n].Layout,board) + Skin.String(Home.Widget.$PARAM[n].BoardMode,native) + !System.HasCoreFeature(contentoffset)]</visible>
+        </control>
+        <control type="button" id="$PARAM[empty]">
+          <left>0</left>
+          <top>156</top>
+          <width>320</width>
+          <height>64</height>
+          <label>$LOCALIZE[31473]</label>
+          <onleft>9000</onleft>
+          <onup>$PARAM[up]</onup>
+          <ondown>$PARAM[down]</ondown>
+          <onclick>RunScript(script.starlight,config.widgets,id=$INFO[Skin.String(Home.Widget.$PARAM[n].Id)])</onclick>
+        </control>
+      </control>
+    </definition>
+  </include>
+  <include name="HomeRowPoster">
+    <param name="onclick" default="RunScript(special://skin/resources/home.py,play,$INFO[ListItem.Property(Starlight.Media)],$INFO[ListItem.DBID])" />
+    <param name="onclick_provider" default="" />
+    <param name="adapter" default="true" />
+    <param name="provider" default="false" />
+    <param name="playable" default="true" />
+    <param name="detail" default="$INFO[ListItem.Property(Starlight.Detail)]" />
+    <param name="progress" default="ListItem.Property(Starlight.Progress)" />
+    <param name="source" default="" />
+    <definition>
+      <include content="HomeRowWidget">
+        <param name="group" value="$PARAM[group]" />
+        <param name="feature" value="$PARAM[feature]" />
+        <param name="tiles" value="$PARAM[tiles]" />
+        <param name="row" value="$PARAM[row]" />
+        <param name="empty" value="$PARAM[empty]" />
+        <param name="up" value="$PARAM[up]" />
+        <param name="down" value="$PARAM[down]" />
+        <param name="x" value="$PARAM[x]" />
+        <param name="label" value="$PARAM[label]" />
+        <param name="visible" value="$PARAM[visible]" />
+        <param name="onclick" value="$PARAM[onclick]" />
+        <param name="onclick_provider" value="$PARAM[onclick_provider]" />
+        <param name="adapter" value="$PARAM[adapter]" />
+        <param name="provider" value="$PARAM[provider]" />
+        <param name="playable" value="$PARAM[playable]" />
+        <param name="detail" value="$PARAM[detail]" />
+        <param name="progress" value="$PARAM[progress]" />
+        <param name="source" value="$PARAM[source]" />
+        <param name="row_url" value="$PARAM[row_url]" />
+        <param name="row_part" value="$PARAM[row_part]" />
+        <param name="target" value="$PARAM[target]" />
+        <param name="width" value="160" />
+        <param name="height" value="240" />
+        <param name="stride" value="192" />
+        <param name="row_height" value="420" />
+        <param name="container_height" value="360" />
+        <param name="mask" value="home_poster_mask.png" />
+        <param name="art" value="$VAR[HomePosterArt]" />
+        <param name="capsule" value="132" />
+        <param name="capsule_y" value="134" />
+        <param name="label_y" value="294" />
+        <param name="detail_y" value="322" />
+        <param name="center" value="80.0,240" />
+        <param name="glow_width" value="256" />
+        <param name="glow_height" value="336" />
+        <param name="compact" value="true" />
+        <param name="progress_y" value="222" />
+      </include>
+    </definition>
+  </include>
+  <include name="HomeRowWide">
+    <param name="onclick" default="RunScript(special://skin/resources/home.py,play,$INFO[ListItem.Property(Starlight.Media)],$INFO[ListItem.DBID])" />
+    <param name="onclick_provider" default="" />
+    <param name="adapter" default="true" />
+    <param name="provider" default="false" />
+    <param name="playable" default="true" />
+    <param name="detail" default="$INFO[ListItem.Property(Starlight.Detail)]" />
+    <param name="progress" default="ListItem.Property(Starlight.Progress)" />
+    <param name="source" default="" />
+    <definition>
+      <include content="HomeRowWidget">
+        <param name="group" value="$PARAM[group]" />
+        <param name="feature" value="$PARAM[feature]" />
+        <param name="tiles" value="$PARAM[tiles]" />
+        <param name="row" value="$PARAM[row]" />
+        <param name="empty" value="$PARAM[empty]" />
+        <param name="up" value="$PARAM[up]" />
+        <param name="down" value="$PARAM[down]" />
+        <param name="x" value="$PARAM[x]" />
+        <param name="label" value="$PARAM[label]" />
+        <param name="visible" value="$PARAM[visible]" />
+        <param name="onclick" value="$PARAM[onclick]" />
+        <param name="onclick_provider" value="$PARAM[onclick_provider]" />
+        <param name="adapter" value="$PARAM[adapter]" />
+        <param name="provider" value="$PARAM[provider]" />
+        <param name="playable" value="$PARAM[playable]" />
+        <param name="detail" value="$PARAM[detail]" />
+        <param name="progress" value="$PARAM[progress]" />
+        <param name="source" value="$PARAM[source]" />
+        <param name="row_url" value="$PARAM[row_url]" />
+        <param name="row_part" value="$PARAM[row_part]" />
+        <param name="target" value="$PARAM[target]" />
+        <param name="width" value="416" />
+        <param name="height" value="232" />
+        <param name="stride" value="456" />
+        <param name="row_height" value="412" />
+        <param name="container_height" value="352" />
+        <param name="mask" value="home_wide_mask.png" />
+        <param name="art" value="$VAR[HomeCardArt]" />
+        <param name="capsule" value="386" />
+        <param name="capsule_y" value="168" />
+        <param name="label_y" value="286" />
+        <param name="detail_y" value="314" />
+        <param name="center" value="208,232" />
+        <param name="glow_width" value="512" />
+        <param name="glow_height" value="328" />
+        <param name="compact" value="false" />
+        <param name="progress_y" value="214" />
+      </include>
+    </definition>
+  </include>
+  <include name="HomeRowSquare">
+    <param name="onclick" default="RunScript(special://skin/resources/home.py,play,$INFO[ListItem.Property(Starlight.Media)],$INFO[ListItem.DBID])" />
+    <param name="onclick_provider" default="" />
+    <param name="adapter" default="true" />
+    <param name="provider" default="false" />
+    <param name="playable" default="true" />
+    <param name="detail" default="$INFO[ListItem.Property(Starlight.Detail)]" />
+    <param name="progress" default="ListItem.Property(Starlight.Progress)" />
+    <param name="source" default="" />
+    <definition>
+      <include content="HomeRowWidget">
+        <param name="group" value="$PARAM[group]" />
+        <param name="feature" value="$PARAM[feature]" />
+        <param name="tiles" value="$PARAM[tiles]" />
+        <param name="row" value="$PARAM[row]" />
+        <param name="empty" value="$PARAM[empty]" />
+        <param name="up" value="$PARAM[up]" />
+        <param name="down" value="$PARAM[down]" />
+        <param name="x" value="$PARAM[x]" />
+        <param name="label" value="$PARAM[label]" />
+        <param name="visible" value="$PARAM[visible]" />
+        <param name="onclick" value="$PARAM[onclick]" />
+        <param name="onclick_provider" value="$PARAM[onclick_provider]" />
+        <param name="adapter" value="$PARAM[adapter]" />
+        <param name="provider" value="$PARAM[provider]" />
+        <param name="playable" value="$PARAM[playable]" />
+        <param name="detail" value="$PARAM[detail]" />
+        <param name="progress" value="$PARAM[progress]" />
+        <param name="source" value="$PARAM[source]" />
+        <param name="row_url" value="$PARAM[row_url]" />
+        <param name="row_part" value="$PARAM[row_part]" />
+        <param name="target" value="$PARAM[target]" />
+        <param name="width" value="230" />
+        <param name="height" value="230" />
+        <param name="stride" value="266" />
+        <param name="row_height" value="380" />
+        <param name="container_height" value="350" />
+        <param name="mask" value="home_square_mask.png" />
+        <param name="art" value="$VAR[HomeCardArt]" />
+        <param name="capsule" value="202" />
+        <param name="capsule_y" value="166" />
+        <param name="label_y" value="284" />
+        <param name="detail_y" value="312" />
+        <param name="center" value="115.0,230" />
+        <param name="glow_width" value="326" />
+        <param name="glow_height" value="326" />
+        <param name="compact" value="false" />
+        <param name="progress_y" value="212" />
+      </include>
+    </definition>
+  </include>
+  <include name="HomeWidgetReady">
     <definition>
       <include content="HomeBoardWidget" condition="Skin.String(Home.Widget.$PARAM[n].Layout,board) + !Skin.String(Home.Widget.$PARAM[n].BoardMode,native)">
         <param name="group" value="$PARAM[group]" />
@@ -1056,6 +1261,7 @@
         <param name="provider" value="false" />
         <param name="playable" value="false" />
         <param name="detail" value="$INFO[ListItem.Label2]" />
+        <param name="progress" value="ListItem.PercentPlayed" />
         <param name="source" value="" />
         <param name="target" value="$INFO[Skin.String(Home.Widget.$PARAM[n].Target)]" />
         <param name="metadata" value="$INFO[ListItem.Year,,   ][COLOR mist]$INFO[ListItem.Mpaa,,   ]$INFO[ListItem.Duration,,   ]$VAR[HomeVideoQuality][/COLOR]" />
@@ -1104,22 +1310,25 @@
         <param name="provider" value="false" />
         <param name="playable" value="false" />
         <param name="detail" value="$INFO[ListItem.Label2]" />
+        <param name="progress" value="ListItem.PercentPlayed" />
         <param name="source" value="" />
         <param name="row_url" value="$INFO[Skin.String(Home.Widget.$PARAM[n].Path)]" />
         <param name="row_part" value="" />
         <param name="target" value="$INFO[Skin.String(Home.Widget.$PARAM[n].Target)]" />
         <param name="time_label" value="Duration" />
       </include>
-      <include content="LiveTVHomeWidget" condition="![Skin.String(Home.Widget.$PARAM[n].Layout,board) | Skin.String(Home.Widget.$PARAM[n].Layout,hero)] + !String.IsEmpty(Skin.String(Home.Widget.$PARAM[n].Layout)) + Skin.String(Home.Widget.$PARAM[n].BoardMode,native) + Skin.String(Home.Widget.$PARAM[n].Target,tvchannels) + !Skin.String(Home.Widget.$PARAM[n].Shape,poster) + !Skin.String(Home.Widget.$PARAM[n].Shape,square)">
+      <include content="LiveTVHomeWidget" condition="![Skin.String(Home.Widget.$PARAM[n].Layout,board) | Skin.String(Home.Widget.$PARAM[n].Layout,hero)] + Skin.String(Home.Widget.$PARAM[n].BoardMode,native) + Skin.String(Home.Widget.$PARAM[n].Target,tvchannels) + !Skin.String(Home.Widget.$PARAM[n].Shape,poster) + !Skin.String(Home.Widget.$PARAM[n].Shape,square)">
         <param name="group" value="$PARAM[group]" />
         <param name="row" value="$PARAM[row]" />
+        <param name="empty" value="$PARAM[empty]" />
         <param name="up" value="$PARAM[up]" />
         <param name="down" value="$PARAM[down]" />
         <param name="label" value="$INFO[Skin.String(Home.Widget.$PARAM[n].Title)]" />
         <param name="visible" value="$PARAM[visible]" />
         <param name="path" value="$INFO[Skin.String(Home.Widget.$PARAM[n].Path)]" />
+        <param name="target" value="$INFO[Skin.String(Home.Widget.$PARAM[n].Target)]" />
       </include>
-      <include content="HomeRowWidget" condition="![Skin.String(Home.Widget.$PARAM[n].Layout,board) | Skin.String(Home.Widget.$PARAM[n].Layout,hero)] + !String.IsEmpty(Skin.String(Home.Widget.$PARAM[n].Layout)) + Skin.String(Home.Widget.$PARAM[n].Shape,poster) + !Skin.String(Home.Widget.$PARAM[n].BoardMode,native)">
+      <include content="HomeRowPoster" condition="![Skin.String(Home.Widget.$PARAM[n].Layout,board) | Skin.String(Home.Widget.$PARAM[n].Layout,hero)] + Skin.String(Home.Widget.$PARAM[n].Shape,poster) + !Skin.String(Home.Widget.$PARAM[n].BoardMode,native)">
         <param name="group" value="$PARAM[group]" />
         <param name="feature" value="$PARAM[feature]" />
         <param name="tiles" value="$PARAM[tiles]" />
@@ -1138,24 +1347,8 @@
         <param name="row_url" value="$INFO[Skin.String(Home.Widget.$PARAM[n].Path)]" />
         <param name="row_part" value="" />
         <param name="target" value="$INFO[Skin.String(Home.Widget.$PARAM[n].Target)]" />
-        <param name="width" value="160" />
-        <param name="height" value="240" />
-        <param name="stride" value="192" />
-        <param name="row_height" value="420" />
-        <param name="container_height" value="360" />
-        <param name="mask" value="home_poster_mask.png" />
-        <param name="art" value="$VAR[HomePosterArt]" />
-        <param name="capsule" value="132" />
-        <param name="capsule_y" value="134" />
-        <param name="label_y" value="294" />
-        <param name="detail_y" value="322" />
-        <param name="center" value="80.0,240" />
-        <param name="glow_width" value="256" />
-        <param name="glow_height" value="336" />
-        <param name="compact" value="true" />
-        <param name="progress_y" value="222" />
       </include>
-      <include content="HomeRowWidget" condition="![Skin.String(Home.Widget.$PARAM[n].Layout,board) | Skin.String(Home.Widget.$PARAM[n].Layout,hero)] + !String.IsEmpty(Skin.String(Home.Widget.$PARAM[n].Layout)) + Skin.String(Home.Widget.$PARAM[n].Shape,poster) + Skin.String(Home.Widget.$PARAM[n].BoardMode,native)">
+      <include content="HomeRowPoster" condition="![Skin.String(Home.Widget.$PARAM[n].Layout,board) | Skin.String(Home.Widget.$PARAM[n].Layout,hero)] + Skin.String(Home.Widget.$PARAM[n].Shape,poster) + Skin.String(Home.Widget.$PARAM[n].BoardMode,native)">
         <param name="group" value="$PARAM[group]" />
         <param name="feature" value="$PARAM[feature]" />
         <param name="tiles" value="$PARAM[tiles]" />
@@ -1170,28 +1363,13 @@
         <param name="provider" value="false" />
         <param name="playable" value="false" />
         <param name="detail" value="$INFO[ListItem.Label2]" />
+        <param name="progress" value="ListItem.PercentPlayed" />
         <param name="source" value="" />
         <param name="row_url" value="$INFO[Skin.String(Home.Widget.$PARAM[n].Path)]" />
         <param name="row_part" value="" />
         <param name="target" value="$INFO[Skin.String(Home.Widget.$PARAM[n].Target)]" />
-        <param name="width" value="160" />
-        <param name="height" value="240" />
-        <param name="stride" value="192" />
-        <param name="row_height" value="420" />
-        <param name="container_height" value="360" />
-        <param name="mask" value="home_poster_mask.png" />
-        <param name="art" value="$VAR[HomePosterArt]" />
-        <param name="capsule" value="132" />
-        <param name="capsule_y" value="134" />
-        <param name="label_y" value="294" />
-        <param name="detail_y" value="322" />
-        <param name="center" value="80.0,240" />
-        <param name="glow_width" value="256" />
-        <param name="glow_height" value="336" />
-        <param name="compact" value="true" />
-        <param name="progress_y" value="222" />
       </include>
-      <include content="HomeRowWidget" condition="![Skin.String(Home.Widget.$PARAM[n].Layout,board) | Skin.String(Home.Widget.$PARAM[n].Layout,hero)] + !String.IsEmpty(Skin.String(Home.Widget.$PARAM[n].Layout)) + !Skin.String(Home.Widget.$PARAM[n].Shape,poster) + !Skin.String(Home.Widget.$PARAM[n].Shape,square) + !Skin.String(Home.Widget.$PARAM[n].BoardMode,native)">
+      <include content="HomeRowWide" condition="![Skin.String(Home.Widget.$PARAM[n].Layout,board) | Skin.String(Home.Widget.$PARAM[n].Layout,hero)] + !Skin.String(Home.Widget.$PARAM[n].Shape,poster) + !Skin.String(Home.Widget.$PARAM[n].Shape,square) + !Skin.String(Home.Widget.$PARAM[n].BoardMode,native)">
         <param name="group" value="$PARAM[group]" />
         <param name="feature" value="$PARAM[feature]" />
         <param name="tiles" value="$PARAM[tiles]" />
@@ -1210,24 +1388,8 @@
         <param name="row_url" value="$INFO[Skin.String(Home.Widget.$PARAM[n].Path)]" />
         <param name="row_part" value="" />
         <param name="target" value="$INFO[Skin.String(Home.Widget.$PARAM[n].Target)]" />
-        <param name="width" value="416" />
-        <param name="height" value="232" />
-        <param name="stride" value="456" />
-        <param name="row_height" value="412" />
-        <param name="container_height" value="352" />
-        <param name="mask" value="home_wide_mask.png" />
-        <param name="art" value="$VAR[HomeCardArt]" />
-        <param name="capsule" value="386" />
-        <param name="capsule_y" value="168" />
-        <param name="label_y" value="286" />
-        <param name="detail_y" value="314" />
-        <param name="center" value="208,232" />
-        <param name="glow_width" value="512" />
-        <param name="glow_height" value="328" />
-        <param name="compact" value="false" />
-        <param name="progress_y" value="214" />
       </include>
-      <include content="HomeRowWidget" condition="![Skin.String(Home.Widget.$PARAM[n].Layout,board) | Skin.String(Home.Widget.$PARAM[n].Layout,hero)] + !String.IsEmpty(Skin.String(Home.Widget.$PARAM[n].Layout)) + !Skin.String(Home.Widget.$PARAM[n].Shape,poster) + !Skin.String(Home.Widget.$PARAM[n].Shape,square) + Skin.String(Home.Widget.$PARAM[n].BoardMode,native) + !Skin.String(Home.Widget.$PARAM[n].Target,tvchannels)">
+      <include content="HomeRowWide" condition="![Skin.String(Home.Widget.$PARAM[n].Layout,board) | Skin.String(Home.Widget.$PARAM[n].Layout,hero)] + !Skin.String(Home.Widget.$PARAM[n].Shape,poster) + !Skin.String(Home.Widget.$PARAM[n].Shape,square) + Skin.String(Home.Widget.$PARAM[n].BoardMode,native) + !Skin.String(Home.Widget.$PARAM[n].Target,tvchannels)">
         <param name="group" value="$PARAM[group]" />
         <param name="feature" value="$PARAM[feature]" />
         <param name="tiles" value="$PARAM[tiles]" />
@@ -1242,28 +1404,13 @@
         <param name="provider" value="false" />
         <param name="playable" value="false" />
         <param name="detail" value="$INFO[ListItem.Label2]" />
+        <param name="progress" value="ListItem.PercentPlayed" />
         <param name="source" value="" />
         <param name="row_url" value="$INFO[Skin.String(Home.Widget.$PARAM[n].Path)]" />
         <param name="row_part" value="" />
         <param name="target" value="$INFO[Skin.String(Home.Widget.$PARAM[n].Target)]" />
-        <param name="width" value="416" />
-        <param name="height" value="232" />
-        <param name="stride" value="456" />
-        <param name="row_height" value="412" />
-        <param name="container_height" value="352" />
-        <param name="mask" value="home_wide_mask.png" />
-        <param name="art" value="$VAR[HomeCardArt]" />
-        <param name="capsule" value="386" />
-        <param name="capsule_y" value="168" />
-        <param name="label_y" value="286" />
-        <param name="detail_y" value="314" />
-        <param name="center" value="208,232" />
-        <param name="glow_width" value="512" />
-        <param name="glow_height" value="328" />
-        <param name="compact" value="false" />
-        <param name="progress_y" value="214" />
       </include>
-      <include content="HomeRowWidget" condition="![Skin.String(Home.Widget.$PARAM[n].Layout,board) | Skin.String(Home.Widget.$PARAM[n].Layout,hero)] + !String.IsEmpty(Skin.String(Home.Widget.$PARAM[n].Layout)) + Skin.String(Home.Widget.$PARAM[n].Shape,square) + !Skin.String(Home.Widget.$PARAM[n].BoardMode,native)">
+      <include content="HomeRowSquare" condition="![Skin.String(Home.Widget.$PARAM[n].Layout,board) | Skin.String(Home.Widget.$PARAM[n].Layout,hero)] + Skin.String(Home.Widget.$PARAM[n].Shape,square) + !Skin.String(Home.Widget.$PARAM[n].BoardMode,native)">
         <param name="group" value="$PARAM[group]" />
         <param name="feature" value="$PARAM[feature]" />
         <param name="tiles" value="$PARAM[tiles]" />
@@ -1282,24 +1429,8 @@
         <param name="row_url" value="$INFO[Skin.String(Home.Widget.$PARAM[n].Path)]" />
         <param name="row_part" value="" />
         <param name="target" value="$INFO[Skin.String(Home.Widget.$PARAM[n].Target)]" />
-        <param name="width" value="230" />
-        <param name="height" value="230" />
-        <param name="stride" value="266" />
-        <param name="row_height" value="380" />
-        <param name="container_height" value="350" />
-        <param name="mask" value="home_square_mask.png" />
-        <param name="art" value="$VAR[HomeCardArt]" />
-        <param name="capsule" value="202" />
-        <param name="capsule_y" value="166" />
-        <param name="label_y" value="284" />
-        <param name="detail_y" value="312" />
-        <param name="center" value="115.0,230" />
-        <param name="glow_width" value="326" />
-        <param name="glow_height" value="326" />
-        <param name="compact" value="false" />
-        <param name="progress_y" value="212" />
       </include>
-      <include content="HomeRowWidget" condition="![Skin.String(Home.Widget.$PARAM[n].Layout,board) | Skin.String(Home.Widget.$PARAM[n].Layout,hero)] + !String.IsEmpty(Skin.String(Home.Widget.$PARAM[n].Layout)) + Skin.String(Home.Widget.$PARAM[n].Shape,square) + Skin.String(Home.Widget.$PARAM[n].BoardMode,native)">
+      <include content="HomeRowSquare" condition="![Skin.String(Home.Widget.$PARAM[n].Layout,board) | Skin.String(Home.Widget.$PARAM[n].Layout,hero)] + Skin.String(Home.Widget.$PARAM[n].Shape,square) + Skin.String(Home.Widget.$PARAM[n].BoardMode,native)">
         <param name="group" value="$PARAM[group]" />
         <param name="feature" value="$PARAM[feature]" />
         <param name="tiles" value="$PARAM[tiles]" />
@@ -1314,33 +1445,49 @@
         <param name="provider" value="false" />
         <param name="playable" value="false" />
         <param name="detail" value="$INFO[ListItem.Label2]" />
+        <param name="progress" value="ListItem.PercentPlayed" />
         <param name="source" value="" />
         <param name="row_url" value="$INFO[Skin.String(Home.Widget.$PARAM[n].Path)]" />
         <param name="row_part" value="" />
         <param name="target" value="$INFO[Skin.String(Home.Widget.$PARAM[n].Target)]" />
-        <param name="width" value="230" />
-        <param name="height" value="230" />
-        <param name="stride" value="266" />
-        <param name="row_height" value="380" />
-        <param name="container_height" value="350" />
-        <param name="mask" value="home_square_mask.png" />
-        <param name="art" value="$VAR[HomeCardArt]" />
-        <param name="capsule" value="202" />
-        <param name="capsule_y" value="166" />
-        <param name="label_y" value="284" />
-        <param name="detail_y" value="312" />
-        <param name="center" value="115.0,230" />
-        <param name="glow_width" value="326" />
-        <param name="glow_height" value="326" />
-        <param name="compact" value="false" />
-        <param name="progress_y" value="212" />
       </include>
-      <include content="HomeWidgetPlaceholder" condition="String.IsEmpty(Skin.String(Home.Widget.$PARAM[n].Layout))">
+    </definition>
+  </include>
+  <include name="HomeWidget">
+    <param name="x" default="48" />
+    <param name="visible" default="!String.IsEmpty(Skin.String(Starlight.Config.Applied)) + !Skin.String(Starlight.Config.Status,damaged)" />
+    <definition>
+      <include content="HomeWidgetReady" condition="!String.IsEmpty(Skin.String(Home.Widget.$PARAM[n].Id)) + Skin.String(Home.Widget.$PARAM[n].State,ready) + !String.IsEmpty(Skin.String(Home.Widget.$PARAM[n].Layout)) + ![Skin.String(Home.Widget.$PARAM[n].Layout,board) + Skin.String(Home.Widget.$PARAM[n].BoardMode,native) + !System.HasCoreFeature(contentoffset)]">
+        <param name="n" value="$PARAM[n]" />
+        <param name="group" value="$PARAM[group]" />
+        <param name="feature" value="$PARAM[feature]" />
+        <param name="tiles" value="$PARAM[tiles]" />
+        <param name="row" value="$PARAM[row]" />
+        <param name="empty" value="$PARAM[empty]" />
+        <param name="up" value="$PARAM[up]" />
+        <param name="down" value="$PARAM[down]" />
+        <param name="x" value="$PARAM[x]" />
+        <param name="visible" value="$PARAM[visible]" />
+      </include>
+      <include content="HomeWidgetState" condition="!String.IsEmpty(Skin.String(Home.Widget.$PARAM[n].Id)) + ![Skin.String(Home.Widget.$PARAM[n].State,ready) + !String.IsEmpty(Skin.String(Home.Widget.$PARAM[n].Layout)) + ![Skin.String(Home.Widget.$PARAM[n].Layout,board) + Skin.String(Home.Widget.$PARAM[n].BoardMode,native) + !System.HasCoreFeature(contentoffset)]]">
+        <param name="n" value="$PARAM[n]" />
+        <param name="group" value="$PARAM[group]" />
+        <param name="feature" value="$PARAM[feature]" />
+        <param name="tiles" value="$PARAM[tiles]" />
+        <param name="row" value="$PARAM[row]" />
+        <param name="empty" value="$PARAM[empty]" />
+        <param name="up" value="$PARAM[up]" />
+        <param name="down" value="$PARAM[down]" />
+        <param name="x" value="$PARAM[x]" />
+        <param name="visible" value="$PARAM[visible]" />
+      </include>
+      <include content="HomeWidgetPlaceholder" condition="String.IsEmpty(Skin.String(Home.Widget.$PARAM[n].Id))">
         <param name="group" value="$PARAM[group]" />
       </include>
     </definition>
   </include>
   <include name="HomeBoardWidget">
+    <param name="progress" default="ListItem.Property(Starlight.Progress)" />
     <param name="onclick" default="RunScript(special://skin/resources/home.py,play,$INFO[ListItem.Property(Starlight.Media)],$INFO[ListItem.DBID])" />
     <param name="onclick_provider" default="" />
     <param name="adapter" default="true" />
@@ -1403,6 +1550,7 @@
               <param name="label" value="$PARAM[label]" />
               <param name="playable" value="$PARAM[playable]" />
               <param name="detail" value="$PARAM[detail]" />
+              <param name="progress" value="$PARAM[progress]" />
               <param name="metadata" value="$PARAM[metadata]" />
               <param name="progress_y" value="477" />
             </include>
@@ -1426,6 +1574,7 @@
               <param name="label" value="$PARAM[label]" />
               <param name="playable" value="$PARAM[playable]" />
               <param name="detail" value="$PARAM[detail]" />
+              <param name="progress" value="$PARAM[progress]" />
               <param name="metadata" value="$PARAM[metadata]" />
               <param name="progress_y" value="477" />
             </include>
@@ -1459,6 +1608,7 @@
               <param name="label" value="$PARAM[label]" />
               <param name="playable" value="$PARAM[playable]" />
               <param name="detail" value="$PARAM[detail]" />
+              <param name="progress" value="$PARAM[progress]" />
               <param name="metadata" value="$PARAM[metadata]" />
             </include>
           </itemlayout>
@@ -1470,6 +1620,7 @@
               <param name="label" value="$PARAM[label]" />
               <param name="playable" value="$PARAM[playable]" />
               <param name="detail" value="$PARAM[detail]" />
+              <param name="progress" value="$PARAM[progress]" />
               <param name="metadata" value="$PARAM[metadata]" />
             </include>
           </focusedlayout>
@@ -1515,6 +1666,7 @@
     </definition>
   </include>
   <include name="HomeHeroWidget">
+    <param name="progress" default="ListItem.Property(Starlight.Progress)" />
     <param name="onclick" default="RunScript(special://skin/resources/home.py,play,$INFO[ListItem.Property(Starlight.Media)],$INFO[ListItem.DBID])" />
     <param name="onclick_provider" default="" />
     <param name="adapter" default="true" />
@@ -1541,6 +1693,52 @@
           <height>360</height>
           <texture diffuse="art_falloff.png">$INFO[Container($PARAM[row]).ListItem.Art(fanart)]</texture>
           <aspectratio scalediffuse="false">scale</aspectratio>
+          <visible>!String.IsEmpty(Container($PARAM[row]).ListItem.Art(fanart))</visible>
+        </control>
+        <control type="image">
+          <left>500</left>
+          <top>0</top>
+          <width>1144</width>
+          <height>360</height>
+          <texture diffuse="art_falloff.png">$INFO[Container($PARAM[row]).ListItem.Art(tvshow.fanart)]</texture>
+          <aspectratio scalediffuse="false">scale</aspectratio>
+          <visible>String.IsEmpty(Container($PARAM[row]).ListItem.Art(fanart)) + !String.IsEmpty(Container($PARAM[row]).ListItem.Art(tvshow.fanart))</visible>
+        </control>
+        <control type="image">
+          <left>500</left>
+          <top>0</top>
+          <width>1144</width>
+          <height>360</height>
+          <texture diffuse="art_falloff.png">$INFO[Container($PARAM[row]).ListItem.Art(landscape)]</texture>
+          <aspectratio scalediffuse="false">scale</aspectratio>
+          <visible>String.IsEmpty(Container($PARAM[row]).ListItem.Art(fanart)) + String.IsEmpty(Container($PARAM[row]).ListItem.Art(tvshow.fanart)) + !String.IsEmpty(Container($PARAM[row]).ListItem.Art(landscape))</visible>
+        </control>
+        <control type="image">
+          <left>500</left>
+          <top>0</top>
+          <width>1144</width>
+          <height>360</height>
+          <texture diffuse="art_falloff.png">$INFO[Container($PARAM[row]).ListItem.Art(thumb)]</texture>
+          <aspectratio scalediffuse="false">scale</aspectratio>
+          <visible>String.IsEmpty(Container($PARAM[row]).ListItem.Art(fanart)) + String.IsEmpty(Container($PARAM[row]).ListItem.Art(tvshow.fanart)) + String.IsEmpty(Container($PARAM[row]).ListItem.Art(landscape)) + !String.IsEmpty(Container($PARAM[row]).ListItem.Art(thumb))</visible>
+        </control>
+        <control type="image">
+          <left>500</left>
+          <top>0</top>
+          <width>1144</width>
+          <height>360</height>
+          <texture diffuse="art_falloff.png">$INFO[Container($PARAM[row]).ListItem.Icon]</texture>
+          <aspectratio scalediffuse="false">scale</aspectratio>
+          <visible>String.IsEmpty(Container($PARAM[row]).ListItem.Art(fanart)) + String.IsEmpty(Container($PARAM[row]).ListItem.Art(tvshow.fanart)) + String.IsEmpty(Container($PARAM[row]).ListItem.Art(landscape)) + String.IsEmpty(Container($PARAM[row]).ListItem.Art(thumb)) + !String.IsEmpty(Container($PARAM[row]).ListItem.Icon)</visible>
+        </control>
+        <control type="image">
+          <left>500</left>
+          <top>0</top>
+          <width>1144</width>
+          <height>360</height>
+          <texture diffuse="art_falloff.png">special://skin/fanart.jpg</texture>
+          <aspectratio scalediffuse="false">scale</aspectratio>
+          <visible>String.IsEmpty(Container($PARAM[row]).ListItem.Art(fanart)) + String.IsEmpty(Container($PARAM[row]).ListItem.Art(tvshow.fanart)) + String.IsEmpty(Container($PARAM[row]).ListItem.Art(landscape)) + String.IsEmpty(Container($PARAM[row]).ListItem.Art(thumb)) + String.IsEmpty(Container($PARAM[row]).ListItem.Icon) + Integer.IsGreater(Container($PARAM[row]).NumItems,0)</visible>
         </control>
         <control type="label">
           <left>0</left>
@@ -1600,6 +1798,7 @@
               <param name="label" value="$PARAM[label]" />
               <param name="playable" value="$PARAM[playable]" />
               <param name="detail" value="$PARAM[detail]" />
+              <param name="progress" value="$PARAM[progress]" />
               <param name="progress_y" value="214" />
             </include>
           </itemlayout>
@@ -1622,6 +1821,7 @@
               <param name="label" value="$PARAM[label]" />
               <param name="playable" value="$PARAM[playable]" />
               <param name="detail" value="$PARAM[detail]" />
+              <param name="progress" value="$PARAM[progress]" />
               <param name="progress_y" value="214" />
             </include>
           </focusedlayout>
@@ -1632,10 +1832,32 @@
             <param name="onclick" value="$PARAM[onclick_provider]" />
           </include>
         </control>
+        <control type="label">
+          <left>0</left>
+          <top>100</top>
+          <width>1400</width>
+          <height>40</height>
+          <label>$LOCALIZE[31021]</label>
+          <font>font_body</font>
+          <visible>Integer.IsEqual(Container($PARAM[row]).NumItems,0)</visible>
+        </control>
+        <control type="button" id="$PARAM[empty]">
+          <left>0</left>
+          <top>156</top>
+          <width>320</width>
+          <height>64</height>
+          <label>$LOCALIZE[31022]</label>
+          <visible>Integer.IsEqual(Container($PARAM[row]).NumItems,0)</visible>
+          <onleft>9000</onleft>
+          <onup>$PARAM[up]</onup>
+          <ondown>$PARAM[down]</ondown>
+          <onclick>SetFocus(9000)</onclick>
+        </control>
       </control>
     </definition>
   </include>
   <include name="HomeRowWidget">
+    <param name="progress" default="ListItem.Property(Starlight.Progress)" />
     <definition>
       <control type="group" id="$PARAM[group]">
         <visible>$PARAM[visible]</visible>
@@ -1687,6 +1909,7 @@
               <param name="compact" value="$PARAM[compact]" />
               <param name="playable" value="$PARAM[playable]" />
               <param name="detail" value="$PARAM[detail]" />
+            <param name="progress" value="$PARAM[progress]" />
             </include>
           </itemlayout>
           <focusedlayout width="$PARAM[stride]" height="$PARAM[container_height]">
@@ -1710,6 +1933,7 @@
               <param name="compact" value="$PARAM[compact]" />
               <param name="playable" value="$PARAM[playable]" />
               <param name="detail" value="$PARAM[detail]" />
+            <param name="progress" value="$PARAM[progress]" />
             </include>
           </focusedlayout>
           <include content="HomeClick" condition="$PARAM[adapter]">
@@ -1771,8 +1995,8 @@
   </include>
   <include name="HubRailItem">
     <param name="visible" default="true" />
-    <param name="subs" default="false" />
-    <param name="submenu" default="" />
+    <param name="fixed" default="true" />
+    <param name="hub" default="" />
     <definition>
       <control type="group">
         <visible>$PARAM[visible]</visible>
@@ -1802,7 +2026,7 @@
           <width>68</width>
           <height>64</height>
           <texture border="capsule_border">frost_fill.png</texture>
-          <visible>[String.IsEqual(Window(home).Property(Starlight.Hub),$PARAM[hub])] + ![ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
+          <visible>[$PARAM[active]] + ![ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
         </control>
         <control type="image">
           <left>0</left>
@@ -1810,7 +2034,7 @@
           <width>272</width>
           <height>64</height>
           <texture border="capsule_border">frost_fill.png</texture>
-          <visible>[String.IsEqual(Window(home).Property(Starlight.Hub),$PARAM[hub])] + [ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
+          <visible>[$PARAM[active]] + [ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
           <animation effect="fade" start="0" end="100" time="160">Visible</animation>
         </control>
         <control type="image">
@@ -1877,9 +2101,10 @@
           <onup>$PARAM[onup]</onup>
           <ondown>$PARAM[ondown]</ondown>
           <onleft>$PARAM[id]</onleft>
-          <onright condition="$PARAM[subs]">$PARAM[submenu]</onright>
-          <onright condition="!$PARAM[subs]">$PARAM[return]</onright>
-          <onclick>SetProperty(Starlight.Hub,$PARAM[hub],home)</onclick>
+          <onright>$PARAM[return]</onright>
+          <include content="HubRoleClick" condition="$PARAM[fixed]">
+            <param name="hub" value="$PARAM[hub]" />
+          </include>
           <onclick>$PARAM[onclick]</onclick>
         </control>
       </control>

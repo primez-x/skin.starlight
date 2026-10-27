@@ -2,6 +2,7 @@
 <window id="1107">
   <defaultcontrol always="true">610</defaultcontrol>
   <onload condition="Integer.IsEqual(Container(610).NumItems,0)">SetFocus(600)</onload>
+  <onload condition="!String.IsEmpty(Skin.String(Starlight.Config.Applied))">RunScript(script.starlight,config.focus)</onload>
   <controls>
     <include content="SettingsBackdrop" />
     <include content="HubRail">
