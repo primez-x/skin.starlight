@@ -332,6 +332,7 @@
     <param name="left" default="100" />
     <param name="right" default="100" />
     <param name="up" default="312" />
+    <param name="searchreturn" default="false" />
     <param name="down" default="300" />
     <param name="done" default="false" />
     <definition>
@@ -372,7 +373,9 @@
           <font>font_heading_small</font>
           <onleft>$PARAM[left]</onleft>
           <onright>$PARAM[right]</onright>
-          <onup>$PARAM[up]</onup>
+          <onup condition="$PARAM[searchreturn] + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),true)">SetProperty(Starlight.Search.ReturnResults,true,11100)</onup>
+          <onup condition="$PARAM[searchreturn] + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),true)">SendClick(10103,300)</onup>
+          <onup condition="![$PARAM[searchreturn] + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),true)]">$PARAM[up]</onup>
           <ondown>$PARAM[down]</ondown>
           <textcolor>$PARAM[color]</textcolor>
           <focusedcolor>$PARAM[color]</focusedcolor>
