@@ -80,6 +80,8 @@ class WindowTests(unittest.TestCase):
                              'time': Mock(monotonic_ns=lambda: 42), 'urlencode': urlencode}
                 exec(compile(ast.Module(body=[function], type_ignores=[]), '<person>', 'exec'), namespace)
                 namespace['open_person']()
+                self.assertFalse([call for call in person.setProperty.call_args_list
+                                  if call.args[0] == 'Starlight.Person.' + 'Hub'])
                 calls = [call.args[0] for call in xbmc.executebuiltin.call_args_list]
                 requests = [command for command in calls if command.startswith('RunPlugin(')]
                 self.assertEqual(len(requests), int(installed))
@@ -93,6 +95,17 @@ class WindowTests(unittest.TestCase):
         window = ET.parse(ROOT / '1080i/Custom_1103.xml')
         self.assertIn('ClearProperty(Starlight.Person.Request)',
                       [node.text for node in window.findall('onunload')])
+
+    def test_unused_info_and_person_hub_fields_are_gone(self):
+        # No XML reads these two fields. The global Starlight.Hub and Starlight.Hub.Id stay.
+        needles = ('Starlight.Info.' + 'Hub', 'Starlight.Person.' + 'Hub')
+        paths = [*(ROOT / 'resources').rglob('*.py'), *(ROOT / '1080i').glob('*.xml'),
+                 *(ROOT / 'tools').glob('*.py'), ROOT / 'AGENTS.md']
+        for path in paths:
+            text = path.read_text()
+            for needle in needles:
+                with self.subTest(path=path.name, needle=needle):
+                    self.assertNotRegex(text, re.escape(needle) + r'(?![.\w])')
 
     def test_person_cards_reserve_year_space_and_keep_roles_separate(self):
         source = ast.parse((ROOT / 'resources/home.py').read_text())

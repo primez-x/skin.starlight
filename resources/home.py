@@ -11,7 +11,7 @@ import xbmcplugin
 import xbmcvfs
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'lib'))
-from home_content import adapter_registry, blurred_art, duration_label, library_items, partition, playback, rpc_result
+from home_content import blurred_art, duration_label, library_items, partition, playback, rpc_result
 from info_content import episode_items, person_items
 
 
@@ -39,9 +39,6 @@ def listing():
     args = parse_qs(sys.argv[2].lstrip('?'))
     source = args.get('source', ['continue'])[0]
     part = args.get('part', ['row'])[0]
-    if source == 'adapters':
-        adapter_listing(handle)
-        return
     if source == 'queueresults':
         from player import queue_listing
         queue_listing(handle, args)
@@ -80,22 +77,6 @@ def listing():
         home.setProperty(key, json.dumps({'time': time.time(), 'rows': rows}))
     add_videos(handle, partition(rows, part), source)
     xbmcplugin.setContent(handle, 'videos')
-    xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
-
-
-def adapter_listing(handle):
-    """Registry of skin sources. Each item carries the paths that a Home widget stores."""
-    from library_content import HUBS
-    entries = adapter_registry(xbmc.getCondVisibility('System.HasAddon(plugin.video.plexkodiconnect)'), HUBS)
-    for entry in entries:
-        label = xbmc.getLocalizedString(entry['label'])
-        if entry['discover']:
-            label = f"{xbmc.getLocalizedString(31006)} · {label}"
-        item = xbmcgui.ListItem(label=label, path=entry['path'])
-        for key, value in (('Adapter', entry['id']), ('Path', entry['path']), ('Target', entry['target']),
-                           ('FeaturePath', entry['feature_path']), ('TilesPath', entry['tiles_path'])):
-            item.setProperty('Starlight.' + key, value)
-        xbmcplugin.addDirectoryItem(handle, entry['path'], item, isFolder=False)
     xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
 
 

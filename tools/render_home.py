@@ -83,9 +83,11 @@ def configured_settings(hubs=None, widgets=None, navigation='rail', applied=True
 
 
 class HomePreview:
-    def __init__(self, art, rail=False, settings=None, properties=None, features=CORE_FEATURES, natives=None):
+    def __init__(self, art, rail=False, settings=None, properties=None, features=CORE_FEATURES, natives=None,
+                 updating=()):
         self.features = set(features)
         self.natives = natives or {}
+        self.updating = {int(identity) for identity in updating}
         self.focus = 902 if rail else 6011
         self.settings = settings if settings is not None else configured_settings()
         self.properties = {'Starlight.Container': '6011', 'Starlight.Hub': 'home',
@@ -217,6 +219,8 @@ class HomePreview:
         if match: return self.focus == int(match[1])
         match = re.fullmatch(r'ControlGroup\((\d+)\).HasFocus', expression)
         if match: return self.focus in self.groups.get(int(match[1]), set())
+        match = re.fullmatch(r'Container\((\d+)\).IsUpdating', expression)
+        if match: return int(match[1]) in self.updating
         if expression.startswith('System.Time('): return expression == 'System.Time(12:00,18:00)'
         if expression.startswith('System.HasAddon('): return True
         match = re.fullmatch(r'System.HasCoreFeature\(([^)]+)\)', expression)

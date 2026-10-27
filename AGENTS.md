@@ -57,8 +57,10 @@
 - Without that core feature, Home shows "Update Kodi" and the settings rows explain the same requirement. No per-field fallback exists.
 - `Starlight.Config.Status` is `ready` or `damaged`. A damaged Home says the saved data is kept and offers `config.reset`.
 - `Home.Widget.N.State` is `ready`, `unavailable`, or `unsupported`. Only `ready` expands a provider. Other states show the title, the reason, and an Edit widget button.
-- A saved native Board also needs `System.HasCoreFeature(contentoffset)`. Without that feature the slot shows an explicit update-Kodi reason.
-- `resources/configuration.json` declares the native slot counts. Disabled entries retain data without a visible slot.
+- A saved native Board also needs `System.HasCoreFeature(contentoffset)`. Helper stores `ready` for a native Board on every core. The XML check shows the update-Kodi reason when the feature is absent.
+- `resources/configuration.json` (`"v":2`) declares the native slot counts and the adapter sources. Disabled entries retain data without a visible slot.
+- Each adapter has `id`, `label`, `label_prefix`, `requires`, `target`, `path`, `feature`, and `tiles`. Labels are string IDs. Prefix 0 means no prefix.
+- The helper reads the manifest in-process and keeps only adapters whose `requires` add-on is enabled. The skin has no adapter route and no second adapter list.
 - A hub click runs `config.open,id=ID`. The helper opens the action, or a native menu with the hub first, then the submenu entries.
 - Direction keys always return to content. No directional submenu command exists.
 - Fixed hubs set `Starlight.Hub` to `home`, `search`, or `settings`. A configured hub is `Starlight.Hub=custom` with `Starlight.Hub.Id=ID`.
@@ -70,6 +72,11 @@
 - Native sources bind directly to the provider. Native Board parts require the Kodi `contentoffset` feature and a shared snapshot.
 - Native cards read `ListItem.PercentPlayed` for progress and fall back to `ListItem.Icon` for art. Hero art falls back from fanart to the show fanart, landscape, thumb, icon, and the skin image.
 - Every layout owns a focusable empty button 6nn4: Board, Hero, row, state slot, and native Live TV.
+- A ready Home widget with zero records shows the neutral text 31477. The text names no media type or source.
+- `Container(id).IsUpdating` shows the spinner while the provider job runs. A settled empty container shows the text instead. Button 6nn4 stays visible in both states.
+- On Home, button 6nn4 reads Edit widget and runs `config.widgets,id=ID` with the slot ID captured at click time.
+- Board takes `empty_text`, `empty_label`, and `empty_action`. The defaults keep the Discover Board message and `SetFocus(9000)`. Hero, row, and native Live TV serve Home only.
+- Empty buttons carry one `onclick`. No empty action replaces a native provider click.
 - Home Live TV binds the stored native path with the stored target. No sort or limit applies. The Live TV page keeps the last-played view with a limit of 10.
 - Each row shape owns one geometry definition: `HomeRowPoster`, `HomeRowWide`, and `HomeRowSquare`.
 - Structure edits outside Home need no `ReloadSkin()`. Kodi evaluates conditional includes again when Home opens (`GUIWindow.cpp` NeedLoad, `GUIIncludes.cpp` conditions).
@@ -79,7 +86,8 @@
 - `Skin.HasSetting(AmbientEffects.Disabled)`: false by default. Present the inverse as “Ambient effects”.
 - Disable “Ambient effects” to stop the arrival glint and the three faint background twinkles.
 - Progress feedback remains visible when ambient effects are disabled.
-- Only Home runs `config.repair`, and only with native batch support and an empty Applied value. Startup starts no script. No permanent configuration service runs.
+- Every Home entry runs `config.repair` when `System.HasCoreFeature(skinsettingsbatch)` is true. A repair with no change writes nothing and reloads nothing.
+- Startup starts no script. No permanent configuration service runs.
 
 ## Info and dialog contracts
 
@@ -91,7 +99,7 @@
 - The provider adds the shared duration, resume, and next-up properties. Kodi's native cast binding cannot supply that row.
 - Landing focus chooses the most recently resumed regular episode, then the first unwatched regular episode, then the first regular episode.
 - Season 560 changes the database season path. Specials remain selectable. Empty rows show a static horizon and message.
-- `Window(home).Property(Starlight.Hub)` records the source hub. The info and person pages preserve that hub.
+- `Window(home).Property(Starlight.Hub)` records the active hub. The info and person pages leave that property unchanged.
 - Kodi 21 loads `DialogConfirm.xml` for yes/no, OK, and modal progress. Both busy modes load `DialogBusy.xml`.
 - Source: `https://github.com/xbmc/xbmc/tree/21.3-Omega/xbmc/dialogs`.
 - Confirmation defaults to No, native 10. Native callers can explicitly request a different default.
@@ -118,7 +126,7 @@
 ## PKC person hook
 
 - Custom window 11103 owns every `Starlight.Person.*` property. No network metadata provider runs in the skin.
-- The cast action clears old enrichment before a new person opens. The action sets `Name`, `Thumb`, `Meta`, `Blurred`, `Hub`, and `Request`.
+- The cast action clears old enrichment before a new person opens. The action sets `Name`, `Thumb`, `Meta`, `Blurred`, `Tab`, and `Request`.
 - `Request` identifies the current person request. A future provider must compare `Request` before each asynchronous update.
 - The library tab reads native movie and TV actor filters. Credits merge by year, newest first. Labels show role and year.
 - The future PKC provider sets `Meta` to department, born date with age, and birthplace. `Biography` accepts plain text, clamped to three lines.

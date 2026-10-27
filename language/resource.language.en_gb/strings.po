@@ -1242,6 +1242,10 @@ msgctxt "#31476"
 msgid "This board needs a newer version of Kodi. Update Kodi or choose another layout."
 msgstr ""
 
+msgctxt "#31477"
+msgid "Nothing to show here yet. Edit the widget to choose another source."
+msgstr ""
+
 msgctxt "#31711"
 msgid "Channel group"
 msgstr ""

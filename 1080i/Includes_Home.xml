@@ -1009,6 +1009,44 @@
       </control>
     </definition>
   </include>
+  <include name="HomeEmptyState">
+    <param name="textcolor" default="frost" />
+    <param name="text_align" default="left" />
+    <definition>
+      <control type="image">
+        <left>$PARAM[spinner_left]</left>
+        <top>$PARAM[spinner_top]</top>
+        <width>$PARAM[spinner_size]</width>
+        <height>$PARAM[spinner_size]</height>
+        <texture>$PARAM[spinner]</texture>
+        <visible>Integer.IsEqual(Container($PARAM[container]).NumItems,0) + Container($PARAM[container]).IsUpdating</visible>
+      </control>
+      <control type="label">
+        <left>$PARAM[text_left]</left>
+        <top>$PARAM[text_top]</top>
+        <width>$PARAM[text_width]</width>
+        <height>$PARAM[text_height]</height>
+        <label>$PARAM[text]</label>
+        <font>font_body</font>
+        <textcolor>$PARAM[textcolor]</textcolor>
+        <align>$PARAM[text_align]</align>
+        <visible>Integer.IsEqual(Container($PARAM[container]).NumItems,0) + !Container($PARAM[container]).IsUpdating</visible>
+      </control>
+      <control type="button" id="$PARAM[empty]">
+        <left>$PARAM[button_left]</left>
+        <top>$PARAM[button_top]</top>
+        <width>320</width>
+        <height>64</height>
+        <label>$PARAM[button]</label>
+        <visible>Integer.IsEqual(Container($PARAM[container]).NumItems,0)</visible>
+        <onleft>9000</onleft>
+        <onright>$PARAM[right]</onright>
+        <onup>$PARAM[up]</onup>
+        <ondown>$PARAM[down]</ondown>
+        <onclick>$PARAM[action]</onclick>
+      </control>
+    </definition>
+  </include>
   <include name="HomeWidgetState">
     <definition>
       <control type="group" id="$PARAM[group]">
@@ -1085,6 +1123,7 @@
         <param name="tiles" value="$PARAM[tiles]" />
         <param name="row" value="$PARAM[row]" />
         <param name="empty" value="$PARAM[empty]" />
+        <param name="empty_action" value="$PARAM[empty_action]" />
         <param name="up" value="$PARAM[up]" />
         <param name="down" value="$PARAM[down]" />
         <param name="x" value="$PARAM[x]" />
@@ -1136,6 +1175,7 @@
         <param name="tiles" value="$PARAM[tiles]" />
         <param name="row" value="$PARAM[row]" />
         <param name="empty" value="$PARAM[empty]" />
+        <param name="empty_action" value="$PARAM[empty_action]" />
         <param name="up" value="$PARAM[up]" />
         <param name="down" value="$PARAM[down]" />
         <param name="x" value="$PARAM[x]" />
@@ -1187,6 +1227,7 @@
         <param name="tiles" value="$PARAM[tiles]" />
         <param name="row" value="$PARAM[row]" />
         <param name="empty" value="$PARAM[empty]" />
+        <param name="empty_action" value="$PARAM[empty_action]" />
         <param name="up" value="$PARAM[up]" />
         <param name="down" value="$PARAM[down]" />
         <param name="x" value="$PARAM[x]" />
@@ -1230,6 +1271,9 @@
         <param name="tiles" value="$PARAM[tiles]" />
         <param name="row" value="$PARAM[row]" />
         <param name="empty" value="$PARAM[empty]" />
+        <param name="empty_action" value="RunScript(script.starlight,config.widgets,id=$INFO[Skin.String(Home.Widget.$PARAM[n].Id)])" />
+        <param name="empty_text" value="$LOCALIZE[31477]" />
+        <param name="empty_label" value="$LOCALIZE[31473]" />
         <param name="up" value="$PARAM[up]" />
         <param name="down" value="$PARAM[down]" />
         <param name="x" value="$PARAM[x]" />
@@ -1252,6 +1296,9 @@
         <param name="tiles" value="$PARAM[tiles]" />
         <param name="row" value="$PARAM[row]" />
         <param name="empty" value="$PARAM[empty]" />
+        <param name="empty_action" value="RunScript(script.starlight,config.widgets,id=$INFO[Skin.String(Home.Widget.$PARAM[n].Id)])" />
+        <param name="empty_text" value="$LOCALIZE[31477]" />
+        <param name="empty_label" value="$LOCALIZE[31473]" />
         <param name="up" value="$PARAM[up]" />
         <param name="down" value="$PARAM[down]" />
         <param name="x" value="$PARAM[x]" />
@@ -1281,6 +1328,7 @@
         <param name="tiles" value="$PARAM[tiles]" />
         <param name="row" value="$PARAM[row]" />
         <param name="empty" value="$PARAM[empty]" />
+        <param name="empty_action" value="RunScript(script.starlight,config.widgets,id=$INFO[Skin.String(Home.Widget.$PARAM[n].Id)])" />
         <param name="up" value="$PARAM[up]" />
         <param name="down" value="$PARAM[down]" />
         <param name="x" value="$PARAM[x]" />
@@ -1301,6 +1349,7 @@
         <param name="tiles" value="$PARAM[tiles]" />
         <param name="row" value="$PARAM[row]" />
         <param name="empty" value="$PARAM[empty]" />
+        <param name="empty_action" value="RunScript(script.starlight,config.widgets,id=$INFO[Skin.String(Home.Widget.$PARAM[n].Id)])" />
         <param name="up" value="$PARAM[up]" />
         <param name="down" value="$PARAM[down]" />
         <param name="x" value="$PARAM[x]" />
@@ -1321,6 +1370,7 @@
         <param name="group" value="$PARAM[group]" />
         <param name="row" value="$PARAM[row]" />
         <param name="empty" value="$PARAM[empty]" />
+        <param name="empty_action" value="RunScript(script.starlight,config.widgets,id=$INFO[Skin.String(Home.Widget.$PARAM[n].Id)])" />
         <param name="up" value="$PARAM[up]" />
         <param name="down" value="$PARAM[down]" />
         <param name="label" value="$INFO[Skin.String(Home.Widget.$PARAM[n].Title)]" />
@@ -1334,6 +1384,7 @@
         <param name="tiles" value="$PARAM[tiles]" />
         <param name="row" value="$PARAM[row]" />
         <param name="empty" value="$PARAM[empty]" />
+        <param name="empty_action" value="RunScript(script.starlight,config.widgets,id=$INFO[Skin.String(Home.Widget.$PARAM[n].Id)])" />
         <param name="up" value="$PARAM[up]" />
         <param name="down" value="$PARAM[down]" />
         <param name="x" value="$PARAM[x]" />
@@ -1354,6 +1405,7 @@
         <param name="tiles" value="$PARAM[tiles]" />
         <param name="row" value="$PARAM[row]" />
         <param name="empty" value="$PARAM[empty]" />
+        <param name="empty_action" value="RunScript(script.starlight,config.widgets,id=$INFO[Skin.String(Home.Widget.$PARAM[n].Id)])" />
         <param name="up" value="$PARAM[up]" />
         <param name="down" value="$PARAM[down]" />
         <param name="x" value="$PARAM[x]" />
@@ -1375,6 +1427,7 @@
         <param name="tiles" value="$PARAM[tiles]" />
         <param name="row" value="$PARAM[row]" />
         <param name="empty" value="$PARAM[empty]" />
+        <param name="empty_action" value="RunScript(script.starlight,config.widgets,id=$INFO[Skin.String(Home.Widget.$PARAM[n].Id)])" />
         <param name="up" value="$PARAM[up]" />
         <param name="down" value="$PARAM[down]" />
         <param name="x" value="$PARAM[x]" />
@@ -1395,6 +1448,7 @@
         <param name="tiles" value="$PARAM[tiles]" />
         <param name="row" value="$PARAM[row]" />
         <param name="empty" value="$PARAM[empty]" />
+        <param name="empty_action" value="RunScript(script.starlight,config.widgets,id=$INFO[Skin.String(Home.Widget.$PARAM[n].Id)])" />
         <param name="up" value="$PARAM[up]" />
         <param name="down" value="$PARAM[down]" />
         <param name="x" value="$PARAM[x]" />
@@ -1416,6 +1470,7 @@
         <param name="tiles" value="$PARAM[tiles]" />
         <param name="row" value="$PARAM[row]" />
         <param name="empty" value="$PARAM[empty]" />
+        <param name="empty_action" value="RunScript(script.starlight,config.widgets,id=$INFO[Skin.String(Home.Widget.$PARAM[n].Id)])" />
         <param name="up" value="$PARAM[up]" />
         <param name="down" value="$PARAM[down]" />
         <param name="x" value="$PARAM[x]" />
@@ -1436,6 +1491,7 @@
         <param name="tiles" value="$PARAM[tiles]" />
         <param name="row" value="$PARAM[row]" />
         <param name="empty" value="$PARAM[empty]" />
+        <param name="empty_action" value="RunScript(script.starlight,config.widgets,id=$INFO[Skin.String(Home.Widget.$PARAM[n].Id)])" />
         <param name="up" value="$PARAM[up]" />
         <param name="down" value="$PARAM[down]" />
         <param name="x" value="$PARAM[x]" />
@@ -1494,6 +1550,9 @@
     <param name="provider" default="false" />
     <param name="visible" default="true" />
     <param name="target" default="videos" />
+    <param name="empty_text" default="$LOCALIZE[31021]" />
+    <param name="empty_label" default="$LOCALIZE[31022]" />
+    <param name="empty_action" default="SetFocus(9000)" />
     <param name="feature_url" default="plugin://skin.starlight/?source=" />
     <param name="feature_part" default="&amp;part=feature" />
     <param name="tiles_url" default="plugin://skin.starlight/?source=" />
@@ -1631,37 +1690,27 @@
             <param name="onclick" value="$PARAM[onclick_provider]" />
           </include>
         </control>
-        <control type="image">
-          <left>710</left>
-          <top>180</top>
-          <width>96</width>
-          <height>96</height>
-          <texture>busy/frame_00.png</texture>
-          <visible>Integer.IsEqual(Container($PARAM[feature]).NumItems,0)</visible>
-        </control>
-        <control type="label">
-          <left>360</left>
-          <top>300</top>
-          <width>900</width>
-          <height>40</height>
-          <label>$LOCALIZE[31021]</label>
-          <font>font_body</font>
-          <align>center</align>
-          <visible>Integer.IsEqual(Container($PARAM[feature]).NumItems,0)</visible>
-        </control>
-        <control type="button" id="$PARAM[empty]">
-          <left>600</left>
-          <top>360</top>
-          <width>320</width>
-          <height>64</height>
-          <label>$LOCALIZE[31022]</label>
-          <visible>Integer.IsEqual(Container($PARAM[feature]).NumItems,0)</visible>
-          <onleft>9000</onleft>
-          <onright>9000</onright>
-          <onup>$PARAM[up]</onup>
-          <ondown>$PARAM[down]</ondown>
-          <onclick>SetFocus(9000)</onclick>
-        </control>
+        <include content="HomeEmptyState">
+          <param name="container" value="$PARAM[feature]" />
+          <param name="empty" value="$PARAM[empty]" />
+          <param name="up" value="$PARAM[up]" />
+          <param name="down" value="$PARAM[down]" />
+          <param name="right" value="9000" />
+          <param name="spinner" value="busy/frame_00.png" />
+          <param name="spinner_left" value="710" />
+          <param name="spinner_top" value="180" />
+          <param name="spinner_size" value="96" />
+          <param name="text" value="$PARAM[empty_text]" />
+          <param name="text_left" value="360" />
+          <param name="text_top" value="300" />
+          <param name="text_width" value="900" />
+          <param name="text_height" value="40" />
+          <param name="text_align" value="center" />
+          <param name="button" value="$PARAM[empty_label]" />
+          <param name="button_left" value="600" />
+          <param name="button_top" value="360" />
+          <param name="action" value="$PARAM[empty_action]" />
+        </include>
       </control>
     </definition>
   </include>
@@ -1832,27 +1881,26 @@
             <param name="onclick" value="$PARAM[onclick_provider]" />
           </include>
         </control>
-        <control type="label">
-          <left>0</left>
-          <top>100</top>
-          <width>1400</width>
-          <height>40</height>
-          <label>$LOCALIZE[31021]</label>
-          <font>font_body</font>
-          <visible>Integer.IsEqual(Container($PARAM[row]).NumItems,0)</visible>
-        </control>
-        <control type="button" id="$PARAM[empty]">
-          <left>0</left>
-          <top>156</top>
-          <width>320</width>
-          <height>64</height>
-          <label>$LOCALIZE[31022]</label>
-          <visible>Integer.IsEqual(Container($PARAM[row]).NumItems,0)</visible>
-          <onleft>9000</onleft>
-          <onup>$PARAM[up]</onup>
-          <ondown>$PARAM[down]</ondown>
-          <onclick>SetFocus(9000)</onclick>
-        </control>
+        <include content="HomeEmptyState">
+          <param name="container" value="$PARAM[row]" />
+          <param name="empty" value="$PARAM[empty]" />
+          <param name="up" value="$PARAM[up]" />
+          <param name="down" value="$PARAM[down]" />
+          <param name="right" value="$PARAM[empty]" />
+          <param name="spinner" value="busy_horizon.png" />
+          <param name="spinner_left" value="0" />
+          <param name="spinner_top" value="92" />
+          <param name="spinner_size" value="56" />
+          <param name="text" value="$LOCALIZE[31477]" />
+          <param name="text_left" value="0" />
+          <param name="text_top" value="100" />
+          <param name="text_width" value="1400" />
+          <param name="text_height" value="40" />
+          <param name="button" value="$LOCALIZE[31473]" />
+          <param name="button_left" value="0" />
+          <param name="button_top" value="156" />
+          <param name="action" value="$PARAM[empty_action]" />
+        </include>
       </control>
     </definition>
   </include>
@@ -1943,27 +1991,26 @@
             <param name="onclick" value="$PARAM[onclick_provider]" />
           </include>
         </control>
-        <control type="label">
-          <left>0</left>
-          <top>100</top>
-          <width>1400</width>
-          <height>40</height>
-          <label>$LOCALIZE[31021]</label>
-          <font>font_body</font>
-          <visible>Integer.IsEqual(Container($PARAM[row]).NumItems,0)</visible>
-        </control>
-        <control type="button" id="$PARAM[empty]">
-          <left>0</left>
-          <top>156</top>
-          <width>320</width>
-          <height>64</height>
-          <label>$LOCALIZE[31022]</label>
-          <visible>Integer.IsEqual(Container($PARAM[row]).NumItems,0)</visible>
-          <onleft>9000</onleft>
-          <onup>$PARAM[up]</onup>
-          <ondown>$PARAM[down]</ondown>
-          <onclick>SetFocus(9000)</onclick>
-        </control>
+        <include content="HomeEmptyState">
+          <param name="container" value="$PARAM[row]" />
+          <param name="empty" value="$PARAM[empty]" />
+          <param name="up" value="$PARAM[up]" />
+          <param name="down" value="$PARAM[down]" />
+          <param name="right" value="$PARAM[empty]" />
+          <param name="spinner" value="busy_horizon.png" />
+          <param name="spinner_left" value="0" />
+          <param name="spinner_top" value="92" />
+          <param name="spinner_size" value="56" />
+          <param name="text" value="$LOCALIZE[31477]" />
+          <param name="text_left" value="0" />
+          <param name="text_top" value="100" />
+          <param name="text_width" value="1400" />
+          <param name="text_height" value="40" />
+          <param name="button" value="$LOCALIZE[31473]" />
+          <param name="button_left" value="0" />
+          <param name="button_top" value="156" />
+          <param name="action" value="$PARAM[empty_action]" />
+        </include>
       </control>
     </definition>
     <param name="onclick" default="RunScript(special://skin/resources/home.py,play,$INFO[ListItem.Property(Starlight.Media)],$INFO[ListItem.DBID])" />
