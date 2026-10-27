@@ -25,7 +25,8 @@ class LibraryPreview(WindowPreview):
                                 'Starlight.Library.Container':str(view), 'Starlight.Discover.Hub':'trending',
                                 'Starlight.Search.Source':'movies' if name=='search-wall' else 'top',
                                 'Starlight.Search.Query':'' if empty and name.startswith('search') else 'a',
-                                'Starlight.Search.Keyboard':'true' if name=='search-keyboard' else '',
+                                'Starlight.Search.Keyboard':'1' if name=='search-keyboard' else '',
+                                'Starlight.Search.Monitor':'1' if name.startswith('search') else '',
                                 'Starlight.Library.Blurred':blurred_art(str(art/'Blade_Runner-fanart.jpg'))})
         self.active = {'music' if name=='music' else 'videos' if name=='video' else '11100' if name.startswith('search') else '11101'}
         self.focus = 901 if rail else 165 if name=='search-keyboard' else 40 if name=='search' else 620 if name=='search-wall' else 510 if name=='discover' else view

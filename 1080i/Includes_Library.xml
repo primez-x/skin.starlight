@@ -3382,7 +3382,7 @@
     <value>$LOCALIZE[31446]</value>
   </variable>
   <variable name="SearchStatus">
-    <value condition="String.IsEqual(Window(home).Property(Starlight.Search.Busy),true)">$LOCALIZE[31447]</value>
+    <value condition="[!String.IsEmpty(Window(home).Property(Starlight.Search.Busy)) + String.IsEqual(Window(home).Property(Starlight.Search.Busy),Window(home).Property(Starlight.Search.Request))]">$LOCALIZE[31447]</value>
     <value condition="!String.IsEmpty(Window(home).Property(Starlight.Search.Errors))">$LOCALIZE[31448]</value>
     <value />
   </variable>

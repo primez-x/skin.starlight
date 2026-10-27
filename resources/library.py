@@ -1,8 +1,10 @@
 """Connect native libraries, ranked search lists, and the shared Discover Board."""
+from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
 import re
+import sqlite3
 import sys
 import time
 from urllib.parse import urlencode
@@ -37,6 +39,17 @@ def helper(command, *arguments):
     xbmc.executebuiltin(','.join(('RunScript(script.starlight', command, *arguments)) + ')')
 
 
+@contextmanager
+def search_state():
+    """Serialize Search owner changes across Kodi's separate interpreters."""
+    connection = sqlite3.connect(xbmcvfs.translatePath('special://temp/starlight-search-state.db'))
+    try:
+        connection.execute('BEGIN IMMEDIATE')
+        yield
+    finally:
+        connection.close()
+
+
 class SearchMonitor(xbmc.Monitor):
     """Own ordered input, request generations, and visible Search state."""
 
@@ -49,7 +62,13 @@ class SearchMonitor(xbmc.Monitor):
         self.query = self.response = self.recent = None
         self.request = ''
         self.previous_art = None
-        self.home.setProperty(SEARCH_PREFIX + 'Monitor', self.token)
+        with search_state():
+            if xbmcgui.getCurrentWindowId() == SEARCH and not self.home.getProperty(SEARCH_PREFIX + 'Monitor'):
+                for name in ('Request', 'Busy', 'Keyboard'):
+                    self.home.clearProperty(SEARCH_PREFIX + name)
+                self.home.setProperty(SEARCH_PREFIX + 'Monitor', self.token)
+                if not self.active():
+                    self.clear_owned()
 
     def active(self):
         return (xbmcgui.getCurrentWindowId() == SEARCH
@@ -59,37 +78,43 @@ class SearchMonitor(xbmc.Monitor):
         self.home.setProperty(SEARCH_PREFIX + 'Query', query[:256])
 
     def onNotification(self, sender, method, data):
-        if sender != 'skin.starlight' or not method.startswith('Other.search.') or not self.active():
+        if sender != 'skin.starlight' or not method.startswith('Other.search.'):
             return
-        event = method[len('Other.search.'):]
-        keyboard = self.home.getProperty(SEARCH_PREFIX + 'Keyboard') == 'true'
-        if event.startswith('key.') and not keyboard:
-            try:
-                query = edit_query(self.home.getProperty(SEARCH_PREFIX + 'Query'), event[4:])
-            except ValueError:
+        with search_state():
+            if not self.active():
                 return
-            self.set_query(query)
-        elif event.startswith('recent.') and not keyboard:
-            index = event[len('recent.'):]
-            recent = json.loads(self.home.getProperty(SEARCH_PREFIX + 'Recent') or '[]')
-            if re.fullmatch(r'[1-9][0-9]?', index) and int(index) <= len(recent):
-                self.set_query(recent[int(index) - 1])
-        elif event == 'keyboard' and not keyboard:
-            self.home.setProperty(SEARCH_PREFIX + 'Keyboard', 'true')
-            self.window.clearProperty(SEARCH_PREFIX + 'ReturnResults')
-            xbmc.executebuiltin('RunScript(special://skin/resources/library.py,search-keyboard,' + self.token + ')')
-        elif event == 'keyboard.closed.' + self.token and keyboard:
-            keyboard_window = xbmcgui.Window(10103)
-            self.set_query(keyboard_window.getControl(312).getText())
-            self.update_request()
-            if self.window.getProperty(SEARCH_PREFIX + 'ReturnResults'):
+            event = method[len('Other.search.'):]
+            keyboard = self.home.getProperty(SEARCH_PREFIX + 'Keyboard')
+            if event.startswith('key.') and not keyboard:
+                try:
+                    query = edit_query(self.home.getProperty(SEARCH_PREFIX + 'Query'), event[4:])
+                except ValueError:
+                    return
+                self.set_query(query)
+            elif event.startswith('recent.') and not keyboard:
+                index = event[len('recent.'):]
+                recent = json.loads(self.home.getProperty(SEARCH_PREFIX + 'Recent') or '[]')
+                if re.fullmatch(r'[1-9][0-9]?', index) and int(index) <= len(recent):
+                    self.set_query(recent[int(index) - 1])
+            elif event == 'keyboard' and not keyboard:
+                self.home.clearProperty(SEARCH_PREFIX + 'Keyboard.Opened.' + self.token)
+                self.home.setProperty(SEARCH_PREFIX + 'Keyboard', self.token)
                 self.window.clearProperty(SEARCH_PREFIX + 'ReturnResults')
+                xbmc.executebuiltin('RunScript(special://skin/resources/library.py,search-keyboard,' + self.token + ')')
+            elif event == 'keyboard.closed.' + keyboard and keyboard:
+                if self.home.getProperty(SEARCH_PREFIX + 'Keyboard.Opened.' + keyboard) == 'true':
+                    keyboard_window = xbmcgui.Window(10103)
+                    self.set_query(keyboard_window.getControl(312).getText())
+                self.home.clearProperty(SEARCH_PREFIX + 'Keyboard.Opened.' + keyboard)
+                self.update_request()
+                if self.window.getProperty(SEARCH_PREFIX + 'ReturnResults'):
+                    self.window.clearProperty(SEARCH_PREFIX + 'ReturnResults')
+                    search_results()
+                else:
+                    xbmc.executebuiltin('SetFocus(30)', True)
+                self.home.clearProperty(SEARCH_PREFIX + 'Keyboard')
+            elif event == 'results' and not keyboard:
                 search_results()
-            else:
-                xbmc.executebuiltin('SetFocus(30)', True)
-            self.home.clearProperty(SEARCH_PREFIX + 'Keyboard')
-        elif event == 'results' and not keyboard:
-            search_results()
 
     def update_request(self):
         query = self.home.getProperty(SEARCH_PREFIX + 'Query')[:256]
@@ -102,7 +127,7 @@ class SearchMonitor(xbmc.Monitor):
         self.request = self.token + '.' + str(self.generation)
         self.response = None
         self.home.setProperty(SEARCH_PREFIX + 'Request', self.request)
-        self.home.setProperty(SEARCH_PREFIX + 'Busy', 'true' if query.strip() else '')
+        self.home.setProperty(SEARCH_PREFIX + 'Busy', self.request if query.strip() else '')
         if xbmc.getCondVisibility('System.HasAddon(script.starlight)'):
             helper('search', 'plex=true', 'request=' + self.request)
         else:
@@ -130,43 +155,88 @@ class SearchMonitor(xbmc.Monitor):
             self.home.clearProperty(key)
 
     def refresh(self):
-        if not self.active():
-            return
-        if (self.home.getProperty(SEARCH_PREFIX + 'Keyboard') == 'true'
-                and xbmc.getCondVisibility('Window.IsVisible(10103)')):
-            keyboard_window = xbmcgui.Window(10103)
-            self.set_query(keyboard_window.getControl(312).getText())
-        self.update_request()
-        self.publish_response()
-        recent = self.home.getProperty(SEARCH_PREFIX + 'Recent')
-        if recent != self.recent:
-            self.recent = recent
-            self.window.setProperty(SEARCH_PREFIX + 'RecentRevision', str(time.monotonic_ns()))
-        control = int(self.window.getProperty(SEARCH_PREFIX + 'Container') or 610)
-        art = selected(control, 'Art(fanart)') or selected(control, 'Art(thumb)')
-        if art != self.previous_art:
-            self.previous_art = art
-            blurred = cached_blurred_art(art)
-            if self.active():
-                self.window.setProperty('Starlight.Library.Blurred', blurred)
+        with search_state():
+            if not self.active():
+                return
+            if (self.home.getProperty(SEARCH_PREFIX + 'Keyboard') == self.token
+                    and self.home.getProperty(SEARCH_PREFIX + 'Keyboard.Opened.' + self.token) == 'true'
+                    and xbmc.getCondVisibility('Window.IsVisible(10103)')):
+                keyboard_window = xbmcgui.Window(10103)
+                self.set_query(keyboard_window.getControl(312).getText())
+            self.update_request()
+            self.publish_response()
+            recent = self.home.getProperty(SEARCH_PREFIX + 'Recent')
+            if recent != self.recent:
+                self.recent = recent
+                self.window.setProperty(SEARCH_PREFIX + 'RecentRevision', str(time.monotonic_ns()))
+            control = int(self.window.getProperty(SEARCH_PREFIX + 'Container') or 610)
+            art = selected(control, 'Art(fanart)') or selected(control, 'Art(thumb)')
+            if art != self.previous_art:
+                self.previous_art = art
+                self.home.setProperty(SEARCH_PREFIX + 'Art.' + self.token, art)
+            response = self.home.getProperty(SEARCH_PREFIX + 'ArtResponse.' + self.token)
+            if response:
+                payload = json.loads(response)
+                if payload['art'] == self.previous_art and self.active():
+                    self.window.setProperty('Starlight.Library.Blurred', payload['blur'])
+                self.home.clearProperty(SEARCH_PREFIX + 'ArtResponse.' + self.token)
 
-    def close(self):
+    def clear_owned(self):
+        for name in ('Monitor', 'Keyboard'):
+            if self.home.getProperty(SEARCH_PREFIX + name) == self.token:
+                self.home.clearProperty(SEARCH_PREFIX + name)
+        for name in ('Request', 'Busy'):
+            if self.home.getProperty(SEARCH_PREFIX + name).startswith(self.token + '.'):
+                self.home.clearProperty(SEARCH_PREFIX + name)
+        for name in ('Art.', 'ArtResponse.', 'Keyboard.Opened.'):
+            self.home.clearProperty(SEARCH_PREFIX + name + self.token)
         if self.request:
             self.home.clearProperty(SEARCH_PREFIX + 'Response.' + self.request)
-        if self.home.getProperty(SEARCH_PREFIX + 'Monitor') == self.token:
-            for name in ('Monitor', 'Request', 'Busy', 'Keyboard'):
-                self.home.clearProperty(SEARCH_PREFIX + name)
+
+    def close(self):
+        with search_state():
+            self.clear_owned()
 
 
 def search_monitor():
     monitor = SearchMonitor()
     try:
+        if monitor.active():
+            xbmc.executebuiltin('RunScript(special://skin/resources/library.py,search-art,' + monitor.token + ')')
         while monitor.active():
             monitor.refresh()
             if monitor.waitForAbort(.05):
                 break
     finally:
         monitor.close()
+
+
+def search_art(token):
+    """Fetch the latest backdrop without delaying the Search input owner."""
+    home = xbmcgui.Window(10000)
+    key = SEARCH_PREFIX + 'Art.' + token
+    response = SEARCH_PREFIX + 'ArtResponse.' + token
+    monitor = xbmc.Monitor()
+    previous = None
+    current = lambda: (home.getProperty(SEARCH_PREFIX + 'Monitor') == token
+                       and xbmcgui.getCurrentWindowId() == SEARCH)
+    try:
+        while current():
+            art = home.getProperty(key)
+            if art != previous:
+                previous = art
+                try:
+                    blurred = cached_blurred_art(art) if art else 'special://skin/media/background_void.png'
+                except (RuntimeError, ValueError, KeyError, OSError):
+                    xbmc.log('Starlight Search backdrop is unavailable.', xbmc.LOGWARNING)
+                    blurred = 'special://skin/media/background_void.png'
+                if current() and home.getProperty(key) == art:
+                    home.setProperty(response, json.dumps({'art': art, 'blur': blurred}))
+            if monitor.waitForAbort(.05):
+                break
+    finally:
+        home.clearProperty(key)
+        home.clearProperty(response)
 
 
 def search_listing(handle, args):
@@ -221,14 +291,14 @@ def music_listing(handle):
 
 def search_keyboard(token):
     home = xbmcgui.Window(10000)
-    if (home.getProperty(SEARCH_PREFIX + 'Monitor') != token
-            or home.getProperty(SEARCH_PREFIX + 'Keyboard') != 'true'
-            or xbmcgui.getCurrentWindowId() != SEARCH):
-        return
-    window = xbmcgui.Window(SEARCH)
-    window.setProperty(SEARCH_PREFIX + 'Source', 'top')
-    window.getControl(600).selectItem(0)
     try:
+        if (home.getProperty(SEARCH_PREFIX + 'Monitor') != token
+                or home.getProperty(SEARCH_PREFIX + 'Keyboard') != token
+                or xbmcgui.getCurrentWindowId() != SEARCH):
+            return
+        window = xbmcgui.Window(SEARCH)
+        window.setProperty(SEARCH_PREFIX + 'Source', 'top')
+        window.getControl(600).selectItem(0)
         keyboard = xbmc.Keyboard(home.getProperty(SEARCH_PREFIX + 'Query'), '')
         keyboard.doModal()
     finally:
@@ -238,7 +308,10 @@ def search_keyboard(token):
 def keyboard_ready():
     # Keep the native window alive while Python holds the borrowed edit control.
     keyboard_window = xbmcgui.Window(10103)
-    if xbmcgui.Window(10000).getProperty('Starlight.Search.Keyboard') == 'true':
+    home = xbmcgui.Window(10000)
+    token = home.getProperty(SEARCH_PREFIX + 'Keyboard')
+    if (token and token == home.getProperty(SEARCH_PREFIX + 'Monitor')
+            and xbmcgui.getCurrentWindowId() == SEARCH):
         field = keyboard_window.getControl(312)
         field.setPosition(196, 46)
         field.setWidth(1424)
@@ -492,8 +565,8 @@ if __name__ == '__main__':
     try:
         if len(sys.argv) == 2 and sys.argv[1] in actions:
             actions[sys.argv[1]]()
-        elif len(sys.argv) == 3 and sys.argv[1] == 'search-keyboard' and sys.argv[2].isdigit():
-            search_keyboard(sys.argv[2])
+        elif len(sys.argv) == 3 and sys.argv[1] in ('search-keyboard', 'search-art') and sys.argv[2].isdigit():
+            {'search-keyboard': search_keyboard, 'search-art': search_art}[sys.argv[1]](sys.argv[2])
         elif len(sys.argv) == 3 and sys.argv[1] == 'category' and sys.argv[2] in ('700', '701'):
             category(int(sys.argv[2]))
     except (RuntimeError, ValueError, KeyError, OSError) as error:
