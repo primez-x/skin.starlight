@@ -46,19 +46,22 @@
 - Library art stays outside the repository. Native episode cards prefer the episode thumbnail.
 - The static renderer expands the actual XML with sample records. The renderer does not emulate Kodi timing or navigation.
 
-## Skin settings for step 6
+## Home configuration and appearance
 
 - `Skin.String(Hub.Navigation)`: `rail` (default), `icons`, `top_left`, or `top_centre`.
-- `Skin.String(Home.Continue.Layout)`: `board` (default), `hero`, `landscape`, `poster`, or `square`.
-- `Skin.String(Home.Movies.Layout)`: `poster` (default), plus the same layout values.
-- `Skin.String(Home.Next.Layout)`: `landscape` (default), plus the same layout values.
-- `Skin.String(Home.Episodes.Layout)`: `landscape` (default), plus the same layout values.
+- `script.starlight` 1.1.0 owns the JSON document in `Skin.String(Starlight.Config)` and the default hubs and widgets.
+- The helper derives `Hub.N.*` and `Home.Widget.N.*`. `Starlight.Config.Applied` gates the native controls.
+- `resources/configuration.json` declares the native slot counts. Disabled entries retain data without a visible slot.
+- Hub and submenu actions capture stable IDs through `config.open,id=ID` and `config.submenu,id=ID`.
+- Widget layouts are `board`, `hero`, and `row`. Shapes are `poster`, `landscape`, and `square`.
+- Native sources bind directly to the provider. Native Board parts require the Kodi `contentoffset` feature and a shared snapshot.
+- Widget structure changes require `ReloadSkin()` after the complete configuration save. Labels and paths update directly.
 - `Skin.String(Home.Art.Mode)`: `blurred` (default) or `bound`.
 - `bound` adds sharp art at the upper right, with elliptical falloff over the blurred background.
 - `Skin.HasSetting(AmbientEffects.Disabled)`: false by default. Present the inverse as “Ambient effects”.
 - Disable “Ambient effects” to stop the arrival glint and the three faint background twinkles.
 - Progress feedback remains visible when ambient effects are disabled.
-- Empty settings select the defaults. No first-run service writes settings.
+- Startup and Home request local configuration repair when Applied is empty. No permanent configuration service runs.
 
 ## Info and dialog contracts
 
@@ -232,7 +235,7 @@
 - Kodi owns native folders, sort order, selected-item actions, queues and context menus.
 - Combined selectors read native genre directories. The current library path remains a native database path.
 - Search keeps custom window 11100. Discover keeps custom window 11101. Rail return paths reach page controls.
-- Search requires `script.starlight` 1.0.1. Native selection commands pass `window=11100` explicitly.
+- Search uses the required `script.starlight` dependency. Native selection commands pass `window=11100` explicitly.
 - Search controls 610–619 hold native cached source rows. Control 620 holds the source wall.
 - The Search monitor owns query edits, request tokens, Busy, and visible results. Native `NotifyAll` events preserve input order.
 - A short SQLite transaction serializes owner claims, state changes, and cleanup across Python interpreters.

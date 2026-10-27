@@ -311,13 +311,16 @@ class CardAnchorTests(unittest.TestCase):
         spec = importlib.util.spec_from_file_location('skin_xml', path)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
-        cases = [({}, 510, 0, 0, (152,212,968,545)),
-                 ({}, 511, 3, 0, (1488,511,369,208)),
-                 ({}, 522, 0, 300, (188,568,176,264)),
-                 ({'Home.Continue.Layout':'hero'}, 512, 0, 0, (175,556,458,256)),
-                 ({'Hub.Navigation':'top_centre'}, 510, 0, 0, (36,212,968,545))]
+        from render_home import configured_settings
+        hero = {'id': 'continue', 'title': 'Continue', 'layout': 'hero', 'shape': 'landscape', 'mode': 'adapter',
+                'target': 'videos', 'path': 'p', 'feature_path': 'f', 'tiles_path': 't'}
+        cases = [({}, 6011, 0, 0, (152,212,968,545)),
+                 ({}, 6012, 3, 0, (1488,511,369,208)),
+                 ({}, 6023, 0, 300, (188,568,176,264)),
+                 ({'widgets': [hero]}, 6013, 0, 0, (175,556,458,256)),
+                 ({'navigation': 'top_centre'}, 6011, 0, 0, (36,212,968,545))]
         for settings, control, position, scroll, expected in cases:
-            preview = HomePreview(ROOT, settings=settings)
+            preview = HomePreview(ROOT, settings=configured_settings(**settings))
             preview.focus = control
             with self.subTest(settings=settings, control=control):
                 self.assertEqual(module.card_rect(preview.home, control, position, scroll,

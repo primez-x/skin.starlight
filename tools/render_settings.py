@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 
 from PIL import Image
 
-from render_home import HomePreview, ROOT
+from render_home import HomePreview, ROOT, configured_settings
 
 WINDOWS = ['SkinSettings','Settings','SettingsCategory','SettingsSystemInfo','SettingsProfile',
            'DialogSettings','DialogAddonSettings','FileBrowser','DialogButtonMenu','DialogAddonInfo',
@@ -254,5 +254,5 @@ if __name__=='__main__':
     parser.add_argument('--setting',action='append',default=[])
     args=parser.parse_args()
     for name in [args.window] if args.window else WINDOWS:
-        preview=SettingsPreview(args.art,name,dict(s.split('=',1) for s in args.setting),args.section,args.empty)
+        preview=SettingsPreview(args.art,name,{**configured_settings(),**dict(s.split('=',1) for s in args.setting)},args.section,args.empty)
         preview.save(args.output/(name+'.png'))

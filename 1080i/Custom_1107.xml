@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window id="1107">
   <defaultcontrol always="true">610</defaultcontrol>
-  <onload>SetProperty(Starlight.Hub,livetv,home)</onload>
   <onload condition="Integer.IsEqual(Container(610).NumItems,0)">SetFocus(600)</onload>
   <controls>
     <include content="SettingsBackdrop" />
     <include content="HubRail">
       <param name="return" value="600" />
-      <param name="sidefocus" value="908" />
-      <param name="topfocus" value="918" />
     </include>
     <control type="group" id="8050">
       <include content="InfoContentMotion" />

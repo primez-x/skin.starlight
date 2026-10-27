@@ -13,7 +13,7 @@ import xbmcgui
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'lib'))
 from home import rpc, play, clear_home_cache, cached_blurred_art
-from home_content import duration_label, playback
+from home_content import duration_label, home_context_ids, playback
 from info_content import landing_episode, library_id
 from skin_xml import expand, card_rect
 
@@ -304,7 +304,7 @@ def context():
 def context_anchor(window):
     focused = window.getFocusId()
     window_id = xbmcgui.getCurrentWindowId()
-    home = window_id == 10000 and focused in {510, 511, 512, 520, 521, 522, 530, 531, 532, 540, 541, 542, 570}
+    home = window_id == 10000 and focused in home_context_ids()
     person = window_id == PERSON and focused in {700, 710, 720}
     live = window_id == 11107 and focused in {610, 620}
     if not (home or person or live):

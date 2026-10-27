@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window id="1101">
   <defaultcontrol always="true">510</defaultcontrol>
-  <onload>SetProperty(Starlight.Hub,discover,home)</onload>
   <onload>SetProperty(Starlight.Discover.Hub,trending)</onload>
   <onload>RunScript(special://skin/resources/library.py,discover-monitor)</onload>
   <controls>
@@ -176,8 +175,6 @@
     </control>
     <include content="HubRail">
       <param name="return" value="510" />
-      <param name="sidefocus" value="906" />
-      <param name="topfocus" value="916" />
     </include>
     <control type="button" id="6501">
       <left>0</left>

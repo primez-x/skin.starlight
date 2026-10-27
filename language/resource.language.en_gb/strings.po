@@ -682,10 +682,6 @@ msgctxt "#31636"
 msgid "Hub navigation"
 msgstr ""
 
-msgctxt "#31637"
-msgid "Choose the card layout for Continue watching."
-msgstr ""
-
 msgctxt "#31638"
 msgid "Board"
 msgstr ""
@@ -704,34 +700,6 @@ msgstr ""
 
 msgctxt "#31642"
 msgid "Square"
-msgstr ""
-
-msgctxt "#31643"
-msgid "Continue watching"
-msgstr ""
-
-msgctxt "#31644"
-msgid "Choose the card layout for recently added movies."
-msgstr ""
-
-msgctxt "#31645"
-msgid "Recently added movies"
-msgstr ""
-
-msgctxt "#31646"
-msgid "Choose the card layout for Next up."
-msgstr ""
-
-msgctxt "#31647"
-msgid "Next up"
-msgstr ""
-
-msgctxt "#31648"
-msgid "Choose the card layout for recently added episodes."
-msgstr ""
-
-msgctxt "#31649"
-msgid "Recently added episodes"
 msgstr ""
 
 msgctxt "#31650"
@@ -1216,4 +1184,32 @@ msgstr ""
 
 msgctxt "#31462"
 msgid "Search Spotify"
+msgstr ""
+
+msgctxt "#31463"
+msgid "Hubs"
+msgstr ""
+
+msgctxt "#31464"
+msgid "Home widgets"
+msgstr ""
+
+msgctxt "#31465"
+msgid "Add widgets"
+msgstr ""
+
+msgctxt "#31466"
+msgid "Preparing Home"
+msgstr ""
+
+msgctxt "#31467"
+msgid "Choose the hubs in the navigation and edit the submenu of each hub."
+msgstr ""
+
+msgctxt "#31468"
+msgid "Choose the widgets on Home. Set the source, title, card shape and layout of each widget."
+msgstr ""
+
+msgctxt "#31469"
+msgid "Home has no widgets. Add widgets in Settings."
 msgstr ""

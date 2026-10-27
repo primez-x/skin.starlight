@@ -899,8 +899,6 @@
     </control>
     <include content="HubRail">
       <param name="return" value="30" />
-      <param name="sidefocus" value="901" />
-      <param name="topfocus" value="911" />
     </include>
     <control type="button" id="6501">
       <left>0</left>

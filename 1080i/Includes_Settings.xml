@@ -226,8 +226,6 @@
       <include content="SettingsBackdrop" />
       <include content="HubRail">
         <param name="return" value="510" />
-        <param name="sidefocus" value="907" />
-        <param name="topfocus" value="917" />
       </include>
       <control type="group" id="8050">
         <include content="InfoContentMotion" />
@@ -471,38 +469,6 @@
     <value condition="Skin.String(Hub.Navigation,top_left)">$LOCALIZE[31634]</value>
     <value condition="Skin.String(Hub.Navigation,top_centre)">$LOCALIZE[31635]</value>
     <value>$LOCALIZE[31632]</value>
-  </variable>
-  <variable name="SettingValue1">
-    <value condition="Skin.String(Home.Continue.Layout,board)">$LOCALIZE[31638]</value>
-    <value condition="Skin.String(Home.Continue.Layout,hero)">$LOCALIZE[31639]</value>
-    <value condition="Skin.String(Home.Continue.Layout,landscape)">$LOCALIZE[31640]</value>
-    <value condition="Skin.String(Home.Continue.Layout,poster)">$LOCALIZE[31641]</value>
-    <value condition="Skin.String(Home.Continue.Layout,square)">$LOCALIZE[31642]</value>
-    <value>$LOCALIZE[31638]</value>
-  </variable>
-  <variable name="SettingValue2">
-    <value condition="Skin.String(Home.Movies.Layout,board)">$LOCALIZE[31638]</value>
-    <value condition="Skin.String(Home.Movies.Layout,hero)">$LOCALIZE[31639]</value>
-    <value condition="Skin.String(Home.Movies.Layout,landscape)">$LOCALIZE[31640]</value>
-    <value condition="Skin.String(Home.Movies.Layout,poster)">$LOCALIZE[31641]</value>
-    <value condition="Skin.String(Home.Movies.Layout,square)">$LOCALIZE[31642]</value>
-    <value>$LOCALIZE[31641]</value>
-  </variable>
-  <variable name="SettingValue3">
-    <value condition="Skin.String(Home.Next.Layout,board)">$LOCALIZE[31638]</value>
-    <value condition="Skin.String(Home.Next.Layout,hero)">$LOCALIZE[31639]</value>
-    <value condition="Skin.String(Home.Next.Layout,landscape)">$LOCALIZE[31640]</value>
-    <value condition="Skin.String(Home.Next.Layout,poster)">$LOCALIZE[31641]</value>
-    <value condition="Skin.String(Home.Next.Layout,square)">$LOCALIZE[31642]</value>
-    <value>$LOCALIZE[31640]</value>
-  </variable>
-  <variable name="SettingValue4">
-    <value condition="Skin.String(Home.Episodes.Layout,board)">$LOCALIZE[31638]</value>
-    <value condition="Skin.String(Home.Episodes.Layout,hero)">$LOCALIZE[31639]</value>
-    <value condition="Skin.String(Home.Episodes.Layout,landscape)">$LOCALIZE[31640]</value>
-    <value condition="Skin.String(Home.Episodes.Layout,poster)">$LOCALIZE[31641]</value>
-    <value condition="Skin.String(Home.Episodes.Layout,square)">$LOCALIZE[31642]</value>
-    <value>$LOCALIZE[31640]</value>
   </variable>
   <variable name="SettingValue5">
     <value condition="Skin.String(Home.Art.Mode,blurred)">$LOCALIZE[31651]</value>
@@ -1000,6 +966,7 @@
     </definition>
   </include>
   <include name="LiveTVRecentRow">
+    <param name="path" default="pvr://channels/tv/All channels/?view=lastplayed" />
     <param name="id" default="610" />
     <param name="x" default="196" />
     <param name="y" default="386" />
@@ -1019,14 +986,16 @@
         <include content="LiveTVTileLayouts">
           <param name="id" value="$PARAM[id]" />
         </include>
-        <content sortby="lastplayed" sortorder="descending" limit="10">pvr://channels/tv/All channels/?view=lastplayed</content>
+        <content sortby="lastplayed" sortorder="descending" limit="10">$PARAM[path]</content>
         <onfocus>SetProperty(Starlight.Container,$PARAM[id],home)</onfocus>
       </control>
     </definition>
   </include>
   <include name="LiveTVHomeWidget">
+    <param name="visible" default="true" />
     <definition>
-      <control type="group" id="1550">
+      <control type="group" id="$PARAM[group]">
+        <visible>$PARAM[visible]</visible>
         <width>1740</width>
         <height>380</height>
         <control type="label">
@@ -1036,14 +1005,15 @@
           <height>56</height>
           <font>font_heading</font>
           <textcolor>frost</textcolor>
-          <label>$LOCALIZE[31689]</label>
+          <label>$PARAM[label]</label>
         </control>
         <include content="LiveTVRecentRow">
-          <param name="id" value="570" />
+          <param name="id" value="$PARAM[row]" />
+          <param name="path" value="$PARAM[path]" />
           <param name="x" value="48" />
           <param name="y" value="96" />
-          <param name="up" value="1540" />
-          <param name="down" value="9000" />
+          <param name="up" value="$PARAM[up]" />
+          <param name="down" value="$PARAM[down]" />
         </include>
         <control type="image">
           <left>48</left>
@@ -1051,7 +1021,7 @@
           <width>88</width>
           <height>88</height>
           <texture>busy_horizon.png</texture>
-          <visible>Integer.IsEqual(Container(570).NumItems,0)</visible>
+          <visible>Integer.IsEqual(Container($PARAM[row]).NumItems,0)</visible>
         </control>
         <control type="label">
           <left>160</left>
@@ -1061,7 +1031,7 @@
           <font>font_body</font>
           <textcolor>mist</textcolor>
           <label>$LOCALIZE[31705]</label>
-          <visible>Integer.IsEqual(Container(570).NumItems,0)</visible>
+          <visible>Integer.IsEqual(Container($PARAM[row]).NumItems,0)</visible>
         </control>
       </control>
     </definition>

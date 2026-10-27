@@ -206,8 +206,6 @@
     </control>
     <include content="HubRail">
       <param name="return" value="SetFocus($VAR[PersonRow])" />
-      <param name="sidefocus" value="903" />
-      <param name="topfocus" value="913" />
     </include>
   </controls>
 </window>

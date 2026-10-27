@@ -49,9 +49,7 @@ class Step6Tests(unittest.TestCase):
         for key, values in {'Hub.Navigation':['rail','icons','top_left','top_centre'],
                             'Home.Art.Mode':['blurred','bound']}.items():
             for value in values: self.assertIn(f'Skin.SetString({key},{value})',text)
-        for key in ['Continue','Movies','Next','Episodes']:
-            for value in ['board','hero','landscape','poster','square']:
-                self.assertIn(f'Skin.SetString(Home.{key}.Layout,{value})',text)
+        self.assertNotIn('.Layout,',text)
         self.assertIn('ReloadSkin()',text)
         skin = ET.tostring(expanded('SkinSettings'),encoding='unicode')
         self.assertIn('!Skin.HasSetting(AmbientEffects.Disabled)',skin)
@@ -99,10 +97,9 @@ class Step6Tests(unittest.TestCase):
         self.assertIn('System.HasAddon(plugin.video.smarttube)',text)
         self.assertIn('ListItem.Property(Starlight.Source)',text)
         self.assertIn('ListItem.ChannelNumberLabel',text)
-        home=(ROOT / '1080i/Home.xml').read_text()
-        self.assertIn('LiveTVHomeWidget',home)
-        rail=(ROOT / '1080i/Includes_Home.xml').read_text()
-        self.assertIn('ActivateWindow(11107)',rail)
+        widget=(ROOT / '1080i/Includes_Home.xml').read_text()
+        self.assertIn('LiveTVHomeWidget',widget)
+        self.assertIn('ActivateWindow(11107)',(ROOT / '1080i/MyPVRChannels.xml').read_text())
 
     def test_live_tile_context_uses_the_actual_lifted_card_bounds(self):
         import sys
@@ -116,14 +113,16 @@ class Step6Tests(unittest.TestCase):
         self.assertIsNotNone(tree.find(".//control[@id='5502']"))
         helper=(ROOT/'resources/info.py').read_text()
         self.assertIn('11107',helper)
-        self.assertIn('570',helper)
+        self.assertIn('home_context_ids',helper)
 
     def test_splash_is_nonblocking_and_pointer_states_exist(self):
         tree=expanded('Startup')
         text=ET.tostring(tree,encoding='unicode')
         self.assertIn('AlarmClock(StarlightStartup,ReplaceWindow(Home),00:00:02,silent)',text)
         self.assertNotIn('Sleep(',text)
-        self.assertNotIn('RunScript(',text)
+        # RunScript starts asynchronously. Only the Applied-gated local repair runs here.
+        self.assertEqual(text.count('RunScript('),1)
+        self.assertIn('<onload condition="String.IsEmpty(Skin.String(Starlight.Config.Applied))">RunScript(script.starlight,config.repair)</onload>',text)
         self.assertIn('CancelAlarm(StarlightStartup,true)',text)
         ids={int(n.get('id')) for n in expanded('Pointer').iter('control') if n.get('id')}
         self.assertLessEqual(set(range(1,5)),ids)
