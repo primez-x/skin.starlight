@@ -92,7 +92,7 @@
 - Native keyboard edit 312 stays above the bottom sheet, in the page-field position. No edit field appears inside the sheet.
 - Keyboard IDs 100–179 preserve all four native rows and twenty columns. Extra layout characters scroll horizontally.
 - The auxiliary keyboard controls appear when edit 312 holds focus. Native callbacks retain phone, hardware, and password input.
-- Search result callbacks and Up-to-results belong to step 5. The keyboard currently returns Up to native edit 312.
+- Search keyboard Up confirms the query and returns focus to results. Other keyboard callers return Up to native edit 312.
 - `tools/render_window.py` expands the actual XML with local sample records. The renderer does not execute Kodi actions or emulate native input.
 - Run `python3 tools/render_window.py --art /path/to/sample/art --output /tmp/starlight-step3` for all nine previews.
 
@@ -234,11 +234,15 @@
 - Kodi owns native folders, sort order, selected-item actions, queues and context menus.
 - Combined selectors read native genre directories. The current library path remains a native database path.
 - Search keeps custom window 11100. Discover keeps custom window 11101. Rail return paths reach page controls.
-- Search requires `script.starlight` 1.0.0. Every search command passes `window=11100` explicitly.
-- Search controls 610–619 hold native cached source rows. Control 620 holds the source wall. Hidden control 699 receives helper output.
+- Search requires `script.starlight` 1.0.1. Native selection commands pass `window=11100` explicitly.
+- Search controls 610–619 hold native cached source rows. Control 620 holds the source wall.
+- The Search monitor owns query edits, request tokens, Busy, and visible results. Native `NotifyAll` events preserve input order.
+- Search workers write only `Starlight.Search.Response.<request>` JSON with rows, counts, errors, and done. The monitor promotes the current response.
+- Request tokens contain the numeric monitor token, a period, and an increasing positive counter. Superseded workers clear only their response slots.
 - Search text travels through the Home query property. Never interpolate query text into Kodi command strings.
-- The page controller reads native keyboard edit 312 during Search. Generic keyboard callers keep their original field position.
+- The page controller reads native keyboard edit 312 during Search and after keyboard closure. Generic keyboard callers keep their original field position.
 - Up from the keyboard top row confirms text and returns focus to Top results. The native sheet remains the sole keyboard.
+- Keyboard completion acknowledges native focus before the monitor clears Keyboard. Search return targets allow focus before the next visibility update.
 - Discover uses `HomeBoardWidget`. New Board parameters preserve the Home defaults.
 - The skin reads PKC directories through `Files.GetDirectory`, including native `customproperties`.
 - Every Discover card opens the exact provider `Starlight.InfoPath`. No title or year match creates a library identity.

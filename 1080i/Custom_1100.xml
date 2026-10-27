@@ -7,6 +7,8 @@
   <onunload>ClearProperty(Starlight.Search.Keyboard,home)</onunload>
   <onunload>ClearProperty(Starlight.Search.Request,home)</onunload>
   <onunload>ClearProperty(Starlight.Search.Monitor,home)</onunload>
+  <onunload>ClearProperty(Starlight.Search.Busy,home)</onunload>
+  <onunload>ClearProperty(Starlight.Search.ReturnResults)</onunload>
   <controls>
     <include content="InfoBackground">
       <param name="art" value="$INFO[Container(610).ListItem.Art(fanart)]" />
@@ -25,12 +27,12 @@
         <top>46</top>
         <width>1424</width>
         <height>76</height>
-        <visible>!String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),true)</visible>
+        <visible allowhiddenfocus="true">!String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),true)</visible>
         <label>$VAR[SearchField]</label>
         <font>font_heading</font>
         <texturefocus border="focus_border">focus_button.png</texturefocus>
         <texturenofocus border="capsule_border">frost_fill.png</texturenofocus>
-        <onclick>RunScript(special://skin/resources/library.py,search-keyboard)</onclick>
+        <onclick>NotifyAll(skin.starlight,search.keyboard)</onclick>
         <onup>9000</onup>
         <ondown>40</ondown>
         <onleft>9000</onleft>
@@ -53,10 +55,10 @@
         <height>72</height>
         <orientation>horizontal</orientation>
         <onup>30</onup>
-        <ondown>RunScript(special://skin/resources/library.py,search-results)</ondown>
+        <ondown>NotifyAll(skin.starlight,search.results)</ondown>
         <onleft>9000</onleft>
         <onright>41</onright>
-        <onclick>RunScript(special://skin/resources/library.py,search-key,$INFO[Container(40).ListItem.Property(Key)])</onclick>
+        <onclick>NotifyAll(skin.starlight,search.key.$INFO[Container(40).ListItem.Property(Key)])</onclick>
         <itemlayout width="38" height="72">
           <include content="SearchStripKey">
             <param name="selected" value="false" />
@@ -219,14 +221,14 @@
         <top>244</top>
         <width>1644</width>
         <height>72</height>
-        <visible>String.IsEmpty(Window(home).Property(Starlight.Search.Query))</visible>
+        <visible allowhiddenfocus="true">String.IsEmpty(Window(home).Property(Starlight.Search.Query))</visible>
         <orientation>horizontal</orientation>
         <focusposition>0</focusposition>
         <onup>40</onup>
         <ondown>30</ondown>
         <onleft>9000</onleft>
         <onright>50</onright>
-        <onclick>RunScript(special://skin/resources/library.py,search-recent)</onclick>
+        <onclick>NotifyAll(skin.starlight,search.recent.$INFO[Container(50).CurrentItem])</onclick>
         <content target="videos" browse="never">plugin://skin.starlight/?source=searchresults&amp;row=recent&amp;revision=$INFO[Window.Property(Starlight.Search.RecentRevision)]</content>
             <itemlayout width="270" height="72">
           <include content="LibraryTab">
@@ -250,10 +252,10 @@
         <top>244</top>
         <width>1644</width>
         <height>72</height>
-        <visible>!String.IsEmpty(Window(home).Property(Starlight.Search.Query)) + !String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),true)</visible>
+        <visible allowhiddenfocus="true">!String.IsEmpty(Window(home).Property(Starlight.Search.Query)) + !String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),true)</visible>
         <orientation>horizontal</orientation>
         <onup>40</onup>
-        <ondown>RunScript(special://skin/resources/library.py,search-results)</ondown>
+        <ondown>NotifyAll(skin.starlight,search.results)</ondown>
         <onleft>9000</onleft>
         <onright>600</onright>
         <onclick>RunScript(special://skin/resources/library.py,search-source)</onclick>
@@ -345,6 +347,7 @@
             <textcolor>frost</textcolor>
           </control>
           <control type="fixedlist" id="610">
+            <visible allowhiddenfocus="true">true</visible>
             <left>0</left>
             <top>80</top>
             <width>1692</width>
@@ -402,6 +405,7 @@
             <textcolor>frost</textcolor>
           </control>
           <control type="fixedlist" id="611">
+            <visible allowhiddenfocus="true">true</visible>
             <left>0</left>
             <top>80</top>
             <width>1692</width>
@@ -447,6 +451,7 @@
             <textcolor>frost</textcolor>
           </control>
           <control type="fixedlist" id="612">
+            <visible allowhiddenfocus="true">true</visible>
             <left>0</left>
             <top>80</top>
             <width>1692</width>
@@ -492,6 +497,7 @@
             <textcolor>frost</textcolor>
           </control>
           <control type="fixedlist" id="613">
+            <visible allowhiddenfocus="true">true</visible>
             <left>0</left>
             <top>80</top>
             <width>1692</width>
@@ -537,6 +543,7 @@
             <textcolor>frost</textcolor>
           </control>
           <control type="fixedlist" id="614">
+            <visible allowhiddenfocus="true">true</visible>
             <left>0</left>
             <top>80</top>
             <width>1692</width>
@@ -582,6 +589,7 @@
             <textcolor>frost</textcolor>
           </control>
           <control type="fixedlist" id="615">
+            <visible allowhiddenfocus="true">true</visible>
             <left>0</left>
             <top>80</top>
             <width>1692</width>
@@ -627,6 +635,7 @@
             <textcolor>frost</textcolor>
           </control>
           <control type="fixedlist" id="616">
+            <visible allowhiddenfocus="true">true</visible>
             <left>0</left>
             <top>80</top>
             <width>1692</width>
@@ -672,6 +681,7 @@
             <textcolor>frost</textcolor>
           </control>
           <control type="fixedlist" id="617">
+            <visible allowhiddenfocus="true">true</visible>
             <left>0</left>
             <top>80</top>
             <width>1692</width>
@@ -717,6 +727,7 @@
             <textcolor>frost</textcolor>
           </control>
           <control type="fixedlist" id="618">
+            <visible allowhiddenfocus="true">true</visible>
             <left>0</left>
             <top>80</top>
             <width>1692</width>
@@ -762,6 +773,7 @@
             <textcolor>frost</textcolor>
           </control>
           <control type="fixedlist" id="619">
+            <visible allowhiddenfocus="true">true</visible>
             <left>0</left>
             <top>80</top>
             <width>1692</width>
@@ -797,7 +809,7 @@
         <top>326</top>
         <width>1692</width>
         <height>754</height>
-        <visible>!String.IsEqual(Window.Property(Starlight.Search.Source),top) + !String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),true)</visible>
+        <visible allowhiddenfocus="true">!String.IsEqual(Window.Property(Starlight.Search.Source),top) + !String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),true)</visible>
         <orientation>vertical</orientation>
         <scrolltime>220</scrolltime>
         <onup>600</onup>
@@ -868,8 +880,8 @@
         <onleft>40</onleft>
         <onright>42</onright>
         <onup>30</onup>
-        <ondown>RunScript(special://skin/resources/library.py,search-results)</ondown>
-        <onclick>RunScript(special://skin/resources/library.py,search-key,space)</onclick>
+        <ondown>NotifyAll(skin.starlight,search.results)</ondown>
+        <onclick>NotifyAll(skin.starlight,search.key.space)</onclick>
       </control>
       <control type="button" id="42">
         <left>1516</left>
@@ -881,13 +893,9 @@
         <onleft>41</onleft>
         <onright>40</onright>
         <onup>30</onup>
-        <ondown>RunScript(special://skin/resources/library.py,search-results)</ondown>
-        <onclick>RunScript(special://skin/resources/library.py,search-key,delete)</onclick>
+        <ondown>NotifyAll(skin.starlight,search.results)</ondown>
+        <onclick>NotifyAll(skin.starlight,search.key.delete)</onclick>
       </control>
-    </control>
-    <control type="list" id="699">
-      <left>0</left><top>0</top><width>1</width><height>1</height><visible>false</visible>
-      <itemlayout width="1" height="1" /><focusedlayout width="1" height="1" />
     </control>
     <include content="HubRail">
       <param name="return" value="30" />
