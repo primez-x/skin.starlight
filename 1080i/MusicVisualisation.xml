@@ -87,8 +87,8 @@
         <top>30</top>
         <width>200</width>
         <height>28</height>
-        <label>$LOCALIZE[31209]</label>
-        <font>font_body</font>
+        <label>[UPPERCASE]$LOCALIZE[31209][/UPPERCASE]</label>
+        <font>font_item_detail</font>
         <textcolor>mist</textcolor>
         <align>center</align>
       </control>
