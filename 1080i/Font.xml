@@ -34,6 +34,18 @@
       <linespacing>1.15</linespacing>
     </font>
     <font>
+      <name>font_item</name>
+      <filename>manrope-semibold.ttf</filename>
+      <size>24</size>
+      <linespacing>1.15</linespacing>
+    </font>
+    <font>
+      <name>font_item_detail</name>
+      <filename>manrope-regular.ttf</filename>
+      <size>18</size>
+      <linespacing>1.15</linespacing>
+    </font>
+    <font>
       <name>font_body_small</name>
       <filename>manrope-regular.ttf</filename>
       <size>19</size>

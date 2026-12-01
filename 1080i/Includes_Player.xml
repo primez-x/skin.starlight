@@ -126,7 +126,7 @@
           <top>4</top>
           <width>68</width>
           <height>68</height>
-          <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
+          <texture>$VAR[ThemeTexturePrefix]player/focus_circle.png</texture>
           <visible>Control.HasFocus($PARAM[id])</visible>
         </control>
         <control type="button" id="$PARAM[id]">

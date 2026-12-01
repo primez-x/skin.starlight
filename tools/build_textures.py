@@ -261,6 +261,7 @@ def build(output):
         'focus_button.png': surface((132, 64), CONSTANTS['focus_border'], focus=True),
         'tab_capsule.png': surface((96, 48), 22, opacity=.42),
         'tab_focus.png': surface((96, 48), 22, focus=True),
+        'player/focus_circle.png': surface((68, 68), 34, focus=True),
         'tab_fill.png': surface((96, 48), 22, selected=True),
         'focus_glow.png': glow((132, 64), CONSTANTS['focus_border']),
         'focus_card.png': card_focus((68, 68), CONSTANTS['card_border']),

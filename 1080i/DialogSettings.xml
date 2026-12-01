@@ -10,7 +10,11 @@
     </include>
     <control type="group" id="8050">
       <include content="InfoContentMotion" />
-      <include content="SettingsNativeBody" />
+      <include content="SettingsNativeBody">
+        <param name="list_height" value="680" />
+        <param name="help_top" value="864" />
+        <param name="buttons" value="true" />
+      </include>
     </control>
   </controls>
 </window>

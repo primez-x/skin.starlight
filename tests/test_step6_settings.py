@@ -40,7 +40,7 @@ class Step6Tests(unittest.TestCase):
             controls = {int(n.get('id')):n for n in expanded(name).iter('control') if n.get('id')}
             for identity, kind in types.items():
                 self.assertEqual(controls[identity].get('type'),kind,(name,identity))
-            self.assertEqual(controls[3].findtext('orientation'),'horizontal')
+            self.assertEqual(controls[3].findtext('orientation'),'vertical')
             self.assertEqual(controls[5].findtext('orientation'),'vertical')
             for identity in [2,6,20,28,29,30]: self.assertIn(identity,controls)
 

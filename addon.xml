@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.starlight" name="Starlight" version="2.2.1" provider-name="primez-x">
+<addon id="skin.starlight" name="Starlight" version="2.2.2" provider-name="primez-x">
   <requires>
     <import addon="xbmc.gui" version="5.17.0"/>
     <import addon="xbmc.python" version="3.0.0"/>
@@ -16,7 +16,12 @@
     <description lang="en_GB">Starlight brings smoked glass, warm gold focus, and Manrope type to Kodi. Home presents a library board and a shared hub rail.</description>
     <platform>all</platform>
     <license>GPL-2.0-or-later</license>
-    <news>v2.2.1
+    <news>v2.2.2
+Kodi Settings, system settings dialogs, and add-on settings use the left category column with the setting list on the right. The current category keeps a quiet fill. Long help text scrolls.
+Settings Hub tiles use the 536 x 120 design grid. The focus glow is no longer cut off at the edges.
+The Music OSD play/pause focus is a true circle, and the Up next hint uses the small capital style.
+
+v2.2.1
 Widen the Movie Info, TV Show Info, and Library spotlight falloff to the locked elliptical spread and smooth the left/bottom backdrop shade gradient.
 Shrink secondary tab pills to 48 px across Search, TV seasons, Settings Hub, Kodi Settings, Skin Settings, Discover, Theme Picker, and Person pages, and raise Focus G glass luminance.
 Compact Settings Hub tiles to 122 px, show runtime inside unstarted episode Play capsules, align Library clearlogos flush left, remove left/top glow clipping on horizontal rows and Music Queue, make Music OSD focus circles 68x68, slim seek bars to 6 px, and eliminate bottom-row clipping in Kodi Settings.
