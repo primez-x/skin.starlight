@@ -51,13 +51,11 @@
 ## Home configuration and appearance
 
 - `Skin.String(Hub.Navigation)`: `rail` (default), `icons`, `top_left`, or `top_centre`.
-- `script.starlight` 1.1.0 owns the JSON document in `Skin.String(Starlight.Config)` and the default hubs and widgets.
-- The helper derives `Hub.N.*` and `Home.Widget.N.*`. `Starlight.Config.Applied` gates the native controls.
-- The helper saves each change with the native `Skin.SetStrings` batch. `System.HasCoreFeature(skinsettingsbatch)` reports support.
-- Without that core feature, Home shows "Update Kodi" and the settings rows explain the same requirement. No per-field fallback exists.
-- `Starlight.Config.Status` is `ready` or `damaged`. A damaged Home says the saved data is kept and offers `config.reset`.
+- `script.starlight` 1.1.0 owns the JSON document in `special://profile/addon_data/script.starlight/home.json` and the default hubs and widgets.
+- The helper writes `home.json` atomically and projects `Hub.N.*` and `Home.Widget.N.*` with stock Kodi `Skin.SetString` and `Skin.Reset` builtins. `Starlight.Config.Applied` clears before updates and sets last to gate the native controls.
+- `Starlight.Config.Status` is `ready` or `damaged`. A damaged Home says the saved file is kept and offers `config.reset` (preserving the old bytes in `home.json.rejected`).
 - `Home.Widget.N.State` is `ready`, `unavailable`, or `unsupported`. Only `ready` expands a provider. Other states show the title, the reason, and an Edit widget button.
-- A saved native Board also needs `System.HasCoreFeature(contentoffset)`. Helper stores `ready` for a native Board on every core. The XML check shows the update-Kodi reason when the feature is absent.
+- Native Boards work on stock Kodi 21: the helper projects `FeaturePath` and `TilesPath` to `plugin://skin.starlight/?source=native&part=feature|tiles&media=...&path=...`. The skin plugin shares one SQLite-locked snapshot across the two Board halves.
 - `resources/configuration.json` (`"v":2`) declares the native slot counts and the adapter sources. Disabled entries retain data without a visible slot.
 - Each adapter has `id`, `label`, `label_prefix`, `requires`, `target`, `path`, `feature`, and `tiles`. Labels are string IDs. Prefix 0 means no prefix.
 - The helper reads the manifest in-process and keeps only adapters whose `requires` add-on is enabled. The skin has no adapter route and no second adapter list.
@@ -69,7 +67,7 @@
 - The Edit widget button runs `config.widgets,id=ID` with `Home.Widget.N.Id` captured at click time.
 - Back from a hub root returns to Home.
 - Widget layouts are `board`, `hero`, and `row`. Shapes are `poster`, `landscape`, and `square`.
-- Native sources bind directly to the provider. Native Board parts require the Kodi `contentoffset` feature and a shared snapshot.
+- Native Row and Hero sources bind directly to the provider. Native Board parts read `plugin://skin.starlight/?source=native` with one locked snapshot shared between feature and tiles.
 - Native cards read `ListItem.PercentPlayed` for progress and fall back to `ListItem.Icon` for art. Hero art falls back from fanart to the show fanart, landscape, thumb, icon, and the skin image.
 - Every layout owns a focusable empty button 6nn4: Board, Hero, row, state slot, and native Live TV.
 - A ready Home widget with zero records shows the neutral text 31477. The text names no media type or source.
@@ -86,7 +84,7 @@
 - `Skin.HasSetting(AmbientEffects.Disabled)`: false by default. Present the inverse as “Ambient effects”.
 - Disable “Ambient effects” to stop the arrival glint and the three faint background twinkles.
 - Progress feedback remains visible when ambient effects are disabled.
-- Every Home entry runs `config.repair` when `System.HasCoreFeature(skinsettingsbatch)` is true. A repair with no change writes nothing and reloads nothing.
+- Every Home entry runs `config.repair` and clears `Starlight.Board.Token`. A repair with no change writes nothing and reloads nothing.
 - Startup starts no script. No permanent configuration service runs.
 
 ## Info and dialog contracts

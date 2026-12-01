@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 import sys
-import time
+import uuid
 from urllib.parse import parse_qs
 
 import xbmc
@@ -11,8 +11,27 @@ import xbmcplugin
 import xbmcvfs
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'lib'))
-from home_content import blurred_art, duration_label, library_items, partition, playback, rpc_result
+from home_content import (
+    blurred_art, clear_snapshots, duration_label, library_items, native_cache_key,
+    native_items, partition, playback, rpc_result, shared_snapshot,
+)
 from info_content import episode_items, person_items
+
+BOARD_TOKEN = 'Starlight.Board.Token'
+BOARD_TTL = 15
+
+
+def snapshot_db():
+    return Path(xbmcvfs.translatePath('special://temp/')) / 'starlight-board-cache.db'
+
+
+def active_board_token():
+    home = xbmcgui.Window(10000)
+    token = home.getProperty(BOARD_TOKEN)
+    if not token:
+        token = uuid.uuid4().hex
+        home.setProperty(BOARD_TOKEN, token)
+    return token
 
 
 def rpc(method, params):
@@ -58,26 +77,126 @@ def listing():
     if source in ('infoepisodes', 'person', 'cast', 'seasons'):
         info_listing(handle, source, args)
         return
+    if source == 'native':
+        native_listing(handle, args, part)
+        return
     if source not in ('continue', 'next', 'movies', 'episodes') or part not in ('feature', 'tiles', 'row'):
         xbmcplugin.endOfDirectory(handle, succeeded=False)
         return
-    home = xbmcgui.Window(10000)
-    key = 'Starlight.Source.' + source
-    cached = json.loads(home.getProperty(key) or '{}')
-    # Both board halves share a short-lived snapshot; playback invalidates the snapshot.
-    if time.time() - cached.get('time', 0) < 15:
-        rows = cached['rows']
-    else:
-        try:
-            rows = library_items(source, rpc)
-        except RuntimeError as error:
-            xbmc.log(str(error), xbmc.LOGERROR)
-            xbmcplugin.endOfDirectory(handle, succeeded=False)
-            return
-        home.setProperty(key, json.dumps({'time': time.time(), 'rows': rows}))
+    try:
+        rows = shared_snapshot('source:' + source, active_board_token, BOARD_TTL,
+                               lambda: library_items(source, rpc), snapshot_db())
+    except RuntimeError as error:
+        xbmc.log(str(error), xbmc.LOGERROR)
+        xbmcplugin.endOfDirectory(handle, succeeded=False)
+        return
     add_videos(handle, partition(rows, part), source)
     xbmcplugin.setContent(handle, 'videos')
     xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
+
+
+def native_listing(handle, args, part):
+    media = args.get('media', [''])[0]
+    path = args.get('path', [''])[0]
+    if part not in ('feature', 'tiles', 'row'):
+        xbmcplugin.endOfDirectory(handle, succeeded=False)
+        return
+    try:
+        key = native_cache_key(media, path)
+        rows = shared_snapshot(key, active_board_token, BOARD_TTL,
+                               lambda: native_items(media, path, rpc), snapshot_db())
+    except (RuntimeError, ValueError) as error:
+        xbmc.log('Starlight native board: ' + str(error), xbmc.LOGERROR)
+        xbmcplugin.endOfDirectory(handle, succeeded=False)
+        return
+    add_native_items(handle, partition(rows, part), media)
+    xbmcplugin.setContent(handle, 'songs' if media == 'music' else 'videos')
+    xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
+
+
+def add_native_items(handle, rows, media):
+    for row in rows:
+        is_folder = row.get('filetype') == 'directory'
+        path = row.get('file', '')
+        title = row.get('title') or row.get('label', '')
+        label = row.get('label') or title
+        row_type = row.get('type', '')
+        label2 = ''
+        if row_type == 'episode' and row.get('season') and row.get('episode'):
+            label2 = 'S%d E%d' % (row['season'], row['episode'])
+        elif media == 'music' or row_type in ('song', 'album', 'artist'):
+            artists = row.get('artist') or []
+            artist = row.get('displayartist') or (artists[0] if isinstance(artists, list) and artists else '')
+            label2 = artist or row.get('album', '')
+        item = xbmcgui.ListItem(label=label, label2=label2, path=path)
+        if not is_folder:
+            item.setProperty('IsPlayable', 'true')
+        art = dict(row.get('art') or {})
+        if row.get('thumbnail') and 'thumb' not in art:
+            art['thumb'] = row['thumbnail']
+        if row.get('fanart') and 'fanart' not in art:
+            art['fanart'] = row['fanart']
+        backdrop = art.get('fanart') or art.get('tvshow.fanart') or art.get('thumb', '')
+        item.setArt(art)
+        item.setProperty('Starlight.Blurred', cached_blurred_art(backdrop))
+        dbid = row.get('id', 0)
+        if media == 'music' or row_type in ('song', 'album', 'artist'):
+            tag = item.getMusicInfoTag()
+            if row_type and row_type != 'unknown':
+                tag.setMediaType(row_type)
+            if isinstance(dbid, int) and dbid > 0:
+                tag.setDbId(dbid)
+            if title:
+                tag.setTitle(title)
+            if row.get('artist'):
+                artist_text = ', '.join(row['artist']) if isinstance(row['artist'], list) else str(row['artist'])
+                tag.setArtist(artist_text)
+            if row.get('album'):
+                tag.setAlbum(row['album'])
+            if row.get('year'):
+                tag.setYear(int(row['year']))
+            if row.get('duration'):
+                tag.setDuration(int(row['duration']))
+            if row.get('playcount'):
+                tag.setPlayCount(int(row['playcount']))
+            if row.get('track'):
+                tag.setTrack(int(row['track']))
+        else:
+            tag = item.getVideoInfoTag()
+            if row_type and row_type != 'unknown':
+                tag.setMediaType(row_type)
+            if isinstance(dbid, int) and dbid > 0:
+                tag.setDbId(dbid)
+            if title:
+                tag.setTitle(title)
+            if row.get('year'):
+                tag.setYear(int(row['year']))
+            if row.get('mpaa'):
+                tag.setMpaa(row['mpaa'])
+            runtime = int(row.get('runtime') or row.get('duration') or 0)
+            if runtime:
+                tag.setDuration(runtime)
+            if row.get('playcount'):
+                tag.setPlaycount(int(row['playcount']))
+            resume = row.get('resume') or {}
+            pos = resume.get('position') or 0
+            total = resume.get('total') or runtime
+            if pos and total:
+                tag.setResumePoint(pos, total)
+            if row.get('showtitle'):
+                tag.setTvShowTitle(row['showtitle'])
+            if row.get('season'):
+                tag.setSeason(int(row['season']))
+            if row.get('episode'):
+                tag.setEpisode(int(row['episode']))
+            if row.get('plot'):
+                tag.setPlot(row['plot'])
+            for stream in (row.get('streamdetails') or {}).get('video', []):
+                tag.addVideoStream(xbmc.VideoStreamDetail(
+                    width=stream.get('width', 0), height=stream.get('height', 0),
+                    aspect=stream.get('aspect', 0.0), duration=stream.get('duration', 0),
+                    codec=stream.get('codec', ''), hdrtype=stream.get('hdrtype', '')))
+        xbmcplugin.addDirectoryItem(handle, path, item, isFolder=is_folder)
 
 
 def add_videos(handle, rows, source):
@@ -161,8 +280,11 @@ def info_listing(handle, source, args):
 
 
 def clear_home_cache():
+    home = xbmcgui.Window(10000)
+    home.clearProperty(BOARD_TOKEN)
     for source in ('continue', 'next', 'movies', 'episodes'):
-        xbmcgui.Window(10000).clearProperty('Starlight.Source.' + source)
+        home.clearProperty('Starlight.Source.' + source)
+    clear_snapshots(snapshot_db())
 
 
 def play(media, dbid):

@@ -37,18 +37,16 @@
         <control type="button" id="719">
           <label>$LOCALIZE[31463]</label>
           <visible>String.IsEqual(Window.Property(Starlight.Settings.Section),Hub)</visible>
-          <onfocus condition="System.HasCoreFeature(skinsettingsbatch)">SetProperty(Starlight.Settings.Help,$LOCALIZE[31467])</onfocus>
-          <onfocus condition="!System.HasCoreFeature(skinsettingsbatch)">SetProperty(Starlight.Settings.Help,$LOCALIZE[31470])</onfocus>
+          <onfocus>SetProperty(Starlight.Settings.Help,$LOCALIZE[31467])</onfocus>
           <include>SettingsRowStyle</include>
-          <onclick condition="System.HasCoreFeature(skinsettingsbatch)">RunScript(script.starlight,config.hubs)</onclick>
+          <onclick>RunScript(script.starlight,config.hubs)</onclick>
         </control>
         <control type="button" id="711">
           <label>$LOCALIZE[31464]</label>
           <visible>String.IsEqual(Window.Property(Starlight.Settings.Section),Widgets)</visible>
-          <onfocus condition="System.HasCoreFeature(skinsettingsbatch)">SetProperty(Starlight.Settings.Help,$LOCALIZE[31468])</onfocus>
-          <onfocus condition="!System.HasCoreFeature(skinsettingsbatch)">SetProperty(Starlight.Settings.Help,$LOCALIZE[31470])</onfocus>
+          <onfocus>SetProperty(Starlight.Settings.Help,$LOCALIZE[31468])</onfocus>
           <include>SettingsRowStyle</include>
-          <onclick condition="System.HasCoreFeature(skinsettingsbatch)">RunScript(script.starlight,config.widgets)</onclick>
+          <onclick>RunScript(script.starlight,config.widgets)</onclick>
         </control>
         <control type="button" id="715">
           <label>$LOCALIZE[31653]</label>
