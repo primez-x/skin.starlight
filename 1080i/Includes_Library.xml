@@ -181,9 +181,19 @@
     <value />
   </variable>
   <variable name="LibraryTitle">
+    <value condition="!String.IsEmpty(Container.PluginCategory)">$INFO[Container.PluginCategory]</value>
     <value condition="!String.IsEmpty(Container.FolderName)">$INFO[Container.FolderName]</value>
     <value condition="Window.IsActive(music)">$LOCALIZE[31400]</value>
     <value>$LOCALIZE[31401]</value>
+  </variable>
+  <variable name="LibraryDuration">
+    <value condition="Integer.IsGreater(ListItem.Duration(h),0)">$INFO[ListItem.Duration(h)] h $INFO[ListItem.Duration(m)] m</value>
+    <value condition="Integer.IsGreater(ListItem.Duration(mins),0)">$INFO[ListItem.Duration(mins)] m</value>
+    <value />
+  </variable>
+  <variable name="LibraryAudioTitle">
+    <value condition="!String.IsEmpty(Container(4213).ListItem.Album)">$INFO[Container(4213).ListItem.Album]</value>
+    <value>$INFO[Container(4213).ListItem.Label]</value>
   </variable>
   <variable name="LibraryBlur">
     <value condition="!String.IsEmpty(Window.Property(Starlight.Library.Blurred))">$INFO[Window.Property(Starlight.Library.Blurred)]</value>
@@ -199,9 +209,13 @@
     <value>$LOCALIZE[31403]</value>
   </variable>
   <variable name="LibraryVideoMeta">
-    <value condition="Integer.IsGreater(ListItem.Year,0)">$INFO[ListItem.Year]$INFO[ListItem.Mpaa, · ,]$INFO[ListItem.Duration, · ,]</value>
-    <value condition="!String.IsEmpty(ListItem.Mpaa)">$INFO[ListItem.Mpaa]$INFO[ListItem.Duration, · ,]</value>
-    <value>$INFO[ListItem.Duration]</value>
+    <value condition="Integer.IsGreater(ListItem.Year,0) + !String.IsEmpty(ListItem.Mpaa) + !String.IsEmpty(ListItem.Duration(mins))">$INFO[ListItem.Year] · $INFO[ListItem.Mpaa] · $VAR[LibraryDuration]</value>
+    <value condition="Integer.IsGreater(ListItem.Year,0) + !String.IsEmpty(ListItem.Mpaa)">$INFO[ListItem.Year] · $INFO[ListItem.Mpaa]</value>
+    <value condition="Integer.IsGreater(ListItem.Year,0) + !String.IsEmpty(ListItem.Duration(mins))">$INFO[ListItem.Year] · $VAR[LibraryDuration]</value>
+    <value condition="Integer.IsGreater(ListItem.Year,0)">$INFO[ListItem.Year]</value>
+    <value condition="!String.IsEmpty(ListItem.Mpaa) + !String.IsEmpty(ListItem.Duration(mins))">$INFO[ListItem.Mpaa] · $VAR[LibraryDuration]</value>
+    <value condition="!String.IsEmpty(ListItem.Mpaa)">$INFO[ListItem.Mpaa]</value>
+    <value>$VAR[LibraryDuration]</value>
   </variable>
   <variable name="DiscoverDetail">
     <value condition="Integer.IsGreater(ListItem.Year,0)">$INFO[ListItem.Year]$INFO[ListItem.Genre, · ,]</value>
@@ -287,6 +301,7 @@
           <top>174</top>
           <width>$PARAM[width]</width>
           <height>150</height>
+          <visible>$PARAM[show_plot]</visible>
           <label>$INFO[Container($PARAM[id]).ListItem.Plot]</label>
           <font>font_body</font>
           <textcolor>frost</textcolor>
@@ -306,7 +321,7 @@
         <top>$PARAM[poster_y]</top>
         <width>430</width>
         <height>430</height>
-        <visible>Control.IsVisible($PARAM[id]) + $PARAM[poster] + $PARAM[square]</visible>
+        <visible>Control.IsVisible($PARAM[id]) + $PARAM[poster] + $PARAM[square] + !String.StartsWith(Container($PARAM[id]).ListItem.Art(thumb),special://skin/media/icons/)</visible>
         <texture diffuse="library/preview-album_mask.png">$INFO[Container($PARAM[id]).ListItem.Art(thumb)]</texture>
         <aspectratio scalediffuse="false">scale</aspectratio>
       </control>
@@ -316,6 +331,7 @@
     <param name="title_height" default="110" />
     <param name="meta_y" default="116" />
     <param name="title_font" default="font_heading_large" />
+    <param name="show_plot" default="true" />
   </include>
   <include name="LibraryViews">
     <definition>
@@ -716,7 +732,7 @@
             <param name="show_native_time" value="false" />
           </include>
         </itemlayout>
-        <focusedlayout width="776" height="434">
+        <focusedlayout width="840" height="434">
           <include content="LibraryCard">
             <param name="id" value="4211" />
             <param name="selected" value="true" />
@@ -1074,7 +1090,7 @@
         <param name="poster" value="true" />
         <param name="square" value="true" />
         <param name="poster_y" value="150" />
-        <param name="title" value="$INFO[Container(4213).ListItem.Album]" />
+        <param name="title" value="$VAR[LibraryAudioTitle]" />
         <param name="metadata" value="$INFO[Container(4213).ListItem.Artist]" />
         <param name="title_height" value="50" />
         <param name="meta_y" value="56" />
@@ -1152,7 +1168,7 @@
               <left>332</left>
               <top>110</top>
               <width>822</width>
-              <height>90</height>
+              <height>72</height>
               <label>$INFO[ListItem.Plot]</label>
               <font>font_body_small</font>
               <textcolor>frost</textcolor>
@@ -1219,7 +1235,7 @@
               <left>332</left>
               <top>110</top>
               <width>822</width>
-              <height>90</height>
+              <height>72</height>
               <label>$INFO[ListItem.Plot]</label>
               <font>font_body_small</font>
               <textcolor>frost</textcolor>
@@ -1236,13 +1252,17 @@
       <include content="LibraryDetails">
         <param name="id" value="4215" />
         <param name="x" value="1214" />
-        <param name="y" value="780" />
+        <param name="y" value="812" />
         <param name="width" value="430" />
         <param name="poster" value="true" />
         <param name="square" value="false" />
         <param name="poster_y" value="150" />
         <param name="title" value="$INFO[Container(4215).ListItem.Label]" />
-        <param name="metadata" value="$INFO[Container(4215).ListItem.Year,,   ]$INFO[Container(4215).ListItem.Artist,,   ]$INFO[Container(4215).ListItem.Duration]" />
+        <param name="metadata" value="$VAR[LibraryVideoMeta]" />
+        <param name="title_height" value="44" />
+        <param name="meta_y" value="50" />
+        <param name="title_font" value="font_heading_small" />
+        <param name="show_plot" value="false" />
       </include>
       <include content="LibraryEmpty">
         <param name="container" value="4215" />
@@ -2442,7 +2462,7 @@
               <left>332</left>
               <top>110</top>
               <width>780</width>
-              <height>90</height>
+              <height>72</height>
               <label>$INFO[ListItem.Plot]</label>
               <font>font_body_small</font>
               <textcolor>frost</textcolor>
@@ -2509,7 +2529,7 @@
               <left>332</left>
               <top>110</top>
               <width>780</width>
-              <height>90</height>
+              <height>72</height>
               <label>$INFO[ListItem.Plot]</label>
               <font>font_body_small</font>
               <textcolor>frost</textcolor>
@@ -2656,7 +2676,7 @@
               <left>332</left>
               <top>110</top>
               <width>822</width>
-              <height>90</height>
+              <height>72</height>
               <label>$INFO[ListItem.Plot]</label>
               <font>font_body_small</font>
               <textcolor>frost</textcolor>
@@ -2723,7 +2743,7 @@
               <left>332</left>
               <top>110</top>
               <width>822</width>
-              <height>90</height>
+              <height>72</height>
               <label>$INFO[ListItem.Plot]</label>
               <font>font_body_small</font>
               <textcolor>frost</textcolor>
@@ -2740,13 +2760,17 @@
       <include content="LibraryDetails">
         <param name="id" value="4224" />
         <param name="x" value="1214" />
-        <param name="y" value="780" />
+        <param name="y" value="882" />
         <param name="width" value="430" />
         <param name="poster" value="true" />
         <param name="square" value="false" />
         <param name="poster_y" value="220" />
         <param name="title" value="$INFO[Container(4224).ListItem.Label]" />
-        <param name="metadata" value="$INFO[Container(4224).ListItem.Year,,   ]$INFO[Container(4224).ListItem.Artist,,   ]$INFO[Container(4224).ListItem.Duration]" />
+        <param name="metadata" value="$VAR[LibraryVideoMeta]" />
+        <param name="title_height" value="44" />
+        <param name="meta_y" value="50" />
+        <param name="title_font" value="font_heading_small" />
+        <param name="show_plot" value="false" />
       </include>
       <include content="LibraryEmpty">
         <param name="container" value="4224" />
@@ -3124,13 +3148,13 @@
           <param name="art" value="$VAR[LibraryLandscape]" />
           <param name="circle" value="false" />
           <param name="detail" value="$INFO[ListItem.Label2]" />
-          <param name="label_y" value="331" />
-          <param name="detail_y" value="359" />
+          <param name="label_y" value="154" />
+          <param name="detail_y" value="182" />
           <param name="glow_width" value="285" />
           <param name="glow_height" value="202" />
           <param name="active" value="Control.HasFocus($PARAM[id])" />
           <param name="center" value="94.5,106" />
-          <param name="art_top" value="213" />
+          <param name="art_top" value="36" />
           <param name="native_capsule_y" value="44" />
           <param name="native_capsule_width" value="165" />
           <param name="native_bar_width" value="109" />
@@ -3152,13 +3176,13 @@
           <param name="art" value="$VAR[LibrarySquare]" />
           <param name="circle" value="false" />
           <param name="detail" value="$INFO[ListItem.Label2]" />
-          <param name="label_y" value="331" />
-          <param name="detail_y" value="359" />
+          <param name="label_y" value="237" />
+          <param name="detail_y" value="265" />
           <param name="glow_width" value="285" />
           <param name="glow_height" value="285" />
           <param name="active" value="Control.HasFocus($PARAM[id])" />
           <param name="center" value="94.5,189" />
-          <param name="art_top" value="130" />
+          <param name="art_top" value="36" />
           <param name="native_capsule_y" value="127" />
           <param name="native_capsule_width" value="165" />
           <param name="native_bar_width" value="109" />
@@ -3180,13 +3204,13 @@
           <param name="art" value="$VAR[LibrarySquare]" />
           <param name="circle" value="true" />
           <param name="detail" value="$INFO[ListItem.Label2]" />
-          <param name="label_y" value="331" />
-          <param name="detail_y" value="359" />
+          <param name="label_y" value="237" />
+          <param name="detail_y" value="265" />
           <param name="glow_width" value="285" />
           <param name="glow_height" value="285" />
           <param name="active" value="Control.HasFocus($PARAM[id])" />
           <param name="center" value="94.5,189" />
-          <param name="art_top" value="130" />
+          <param name="art_top" value="36" />
           <param name="native_capsule_y" value="127" />
           <param name="native_capsule_width" value="165" />
           <param name="native_bar_width" value="109" />

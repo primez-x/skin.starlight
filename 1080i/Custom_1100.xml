@@ -485,7 +485,7 @@
           <left>0</left>
           <top>0</top>
           <width>1692</width>
-          <height>444</height>
+          <height>264</height>
           <visible>String.IsEqual(Window.Property(Starlight.Search.Source),top) + ![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))] + Integer.IsGreater(Window(home).Property(Starlight.Search.Count.episodes),0)</visible>
           <control type="label">
             <left>24</left>
@@ -501,7 +501,7 @@
             <left>0</left>
             <top>40</top>
             <width>1692</width>
-            <height>392</height>
+            <height>220</height>
             <orientation>horizontal</orientation>
             <focusposition>0</focusposition>
             <scrolltime>220</scrolltime>
@@ -513,13 +513,13 @@
             <onfocus>SetProperty(Starlight.Search.Container,613)</onfocus>
             <onback>SetFocus(9000)</onback>
             <content target="videos" browse="never">plugin://skin.starlight/?source=searchresults&amp;row=episodes&amp;revision=$INFO[Window.Property(Starlight.Search.Revision)]</content>
-            <itemlayout width="229" height="392">
+            <itemlayout width="229" height="220">
               <include content="SearchResultCard">
                 <param name="id" value="613" />
                 <param name="selected" value="false" />
               </include>
             </itemlayout>
-            <focusedlayout width="229" height="392">
+            <focusedlayout width="229" height="220">
               <include content="SearchResultCard">
                 <param name="id" value="613" />
                 <param name="selected" value="true" />
@@ -531,7 +531,7 @@
           <left>0</left>
           <top>0</top>
           <width>1692</width>
-          <height>444</height>
+          <height>348</height>
           <visible>String.IsEqual(Window.Property(Starlight.Search.Source),top) + ![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))] + Integer.IsGreater(Window(home).Property(Starlight.Search.Count.music),0)</visible>
           <control type="label">
             <left>24</left>
@@ -547,7 +547,7 @@
             <left>0</left>
             <top>40</top>
             <width>1692</width>
-            <height>392</height>
+            <height>304</height>
             <orientation>horizontal</orientation>
             <focusposition>0</focusposition>
             <scrolltime>220</scrolltime>
@@ -559,13 +559,13 @@
             <onfocus>SetProperty(Starlight.Search.Container,614)</onfocus>
             <onback>SetFocus(9000)</onback>
             <content target="videos" browse="never">plugin://skin.starlight/?source=searchresults&amp;row=music&amp;revision=$INFO[Window.Property(Starlight.Search.Revision)]</content>
-            <itemlayout width="229" height="392">
+            <itemlayout width="229" height="304">
               <include content="SearchResultCard">
                 <param name="id" value="614" />
                 <param name="selected" value="false" />
               </include>
             </itemlayout>
-            <focusedlayout width="229" height="392">
+            <focusedlayout width="229" height="304">
               <include content="SearchResultCard">
                 <param name="id" value="614" />
                 <param name="selected" value="true" />
@@ -577,7 +577,7 @@
           <left>0</left>
           <top>0</top>
           <width>1692</width>
-          <height>444</height>
+          <height>348</height>
           <visible>String.IsEqual(Window.Property(Starlight.Search.Source),top) + ![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))] + Integer.IsGreater(Window(home).Property(Starlight.Search.Count.spotify),0)</visible>
           <control type="label">
             <left>24</left>
@@ -593,7 +593,7 @@
             <left>0</left>
             <top>40</top>
             <width>1692</width>
-            <height>392</height>
+            <height>304</height>
             <orientation>horizontal</orientation>
             <focusposition>0</focusposition>
             <scrolltime>220</scrolltime>
@@ -605,13 +605,13 @@
             <onfocus>SetProperty(Starlight.Search.Container,615)</onfocus>
             <onback>SetFocus(9000)</onback>
             <content target="videos" browse="never">plugin://skin.starlight/?source=searchresults&amp;row=spotify&amp;revision=$INFO[Window.Property(Starlight.Search.Revision)]</content>
-            <itemlayout width="229" height="392">
+            <itemlayout width="229" height="304">
               <include content="SearchResultCard">
                 <param name="id" value="615" />
                 <param name="selected" value="false" />
               </include>
             </itemlayout>
-            <focusedlayout width="229" height="392">
+            <focusedlayout width="229" height="304">
               <include content="SearchResultCard">
                 <param name="id" value="615" />
                 <param name="selected" value="true" />
@@ -623,7 +623,7 @@
           <left>0</left>
           <top>0</top>
           <width>1692</width>
-          <height>444</height>
+          <height>348</height>
           <visible>String.IsEqual(Window.Property(Starlight.Search.Source),top) + ![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))] + Integer.IsGreater(Window(home).Property(Starlight.Search.Count.people),0)</visible>
           <control type="label">
             <left>24</left>
@@ -639,7 +639,7 @@
             <left>0</left>
             <top>40</top>
             <width>1692</width>
-            <height>392</height>
+            <height>304</height>
             <orientation>horizontal</orientation>
             <focusposition>0</focusposition>
             <scrolltime>220</scrolltime>
@@ -651,13 +651,13 @@
             <onfocus>SetProperty(Starlight.Search.Container,616)</onfocus>
             <onback>SetFocus(9000)</onback>
             <content target="videos" browse="never">plugin://skin.starlight/?source=searchresults&amp;row=people&amp;revision=$INFO[Window.Property(Starlight.Search.Revision)]</content>
-            <itemlayout width="229" height="392">
+            <itemlayout width="229" height="304">
               <include content="SearchResultCard">
                 <param name="id" value="616" />
                 <param name="selected" value="false" />
               </include>
             </itemlayout>
-            <focusedlayout width="229" height="392">
+            <focusedlayout width="229" height="304">
               <include content="SearchResultCard">
                 <param name="id" value="616" />
                 <param name="selected" value="true" />
@@ -715,7 +715,7 @@
           <left>0</left>
           <top>0</top>
           <width>1692</width>
-          <height>444</height>
+          <height>348</height>
           <visible>String.IsEqual(Window.Property(Starlight.Search.Source),top) + ![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))] + Integer.IsGreater(Window(home).Property(Starlight.Search.Count.genres),0)</visible>
           <control type="label">
             <left>24</left>
@@ -731,7 +731,7 @@
             <left>0</left>
             <top>40</top>
             <width>1692</width>
-            <height>392</height>
+            <height>304</height>
             <orientation>horizontal</orientation>
             <focusposition>0</focusposition>
             <scrolltime>220</scrolltime>
@@ -743,13 +743,13 @@
             <onfocus>SetProperty(Starlight.Search.Container,618)</onfocus>
             <onback>SetFocus(9000)</onback>
             <content target="videos" browse="never">plugin://skin.starlight/?source=searchresults&amp;row=genres&amp;revision=$INFO[Window.Property(Starlight.Search.Revision)]</content>
-            <itemlayout width="229" height="392">
+            <itemlayout width="229" height="304">
               <include content="SearchResultCard">
                 <param name="id" value="618" />
                 <param name="selected" value="false" />
               </include>
             </itemlayout>
-            <focusedlayout width="229" height="392">
+            <focusedlayout width="229" height="304">
               <include content="SearchResultCard">
                 <param name="id" value="618" />
                 <param name="selected" value="true" />

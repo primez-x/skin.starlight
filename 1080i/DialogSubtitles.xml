@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <zorder>10</zorder>
+  <defaultcontrol>120</defaultcontrol>
+  <controls>
+    <include content="DialogDim" />
+    <control type="group">
+      <left>120</left>
+      <top>110</top>
+      <width>1680</width>
+      <height>860</height>
+      <include content="DialogSheet">
+        <param name="height" value="860" />
+        <param name="width" value="1680" />
+      </include>
+      <control type="label" id="100">
+        <left>40</left>
+        <top>28</top>
+        <width>900</width>
+        <height>56</height>
+        <label>$LOCALIZE[24012]</label>
+        <font>font_hub_title</font>
+        <textcolor>frost</textcolor>
+      </control>
+      <control type="label">
+        <left>960</left>
+        <top>36</top>
+        <width>680</width>
+        <height>44</height>
+        <label>$INFO[Player.Filename]</label>
+        <font>font_body</font>
+        <textcolor>mist</textcolor>
+        <align>right</align>
+      </control>
+      <control type="label" id="140">
+        <left>40</left>
+        <top>92</top>
+        <width>1600</width>
+        <height>38</height>
+        <label />
+        <font>font_body</font>
+        <textcolor>mist</textcolor>
+      </control>
+      <control type="list" id="150">
+        <left>36</left>
+        <top>148</top>
+        <width>340</width>
+        <height>592</height>
+        <orientation>vertical</orientation>
+        <onleft>160</onleft>
+        <onright>120</onright>
+        <onup>150</onup>
+        <ondown>160</ondown>
+        <itemlayout width="340" height="72">
+          <control type="group">
+            <left>0</left>
+            <top>2</top>
+            <width>340</width>
+            <height>68</height>
+            <control type="label">
+              <left>20</left>
+              <top>0</top>
+              <width>300</width>
+              <height>68</height>
+              <label>$INFO[ListItem.Label]</label>
+              <font>font_body_large</font>
+              <textcolor>mist</textcolor>
+            </control>
+          </control>
+        </itemlayout>
+        <focusedlayout width="340" height="72">
+          <control type="group">
+            <left>0</left>
+            <top>2</top>
+            <width>340</width>
+            <height>68</height>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>340</width>
+              <height>68</height>
+              <texture border="capsule_border">frost_fill.png</texture>
+              <visible>!Control.HasFocus(150)</visible>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>340</width>
+              <height>68</height>
+              <texture border="focus_border">focus_button.png</texture>
+              <visible>Control.HasFocus(150)</visible>
+            </control>
+            <control type="label">
+              <left>20</left>
+              <top>0</top>
+              <width>300</width>
+              <height>68</height>
+              <label>$INFO[ListItem.Label]</label>
+              <font>font_body_large</font>
+              <textcolor>frost</textcolor>
+            </control>
+          </control>
+        </focusedlayout>
+      </control>
+      <control type="list" id="120">
+        <left>400</left>
+        <top>148</top>
+        <width>1224</width>
+        <height>592</height>
+        <orientation>vertical</orientation>
+        <onleft>150</onleft>
+        <onright>73</onright>
+        <onup>120</onup>
+        <ondown>160</ondown>
+        <pagecontrol>73</pagecontrol>
+        <itemlayout width="1224" height="74">
+          <control type="group">
+            <left>0</left>
+            <top>2</top>
+            <width>1224</width>
+            <height>70</height>
+            <control type="label">
+              <left>20</left>
+              <top>0</top>
+              <width>140</width>
+              <height>70</height>
+              <label>$INFO[ListItem.Label]</label>
+              <font>font_body</font>
+              <textcolor>gold</textcolor>
+            </control>
+            <control type="label">
+              <left>172</left>
+              <top>0</top>
+              <width>920</width>
+              <height>70</height>
+              <label>$INFO[ListItem.Label2]</label>
+              <font>font_body_large</font>
+              <textcolor>frost</textcolor>
+            </control>
+            <control type="label">
+              <left>1104</left>
+              <top>0</top>
+              <width>100</width>
+              <height>70</height>
+              <label>SYNC</label>
+              <font>font_body</font>
+              <textcolor>gold</textcolor>
+              <align>right</align>
+              <visible>ListItem.Property(sync)</visible>
+            </control>
+          </control>
+        </itemlayout>
+        <focusedlayout width="1224" height="74">
+          <control type="group">
+            <left>0</left>
+            <top>2</top>
+            <width>1224</width>
+            <height>70</height>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>1224</width>
+              <height>70</height>
+              <texture border="capsule_border">frost_fill.png</texture>
+              <visible>!Control.HasFocus(120)</visible>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>1224</width>
+              <height>70</height>
+              <texture border="focus_border">focus_button.png</texture>
+              <visible>Control.HasFocus(120)</visible>
+            </control>
+            <control type="label">
+              <left>20</left>
+              <top>0</top>
+              <width>140</width>
+              <height>70</height>
+              <label>$INFO[ListItem.Label]</label>
+              <font>font_body</font>
+              <textcolor>gold</textcolor>
+            </control>
+            <control type="label">
+              <left>172</left>
+              <top>0</top>
+              <width>920</width>
+              <height>70</height>
+              <label>$INFO[ListItem.Label2]</label>
+              <font>font_body_large</font>
+              <textcolor>frost</textcolor>
+            </control>
+            <control type="label">
+              <left>1104</left>
+              <top>0</top>
+              <width>100</width>
+              <height>70</height>
+              <label>SYNC</label>
+              <font>font_body</font>
+              <textcolor>gold</textcolor>
+              <align>right</align>
+              <visible>ListItem.Property(sync)</visible>
+            </control>
+          </control>
+        </focusedlayout>
+      </control>
+      <control type="scrollbar" id="73">
+        <left>1636</left>
+        <top>148</top>
+        <width>6</width>
+        <height>592</height>
+        <orientation>vertical</orientation>
+        <texturesliderbackground>progress_track.png</texturesliderbackground>
+        <texturesliderbar>progress_frost.png</texturesliderbar>
+        <texturesliderbarfocus>progress_gold.png</texturesliderbarfocus>
+        <textureslidernib />
+        <textureslidernibfocus />
+        <onleft>120</onleft>
+        <onright>160</onright>
+      </control>
+      <control type="button" id="160">
+        <left>36</left>
+        <top>764</top>
+        <width>340</width>
+        <height>64</height>
+        <label>$LOCALIZE[24120]</label>
+        <font>font_body_large</font>
+        <align>center</align>
+        <onup>150</onup>
+        <onright>120</onright>
+        <onleft>150</onleft>
+        <ondown>120</ondown>
+        <texturefocus border="focus_border">focus_button.png</texturefocus>
+        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
+      </control>
+    </control>
+  </controls>
+</window>

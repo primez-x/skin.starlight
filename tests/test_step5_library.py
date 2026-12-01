@@ -209,6 +209,9 @@ class LibraryTests(unittest.TestCase):
         rows = self.music_entry(True)
         self.assertEqual(rows, [
             ('plugin://plugin.audio.spotifykodiconnect/?action=browse_main_library', True),
+            ('plugin://plugin.audio.spotifykodiconnect/?action=browse_saved_tracks', True),
+            ('plugin://plugin.audio.spotifykodiconnect/?action=browse_saved_albums', True),
+            ('plugin://plugin.audio.spotifykodiconnect/?action=browse_main_explore', True),
             ('plugin://plugin.audio.spotifykodiconnect/?action=search', True),
             ('musicdb://', True), ('addons://sources/audio/', True)])
 
