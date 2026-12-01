@@ -26,7 +26,7 @@
       <control type="button" id="30">
         <left>0</left>
         <top>46</top>
-        <width>1360</width>
+        <width>1420</width>
         <height>68</height>
         <visible allowhiddenfocus="true">![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))]</visible>
         <label>$VAR[SearchField]</label>
@@ -239,28 +239,28 @@
         <onright>50</onright>
         <onclick>NotifyAll(skin.starlight,search.recent.$INFO[Container(50).CurrentItem])</onclick>
         <content target="videos" browse="never">plugin://skin.starlight/?source=searchresults&amp;row=recent&amp;revision=$INFO[Window.Property(Starlight.Search.RecentRevision)]</content>
-            <itemlayout width="270" height="72">
+            <itemlayout width="220" height="52">
           <include content="LibraryTab">
             <param name="id" value="50" />
             <param name="selected" value="false" />
-            <param name="width" value="260" />
-            <param name="label_width" value="220" />
+            <param name="width" value="210" />
+            <param name="label_width" value="194" />
           </include>
         </itemlayout>
-        <focusedlayout width="270" height="72">
+        <focusedlayout width="220" height="52">
           <include content="LibraryTab">
             <param name="id" value="50" />
             <param name="selected" value="true" />
-            <param name="width" value="260" />
-            <param name="label_width" value="220" />
+            <param name="width" value="210" />
+            <param name="label_width" value="194" />
           </include>
         </focusedlayout>
       </control>
       <control type="list" id="600">
         <left>0</left>
-        <top>226</top>
+        <top>222</top>
         <width>1644</width>
-        <height>64</height>
+        <height>48</height>
         <visible allowhiddenfocus="true">!String.IsEmpty(Window(home).Property(Starlight.Search.Query)) + ![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))]</visible>
         <orientation>horizontal</orientation>
         <onup>40</onup>
@@ -268,20 +268,20 @@
         <onleft>9000</onleft>
         <onright>600</onright>
         <onclick>RunScript(special://skin/resources/library.py,search-source)</onclick>
-        <itemlayout width="224" height="64">
+        <itemlayout width="172" height="48">
           <include content="LibraryTab">
             <param name="id" value="600" />
             <param name="selected" value="false" />
-            <param name="width" value="216" />
-            <param name="label_width" value="196" />
+            <param name="width" value="164" />
+            <param name="label_width" value="148" />
           </include>
         </itemlayout>
-        <focusedlayout width="224" height="64">
+        <focusedlayout width="172" height="48">
           <include content="LibraryTab">
             <param name="id" value="600" />
             <param name="selected" value="true" />
-            <param name="width" value="216" />
-            <param name="label_width" value="196" />
+            <param name="width" value="164" />
+            <param name="label_width" value="148" />
           </include>
         </focusedlayout>
         <content>
@@ -338,9 +338,9 @@
       </control>
       <control type="grouplist" id="5000">
         <left>-24</left>
-        <top>326</top>
+        <top>296</top>
         <width>1692</width>
-        <height>754</height>
+        <height>784</height>
         <orientation>vertical</orientation>
         <itemgap>0</itemgap>
         <scrolltime>220</scrolltime>

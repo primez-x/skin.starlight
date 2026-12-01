@@ -5,6 +5,7 @@
   <!-- Card: 68 square, radius 16. Glow adds 48 pixels per side. Progress: 132x8, radius 4. -->
   <constant name="panel_border">28</constant>
   <constant name="capsule_border">28</constant>
+  <constant name="tab_border">20</constant>
   <constant name="focus_border">28</constant>
   <constant name="focus_glow_border">76</constant>
   <constant name="card_border">16</constant>

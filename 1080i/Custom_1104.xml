@@ -7,11 +7,11 @@
     <include content="PlayerBackground" />
     <include content="InfoClock" />
     <control type="image">
-      <left>118</left>
-      <top>68</top>
-      <width>154</width>
-      <height>154</height>
-      <texture colordiffuse="focus_glow">player/cover_rim.png</texture>
+      <left>117</left>
+      <top>67</top>
+      <width>156</width>
+      <height>156</height>
+      <texture colordiffuse="accent">player/cover_rim.png</texture>
     </control>
     <control type="image">
       <left>120</left>
@@ -77,10 +77,10 @@
       <visible>Integer.IsGreater(Container(520).NumItems,0)</visible>
     </control>
     <control type="fixedlist" id="510">
-      <left>104</left>
-      <top>332</top>
-      <width>1800</width>
-      <height>350</height>
+      <left>60</left>
+      <top>296</top>
+      <width>1860</width>
+      <height>410</height>
       <orientation>horizontal</orientation>
       <focusposition>0</focusposition>
       <scrolltime>220</scrolltime>
@@ -89,14 +89,14 @@
       <ondown>520</ondown>
       <onclick>RunScript(special://skin/resources/player.py,queue-play,510)</onclick>
       <content target="music" browse="never">plugin://skin.starlight/?source=queueresults&amp;row=next&amp;revision=$INFO[Window.Property(Starlight.Queue.Revision)]</content>
-      <itemlayout width="264" height="350">
+      <itemlayout width="264" height="410">
         <include content="QueueCard">
           <param name="size" value="230" />
           <param name="focus" value="false" />
           <param name="row" value="510" />
         </include>
       </itemlayout>
-      <focusedlayout width="264" height="350">
+      <focusedlayout width="264" height="410">
         <include content="QueueCard">
           <param name="size" value="230" />
           <param name="focus" value="true" />

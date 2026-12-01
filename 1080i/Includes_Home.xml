@@ -672,7 +672,7 @@
         <control type="image">
           <left>0</left>
           <top>0</top>
-          <width>208</width>
+          <width>196</width>
           <height>50</height>
           <texture border="play_capsule_border">$VAR[ThemeTexturePrefix]play_capsule.png</texture>
           <visible>String.IsEmpty(ListItem.Property(Starlight.Resume))</visible>
@@ -690,6 +690,15 @@
           <height>50</height>
           <label>$INFO[ListItem.Property(Starlight.Action)]</label>
           <font>font_label_semibold</font>
+        </control>
+        <control type="label">
+          <left>112</left>
+          <width>74</width>
+          <height>50</height>
+          <label>$INFO[ListItem.Property(Starlight.Time)]</label>
+          <font>font_label</font>
+          <textcolor>mist</textcolor>
+          <visible>String.IsEmpty(ListItem.Property(Starlight.Resume)) + !String.IsEmpty(ListItem.Property(Starlight.Time))</visible>
         </control>
         <control type="progress">
           <left>138</left>

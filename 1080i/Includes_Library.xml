@@ -14,9 +14,10 @@
     <param name="title" default="$INFO[ListItem.Label]" />
     <param name="label_y" default="340" />
     <param name="detail_y" default="370" />
+    <param name="card_left" default="24" />
     <definition>
       <control type="group">
-        <left>24</left>
+        <left>$PARAM[card_left]</left>
         <top>$PARAM[art_top]</top>
         <width>$PARAM[width]</width>
         <height>$PARAM[height]</height>
@@ -121,7 +122,7 @@
         </control>
       </control>
       <control type="label">
-        <left>24</left>
+        <left>$PARAM[card_left]</left>
         <top>$PARAM[label_y]</top>
         <width>$PARAM[width]</width>
         <height>28</height>
@@ -134,7 +135,7 @@
         </include>
       </control>
       <control type="label">
-        <left>24</left>
+        <left>$PARAM[card_left]</left>
         <top>$PARAM[detail_y]</top>
         <width>$PARAM[width]</width>
         <height>28</height>
@@ -279,7 +280,7 @@
           <top>0</top>
           <width>500</width>
           <height>110</height>
-          <aspectratio>keep</aspectratio>
+          <aspectratio align="left" aligny="bottom">keep</aspectratio>
           <visible>!String.IsEmpty(Container($PARAM[id]).ListItem.Art(clearlogo))</visible>
           <texture>$INFO[Container($PARAM[id]).ListItem.Art(clearlogo)]</texture>
         </control>
@@ -365,18 +366,20 @@
         <animation effect="slide" start="0,0" end="0,-310" time="0" condition="Control.IsVisible(4224) | Control.IsVisible(4225)">Conditional</animation>
       </control>
       <control type="fixedlist" id="4206">
-        <left>-24</left>
-        <top>560</top>
-        <width>1680</width>
-        <height>520</height>
+        <left>-56</left>
+        <top>540</top>
+        <width>1720</width>
+        <height>540</height>
         <orientation>horizontal</orientation>
         <viewtype label="$LOCALIZE[31405]">wrap</viewtype>
         <pagecontrol>60</pagecontrol>
         <focusposition>0</focusposition>
-        <itemlayout width="266" height="352">
+        <itemlayout width="266" height="390">
           <include content="LibraryCard">
             <param name="id" value="4206" />
             <param name="selected" value="false" />
+            <param name="card_left" value="56" />
+            <param name="art_top" value="60" />
             <param name="width" value="230" />
             <param name="height" value="230" />
             <param name="mask" value="library/square_mask.png" />
@@ -384,8 +387,8 @@
             <param name="circle" value="false" />
             <param name="glow_width" value="326" />
             <param name="glow_height" value="326" />
-            <param name="label_y" value="286" />
-            <param name="detail_y" value="316" />
+            <param name="label_y" value="306" />
+            <param name="detail_y" value="336" />
             <param name="active" value="Control.HasFocus(4206)" />
             <param name="center" value="115,230" />
             <param name="native_capsule_y" value="168" />
@@ -394,10 +397,12 @@
             <param name="show_native_time" value="false" />
           </include>
         </itemlayout>
-        <focusedlayout width="266" height="352">
+        <focusedlayout width="266" height="390">
           <include content="LibraryCard">
             <param name="id" value="4206" />
             <param name="selected" value="true" />
+            <param name="card_left" value="56" />
+            <param name="art_top" value="60" />
             <param name="width" value="230" />
             <param name="height" value="230" />
             <param name="mask" value="library/square_mask.png" />
@@ -405,8 +410,8 @@
             <param name="circle" value="false" />
             <param name="glow_width" value="326" />
             <param name="glow_height" value="326" />
-            <param name="label_y" value="286" />
-            <param name="detail_y" value="316" />
+            <param name="label_y" value="306" />
+            <param name="detail_y" value="336" />
             <param name="active" value="Control.HasFocus(4206)" />
             <param name="center" value="115,230" />
             <param name="native_capsule_y" value="168" />
@@ -435,18 +440,20 @@
         <param name="visible" value="Control.IsVisible(4206)" />
       </include>
       <control type="fixedlist" id="4207">
-        <left>-24</left>
-        <top>560</top>
-        <width>1680</width>
-        <height>520</height>
+        <left>-56</left>
+        <top>540</top>
+        <width>1720</width>
+        <height>540</height>
         <orientation>horizontal</orientation>
         <viewtype label="$LOCALIZE[31406]">wrap</viewtype>
         <pagecontrol>60</pagecontrol>
         <focusposition>0</focusposition>
-        <itemlayout width="456" height="354">
+        <itemlayout width="456" height="390">
           <include content="LibraryCard">
             <param name="id" value="4207" />
             <param name="selected" value="false" />
+            <param name="card_left" value="56" />
+            <param name="art_top" value="60" />
             <param name="width" value="416" />
             <param name="height" value="232" />
             <param name="mask" value="library/row-landscape_mask.png" />
@@ -454,8 +461,8 @@
             <param name="circle" value="false" />
             <param name="glow_width" value="512" />
             <param name="glow_height" value="328" />
-            <param name="label_y" value="288" />
-            <param name="detail_y" value="318" />
+            <param name="label_y" value="308" />
+            <param name="detail_y" value="338" />
             <param name="active" value="Control.HasFocus(4207)" />
             <param name="center" value="208,232" />
             <param name="native_capsule_y" value="170" />
@@ -464,10 +471,12 @@
             <param name="show_native_time" value="true" />
           </include>
         </itemlayout>
-        <focusedlayout width="456" height="354">
+        <focusedlayout width="456" height="390">
           <include content="LibraryCard">
             <param name="id" value="4207" />
             <param name="selected" value="true" />
+            <param name="card_left" value="56" />
+            <param name="art_top" value="60" />
             <param name="width" value="416" />
             <param name="height" value="232" />
             <param name="mask" value="library/row-landscape_mask.png" />
@@ -475,8 +484,8 @@
             <param name="circle" value="false" />
             <param name="glow_width" value="512" />
             <param name="glow_height" value="328" />
-            <param name="label_y" value="288" />
-            <param name="detail_y" value="318" />
+            <param name="label_y" value="308" />
+            <param name="detail_y" value="338" />
             <param name="active" value="Control.HasFocus(4207)" />
             <param name="center" value="208,232" />
             <param name="native_capsule_y" value="170" />
@@ -505,18 +514,20 @@
         <param name="visible" value="Control.IsVisible(4207)" />
       </include>
       <control type="fixedlist" id="4208">
-        <left>-24</left>
-        <top>560</top>
-        <width>1680</width>
-        <height>520</height>
+        <left>-56</left>
+        <top>540</top>
+        <width>1720</width>
+        <height>540</height>
         <orientation>horizontal</orientation>
         <viewtype label="$LOCALIZE[31407]">wrap</viewtype>
         <pagecontrol>60</pagecontrol>
         <focusposition>0</focusposition>
-        <itemlayout width="229" height="405">
+        <itemlayout width="229" height="440">
           <include content="LibraryCard">
             <param name="id" value="4208" />
             <param name="selected" value="false" />
+            <param name="card_left" value="56" />
+            <param name="art_top" value="60" />
             <param name="width" value="189" />
             <param name="height" value="283" />
             <param name="mask" value="library/poster_mask.png" />
@@ -524,8 +535,8 @@
             <param name="circle" value="false" />
             <param name="glow_width" value="285" />
             <param name="glow_height" value="379" />
-            <param name="label_y" value="339" />
-            <param name="detail_y" value="369" />
+            <param name="label_y" value="359" />
+            <param name="detail_y" value="389" />
             <param name="active" value="Control.HasFocus(4208)" />
             <param name="center" value="94.5,283" />
             <param name="native_capsule_y" value="221" />
@@ -534,10 +545,12 @@
             <param name="show_native_time" value="false" />
           </include>
         </itemlayout>
-        <focusedlayout width="229" height="405">
+        <focusedlayout width="229" height="440">
           <include content="LibraryCard">
             <param name="id" value="4208" />
             <param name="selected" value="true" />
+            <param name="card_left" value="56" />
+            <param name="art_top" value="60" />
             <param name="width" value="189" />
             <param name="height" value="283" />
             <param name="mask" value="library/poster_mask.png" />
@@ -545,8 +558,8 @@
             <param name="circle" value="false" />
             <param name="glow_width" value="285" />
             <param name="glow_height" value="379" />
-            <param name="label_y" value="339" />
-            <param name="detail_y" value="369" />
+            <param name="label_y" value="359" />
+            <param name="detail_y" value="389" />
             <param name="active" value="Control.HasFocus(4208)" />
             <param name="center" value="94.5,283" />
             <param name="native_capsule_y" value="221" />
@@ -3236,44 +3249,44 @@
     <param name="id" default="" />
     <param name="selected" default="false" />
     <param name="label" default="$INFO[ListItem.Label]" />
-    <param name="width" default="230" />
+    <param name="width" default="196" />
     <definition>
       <control type="image">
         <left>0</left>
         <top>0</top>
         <width>$PARAM[width]</width>
-        <height>64</height>
+        <height>48</height>
         <visible>Control.HasFocus($PARAM[id])</visible>
-        <texture border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texture>
+        <texture border="tab_border">$VAR[ThemeTexturePrefix]tab_capsule.png</texture>
       </control>
       <control type="image">
         <left>0</left>
         <top>0</top>
         <width>$PARAM[width]</width>
-        <height>64</height>
+        <height>48</height>
         <visible>Control.HasFocus($PARAM[id]) + $PARAM[selected]</visible>
-        <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
+        <texture border="tab_border">$VAR[ThemeTexturePrefix]tab_focus.png</texture>
       </control>
       <control type="image">
         <left>0</left>
         <top>0</top>
         <width>$PARAM[width]</width>
-        <height>64</height>
+        <height>48</height>
         <visible>!Control.HasFocus($PARAM[id]) + $PARAM[selected]</visible>
-        <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+        <texture border="tab_border">$VAR[ThemeTexturePrefix]tab_fill.png</texture>
       </control>
       <control type="label">
-        <left>12</left>
+        <left>8</left>
         <top>0</top>
         <width>$PARAM[label_width]</width>
-        <height>64</height>
+        <height>48</height>
         <align>center</align>
         <label>$PARAM[label]</label>
-        <font>font_label_large</font>
+        <font>font_label</font>
         <textcolor>frost</textcolor>
       </control>
     </definition>
-    <param name="label_width" default="190" />
+    <param name="label_width" default="180" />
   </include>
   <variable name="SearchField">
     <value condition="!String.IsEmpty(Window(home).Property(Starlight.Search.Query))">$INFO[Window(home).Property(Starlight.Search.Query)]</value>

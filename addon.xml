@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.starlight" name="Starlight" version="2.2.0" provider-name="primez-x">
+<addon id="skin.starlight" name="Starlight" version="2.2.1" provider-name="primez-x">
   <requires>
     <import addon="xbmc.gui" version="5.17.0"/>
     <import addon="xbmc.python" version="3.0.0"/>
@@ -16,7 +16,12 @@
     <description lang="en_GB">Starlight brings smoked glass, warm gold focus, and Manrope type to Kodi. Home presents a library board and a shared hub rail.</description>
     <platform>all</platform>
     <license>GPL-2.0-or-later</license>
-    <news>v2.2.0
+    <news>v2.2.1
+Widen the Movie Info, TV Show Info, and Library spotlight falloff to the locked elliptical spread and smooth the left/bottom backdrop shade gradient.
+Shrink secondary tab pills to 48 px across Search, TV seasons, Settings Hub, Kodi Settings, Skin Settings, Discover, Theme Picker, and Person pages, and raise Focus G glass luminance.
+Compact Settings Hub tiles to 122 px, show runtime inside unstarted episode Play capsules, align Library clearlogos flush left, remove left/top glow clipping on horizontal rows and Music Queue, make Music OSD focus circles 68x68, slim seek bars to 6 px, and eliminate bottom-row clipping in Kodi Settings.
+
+v2.2.0
 Match the locked Starlight design across Home, Library, Search, Movie and TV Info, Settings, Theme Picker, Music Queue, and Now Playing.
 Refine smoked glass focus surfaces, dual-lobe theme backdrops, distinct Settings Hub icons, compact Library icon controls, clean Search tabs and bottom-aligned cards, tighter Music visualiser cover framing, and single-dot seek alignment.
 Fix Kodi 21 static-control texture resolution across buttons, toggles, sliders, and progress bars, guard disabled header button labels and TV show finish times, fix the Theme Picker active-theme expression, and harden duration formatting during skin reload.

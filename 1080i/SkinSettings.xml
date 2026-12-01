@@ -16,9 +16,9 @@
       </include>
       <control type="grouplist" id="700">
         <left>196</left>
-        <top>240</top>
+        <top>222</top>
         <width>1644</width>
-        <height>630</height>
+        <height>650</height>
         <orientation>vertical</orientation>
         <itemgap>10</itemgap>
         <onup>601</onup>
@@ -99,24 +99,25 @@
         <control type="image">
           <left>196</left>
           <top>144</top>
-          <width>840</width>
-          <height>64</height>
-          <texture border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texture>
+          <width>680</width>
+          <height>48</height>
+          <texture border="tab_border">$VAR[ThemeTexturePrefix]tab_capsule.png</texture>
           <visible>ControlGroup(600).HasFocus</visible>
         </control>
         <control type="image">
           <left>196</left>
           <top>144</top>
-          <width>120</width>
-          <height>64</height>
-          <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+          <width>92</width>
+          <height>48</height>
+          <texture border="tab_border">$VAR[ThemeTexturePrefix]tab_fill.png</texture>
           <visible>!ControlGroup(600).HasFocus + String.IsEqual(Window.Property(Starlight.Settings.Section),Hub)</visible>
         </control>
         <control type="button" id="601">
           <left>196</left>
           <top>144</top>
-          <width>120</width>
-          <height>64</height>
+          <width>92</width>
+          <height>48</height>
+          <font>font_label</font>
           <label>$LOCALIZE[31626]</label>
           <onclick>SetFocus(700)</onclick>
           <onfocus>SetProperty(Starlight.Settings.Section,Hub)</onfocus>
@@ -125,21 +126,23 @@
           <onup>9000</onup>
           <onleft>9000</onleft>
           <onright>602</onright>
-          <texturenofocus border="capsule_border" />
+          <texturefocus border="tab_border">tab_focus.png</texturefocus>
+          <texturenofocus />
         </control>
         <control type="image">
-          <left>324</left>
+          <left>296</left>
           <top>144</top>
-          <width>156</width>
-          <height>64</height>
-          <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+          <width>126</width>
+          <height>48</height>
+          <texture border="tab_border">$VAR[ThemeTexturePrefix]tab_fill.png</texture>
           <visible>!ControlGroup(600).HasFocus + String.IsEqual(Window.Property(Starlight.Settings.Section),Widgets)</visible>
         </control>
         <control type="button" id="602">
-          <left>324</left>
+          <left>296</left>
           <top>144</top>
-          <width>156</width>
-          <height>64</height>
+          <width>126</width>
+          <height>48</height>
+          <font>font_label</font>
           <label>$LOCALIZE[31627]</label>
           <onclick>SetFocus(700)</onclick>
           <onfocus>SetProperty(Starlight.Settings.Section,Widgets)</onfocus>
@@ -148,21 +151,23 @@
           <onup>9000</onup>
           <onleft>601</onleft>
           <onright>603</onright>
-          <texturenofocus border="capsule_border" />
+          <texturefocus border="tab_border">tab_focus.png</texturefocus>
+          <texturenofocus />
         </control>
         <control type="image">
-          <left>488</left>
+          <left>430</left>
           <top>144</top>
-          <width>200</width>
-          <height>64</height>
-          <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+          <width>164</width>
+          <height>48</height>
+          <texture border="tab_border">$VAR[ThemeTexturePrefix]tab_fill.png</texture>
           <visible>!ControlGroup(600).HasFocus + String.IsEqual(Window.Property(Starlight.Settings.Section),Appearance)</visible>
         </control>
         <control type="button" id="603">
-          <left>488</left>
+          <left>430</left>
           <top>144</top>
-          <width>200</width>
-          <height>64</height>
+          <width>164</width>
+          <height>48</height>
+          <font>font_label</font>
           <label>$LOCALIZE[31628]</label>
           <onclick>SetFocus(700)</onclick>
           <onfocus>SetProperty(Starlight.Settings.Section,Appearance)</onfocus>
@@ -171,21 +176,23 @@
           <onup>9000</onup>
           <onleft>602</onleft>
           <onright>604</onright>
-          <texturenofocus border="capsule_border" />
+          <texturefocus border="tab_border">tab_focus.png</texturefocus>
+          <texturenofocus />
         </control>
         <control type="image">
-          <left>696</left>
+          <left>602</left>
           <top>144</top>
-          <width>136</width>
-          <height>64</height>
-          <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+          <width>108</width>
+          <height>48</height>
+          <texture border="tab_border">$VAR[ThemeTexturePrefix]tab_fill.png</texture>
           <visible>!ControlGroup(600).HasFocus + String.IsEqual(Window.Property(Starlight.Settings.Section),Music)</visible>
         </control>
         <control type="button" id="604">
-          <left>696</left>
+          <left>602</left>
           <top>144</top>
-          <width>136</width>
-          <height>64</height>
+          <width>108</width>
+          <height>48</height>
+          <font>font_label</font>
           <label>$LOCALIZE[31629]</label>
           <onclick>SetFocus(700)</onclick>
           <onfocus>SetProperty(Starlight.Settings.Section,Music)</onfocus>
@@ -194,21 +201,23 @@
           <onup>9000</onup>
           <onleft>603</onleft>
           <onright>605</onright>
-          <texturenofocus border="capsule_border" />
+          <texturefocus border="tab_border">tab_focus.png</texturefocus>
+          <texturenofocus />
         </control>
         <control type="image">
-          <left>840</left>
+          <left>718</left>
           <top>144</top>
-          <width>196</width>
-          <height>64</height>
-          <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+          <width>158</width>
+          <height>48</height>
+          <texture border="tab_border">$VAR[ThemeTexturePrefix]tab_fill.png</texture>
           <visible>!ControlGroup(600).HasFocus + String.IsEqual(Window.Property(Starlight.Settings.Section),Screensaver)</visible>
         </control>
         <control type="button" id="605">
-          <left>840</left>
+          <left>718</left>
           <top>144</top>
-          <width>196</width>
-          <height>64</height>
+          <width>158</width>
+          <height>48</height>
+          <font>font_label</font>
           <label>$LOCALIZE[31630]</label>
           <onclick>SetFocus(700)</onclick>
           <onfocus>SetProperty(Starlight.Settings.Section,Screensaver)</onfocus>
@@ -217,7 +226,8 @@
           <onup>9000</onup>
           <onleft>604</onleft>
           <onright>601</onright>
-          <texturenofocus border="capsule_border" />
+          <texturefocus border="tab_border">tab_focus.png</texturefocus>
+          <texturenofocus />
         </control>
       </control>
     </control>
