@@ -91,7 +91,7 @@
         <top>0</top>
         <width>1920</width>
         <height>1080</height>
-        <texture colordiffuse="void">home_shade.png</texture>
+        <texture colordiffuse="void">player_shade.png</texture>
       </control>
     </definition>
   </include>
@@ -132,7 +132,7 @@
           <onup>$PARAM[up]</onup>
           <ondown>$PARAM[down]</ondown>
           <onclick>$PARAM[action]</onclick>
-          <texturefocus border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texturefocus>
+          <texturefocus border="focus_border">focus_button.png</texturefocus>
           <texturenofocus />
           <description>$PARAM[label]</description>
         </control>
@@ -216,8 +216,8 @@
           <texturesliderbar>player/slider_track.png</texturesliderbar>
           <texturesliderbarfocus>player/slider_track.png</texturesliderbarfocus>
           <texturesliderbardisabled>player/slider_track.png</texturesliderbardisabled>
-          <textureslidernib>$VAR[ThemeTexturePrefix]playhead_glow.png</textureslidernib>
-          <textureslidernibfocus>$VAR[ThemeTexturePrefix]playhead_glow.png</textureslidernibfocus>
+          <textureslidernib>playhead_glow.png</textureslidernib>
+          <textureslidernibfocus>playhead_glow.png</textureslidernibfocus>
           <textureslidernibdisabled>playhead_glow.png</textureslidernibdisabled>
         </control>
       </control>
@@ -477,8 +477,8 @@
         <onclick>Skin.ToggleSetting(Player.Visualiser.Disabled)</onclick>
         <onup>$PARAM[up]</onup>
         <ondown>$PARAM[down]</ondown>
-        <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
-        <texturefocus border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texturefocus>
+        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
+        <texturefocus border="focus_border">focus_button.png</texturefocus>
         <textureradioonfocus colordiffuse="accent">player/toggle_on.png</textureradioonfocus>
         <textureradioonnofocus colordiffuse="accent">player/toggle_on.png</textureradioonnofocus>
         <textureradioofffocus colordiffuse="text_muted">player/toggle_off.png</textureradioofffocus>
@@ -597,21 +597,6 @@
           <visible>$PARAM[focus] + Control.HasFocus($PARAM[row])</visible>
         </control>
         <control type="image">
-          <left>0</left>
-          <top>0</top>
-          <width>230</width>
-          <height>230</height>
-          <texture diffuse="home_square_mask.png" colordiffuse="void">card_shade.png</texture>
-          <visible>$PARAM[focus] + Control.HasFocus($PARAM[row])</visible>
-        </control>
-        <include content="HomePlayCapsule">
-          <param name="id" value="$PARAM[row]" />
-          <param name="x" value="12" />
-          <param name="y" value="168" />
-          <param name="selected" value="$PARAM[focus]" />
-          <param name="compact" value="false" />
-        </include>
-        <control type="image">
           <left>-16</left>
           <top>222</top>
           <width>96</width>
@@ -620,15 +605,6 @@
           <visible>$PARAM[focus] + Control.HasFocus($PARAM[row]) + !Skin.HasSetting(AmbientEffects.Disabled)</visible>
           <animation effect="slide" start="-28,0" end="28,0" time="400">WindowOpen</animation>
           <animation effect="fade" start="80" end="0" time="400">WindowOpen</animation>
-        </control>
-        <control type="label">
-          <left>146</left>
-          <top>168</top>
-          <width>60</width>
-          <height>50</height>
-          <font>font_label_semibold</font>
-          <label>$INFO[ListItem.Property(Starlight.Time)]</label>
-          <visible>$PARAM[focus] + Control.HasFocus($PARAM[row])</visible>
         </control>
       </control>
       <control type="label">

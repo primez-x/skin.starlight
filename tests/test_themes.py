@@ -44,8 +44,8 @@ class ThemeTests(unittest.TestCase):
 
     def test_every_audited_mask_is_neutral_and_every_variant_exists(self):
         from themes import MASKS, VARIANTS, THEMES
-        self.assertEqual(len(MASKS), 82)
-        self.assertEqual(len(VARIANTS), 57)
+        self.assertEqual(len(MASKS), 93)
+        self.assertEqual(len(VARIANTS), 58)
         for name in MASKS:
             with Image.open(ROOT / 'media' / name) as image:
                 r, g, b, _ = image.convert('RGBA').split()

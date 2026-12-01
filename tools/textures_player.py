@@ -11,7 +11,7 @@ def player_textures():
     draw = ImageDraw.Draw(ring)
     for n in range(160):
         angle = n * math.tau / 160
-        x, y = 300 + 180 * math.cos(angle), 300 + 180 * math.sin(angle)
+        x, y = 300 + 192 * math.cos(angle), 300 + 192 * math.sin(angle)
         draw.ellipse(((x-1.7)*scale, (y-1.7)*scale, (x+1.7)*scale, (y+1.7)*scale), fill=(245,194,122,140))
     textures['player/dotted_ring.png'] = ring.resize((size,size),Image.Resampling.LANCZOS)
     halo = Image.new('RGBA',(600,600))

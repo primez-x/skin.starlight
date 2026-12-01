@@ -11,7 +11,7 @@ from themes import MASKS, THEMES, VARIANTS, colors
 ROOT = Path(__file__).resolve().parents[1]
 FOCUS = {'focus_button.png', 'focus_card.png', 'focus_feature.png', 'play_capsule.png',
          'library/key_focus.png', 'library/circle_focus.png'}
-GLASS = {'glass_panel.png', 'glass_capsule.png', 'glass_rail.png'}
+GLASS = {'glass_panel.png', 'glass_capsule.png', 'glass_rail.png', 'glass_tile.png'}
 
 
 def save(image, path):
@@ -82,6 +82,7 @@ def includes(root):
         ET.SubElement(variable, 'value').text = '$INFO[Container(619).ListItem.' + label_name + ']'
     body = ET.SubElement(ET.SubElement(tree, 'include', name='ThemeBackdropTint'), 'definition')
     control(body, 'image', 0, 0, 1920, 1080, texture='themes/backdrop.png', colordiffuse='theme_wash')
+    control(body, 'image', 0, 0, 1920, 1080, texture='themes/backdrop_warm.png', colordiffuse='theme_wash_2')
     body = ET.SubElement(ET.SubElement(tree, 'include', name='ThemeSetting'), 'definition')
     node = control(body, 'button', 0, 0, 1644, 76, label='$LOCALIZE[31900]', label2='$VAR[ThemeName]',
                    visible='String.IsEqual(Window.Property(Starlight.Settings.Section),Appearance)',
@@ -89,32 +90,38 @@ def includes(root):
     node.set('id', '720')
     ET.SubElement(node, 'include').text = 'SettingsRowStyle'
     body = ET.SubElement(ET.SubElement(tree, 'include', name='ThemePicker'), 'definition')
-    for key, x, width, ident, other in (('single', 144, 140, 617, 618), ('multi', 302, 310, 618, 617)):
-        fill = control(body, 'image', x, 200, width, 64, visible=('!String.IsEqual' if key == 'single' else 'String.IsEqual') + '(Window(home).Property(Starlight.Theme.Picker.Group),multi)')
+    bar = control(body, 'image', 196, 144, 428, 64, visible='Control.HasFocus(617) | Control.HasFocus(618)')
+    ET.SubElement(bar, 'texture', border='capsule_border').text = '$VAR[ThemeTexturePrefix]glass_capsule.png'
+    for key, x, width, ident, other in (('single', 196, 132, 617, 618), ('multi', 336, 288, 618, 617)):
+        fill = control(body, 'image', x, 144, width, 64, visible=('!String.IsEqual' if key == 'single' else 'String.IsEqual') + '(Window(home).Property(Starlight.Theme.Picker.Group),multi)')
         ET.SubElement(fill, 'texture', border='capsule_border').text = '$VAR[ThemeTexturePrefix]frost_fill.png'
-        node = control(body, 'button', x, 200, width, 64,
+        focused = control(body, 'image', x, 144, width, 64, visible=f'Control.HasFocus({ident})')
+        ET.SubElement(focused, 'texture', border='focus_border').text = '$VAR[ThemeTexturePrefix]focus_button.png'
+        node = control(body, 'button', x, 144, width, 64,
                        label='$LOCALIZE[31901]' if key == 'single' else '$LOCALIZE[31902]',
                        onfocus=f'SetProperty(Starlight.Theme.Picker.Group,{key},home)',
                        onclick=f'SetFocus({619 if key == "single" else 620})',
-                       ondown=str(619 if key == 'single' else 620), onleft=str(other), onright=str(other))
+                       ondown=str(619 if key == 'single' else 620), onleft='9000' if key == 'single' else str(other), onright=str(other))
         node.set('id', str(ident))
-        ET.SubElement(node, 'texturefocus', border='capsule_border').text = '$VAR[ThemeTexturePrefix]focus_button.png'
-        ET.SubElement(node, 'texturenofocus', border='capsule_border').text = ''
+        ET.SubElement(node, 'texturefocus').text = ''
+        ET.SubElement(node, 'texturenofocus').text = ''
     for group, ident, tab in (('single', 619, 617), ('multi', 620, 618)):
-        node = control(body, 'list', 144, 292, 690, 624, orientation='vertical',
+        node = control(body, 'list', 196, 240, 660, 624, orientation='vertical',
                        visible=('!String.IsEqual' if group == 'single' else 'String.IsEqual') + '(Window(home).Property(Starlight.Theme.Picker.Group),multi)',
-                       onleft=str(tab), onright='618' if group == 'single' else '617', onup=str(ident), ondown=str(ident), scrolltime=180)
+                       onleft='9000', onright='618' if group == 'single' else '617', onup=str(tab), ondown=str(ident), scrolltime=180)
         node.set('id', str(ident))
         for layout in ('itemlayout', 'focusedlayout'):
-            row = ET.SubElement(node, layout, width='690', height='78')
+            row = ET.SubElement(node, layout, width='660', height='78')
             if layout == 'focusedlayout':
-                focus = control(row, 'image', 0, 0, 690, 68)
+                glow = control(row, 'image', -48, -48, 756, 160)
+                ET.SubElement(glow, 'texture', border='focus_glow_border', colordiffuse='focus_glow').text = 'focus_glow.png'
+                focus = control(row, 'image', 0, 0, 660, 64)
                 ET.SubElement(focus, 'texture', border='focus_border').text = '$VAR[ThemeTexturePrefix]focus_button.png'
-            control(row, 'image', 20, 17, 34, 34, texture='$INFO[ListItem.Art(icon)]')
-            label(row, 76, 0, 450, 68, '$INFO[ListItem.Label]')
-            label(row, 540, 0, 130, 68, '$LOCALIZE[31903]', 'font_body', 'mist')
+            control(row, 'image', 20, 15, 34, 34, texture='$INFO[ListItem.Art(icon)]')
+            label(row, 76, 0, 420, 64, '$INFO[ListItem.Label]')
+            label(row, 510, 0, 130, 64, '$LOCALIZE[31903]', 'font_body', 'mist')
             row[-1].append(ET.Element('visible'))
-            row[-1][-1].text = 'String.IsEqual(Skin.CurrentColourTheme,$INFO[ListItem.Property(Theme.Setting)])'
+            row[-1][-1].text = 'String.IsEqual(Skin.CurrentColourTheme,ListItem.Property(Theme.Setting))'
         content = ET.SubElement(node, 'content')
         for theme in THEMES:
             if theme['group'] != group:
@@ -125,11 +132,11 @@ def includes(root):
             ET.SubElement(item, 'icon').text = 'themes/swatches/' + theme['id'] + '.png'
             ET.SubElement(item, 'property', name='Theme.Setting').text = theme['setting']
             ET.SubElement(item, 'onclick').text = 'RunScript(script.starlight,theme,' + theme['name'] + ')'
-    control(body, 'image', 940, 292, 830, 467, texture='$VAR[ThemePickerPreview]')
-    label(body, 940, 790, 830, 64, '$VAR[ThemePickerName]', 'font_heading')
-    label(body, 940, 847, 830, 48, '$LOCALIZE[31904]', 'font_body', 'mist')
-    control(body, 'image', 940, 900, 34, 34, texture='$VAR[ThemePickerSwatch]')
-    label(body, 144, 978, 1660, 64, '$LOCALIZE[31905]', 'font_body', 'mist')
+    control(body, 'image', 936, 240, 880, 495, texture='$VAR[ThemePickerPreview]')
+    label(body, 936, 764, 880, 56, '$VAR[ThemePickerName]', 'font_heading')
+    label(body, 936, 820, 880, 40, '$LOCALIZE[31904]', 'font_body', 'mist')
+    control(body, 'image', 936, 872, 34, 34, texture='$VAR[ThemePickerSwatch]')
+    label(body, 196, 950, 1644, 64, '$LOCALIZE[31905]', 'font_body', 'mist')
     write_xml(tree, root / '1080i/Includes_Themes.xml')
 
 
@@ -168,9 +175,15 @@ def build(output):
     wash = Image.new('RGBA', (192, 108), 'white')
     mask = Image.new('L', wash.size)
     draw = ImageDraw.Draw(mask)
-    draw.ellipse((65, -45, 215, 140), fill=255)
-    wash.putalpha(mask.filter(ImageFilter.GaussianBlur(35)))
+    draw.ellipse((-30, -35, 140, 95), fill=235)
+    draw.ellipse((60, -45, 220, 125), fill=190)
+    wash.putalpha(mask.filter(ImageFilter.GaussianBlur(34)))
     save(wash, output / 'themes/backdrop.png')
+    warm = Image.new('RGBA', (192, 108), 'white')
+    wmask = Image.new('L', warm.size)
+    ImageDraw.Draw(wmask).ellipse((80, 30, 225, 145), fill=230)
+    warm.putalpha(wmask.filter(ImageFilter.GaussianBlur(36)))
+    save(warm, output / 'themes/backdrop_warm.png')
     for theme in THEMES:
         swatch = Image.new('RGBA', (64, 64))
         draw = ImageDraw.Draw(swatch)
@@ -179,13 +192,47 @@ def build(output):
             draw.pieslice((1, 1, 62, 62), 280, 100, fill='#' + theme['roles']['accent_2'])
         save(swatch, output / 'themes/swatches' / (theme['id'] + '.png'))
     from render_home import HomePreview
+    from build_branding import horizon
+
+    def preview_art(theme, index):
+        tint = tuple(bytes.fromhex(theme['roles']['backdrop_tint']))
+        accent = tuple(bytes.fromhex(theme['roles']['accent']))
+        accent2 = tuple(bytes.fromhex(theme['roles']['accent_2']))
+        canvas = Image.new('RGBA', (640, 360), (6, 10, 18, 255))
+        lobe = Image.new('RGBA', (640, 360))
+        draw = ImageDraw.Draw(lobe)
+        shifts = [
+            ((240, -60, 680, 340), (30, 140, 420, 400)),
+            ((-40, -80, 460, 320), (220, 80, 640, 420)),
+            ((120, -40, 620, 360), (-40, 120, 380, 380)),
+            ((280, 20, 680, 380), (-60, -40, 420, 300)),
+            ((60, -80, 560, 280), (180, 140, 640, 420)),
+        ]
+        box1, box2 = shifts[index % len(shifts)]
+        c1 = tuple(min(255, round(v * 2.6)) for v in tint)
+        c2 = accent if index % 2 == 0 else accent2
+        draw.ellipse(box1, fill=(*c1, 210))
+        draw.ellipse(box2, fill=(*c2, 95))
+        canvas = Image.alpha_composite(canvas, lobe.filter(ImageFilter.GaussianBlur(72)))
+        if index == 0:
+            mark = recolor(horizon((360, 360), 66), theme, 'busy_horizon.png')
+            canvas.alpha_composite(mark, (275, 0))
+        return canvas
+
     for theme in THEMES:
         preview = HomePreview(ROOT, settings={'_theme': theme['name']})
         original_texture = preview.texture
+        art_calls = [0]
+
         def texture(name):
+            if name.endswith('fanart.jpg'):
+                image = preview_art(theme, art_calls[0])
+                art_calls[0] += 1
+                return image
             if not name.startswith(('image://', 'special://')) and not Path(name).is_absolute():
                 return Image.open(output / name).convert('RGBA')
             return original_texture(name)
+
         preview.texture = texture
         for node in preview.home.findall('controls/control'):
             preview.draw(node)

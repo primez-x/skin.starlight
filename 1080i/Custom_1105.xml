@@ -61,7 +61,7 @@
         <onup>505</onup>
         <ondown>502</ondown>
         <onback>Dialog.Close(11105)</onback>
-        <texturefocus border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texturefocus>
+        <texturefocus border="focus_border">focus_button.png</texturefocus>
         <texturenofocus />
         <onclick>Dialog.Close(11105)</onclick>
         <onclick>RunScript(script.starlight,spotify.playlist)</onclick>
@@ -106,7 +106,7 @@
         <onup>501</onup>
         <ondown>503</ondown>
         <onback>Dialog.Close(11105)</onback>
-        <texturefocus border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texturefocus>
+        <texturefocus border="focus_border">focus_button.png</texturefocus>
         <texturenofocus />
         <onclick>Dialog.Close(11105)</onclick>
         <onclick>RunScript(script.starlight,spotify.radio)</onclick>
@@ -152,7 +152,7 @@
         <onup>502</onup>
         <ondown>504</ondown>
         <onback>Dialog.Close(11105)</onback>
-        <texturefocus border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texturefocus>
+        <texturefocus border="focus_border">focus_button.png</texturefocus>
         <texturenofocus />
         <onclick>Dialog.Close(11105)</onclick>
         <onclick>RunScript(script.starlight,music.artist)</onclick>
@@ -198,7 +198,7 @@
         <onup>503</onup>
         <ondown>505</ondown>
         <onback>Dialog.Close(11105)</onback>
-        <texturefocus border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texturefocus>
+        <texturefocus border="focus_border">focus_button.png</texturefocus>
         <texturenofocus />
         <onclick>Dialog.Close(11105)</onclick>
         <onclick>RunScript(script.starlight,music.album)</onclick>
@@ -243,7 +243,7 @@
         <onup>504</onup>
         <ondown>501</ondown>
         <onback>Dialog.Close(11105)</onback>
-        <texturefocus border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texturefocus>
+        <texturefocus border="focus_border">focus_button.png</texturefocus>
         <texturenofocus />
         <onclick>Dialog.Close(11105)</onclick>
         <onclick>RunScript(script.starlight,spotify.follow)</onclick>

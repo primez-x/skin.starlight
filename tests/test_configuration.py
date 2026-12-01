@@ -1314,10 +1314,10 @@ class ContractDocumentTests(unittest.TestCase):
 
     def test_candidate_versions_are_preserved_without_ambiguous_pronouns(self):
         addon = ET.parse(ROOT / 'addon.xml').getroot()
-        self.assertEqual(addon.get('version'), '2.1.0')
+        self.assertEqual(addon.get('version'), '2.2.0')
         self.assertEqual(addon.find(".//import[@addon='script.starlight']").get('version'), '1.1.0')
         news = addon.findtext('.//news')
-        self.assertEqual(news.splitlines()[0], 'v2.1.0')
+        self.assertEqual(news.splitlines()[0], 'v2.2.0')
         self.assertNotRegex(news, r'\b(?:it|its)\b')
 
 
@@ -1328,6 +1328,8 @@ class NativeBoardSnapshotTests(unittest.TestCase):
         module = load('home_content')
         self.assertEqual(module.duration_label(95, '', ''), '1 h 35 m')
         self.assertEqual(module.duration_label(42, '', ''), '42 m')
+        self.assertEqual(module.duration_label(95, 'bad', 'bad'), '1 h 35 m')
+        self.assertEqual(module.duration_label(42, 'bad', 'bad'), '42 m')
 
     def test_native_items_rejects_invalid_media_and_unsafe_paths(self):
         module = load('home_content')

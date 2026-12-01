@@ -48,7 +48,7 @@
         <onclick>$PARAM[onclick]</onclick>
         <textcolor>$PARAM[color]</textcolor>
         <focusedcolor>$PARAM[color]</focusedcolor>
-        <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
+        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
       </control>
     </definition>
   </include>
@@ -379,7 +379,7 @@
           <ondown>$PARAM[down]</ondown>
           <textcolor>$PARAM[color]</textcolor>
           <focusedcolor>$PARAM[color]</focusedcolor>
-          <texturefocus border="card_border">$VAR[ThemeTexturePrefix]focus_card.png</texturefocus>
+          <texturefocus border="card_border">focus_card.png</texturefocus>
           <texturenofocus />
         </control>
         <visible>!String.IsEmpty(Control.GetLabel($PARAM[id]))</visible>

@@ -17,9 +17,9 @@ def build_library_textures(textures, mask, surface, glow, card_focus=None):
         image = Image.new('RGBA', size, (255, 255, 255, 255))
         image.putalpha(mask(size, radius).resize(size, Image.Resampling.LANCZOS))
         textures[f'library/{name}_mask.png'] = image
-    textures['library/key_focus.png'] = surface((42, 64), 21, focus=True)
-    textures['library/key_fill.png'] = surface((42, 64), 21, selected=True)
-    textures['library/key_glow.png'] = glow((42, 64), 21)
+    textures['library/key_focus.png'] = surface((46, 46), 23, focus=True)
+    textures['library/key_fill.png'] = surface((46, 46), 23, selected=True)
+    textures['library/key_glow.png'] = glow((46, 46), 23)
     circle_focus = card_focus((210, 210), 105) if card_focus else surface((210, 210), 105, focus=True)
     textures['library/circle_focus.png'] = circle_focus
     textures['library/circle_glow.png'] = glow((210, 210), 105)

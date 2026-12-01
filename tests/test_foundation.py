@@ -210,6 +210,24 @@ class FoundationTests(unittest.TestCase):
             used.update(re.findall(r'\$LOCALIZE\[(31\d+)\]', path.read_text()))
         self.assertLessEqual(used, ids)
 
+    def test_no_var_in_static_control_textures(self):
+        tags = (
+            'texturefocus', 'texturenofocus', 'alttexturefocus', 'alttexturenofocus',
+            'textureradioon', 'textureradiooff',
+            'textureradioonfocus', 'textureradioonnofocus', 'textureradioofffocus', 'textureradiooffnofocus',
+            'textureradioondisabled', 'textureradiooffdisabled',
+            'texturesliderbackground', 'texturesliderbar', 'texturesliderbarfocus', 'texturesliderbardisabled',
+            'textureslidernib', 'textureslidernibfocus', 'textureslidernibdisabled',
+            'midtexture', 'righttexture', 'lefttexture', 'texturebg', 'bordertexture',
+            'textureup', 'texturedown', 'textureupfocus', 'texturedownfocus',
+            'textureleft', 'textureright', 'textureleftfocus', 'texturerightfocus',
+            'texturecheckmark', 'texturecheckmarknofocus',
+        )
+        pattern = re.compile(r'<(' + '|'.join(tags) + r')\b[^>]*>([^<]*\$VAR\[[^<]*)</\1>')
+        for path in sorted((ROOT / '1080i').glob('*.xml')):
+            matches = pattern.findall(path.read_text())
+            self.assertEqual(matches, [], f'{path.name} uses $VAR in static control textures: {matches}')
+
     def test_addon_contract(self):
         addon = ET.parse(ROOT / 'addon.xml').getroot()
         self.assertEqual(addon.get('id'), 'skin.starlight')

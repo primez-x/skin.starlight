@@ -130,7 +130,7 @@
         <label>$INFO[System.Time]</label>
         <font>font_clock</font>
         <align>right</align>
-        <shadowcolor>FF03050A</shadowcolor>
+        <shadowcolor>8803050A</shadowcolor>
       </control>
       <control type="label">
         <left>1450</left>
@@ -141,8 +141,46 @@
         <font>font_label</font>
         <align>right</align>
         <textcolor>mist</textcolor>
-        <shadowcolor>FF03050A</shadowcolor>
+        <shadowcolor>8803050A</shadowcolor>
         <visible>!String.IsEmpty(Weather.Temperature)</visible>
+      </control>
+    </definition>
+  </include>
+  <include name="InfoClockFinish">
+    <definition>
+      <control type="label">
+        <left>1450</left>
+        <top>48</top>
+        <width>390</width>
+        <height>60</height>
+        <label>$INFO[System.Time]</label>
+        <font>font_clock</font>
+        <align>right</align>
+        <shadowcolor>8803050A</shadowcolor>
+      </control>
+      <control type="label">
+        <left>1400</left>
+        <top>106</top>
+        <width>440</width>
+        <height>30</height>
+        <label>$LOCALIZE[31215] $INFO[ListItem.EndTime]</label>
+        <font>font_label</font>
+        <align>right</align>
+        <textcolor>mist</textcolor>
+        <shadowcolor>8803050A</shadowcolor>
+        <visible>!String.IsEmpty(ListItem.EndTime) + Integer.IsGreater(ListItem.Duration(mins),0)</visible>
+      </control>
+      <control type="label">
+        <left>1450</left>
+        <top>106</top>
+        <width>390</width>
+        <height>30</height>
+        <label>$INFO[Weather.Temperature] $INFO[Weather.Conditions]</label>
+        <font>font_label</font>
+        <align>right</align>
+        <textcolor>mist</textcolor>
+        <shadowcolor>8803050A</shadowcolor>
+        <visible>[String.IsEmpty(ListItem.EndTime) | !Integer.IsGreater(ListItem.Duration(mins),0)] + !String.IsEmpty(Weather.Temperature)</visible>
       </control>
     </definition>
   </include>
@@ -307,7 +345,7 @@
         <param name="height" value="216" />
         <param name="mask" value="home_wide_mask.png" />
         <param name="art" value="$VAR[InfoEpisodeArt]" />
-        <param name="capsule" value="354" />
+        <param name="capsule" value="196" />
         <param name="capsule_y" value="152" />
         <param name="label_y" value="270" />
         <param name="detail_y" value="298" />

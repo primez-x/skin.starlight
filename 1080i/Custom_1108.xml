@@ -8,13 +8,27 @@
     <include content="HubRail">
       <param name="return" value="619" />
     </include>
-    <control type="label">
-      <left>144</left><top>60</top><width>1000</width><height>52</height>
-      <font>font_body_large</font><textcolor>mist</textcolor><label>$LOCALIZE[31010]</label>
-    </control>
-    <control type="label">
-      <left>144</left><top>112</top><width>1400</width><height>76</height>
-      <font>font_title</font><textcolor>frost</textcolor><label>$LOCALIZE[31900]</label>
+    <control type="grouplist">
+      <left>196</left>
+      <top>56</top>
+      <width>1240</width>
+      <height>56</height>
+      <orientation>horizontal</orientation>
+      <itemgap>20</itemgap>
+      <control type="label">
+        <width min="1" max="800">auto</width>
+        <height>56</height>
+        <font>font_hub_title</font>
+        <textcolor>frost</textcolor>
+        <label>$LOCALIZE[31900]</label>
+      </control>
+      <control type="label">
+        <width min="1" max="240">auto</width>
+        <height>56</height>
+        <font>font_body_large</font>
+        <textcolor>mist</textcolor>
+        <label>$LOCALIZE[31010]</label>
+      </control>
     </control>
     <include content="ThemePicker" />
   </controls>

@@ -74,6 +74,7 @@
       <label>$LOCALIZE[31210]</label>
       <font>font_heading_small</font>
       <textcolor>frost</textcolor>
+      <visible>Integer.IsGreater(Container(520).NumItems,0)</visible>
     </control>
     <control type="fixedlist" id="510">
       <left>104</left>
@@ -147,22 +148,6 @@
             <texture border="card_border">$VAR[ThemeTexturePrefix]focus_card.png</texture>
             <visible>false + Control.HasFocus(520)</visible>
           </control>
-          <control type="image">
-            <left>0</left>
-            <top>0</top>
-            <width>170</width>
-            <height>170</height>
-            <texture diffuse="home_square_mask.png" colordiffuse="void">card_shade.png</texture>
-            <visible>Control.HasFocus(520) + false</visible>
-          </control>
-          <include content="HomePlayCapsule">
-            <param name="id" value="520" />
-            <param name="x" value="12" />
-            <param name="y" value="66" />
-            <param name="width" value="146" />
-            <param name="selected" value="false" />
-            <param name="compact" value="true" />
-          </include>
           <control type="label">
             <left>0</left>
             <top>184</top>
@@ -214,22 +199,6 @@
             <texture border="card_border">$VAR[ThemeTexturePrefix]focus_card.png</texture>
             <visible>true + Control.HasFocus(520)</visible>
           </control>
-          <control type="image">
-            <left>0</left>
-            <top>0</top>
-            <width>170</width>
-            <height>170</height>
-            <texture diffuse="home_square_mask.png" colordiffuse="void">card_shade.png</texture>
-            <visible>Control.HasFocus(520) + true</visible>
-          </control>
-          <include content="HomePlayCapsule">
-            <param name="id" value="520" />
-            <param name="x" value="12" />
-            <param name="y" value="66" />
-            <param name="width" value="146" />
-            <param name="selected" value="true" />
-            <param name="compact" value="true" />
-          </include>
           <control type="label">
             <left>0</left>
             <top>184</top>

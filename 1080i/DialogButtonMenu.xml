@@ -41,7 +41,7 @@
         <label>$LOCALIZE[31680]</label>
         <onclick>Dialog.Close(all,true)</onclick>
         <visible>true</visible>
-        <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
+        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
       </control>
       <control type="button" id="911">
         <left>0</left>
@@ -51,7 +51,7 @@
         <label>$LOCALIZE[31681]</label>
         <onclick>Powerdown()</onclick>
         <visible>System.CanPowerDown</visible>
-        <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
+        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
       </control>
       <control type="button" id="912">
         <left>0</left>
@@ -61,7 +61,7 @@
         <label>$LOCALIZE[31682]</label>
         <onclick>Reboot()</onclick>
         <visible>System.CanReboot</visible>
-        <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
+        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
       </control>
       <control type="button" id="913">
         <left>0</left>
@@ -71,7 +71,7 @@
         <label>$LOCALIZE[31683]</label>
         <onclick>Suspend()</onclick>
         <visible>System.CanSuspend</visible>
-        <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
+        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
       </control>
       <control type="button" id="914">
         <left>0</left>
@@ -81,7 +81,7 @@
         <label>$LOCALIZE[31684]</label>
         <onclick>Hibernate()</onclick>
         <visible>System.CanHibernate</visible>
-        <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
+        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
       </control>
       <control type="button" id="915">
         <left>0</left>
@@ -91,7 +91,7 @@
         <label>$LOCALIZE[31685]</label>
         <onclick>Quit()</onclick>
         <visible>System.ShowExitButton</visible>
-        <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
+        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
       </control>
     </control>
   </controls>

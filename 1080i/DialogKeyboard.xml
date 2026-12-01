@@ -34,8 +34,8 @@
       <ondown>100</ondown>
       <textoffsetx>28</textoffsetx>
       <textoffsety>0</textoffsety>
-      <texturefocus border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texturefocus>
-      <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texturenofocus>
+      <texturefocus border="capsule_border">frost_fill.png</texturefocus>
+      <texturenofocus border="capsule_border">frost_fill.png</texturenofocus>
     </control>
     <control type="label" id="313">
       <left>196</left>

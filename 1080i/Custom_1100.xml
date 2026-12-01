@@ -26,46 +26,54 @@
       <control type="button" id="30">
         <left>0</left>
         <top>46</top>
-        <width>1424</width>
-        <height>76</height>
+        <width>1360</width>
+        <height>68</height>
         <visible allowhiddenfocus="true">![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))]</visible>
         <label>$VAR[SearchField]</label>
-        <font>font_heading</font>
-        <texturefocus border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texturefocus>
-        <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texturenofocus>
+        <font>font_heading_small</font>
+        <texturefocus border="focus_border">focus_button.png</texturefocus>
+        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
         <onclick>NotifyAll(skin.starlight,search.keyboard)</onclick>
         <onup>9000</onup>
         <ondown>40</ondown>
         <onleft>9000</onleft>
         <onright>40</onright>
         <align>left</align>
-        <textoffsetx>28</textoffsetx>
+        <textoffsetx>64</textoffsetx>
+      </control>
+      <control type="image">
+        <left>24</left>
+        <top>67</top>
+        <width>26</width>
+        <height>26</height>
+        <visible>![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))]</visible>
+        <texture colordiffuse="mist">icons/search.png</texture>
       </control>
       <control type="image">
         <left>0</left>
-        <top>146</top>
+        <top>138</top>
         <width>1644</width>
         <height>64</height>
-        <visible>Control.HasFocus(40) | Control.HasFocus(41) | Control.HasFocus(42)</visible>
+        <visible>![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))]</visible>
         <texture border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texture>
       </control>
       <control type="list" id="40">
-        <left>0</left>
-        <top>146</top>
-        <width>1368</width>
-        <height>72</height>
+        <left>16</left>
+        <top>138</top>
+        <width>1440</width>
+        <height>64</height>
         <orientation>horizontal</orientation>
         <onup>30</onup>
         <ondown>NotifyAll(skin.starlight,search.results)</ondown>
         <onleft>9000</onleft>
         <onright>41</onright>
         <onclick>NotifyAll(skin.starlight,search.key.$INFO[Container(40).ListItem.Property(Key)])</onclick>
-        <itemlayout width="38" height="72">
+        <itemlayout width="40" height="64">
           <include content="SearchStripKey">
             <param name="selected" value="false" />
           </include>
         </itemlayout>
-        <focusedlayout width="38" height="72">
+        <focusedlayout width="40" height="64">
           <include content="SearchStripKey">
             <param name="selected" value="true" />
           </include>
@@ -250,9 +258,9 @@
       </control>
       <control type="list" id="600">
         <left>0</left>
-        <top>244</top>
+        <top>226</top>
         <width>1644</width>
-        <height>72</height>
+        <height>64</height>
         <visible allowhiddenfocus="true">!String.IsEmpty(Window(home).Property(Starlight.Search.Query)) + ![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))]</visible>
         <orientation>horizontal</orientation>
         <onup>40</onup>
@@ -260,20 +268,20 @@
         <onleft>9000</onleft>
         <onright>600</onright>
         <onclick>RunScript(special://skin/resources/library.py,search-source)</onclick>
-        <itemlayout width="250" height="72">
+        <itemlayout width="224" height="64">
           <include content="LibraryTab">
             <param name="id" value="600" />
             <param name="selected" value="false" />
-            <param name="width" value="244" />
-            <param name="label_width" value="204" />
+            <param name="width" value="216" />
+            <param name="label_width" value="196" />
           </include>
         </itemlayout>
-        <focusedlayout width="250" height="72">
+        <focusedlayout width="224" height="64">
           <include content="LibraryTab">
             <param name="id" value="600" />
             <param name="selected" value="true" />
-            <param name="width" value="244" />
-            <param name="label_width" value="204" />
+            <param name="width" value="216" />
+            <param name="label_width" value="196" />
           </include>
         </focusedlayout>
         <content>
@@ -284,40 +292,47 @@
           <item>
             <label>$LOCALIZE[31436] $INFO[Window(home).Property(Starlight.Search.Count.movies)]</label>
             <property name="Source">movies</property>
+            <visible>Integer.IsGreater(Window(home).Property(Starlight.Search.Count.movies),0) | String.IsEqual(Window.Property(Starlight.Search.Source),movies)</visible>
           </item>
           <item>
             <label>$LOCALIZE[31437] $INFO[Window(home).Property(Starlight.Search.Count.tvshows)]</label>
             <property name="Source">tvshows</property>
+            <visible>Integer.IsGreater(Window(home).Property(Starlight.Search.Count.tvshows),0) | String.IsEqual(Window.Property(Starlight.Search.Source),tvshows)</visible>
           </item>
           <item>
             <label>$LOCALIZE[31438] $INFO[Window(home).Property(Starlight.Search.Count.episodes)]</label>
             <property name="Source">episodes</property>
+            <visible>Integer.IsGreater(Window(home).Property(Starlight.Search.Count.episodes),0) | String.IsEqual(Window.Property(Starlight.Search.Source),episodes)</visible>
           </item>
           <item>
             <label>$LOCALIZE[31400] $INFO[Window(home).Property(Starlight.Search.Count.music)]</label>
             <property name="Source">music</property>
+            <visible>Integer.IsGreater(Window(home).Property(Starlight.Search.Count.music),0) | String.IsEqual(Window.Property(Starlight.Search.Source),music)</visible>
           </item>
           <item>
             <label>$LOCALIZE[31439] $INFO[Window(home).Property(Starlight.Search.Count.spotify)]</label>
             <property name="Source">spotify</property>
-            <visible>System.HasAddon(plugin.audio.spotifykodiconnect)</visible>
+            <visible>System.HasAddon(plugin.audio.spotifykodiconnect) + [Integer.IsGreater(Window(home).Property(Starlight.Search.Count.spotify),0) | String.IsEqual(Window.Property(Starlight.Search.Source),spotify)]</visible>
           </item>
           <item>
             <label>$LOCALIZE[31440] $INFO[Window(home).Property(Starlight.Search.Count.people)]</label>
             <property name="Source">people</property>
+            <visible>Integer.IsGreater(Window(home).Property(Starlight.Search.Count.people),0) | String.IsEqual(Window.Property(Starlight.Search.Source),people)</visible>
           </item>
           <item>
             <label>$LOCALIZE[31441] $INFO[Window(home).Property(Starlight.Search.Count.collections)]</label>
             <property name="Source">collections</property>
+            <visible>Integer.IsGreater(Window(home).Property(Starlight.Search.Count.collections),0) | String.IsEqual(Window.Property(Starlight.Search.Source),collections)</visible>
           </item>
           <item>
             <label>$LOCALIZE[31442] $INFO[Window(home).Property(Starlight.Search.Count.genres)]</label>
             <property name="Source">genres</property>
+            <visible>Integer.IsGreater(Window(home).Property(Starlight.Search.Count.genres),0) | String.IsEqual(Window.Property(Starlight.Search.Source),genres)</visible>
           </item>
           <item>
             <label>$LOCALIZE[31443] $INFO[Window(home).Property(Starlight.Search.Count.plex)]</label>
             <property name="Source">plex</property>
-            <visible>System.HasAddon(plugin.video.plexkodiconnect)</visible>
+            <visible>System.HasAddon(plugin.video.plexkodiconnect) + [Integer.IsGreater(Window(home).Property(Starlight.Search.Count.plex),0) | String.IsEqual(Window.Property(Starlight.Search.Source),plex)]</visible>
           </item>
         </content>
       </control>
@@ -872,12 +887,13 @@
         <orientation>vertical</orientation>
       </control>
       <control type="button" id="41">
-        <left>1378</left>
-        <top>146</top>
-        <width>128</width>
+        <left>1460</left>
+        <top>138</top>
+        <width>88</width>
         <height>64</height>
         <label>$LOCALIZE[31059]</label>
         <font>font_label</font>
+        <texturenofocus />
         <onleft>40</onleft>
         <onright>42</onright>
         <onup>30</onup>
@@ -885,12 +901,13 @@
         <onclick>NotifyAll(skin.starlight,search.key.space)</onclick>
       </control>
       <control type="button" id="42">
-        <left>1516</left>
-        <top>146</top>
-        <width>128</width>
+        <left>1550</left>
+        <top>138</top>
+        <width>92</width>
         <height>64</height>
         <label>$LOCALIZE[31058]</label>
         <font>font_label</font>
+        <texturenofocus />
         <onleft>41</onleft>
         <onright>40</onright>
         <onup>30</onup>
