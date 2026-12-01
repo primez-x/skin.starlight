@@ -277,6 +277,9 @@ def music_listing(handle):
     rows = []
     if xbmc.getCondVisibility('System.HasAddon(plugin.audio.spotifykodiconnect)'):
         rows.extend(((31439, 'plugin://plugin.audio.spotifykodiconnect/?action=browse_main_library', 'music'),
+                     (31478, 'plugin://plugin.audio.spotifykodiconnect/?action=browse_saved_tracks', 'music'),
+                     (31479, 'plugin://plugin.audio.spotifykodiconnect/?action=browse_saved_albums', 'music'),
+                     (31480, 'plugin://plugin.audio.spotifykodiconnect/?action=browse_main_explore', 'discover'),
                      (31462, 'plugin://plugin.audio.spotifykodiconnect/?action=search', 'search')))
     rows.extend(((31460, 'musicdb://', 'music'), (31461, 'addons://sources/audio/', 'music')))
     for label, path, icon in rows:

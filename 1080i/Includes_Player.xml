@@ -231,39 +231,39 @@
   <include name="MusicActions">
     <definition>
       <control type="group" id="400">
-        <left>630</left>
+        <left>618</left>
         <top>832</top>
-        <width>660</width>
+        <width>684</width>
         <height>90</height>
         <animation effect="fade" start="0" end="100" time="180">WindowOpen</animation>
         <control type="image">
           <left>0</left>
           <top>0</top>
-          <width>660</width>
+          <width>684</width>
           <height>90</height>
           <texture border="capsule_border">glass_capsule.png</texture>
           <visible>System.HasAddon(script.starlight) + !String.IsEmpty(Window(home).Property(Spotify.CurrentTrackId))</visible>
         </control>
         <control type="image">
-          <left>51</left>
+          <left>50</left>
           <top>0</top>
-          <width>558</width>
+          <width>584</width>
           <height>90</height>
           <texture border="capsule_border">glass_capsule.png</texture>
           <visible>System.HasAddon(script.starlight) + String.IsEmpty(Window(home).Property(Spotify.CurrentTrackId))</visible>
         </control>
         <control type="image">
-          <left>94</left>
+          <left>99</left>
           <top>0</top>
-          <width>472</width>
+          <width>486</width>
           <height>90</height>
           <texture border="capsule_border">glass_capsule.png</texture>
           <visible>!System.HasAddon(script.starlight)</visible>
         </control>
         <control type="grouplist">
-          <left>8</left>
+          <left>12</left>
           <top>7</top>
-          <width>644</width>
+          <width>660</width>
           <height>76</height>
           <orientation>horizontal</orientation>
           <itemgap>10</itemgap>
@@ -513,6 +513,17 @@
         <label>$VAR[PlayerVideoEdition]</label>
         <font>font_body</font>
         <textcolor>mist</textcolor>
+        <visible>!String.IsEmpty(Player.Art(clearlogo)) | !String.IsEmpty(Player.Art(tvshow.clearlogo))</visible>
+      </control>
+      <control type="label">
+        <left>80</left>
+        <top>124</top>
+        <width>900</width>
+        <height>38</height>
+        <label>$VAR[PlayerVideoEdition]</label>
+        <font>font_body</font>
+        <textcolor>mist</textcolor>
+        <visible>String.IsEmpty(Player.Art(clearlogo)) + String.IsEmpty(Player.Art(tvshow.clearlogo))</visible>
       </control>
       <control type="label">
         <left>1450</left>
@@ -627,7 +638,7 @@
         <label>$INFO[ListItem.Label]</label>
         <font>font_label_semibold</font>
         <textcolor>frost</textcolor>
-        <animation effect="fade" start="100" end="40" time="180" condition="!Control.HasFocus($PARAM[row])">Conditional</animation>
+        <animation effect="fade" start="100" end="70" time="180" condition="!Control.HasFocus($PARAM[row])">Conditional</animation>
       </control>
       <control type="label">
         <left>0</left>
@@ -637,7 +648,7 @@
         <label>$INFO[ListItem.Label2]</label>
         <font>font_label_small</font>
         <textcolor>mist</textcolor>
-        <animation effect="fade" start="100" end="40" time="180" condition="!Control.HasFocus($PARAM[row])">Conditional</animation>
+        <animation effect="fade" start="100" end="70" time="180" condition="!Control.HasFocus($PARAM[row])">Conditional</animation>
       </control>
     </definition>
   </include>

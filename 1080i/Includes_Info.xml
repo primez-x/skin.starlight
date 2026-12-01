@@ -327,6 +327,7 @@
         <param name="width" value="140" />
         <param name="height" value="140" />
         <param name="mask" value="circle_mask.png" />
+        <param name="circle" value="true" />
         <param name="art" value="$INFO[ListItem.Art(thumb)]" />
         <param name="playable" value="false" />
         <param name="label_y" value="190" />
@@ -366,7 +367,7 @@
         <top>365</top>
         <include content="InactiveRowFade">
           <param name="active" value="Control.HasFocus($PARAM[id])" />
-          <param name="opacity" value="40" />
+          <param name="opacity" value="70" />
         </include>
         <control type="label">
           <width>125</width>
@@ -503,6 +504,10 @@
   <variable name="InfoYear">
     <value condition="!String.IsEmpty(ListItem.Property(EndYear))">$INFO[ListItem.Year] – $INFO[ListItem.Property(EndYear)]</value>
     <value>$INFO[ListItem.Year]</value>
+  </variable>
+  <variable name="InfoGenre">
+    <value condition="!String.IsEmpty(Window.Property(Starlight.Info.Genre))">$INFO[Window.Property(Starlight.Info.Genre)]</value>
+    <value>$INFO[ListItem.Genre]</value>
   </variable>
   <variable name="InfoWatchedLeft">
     <value condition="String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)">402</value>

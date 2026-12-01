@@ -82,10 +82,10 @@
           <top>0</top>
           <width max="560" min="1">auto</width>
           <height>40</height>
-          <label>$INFO[ListItem.Genre]</label>
+          <label>$VAR[InfoGenre]</label>
           <font>font_body</font>
           <textcolor>mist</textcolor>
-          <visible>!String.IsEmpty(ListItem.Genre)</visible>
+          <visible>!String.IsEmpty(Window.Property(Starlight.Info.Genre)) | !String.IsEmpty(ListItem.Genre)</visible>
         </control>
       </control>
       <control type="grouplist">
@@ -496,13 +496,13 @@
       </control>
       <include content="EmptyInfoRow">
         <param name="label" value="$LOCALIZE[31061]" />
-        <param name="visible" value="!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + [String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)] + String.IsEqual(Window.Property(Starlight.Info.Ready),true) + Integer.IsEqual(Container(550).NumItems,0)" />
+        <param name="visible" value="!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + [String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)] + String.IsEqual(Window.Property(Starlight.Info.Ready),true) + !Container(550).IsUpdating + Integer.IsEqual(Container(550).NumItems,0)" />
         <param name="x" value="0" />
         <param name="y" value="620" />
       </include>
       <include content="EmptyInfoRow">
         <param name="label" value="$LOCALIZE[31083]" />
-        <param name="visible" value="[String.IsEqual(Window.Property(Starlight.Info.Provider),true) | ![String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)]] + String.IsEqual(Window.Property(Starlight.Info.Ready),true) + Integer.IsEqual(Container(250).NumItems,0)" />
+        <param name="visible" value="[String.IsEqual(Window.Property(Starlight.Info.Provider),true) | ![String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)]] + String.IsEqual(Window.Property(Starlight.Info.Ready),true) + !Container(250).IsUpdating + Integer.IsEqual(Container(250).NumItems,0)" />
         <param name="x" value="0" />
         <param name="y" value="800" />
       </include>

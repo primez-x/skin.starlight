@@ -1238,6 +1238,18 @@ msgctxt "#31477"
 msgid "Nothing to show here yet. Edit the widget to choose another source."
 msgstr ""
 
+msgctxt "#31478"
+msgid "Liked songs"
+msgstr ""
+
+msgctxt "#31479"
+msgid "Saved albums"
+msgstr ""
+
+msgctxt "#31480"
+msgid "Explore Spotify"
+msgstr ""
+
 msgctxt "#31711"
 msgid "Channel group"
 msgstr ""

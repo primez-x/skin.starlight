@@ -29,10 +29,15 @@ def initialize():
     media = xbmc.getInfoLabel('ListItem.DBTYPE')
     rawid = xbmc.getInfoLabel('ListItem.DBID')
     for key in ('Ready', 'Error', 'More', 'cast', 'seasons', 'ShowID', 'Season', 'NextID',
-                'Resume', 'Time', 'Duration', 'Progress', 'Media', 'DBID', 'Watched', 'SeasonCount',
+                'Resume', 'Time', 'Duration', 'Genre', 'Progress', 'Media', 'DBID', 'Watched', 'SeasonCount',
                 'Provider', 'ProviderKey', 'ProviderType', 'ProviderIdentity'):
         window.clearProperty('Starlight.Info.' + key)
     window.setProperty('Starlight.Info.Blurred', cached_blurred_art(xbmc.getInfoLabel('ListItem.Art(fanart)')))
+    raw_genre = xbmc.getInfoLabel('ListItem.Genre')
+    if raw_genre:
+        parts = [part.strip() for part in re.split(r'\s*(?:/|,|·)\s*', raw_genre) if part.strip()]
+        if parts:
+            window.setProperty('Starlight.Info.Genre', ' · '.join(parts[:2]))
     if xbmc.getInfoLabel('ListItem.Property(Starlight.InLibrary)') == 'false':
         window.setProperty('Starlight.Info.Provider', 'true')
         key = xbmc.getInfoLabel('ListItem.Property(Starlight.ProviderKey)')
@@ -56,9 +61,11 @@ def initialize():
                           'properties': ['season', 'tvshowid']})['seasondetails']
             showid, season = details['tvshowid'], details['season']
             detail = rpc('VideoLibrary.GetTVShowDetails', {'tvshowid': showid,
-                         'properties': ['cast', 'art', 'playcount']})['tvshowdetails']
+                         'properties': ['cast', 'art', 'playcount', 'genre']})['tvshowdetails']
         else:
             fields = ['cast', 'art', 'playcount']
+            if media in ('movie', 'tvshow'):
+                fields.append('genre')
             if media in ('movie', 'episode'):
                 fields += ['runtime', 'resume']
             detail = rpc('VideoLibrary.Get' + {'movie': 'Movie', 'episode': 'Episode',
@@ -66,11 +73,15 @@ def initialize():
                          {media + 'id': dbid, 'properties': fields})[media + 'details']
         if window.getProperty('Starlight.Info.Request') != request:
             return
+        genres = [g.strip() for g in detail.get('genre', []) if isinstance(g, str) and g.strip()]
+        if genres:
+            window.setProperty('Starlight.Info.Genre', ' · '.join(genres[:2]))
         window.setProperty('Starlight.Info.cast', json.dumps([
             dict(actor, label=actor['name']) for actor in detail.get('cast', [])]))
         window.setProperty('Starlight.Info.Watched', 'true' if detail.get('playcount') else '')
         state = playback(detail)
-        templates = xbmc.getLocalizedString(31039), xbmc.getLocalizedString(31019)
+        templates = (xbmc.getLocalizedString(31039) or '%d h %d m',
+                     xbmc.getLocalizedString(31019) or '%d m')
         for key, value in {'Resume': 'true' if state['resume'] else '',
                            'Progress': str(state['progress']),
                            'Time': duration_label(state['minutes'], *templates),

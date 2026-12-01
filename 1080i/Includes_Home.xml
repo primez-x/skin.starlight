@@ -787,6 +787,7 @@
     <param name="title" default="$INFO[ListItem.Label]" />
     <param name="detail" default="$INFO[ListItem.Property(Starlight.Detail)]" />
     <param name="feature" default="false" />
+    <param name="circle" default="false" />
     <param name="x" default="24" />
     <param name="capsule" default="305" />
     <param name="capsule_y" default="125" />
@@ -817,7 +818,15 @@
           <width>$PARAM[glow_width]</width>
           <height>$PARAM[glow_height]</height>
           <texture border="card_glow_border">focus_card_glow.png</texture>
-          <visible>Control.HasFocus($PARAM[id]) + $PARAM[selected] + !$PARAM[feature]</visible>
+          <visible>Control.HasFocus($PARAM[id]) + $PARAM[selected] + !$PARAM[feature] + !$PARAM[circle]</visible>
+        </control>
+        <control type="image">
+          <left>-48</left>
+          <top>-48</top>
+          <width>$PARAM[glow_width]</width>
+          <height>$PARAM[glow_height]</height>
+          <texture>library/circle_glow.png</texture>
+          <visible>Control.HasFocus($PARAM[id]) + $PARAM[selected] + !$PARAM[feature] + $PARAM[circle]</visible>
         </control>
         <control type="image">
           <left>-48</left>
@@ -842,7 +851,7 @@
           <width>$PARAM[width]</width>
           <height>$PARAM[height]</height>
           <texture diffuse="$PARAM[mask]">card_shade.png</texture>
-          <visible>!$PARAM[feature] + Control.HasFocus($PARAM[id]) + $PARAM[selected]</visible>
+          <visible>!$PARAM[feature] + !$PARAM[circle] + Control.HasFocus($PARAM[id]) + $PARAM[selected]</visible>
         </control>
         <control type="image">
           <left>0</left>
@@ -858,7 +867,15 @@
           <width>$PARAM[width]</width>
           <height>$PARAM[height]</height>
           <texture border="card_border">focus_card.png</texture>
-          <visible>Control.HasFocus($PARAM[id]) + $PARAM[selected] + !$PARAM[feature]</visible>
+          <visible>Control.HasFocus($PARAM[id]) + $PARAM[selected] + !$PARAM[feature] + !$PARAM[circle]</visible>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>$PARAM[width]</width>
+          <height>$PARAM[height]</height>
+          <texture>library/circle_focus.png</texture>
+          <visible>Control.HasFocus($PARAM[id]) + $PARAM[selected] + !$PARAM[feature] + $PARAM[circle]</visible>
         </control>
         <control type="image">
           <left>0</left>
