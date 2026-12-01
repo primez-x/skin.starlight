@@ -53,7 +53,9 @@ def monitor_stage():
 
 
 def populate_queue(window, snapshot):
-    window.setProperty('Starlight.Queue.Items', json.dumps(snapshot or {}))
+    compact = ({'next': snapshot['next'][:100], 'played': snapshot['played'][:100]}
+               if snapshot else {})
+    window.setProperty('Starlight.Queue.Items', json.dumps(compact))
     window.setProperty('Starlight.Queue.Revision', str(time.monotonic_ns()))
     window.setProperty('Starlight.Queue.Count', str(snapshot['total']) if snapshot else '0')
     window.setProperty('Starlight.Queue.NextCount', str(len(snapshot['next'])) if snapshot else '0')
@@ -67,7 +69,7 @@ def queue_listing(handle, args):
         xbmcplugin.endOfDirectory(handle, succeeded=False)
         return
     snapshot = json.loads(xbmcgui.Window(QUEUE).getProperty('Starlight.Queue.Items') or '{}')
-    for row in snapshot.get(key, []):
+    for row in snapshot.get(key, [])[:100]:
         title = row.get('title') or row.get('label') or Path(row.get('file', '')).stem
         item = xbmcgui.ListItem(label=title, label2=track_artist(row), path=row.get('file', ''))
         item.setArt({'thumb': track_thumb(row)})
@@ -141,7 +143,7 @@ def queue_play(identity):
 if __name__ == '__main__':
     try:
         if sys.argv[1:] == ['open-queue']:
-            xbmc.executebuiltin('Dialog.Close(musicosd)')
+            xbmc.executebuiltin('Dialog.Close(musicosd,true)', True)
             xbmc.executebuiltin('ActivateWindow(11104)')
         elif sys.argv[1:] == ['monitor']:
             monitor_stage()

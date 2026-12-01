@@ -488,10 +488,6 @@
     <value condition="String.IsEqual(Window(home).Property(PKC.Watchlist.Detail.Identity),Window.Property(Starlight.Info.ProviderIdentity)) + String.IsEqual(Window(home).Property(PKC.Watchlist.Detail.State),present)">remove</value>
     <value>add</value>
   </variable>
-  <variable name="InfoCastPath">
-    <value condition="String.IsEqual(Window.Property(Starlight.Info.Provider),true)">plugin://plugin.video.plexkodiconnect/starlight/cast?rating_key=$INFO[Window.Property(Starlight.Info.ProviderKey)]</value>
-    <value>plugin://skin.starlight/?source=cast&amp;record=$INFO[Window.Property(Starlight.Info.DBID)]&amp;ready=$INFO[Window.Property(Starlight.Info.Ready)]</value>
-  </variable>
   <variable name="InfoPlayLabel">
     <value condition="ListItem.IsResumable">$LOCALIZE[31016]</value>
     <value>$LOCALIZE[31017]</value>

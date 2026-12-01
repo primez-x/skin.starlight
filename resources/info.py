@@ -28,7 +28,7 @@ def initialize():
     # Read the native dialog record before focus enters a secondary container.
     media = xbmc.getInfoLabel('ListItem.DBTYPE')
     rawid = xbmc.getInfoLabel('ListItem.DBID')
-    for key in ('Ready', 'Error', 'More', 'cast', 'seasons', 'ShowID', 'Season', 'NextID',
+    for key in ('Ready', 'Error', 'More', 'cast', 'CastPath', 'seasons', 'ShowID', 'Season', 'NextID',
                 'Resume', 'Time', 'Duration', 'Genre', 'Progress', 'Media', 'DBID', 'Watched', 'SeasonCount',
                 'Provider', 'ProviderKey', 'ProviderType', 'ProviderIdentity'):
         window.clearProperty('Starlight.Info.' + key)
@@ -46,6 +46,8 @@ def initialize():
             window.setProperty('Starlight.Info.ProviderKey', key)
             window.setProperty('Starlight.Info.ProviderIdentity', 'plex.' + key)
             window.setProperty('Starlight.Info.ProviderType', 'show' if media == 'tvshow' else 'movie')
+            window.setProperty('Starlight.Info.CastPath',
+                               'plugin://plugin.video.plexkodiconnect/starlight/cast?rating_key=' + key)
             window.setProperty('Starlight.Info.Ready', 'true')
             land(window, 418, request=request)
         return
@@ -78,6 +80,8 @@ def initialize():
             window.setProperty('Starlight.Info.Genre', ' · '.join(genres[:2]))
         window.setProperty('Starlight.Info.cast', json.dumps([
             dict(actor, label=actor['name']) for actor in detail.get('cast', [])]))
+        window.setProperty('Starlight.Info.CastPath',
+                           f'plugin://skin.starlight/?source=cast&record={dbid}&ready={request}')
         window.setProperty('Starlight.Info.Watched', 'true' if detail.get('playcount') else '')
         state = playback(detail)
         templates = (xbmc.getLocalizedString(31039) or '%d h %d m',

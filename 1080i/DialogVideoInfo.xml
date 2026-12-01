@@ -454,7 +454,7 @@
         <onleft>9000</onleft>
         <onright>250</onright>
         <visible>[String.IsEqual(Window.Property(Starlight.Info.Provider),true) | ![String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)] | String.IsEqual(Window.Property(Starlight.Info.Cast),true)] + !String.IsEmpty(Window.Property(Starlight.Info.Ready))</visible>
-        <content target="videos" browse="never">$VAR[InfoCastPath]</content>
+        <content target="videos" browse="never">$INFO[Window.Property(Starlight.Info.CastPath)]</content>
         <itemlayout width="180" height="250">
           <include content="InfoCastLayout">
             <param name="selected" value="false" />

@@ -178,15 +178,16 @@
         <label />
       </control>
       <control type="button" id="20">
-        <left>1540</left>
-        <top>115</top>
-        <width>300</width>
+        <left>196</left>
+        <top>994</top>
+        <width>280</width>
         <height>64</height>
         <label />
         <onclick>Action(SettingsLevelChange)</onclick>
-        <onup>3</onup>
-        <ondown>3</ondown>
-        <onleft>3</onleft>
+        <onup>5</onup>
+        <ondown>20</ondown>
+        <onleft>9000</onleft>
+        <onright>29</onright>
       </control>
       <control type="button" id="28">
         <left>1480</left>
@@ -520,7 +521,6 @@
         <control type="image">
           <left>-48</left>
           <top>-48</top>
-          <width>$PARAM[width]</width>
           <height>194</height>
           <texture border="focus_glow_border">focus_glow.png</texture>
           <visible>Control.HasFocus($PARAM[id])</visible>
