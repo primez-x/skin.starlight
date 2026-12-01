@@ -10,8 +10,8 @@ from themes import MASKS, THEMES, VARIANTS, colors
 
 ROOT = Path(__file__).resolve().parents[1]
 FOCUS = {'focus_button.png', 'focus_card.png', 'focus_feature.png', 'play_capsule.png',
-         'library/key_focus.png', 'library/circle_focus.png'}
-GLASS = {'glass_panel.png', 'glass_capsule.png', 'glass_rail.png', 'glass_tile.png'}
+         'tab_focus.png', 'library/key_focus.png', 'library/circle_focus.png'}
+GLASS = {'glass_panel.png', 'glass_capsule.png', 'glass_rail.png', 'glass_tile.png', 'tab_capsule.png'}
 
 
 def save(image, path):
@@ -90,15 +90,16 @@ def includes(root):
     node.set('id', '720')
     ET.SubElement(node, 'include').text = 'SettingsRowStyle'
     body = ET.SubElement(ET.SubElement(tree, 'include', name='ThemePicker'), 'definition')
-    bar = control(body, 'image', 196, 144, 428, 64, visible='Control.HasFocus(617) | Control.HasFocus(618)')
-    ET.SubElement(bar, 'texture', border='capsule_border').text = '$VAR[ThemeTexturePrefix]glass_capsule.png'
-    for key, x, width, ident, other in (('single', 196, 132, 617, 618), ('multi', 336, 288, 618, 617)):
-        fill = control(body, 'image', x, 144, width, 64, visible=('!String.IsEqual' if key == 'single' else 'String.IsEqual') + '(Window(home).Property(Starlight.Theme.Picker.Group),multi)')
-        ET.SubElement(fill, 'texture', border='capsule_border').text = '$VAR[ThemeTexturePrefix]frost_fill.png'
-        focused = control(body, 'image', x, 144, width, 64, visible=f'Control.HasFocus({ident})')
-        ET.SubElement(focused, 'texture', border='focus_border').text = '$VAR[ThemeTexturePrefix]focus_button.png'
-        node = control(body, 'button', x, 144, width, 64,
+    bar = control(body, 'image', 196, 144, 344, 48, visible='Control.HasFocus(617) | Control.HasFocus(618)')
+    ET.SubElement(bar, 'texture', border='tab_border').text = '$VAR[ThemeTexturePrefix]tab_capsule.png'
+    for key, x, width, ident, other in (('single', 196, 104, 617, 618), ('multi', 308, 232, 618, 617)):
+        fill = control(body, 'image', x, 144, width, 48, visible=('!String.IsEqual' if key == 'single' else 'String.IsEqual') + '(Window(home).Property(Starlight.Theme.Picker.Group),multi)')
+        ET.SubElement(fill, 'texture', border='tab_border').text = '$VAR[ThemeTexturePrefix]tab_fill.png'
+        focused = control(body, 'image', x, 144, width, 48, visible=f'Control.HasFocus({ident})')
+        ET.SubElement(focused, 'texture', border='tab_border').text = '$VAR[ThemeTexturePrefix]tab_focus.png'
+        node = control(body, 'button', x, 144, width, 48,
                        label='$LOCALIZE[31901]' if key == 'single' else '$LOCALIZE[31902]',
+                       font='font_label',
                        onfocus=f'SetProperty(Starlight.Theme.Picker.Group,{key},home)',
                        onclick=f'SetFocus({619 if key == "single" else 620})',
                        ondown=str(619 if key == 'single' else 620), onleft='9000' if key == 'single' else str(other), onright=str(other))

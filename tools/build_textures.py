@@ -46,11 +46,11 @@ def surface(size, radius, focus=False, selected=False, opacity=.42):
     if selected:
         canvas = Image.new('RGBA', (size[0] * SCALE, size[1] * SCALE), rgba(FROST, .16))
     elif focus:
-        canvas = Image.new('RGBA', (size[0] * SCALE, size[1] * SCALE), rgba((10, 15, 24), .56))
+        canvas = Image.new('RGBA', (size[0] * SCALE, size[1] * SCALE), rgba((10, 15, 24), .36))
         canvas = Image.alpha_composite(canvas, gradient(size, [
-            (0, rgba((255, 255, 255), .22)),
-            (.55, rgba((255, 255, 255), .08)),
-            (1, rgba(GOLD, .16)),
+            (0, rgba((255, 255, 255), .32)),
+            (.65, rgba((255, 255, 255), .12)),
+            (1, rgba(GOLD, .22)),
         ]))
     else:
         canvas = Image.new('RGBA', (size[0] * SCALE, size[1] * SCALE), rgba((8, 12, 20), opacity))
@@ -168,11 +168,15 @@ def backdrop_shade():
     canvas = Image.new('RGBA', (480, 270))
     pixels = canvas.load()
     for y in range(270):
+        ny = y / 269
+        bottom = .80 * max(0, (ny - .54) / .46)
         for x in range(480):
-            # Protect the left text column while letting blurred art colour glow through.
+            # Smooth round-6 artC shade: protects text on the left without a flat dark wall.
             nx = x / 479
-            left = .62 if nx <= .44 else .62 * max(0, 1 - (nx - .44) / .44)
-            bottom = .68 * max(0, (y / 269 - .56) / .44)
+            if nx <= .45:
+                left = .58 - .36 * (nx / .45)
+            else:
+                left = .22 * max(0, 1 - (nx - .45) / .27)
             pixels[x, y] = (3, 5, 10, round((1 - (1 - left) * (1 - bottom)) * 255))
     return canvas
 
@@ -184,9 +188,9 @@ def player_shade():
         ny = y / 269
         for x in range(480):
             nx = x / 479
-            dist = math.hypot((nx - .5) / .68, (ny - .42) / .68)
-            edge = min(.46, .14 + .32 * min(1, dist * dist))
-            bottom = .48 * max(0, (ny - .62) / .38)
+            dist = math.hypot((nx - .5) / .72, (ny - .42) / .72)
+            edge = min(.38, .08 + .30 * min(1, dist * dist))
+            bottom = .42 * max(0, (ny - .60) / .40)
             pixels[x, y] = (3, 5, 10, round((1 - (1 - edge) * (1 - bottom)) * 255))
     return canvas
 
@@ -196,9 +200,9 @@ def art_falloff():
     pixels = canvas.load()
     for y in range(300):
         for x in range(500):
-            # Keep sharp fanart in the upper-right region and clear of the x=196..976 text zone.
-            radius = math.hypot((x / 500 - .76) / .46, (y / 300 - .28) / .58)
-            pixels[x, y] = (255, 255, 255, round(255 * min(1, max(0, (1 - radius) / .50))))
+            # Exact round-6 artC elliptical spotlight: ellipse 62% 70% at 72% 28%, solid to 45%.
+            radius = math.hypot((x / 500 - .72) / .62, (y / 300 - .28) / .70)
+            pixels[x, y] = (255, 255, 255, round(255 * min(1, max(0, (1 - radius) / .55))))
     return canvas
 
 
@@ -255,6 +259,9 @@ def build(output):
         'glass_tile.png': surface((96, 96), CONSTANTS['panel_border'], opacity=.42),
         'glass_capsule.png': surface((132, 64), CONSTANTS['capsule_border'], opacity=.42),
         'focus_button.png': surface((132, 64), CONSTANTS['focus_border'], focus=True),
+        'tab_capsule.png': surface((96, 48), 22, opacity=.42),
+        'tab_focus.png': surface((96, 48), 22, focus=True),
+        'tab_fill.png': surface((96, 48), 22, selected=True),
         'focus_glow.png': glow((132, 64), CONSTANTS['focus_border']),
         'focus_card.png': card_focus((68, 68), CONSTANTS['card_border']),
         'focus_card_glow.png': glow((68, 68), CONSTANTS['card_border']),

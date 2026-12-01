@@ -508,10 +508,10 @@
         <onback>SetFocus(400)</onback>
       </control>
       <control type="fixedlist" id="550">
-        <left>-24</left>
-        <top>580</top>
-        <width>1644</width>
-        <height>340</height>
+        <left>-56</left>
+        <top>552</top>
+        <width>1700</width>
+        <height>376</height>
         <orientation>horizontal</orientation>
         <focusposition>0</focusposition>
         <onup>400</onup>
@@ -520,12 +520,12 @@
         <onright>550</onright>
         <visible>!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + [String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)] + !String.IsEmpty(Window.Property(Starlight.Info.Ready)) + !String.IsEqual(Window.Property(Starlight.Info.Cast),true)</visible>
         <content target="videos" browse="never">plugin://skin.starlight/?source=infoepisodes&amp;showid=$INFO[Window.Property(Starlight.Info.ShowID)]&amp;season=$INFO[Window.Property(Starlight.Info.Season)]&amp;revision=$INFO[Window.Property(Starlight.Info.Revision)]</content>
-        <itemlayout width="420" height="340">
+        <itemlayout width="420" height="376">
           <include content="InfoEpisodeLayout">
             <param name="selected" value="false" />
           </include>
         </itemlayout>
-        <focusedlayout width="420" height="340">
+        <focusedlayout width="420" height="376">
           <include content="InfoEpisodeLayout">
             <param name="selected" value="true" />
           </include>
@@ -546,72 +546,72 @@
       </include>
       <control type="group">
         <left>0</left>
-        <top>940</top>
+        <top>944</top>
         <width>1500</width>
-        <height>64</height>
+        <height>48</height>
         <visible>!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + [String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)]</visible>
         <control type="image">
           <left>-8</left>
-          <top>-6</top>
+          <top>-4</top>
           <width>1000</width>
-          <height>76</height>
+          <height>56</height>
           <visible>Control.HasFocus(560)</visible>
-          <texture border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texture>
+          <texture border="tab_border">$VAR[ThemeTexturePrefix]tab_capsule.png</texture>
         </control>
         <control type="list" id="560">
           <left>0</left>
           <top>0</top>
           <width>1500</width>
-          <height>64</height>
+          <height>48</height>
           <orientation>horizontal</orientation>
           <onup>550</onup>
           <ondown>560</ondown>
           <onleft>9000</onleft>
           <onright>560</onright>
           <content browse="never">plugin://skin.starlight/?source=seasons&amp;record=$INFO[Window.Property(Starlight.Info.DBID)]&amp;ready=$INFO[Window.Property(Starlight.Info.Ready)]</content>
-          <itemlayout width="144" height="64">
+          <itemlayout width="126" height="48">
             <control type="image">
               <left>0</left>
               <top>0</top>
-              <width>136</width>
-              <height>64</height>
+              <width>118</width>
+              <height>48</height>
               <visible>!Control.HasFocus(560) + String.IsEqual(ListItem.Property(Starlight.Season),Window.Property(Starlight.Info.Season))</visible>
-              <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+              <texture border="tab_border">$VAR[ThemeTexturePrefix]tab_fill.png</texture>
             </control>
             <control type="label">
               <left>0</left>
               <top>0</top>
-              <width>136</width>
-              <height>64</height>
+              <width>118</width>
+              <height>48</height>
               <label>$INFO[ListItem.Label]</label>
-              <font>font_label_large</font>
+              <font>font_label</font>
               <align>center</align>
             </control>
           </itemlayout>
-          <focusedlayout width="144" height="64">
+          <focusedlayout width="126" height="48">
             <control type="image">
               <left>0</left>
               <top>0</top>
-              <width>136</width>
-              <height>64</height>
+              <width>118</width>
+              <height>48</height>
               <visible>!Control.HasFocus(560) + String.IsEqual(ListItem.Property(Starlight.Season),Window.Property(Starlight.Info.Season))</visible>
-              <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+              <texture border="tab_border">$VAR[ThemeTexturePrefix]tab_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
               <top>0</top>
-              <width>136</width>
-              <height>64</height>
+              <width>118</width>
+              <height>48</height>
               <visible>Control.HasFocus(560)</visible>
-              <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
+              <texture border="tab_border">$VAR[ThemeTexturePrefix]tab_focus.png</texture>
             </control>
             <control type="label">
               <left>0</left>
               <top>0</top>
-              <width>136</width>
-              <height>64</height>
+              <width>118</width>
+              <height>48</height>
               <label>$INFO[ListItem.Label]</label>
-              <font>font_label_large</font>
+              <font>font_label</font>
               <align>center</align>
             </control>
           </focusedlayout>

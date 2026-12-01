@@ -188,6 +188,9 @@ VARIANTS = (
     'star_soft.png',
     'star_twinkle.png',
     'sweep.png',
+    'tab_capsule.png',
+    'tab_fill.png',
+    'tab_focus.png',
 )
 
 

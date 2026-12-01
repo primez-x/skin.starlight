@@ -29,25 +29,29 @@
       </control>
       <control type="list" id="600">
         <left>0</left>
-        <top>138</top>
+        <top>144</top>
         <width>1644</width>
-        <height>72</height>
+        <height>48</height>
         <orientation>horizontal</orientation>
         <onup>9000</onup>
         <ondown>510</ondown>
         <onleft>9000</onleft>
         <onright>600</onright>
         <onclick>RunScript(special://skin/resources/library.py,discover-tab)</onclick>
-        <itemlayout width="240" height="72">
+        <itemlayout width="176" height="48">
           <include content="LibraryTab">
             <param name="id" value="600" />
             <param name="selected" value="false" />
+            <param name="width" value="168" />
+            <param name="label_width" value="152" />
           </include>
         </itemlayout>
-        <focusedlayout width="240" height="72">
+        <focusedlayout width="176" height="48">
           <include content="LibraryTab">
             <param name="id" value="600" />
             <param name="selected" value="true" />
+            <param name="width" value="168" />
+            <param name="label_width" value="152" />
           </include>
         </focusedlayout>
         <content>
