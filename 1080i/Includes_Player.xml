@@ -565,8 +565,8 @@
     <param name="row" default="510" />
     <definition>
       <control type="group">
-        <left>0</left>
-        <top>0</top>
+        <left>16</left>
+        <top>28</top>
         <width>$PARAM[size]</width>
         <height>$PARAM[size]</height>
         <animation effect="zoom" start="100" end="110" center="115,230" time="180" condition="$PARAM[focus] + Control.HasFocus($PARAM[row])">Conditional</animation>
@@ -631,8 +631,8 @@
         </control>
       </control>
       <control type="label">
-        <left>0</left>
-        <top>244</top>
+        <left>16</left>
+        <top>272</top>
         <width>$PARAM[size]</width>
         <height>31</height>
         <label>$INFO[ListItem.Label]</label>
@@ -641,8 +641,8 @@
         <animation effect="fade" start="100" end="70" time="180" condition="!Control.HasFocus($PARAM[row])">Conditional</animation>
       </control>
       <control type="label">
-        <left>0</left>
-        <top>275</top>
+        <left>16</left>
+        <top>303</top>
         <width>$PARAM[size]</width>
         <height>28</height>
         <label>$INFO[ListItem.Label2]</label>

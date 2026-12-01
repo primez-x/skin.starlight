@@ -191,6 +191,15 @@
     <value condition="Integer.IsGreater(ListItem.Duration(mins),0)">$INFO[ListItem.Duration(mins)] m</value>
     <value />
   </variable>
+  <variable name="LibraryDetailsMeta">
+    <value condition="Integer.IsGreater(ListItem.Year,0) + !String.IsEmpty(ListItem.Artist) + !String.IsEmpty(ListItem.Duration(mins))">$INFO[ListItem.Year]   $INFO[ListItem.Artist]   $VAR[LibraryDuration]</value>
+    <value condition="Integer.IsGreater(ListItem.Year,0) + !String.IsEmpty(ListItem.Artist)">$INFO[ListItem.Year]   $INFO[ListItem.Artist]</value>
+    <value condition="Integer.IsGreater(ListItem.Year,0) + !String.IsEmpty(ListItem.Duration(mins))">$INFO[ListItem.Year]   $VAR[LibraryDuration]</value>
+    <value condition="Integer.IsGreater(ListItem.Year,0)">$INFO[ListItem.Year]</value>
+    <value condition="!String.IsEmpty(ListItem.Artist) + !String.IsEmpty(ListItem.Duration(mins))">$INFO[ListItem.Artist]   $VAR[LibraryDuration]</value>
+    <value condition="!String.IsEmpty(ListItem.Artist)">$INFO[ListItem.Artist]</value>
+    <value>$VAR[LibraryDuration]</value>
+  </variable>
   <variable name="LibraryAudioTitle">
     <value condition="!String.IsEmpty(Container(4213).ListItem.Album)">$INFO[Container(4213).ListItem.Album]</value>
     <value>$INFO[Container(4213).ListItem.Label]</value>
@@ -276,7 +285,7 @@
         <top>$PARAM[y]</top>
         <width>$PARAM[width]</width>
         <height>320</height>
-        <visible>Control.IsVisible($PARAM[id])</visible>
+        <visible>Control.IsVisible($PARAM[id]) + $PARAM[details_visible]</visible>
         <control type="label">
           <left>0</left>
           <top>0</top>
@@ -327,11 +336,12 @@
       </control>
     </definition>
     <param name="title" default="$INFO[Container($PARAM[id]).ListItem.Label]" />
-    <param name="metadata" default="$INFO[Container($PARAM[id]).ListItem.Year,,   ]$INFO[Container($PARAM[id]).ListItem.Artist,,   ]$INFO[Container($PARAM[id]).ListItem.Duration]" />
+    <param name="metadata" default="$VAR[LibraryDetailsMeta]" />
     <param name="title_height" default="110" />
     <param name="meta_y" default="116" />
     <param name="title_font" default="font_heading_large" />
     <param name="show_plot" default="true" />
+    <param name="details_visible" default="true" />
   </include>
   <include name="LibraryViews">
     <definition>
@@ -416,7 +426,7 @@
         <param name="y" value="165" />
         <param name="width" value="900" />
         <param name="title" value="$INFO[Container(4206).ListItem.Label]" />
-        <param name="metadata" value="$INFO[Container(4206).ListItem.Year,,   ]$INFO[Container(4206).ListItem.Artist,,   ]$INFO[Container(4206).ListItem.Duration]" />
+        <param name="metadata" value="$VAR[LibraryDetailsMeta]" />
       </include>
       <include content="LibraryEmpty">
         <param name="container" value="4206" />
@@ -486,7 +496,7 @@
         <param name="y" value="165" />
         <param name="width" value="900" />
         <param name="title" value="$INFO[Container(4207).ListItem.Label]" />
-        <param name="metadata" value="$INFO[Container(4207).ListItem.Year,,   ]$INFO[Container(4207).ListItem.Artist,,   ]$INFO[Container(4207).ListItem.Duration]" />
+        <param name="metadata" value="$VAR[LibraryDetailsMeta]" />
       </include>
       <include content="LibraryEmpty">
         <param name="container" value="4207" />
@@ -556,7 +566,7 @@
         <param name="y" value="165" />
         <param name="width" value="900" />
         <param name="title" value="$INFO[Container(4208).ListItem.Label]" />
-        <param name="metadata" value="$INFO[Container(4208).ListItem.Year,,   ]$INFO[Container(4208).ListItem.Artist,,   ]$INFO[Container(4208).ListItem.Duration]" />
+        <param name="metadata" value="$VAR[LibraryDetailsMeta]" />
       </include>
       <include content="LibraryEmpty">
         <param name="container" value="4208" />
@@ -626,7 +636,7 @@
         <param name="y" value="165" />
         <param name="width" value="900" />
         <param name="title" value="$INFO[Container(4209).ListItem.Label]" />
-        <param name="metadata" value="$INFO[Container(4209).ListItem.Year,,   ]$INFO[Container(4209).ListItem.Artist,,   ]$INFO[Container(4209).ListItem.Duration]" />
+        <param name="metadata" value="$VAR[LibraryDetailsMeta]" />
       </include>
       <include content="LibraryEmpty">
         <param name="container" value="4209" />
@@ -696,7 +706,7 @@
         <param name="y" value="165" />
         <param name="width" value="900" />
         <param name="title" value="$INFO[Container(4210).ListItem.Label]" />
-        <param name="metadata" value="$INFO[Container(4210).ListItem.Year,,   ]$INFO[Container(4210).ListItem.Artist,,   ]$INFO[Container(4210).ListItem.Duration]" />
+        <param name="metadata" value="$VAR[LibraryDetailsMeta]" />
       </include>
       <include content="LibraryEmpty">
         <param name="container" value="4210" />
@@ -766,7 +776,7 @@
         <param name="y" value="165" />
         <param name="width" value="900" />
         <param name="title" value="$INFO[Container(4211).ListItem.Label]" />
-        <param name="metadata" value="$INFO[Container(4211).ListItem.Year,,   ]$INFO[Container(4211).ListItem.Artist,,   ]$INFO[Container(4211).ListItem.Duration]" />
+        <param name="metadata" value="$VAR[LibraryDetailsMeta]" />
       </include>
       <include content="LibraryEmpty">
         <param name="container" value="4211" />
@@ -909,7 +919,7 @@
         <param name="y" value="640" />
         <param name="width" value="860" />
         <param name="title" value="$INFO[Container(4212).ListItem.Label]" />
-        <param name="metadata" value="$INFO[Container(4212).ListItem.Year,,   ]$INFO[Container(4212).ListItem.Artist,,   ]$INFO[Container(4212).ListItem.Duration]" />
+        <param name="metadata" value="$VAR[LibraryDetailsMeta]" />
       </include>
       <include content="LibraryEmpty">
         <param name="container" value="4212" />
@@ -919,7 +929,7 @@
         <left>-16</left>
         <top>150</top>
         <width>1160</width>
-        <height>824</height>
+        <height>800</height>
         <orientation>vertical</orientation>
         <viewtype label="$LOCALIZE[31412]">list</viewtype>
         <pagecontrol>60</pagecontrol>
@@ -1095,6 +1105,7 @@
         <param name="title_height" value="50" />
         <param name="meta_y" value="56" />
         <param name="title_font" value="font_heading_small" />
+        <param name="details_visible" value="!String.StartsWith(Container(4213).ListItem.Art(thumb),special://skin/media/icons/)" />
       </include>
       <include content="LibraryEmpty">
         <param name="container" value="4213" />
@@ -1636,7 +1647,7 @@
         <param name="y" value="150" />
         <param name="width" value="450" />
         <param name="title" value="$INFO[Container(4205).ListItem.Label]" />
-        <param name="metadata" value="$INFO[Container(4205).ListItem.Year,,   ]$INFO[Container(4205).ListItem.Artist,,   ]$INFO[Container(4205).ListItem.Duration]" />
+        <param name="metadata" value="$VAR[LibraryDetailsMeta]" />
       </include>
       <include content="LibraryEmpty">
         <param name="container" value="4205" />
@@ -2108,7 +2119,7 @@
         <param name="y" value="165" />
         <param name="width" value="900" />
         <param name="title" value="$INFO[Container(4217).ListItem.Label]" />
-        <param name="metadata" value="$INFO[Container(4217).ListItem.Year,,   ]$INFO[Container(4217).ListItem.Artist,,   ]$INFO[Container(4217).ListItem.Duration]" />
+        <param name="metadata" value="$VAR[LibraryDetailsMeta]" />
       </include>
       <include content="LibraryEmpty">
         <param name="container" value="4217" />
@@ -2178,7 +2189,7 @@
         <param name="y" value="165" />
         <param name="width" value="900" />
         <param name="title" value="$INFO[Container(4218).ListItem.Label]" />
-        <param name="metadata" value="$INFO[Container(4218).ListItem.Year,,   ]$INFO[Container(4218).ListItem.Artist,,   ]$INFO[Container(4218).ListItem.Duration]" />
+        <param name="metadata" value="$VAR[LibraryDetailsMeta]" />
       </include>
       <include content="LibraryEmpty">
         <param name="container" value="4218" />
@@ -2248,7 +2259,7 @@
         <param name="y" value="165" />
         <param name="width" value="900" />
         <param name="title" value="$INFO[Container(4219).ListItem.Label]" />
-        <param name="metadata" value="$INFO[Container(4219).ListItem.Year,,   ]$INFO[Container(4219).ListItem.Artist,,   ]$INFO[Container(4219).ListItem.Duration]" />
+        <param name="metadata" value="$VAR[LibraryDetailsMeta]" />
       </include>
       <include content="LibraryEmpty">
         <param name="container" value="4219" />
@@ -2318,7 +2329,7 @@
         <param name="y" value="165" />
         <param name="width" value="900" />
         <param name="title" value="$INFO[Container(4220).ListItem.Label]" />
-        <param name="metadata" value="$INFO[Container(4220).ListItem.Year,,   ]$INFO[Container(4220).ListItem.Artist,,   ]$INFO[Container(4220).ListItem.Duration]" />
+        <param name="metadata" value="$VAR[LibraryDetailsMeta]" />
       </include>
       <include content="LibraryEmpty">
         <param name="container" value="4220" />
@@ -2388,7 +2399,7 @@
         <param name="y" value="165" />
         <param name="width" value="900" />
         <param name="title" value="$INFO[Container(4221).ListItem.Label]" />
-        <param name="metadata" value="$INFO[Container(4221).ListItem.Year,,   ]$INFO[Container(4221).ListItem.Artist,,   ]$INFO[Container(4221).ListItem.Duration]" />
+        <param name="metadata" value="$VAR[LibraryDetailsMeta]" />
       </include>
       <include content="LibraryEmpty">
         <param name="container" value="4221" />
