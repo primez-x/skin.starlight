@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
+  <defaultcontrol always="true">619</defaultcontrol>
+  <onload>RunScript(script.starlight,theme.restore)</onload>
+  <controls>
+    <include content="SettingsBackdrop" />
+    <include content="HubRail">
+      <param name="return" value="619" />
+    </include>
+    <control type="label">
+      <left>144</left><top>60</top><width>1000</width><height>52</height>
+      <font>font_body_large</font><textcolor>mist</textcolor><label>$LOCALIZE[31010]</label>
+    </control>
+    <control type="label">
+      <left>144</left><top>112</top><width>1400</width><height>76</height>
+      <font>font_title</font><textcolor>frost</textcolor><label>$LOCALIZE[31900]</label>
+    </control>
+    <include content="ThemePicker" />
+  </controls>
+</window>

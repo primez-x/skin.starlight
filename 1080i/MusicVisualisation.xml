@@ -1,5 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <window>
+  <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <defaultcontrol always="true">900</defaultcontrol>
   <controls>
     <include content="PlayerBackground" />
@@ -9,7 +10,7 @@
       <top>82</top>
       <width>600</width>
       <height>600</height>
-      <texture>player/halo.png</texture>
+      <texture colordiffuse="focus_glow">player/halo.png</texture>
     </control>
     <control type="visualisation" id="2">
       <left>600</left>
@@ -23,7 +24,7 @@
       <top>82</top>
       <width>600</width>
       <height>600</height>
-      <texture>player/dotted_ring.png</texture>
+      <texture colordiffuse="focus_glow">player/dotted_ring.png</texture>
       <visible>Skin.HasSetting(Player.Visualiser.Disabled) | Player.Paused | !Visualisation.Enabled</visible>
     </control>
     <control type="image">
@@ -38,7 +39,7 @@
       <top>220</top>
       <width>324</width>
       <height>324</height>
-      <texture>player/cover_rim.png</texture>
+      <texture colordiffuse="focus_glow">player/cover_rim.png</texture>
     </control>
     <control type="label">
       <left>240</left>
@@ -78,7 +79,7 @@
         <top>0</top>
         <width>32</width>
         <height>32</height>
-        <texture>player/down.png</texture>
+        <texture colordiffuse="highlight">player/down.png</texture>
         <colordiffuse>80FFFFFF</colordiffuse>
       </control>
       <control type="label">

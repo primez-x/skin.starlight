@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
+  <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <zorder>10</zorder>
   <defaultcontrol>1000</defaultcontrol>
   <controls>
@@ -38,7 +39,7 @@
         <top>0</top>
         <width>760</width>
         <height>500</height>
-        <texture border="panel_border">glass_panel.png</texture>
+        <texture border="panel_border">$VAR[ThemeTexturePrefix]glass_panel.png</texture>
       </control>
       <control type="grouplist" id="996">
         <left>14</left>
@@ -59,7 +60,7 @@
           <textoffsetx>24</textoffsetx>
           <onup>996</onup>
           <ondown>996</ondown>
-          <texturefocus border="focus_border">focus_button.png</texturefocus>
+          <texturefocus border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texturefocus>
           <texturenofocus />
         </control>
       </control>

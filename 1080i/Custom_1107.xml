@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window id="1107">
+  <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <defaultcontrol always="true">610</defaultcontrol>
   <onload condition="Integer.IsEqual(Container(610).NumItems,0)">SetFocus(600)</onload>
   <onload condition="!String.IsEmpty(Skin.String(Starlight.Config.Applied))">RunScript(script.starlight,config.focus)</onload>
@@ -103,7 +104,7 @@
         <top>428</top>
         <width>100</width>
         <height>100</height>
-        <texture>busy_horizon.png</texture>
+        <texture>$VAR[ThemeTexturePrefix]busy_horizon.png</texture>
         <visible>Integer.IsEqual(Container(610).NumItems,0) + Container(610).IsUpdating</visible>
       </control>
       <control type="label">

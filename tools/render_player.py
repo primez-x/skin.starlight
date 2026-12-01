@@ -141,9 +141,14 @@ class PlayerPreview(HomePreview):
                 f = n/160
                 energy = .55*math.exp(-((f-.05)/.06)**2) + .45*math.exp(-((f-.32)/.05)**2) + .3*math.exp(-((f-.7)/.04)**2) + .14*(.5+.5*math.sin(n*7))+.06
                 length = 5+100*energy
-                draw.line((cx+radius*math.cos(angle),cy+radius*math.sin(angle),
-                           cx+(radius+length)*math.cos(angle),cy+(radius+length)*math.sin(angle)),
-                          fill=(245,205,149,245),width=4)
+                primary = self.color('accent')[:3]
+                secondary = self.color('accent_2' if self.theme['group'] == 'multi' else 'highlight')[:3]
+                for distance in range(math.ceil(length)):
+                    fraction = distance / 105
+                    colour = tuple(round(a * (1 - fraction) + b * fraction) for a, b in zip(primary, secondary))
+                    draw.line((cx+(radius+distance)*math.cos(angle),cy+radius*math.sin(angle),
+                               cx+(radius+distance+1)*math.cos(angle),cy+(radius+distance+1)*math.sin(angle)),
+                              fill=(*colour,245),width=4)
             self.canvas=Image.alpha_composite(self.canvas,layer)
             return
         if raw.get('type') == 'slider':
@@ -153,7 +158,7 @@ class PlayerPreview(HomePreview):
             width=self.number(raw.findtext('width','1000'))
             if raw.find('right') is not None: width=parent[0]-left-self.number(raw.findtext('right'))
             progress=float(self.info(raw.findtext('info','Player.Progress')) or 0)/100
-            point=self.texture('playhead_glow.png')
+            point=self.texture(self.variable('ThemeTexturePrefix') + 'playhead_glow.png')
             self.canvas.alpha_composite(point,(round(origin[0]+left+width*progress-32),origin[1]+top))
             return
         if raw.get('id') == '600':

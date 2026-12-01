@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
+  <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <defaultcontrol always="true">601</defaultcontrol>
   <onload>SetProperty(Starlight.Hub,settings,home)</onload>
   <onload>SetProperty(Starlight.Settings.Section,Hub)</onload>
@@ -48,6 +49,7 @@
           <include>SettingsRowStyle</include>
           <onclick>RunScript(script.starlight,config.widgets)</onclick>
         </control>
+        <include content="ThemeSetting" />
         <control type="button" id="715">
           <label>$LOCALIZE[31653]</label>
           <label2>$VAR[SettingValue5]</label2>
@@ -99,7 +101,7 @@
           <top>144</top>
           <width>1448</width>
           <height>64</height>
-          <texture border="capsule_border">glass_capsule.png</texture>
+          <texture border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texture>
           <visible>ControlGroup(600).HasFocus</visible>
         </control>
         <control type="image">
@@ -107,7 +109,7 @@
           <top>144</top>
           <width>280</width>
           <height>64</height>
-          <texture border="capsule_border">frost_fill.png</texture>
+          <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
           <visible>!ControlGroup(600).HasFocus + String.IsEqual(Window.Property(Starlight.Settings.Section),Hub)</visible>
         </control>
         <control type="button" id="601">
@@ -130,7 +132,7 @@
           <top>144</top>
           <width>280</width>
           <height>64</height>
-          <texture border="capsule_border">frost_fill.png</texture>
+          <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
           <visible>!ControlGroup(600).HasFocus + String.IsEqual(Window.Property(Starlight.Settings.Section),Widgets)</visible>
         </control>
         <control type="button" id="602">
@@ -153,7 +155,7 @@
           <top>144</top>
           <width>280</width>
           <height>64</height>
-          <texture border="capsule_border">frost_fill.png</texture>
+          <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
           <visible>!ControlGroup(600).HasFocus + String.IsEqual(Window.Property(Starlight.Settings.Section),Appearance)</visible>
         </control>
         <control type="button" id="603">
@@ -176,7 +178,7 @@
           <top>144</top>
           <width>280</width>
           <height>64</height>
-          <texture border="capsule_border">frost_fill.png</texture>
+          <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
           <visible>!ControlGroup(600).HasFocus + String.IsEqual(Window.Property(Starlight.Settings.Section),Music)</visible>
         </control>
         <control type="button" id="604">
@@ -199,7 +201,7 @@
           <top>144</top>
           <width>280</width>
           <height>64</height>
-          <texture border="capsule_border">frost_fill.png</texture>
+          <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
           <visible>!ControlGroup(600).HasFocus + String.IsEqual(Window.Property(Starlight.Settings.Section),Screensaver)</visible>
         </control>
         <control type="button" id="605">

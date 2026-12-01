@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
+  <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <defaultcontrol always="true">6900</defaultcontrol>
   <onload>SetProperty(Starlight.Hub,home,home)</onload>
   <onload>SetProperty(Starlight.Container,6011,home)</onload>
@@ -15,17 +16,18 @@
       <top>0</top>
       <width>1920</width>
       <height>1080</height>
-      <texture>background_void.png</texture>
+      <texture colordiffuse="void">background_void.png</texture>
     </control>
     <control type="image">
       <left>-192</left>
       <top>-108</top>
       <width>2304</width>
       <height>1296</height>
-      <colordiffuse>FF616161</colordiffuse>
+      <colordiffuse>art_dim</colordiffuse>
       <fadetime>400</fadetime>
       <texture>$VAR[HomeBlurred]</texture>
     </control>
+    <include content="ThemeBackdropTint" />
     <control type="image">
       <left>420</left>
       <top>0</top>
@@ -41,7 +43,7 @@
       <top>0</top>
       <width>1920</width>
       <height>1080</height>
-      <texture>home_shade.png</texture>
+      <texture colordiffuse="void">home_shade.png</texture>
     </control>
     <control type="image">
       <left>155</left>
@@ -49,7 +51,7 @@
       <width>12</width>
       <height>12</height>
       <colordiffuse>33FFFFFF</colordiffuse>
-      <texture>star_twinkle.png</texture>
+      <texture>$VAR[ThemeTexturePrefix]star_twinkle.png</texture>
       <visible>!Skin.HasSetting(AmbientEffects.Disabled)</visible>
       <animation effect="fade" start="8" end="30" time="3600" delay="0" pulse="true" loop="true" condition="true">Conditional</animation>
     </control>
@@ -59,7 +61,7 @@
       <width>12</width>
       <height>12</height>
       <colordiffuse>33FFFFFF</colordiffuse>
-      <texture>star_twinkle.png</texture>
+      <texture>$VAR[ThemeTexturePrefix]star_twinkle.png</texture>
       <visible>!Skin.HasSetting(AmbientEffects.Disabled)</visible>
       <animation effect="fade" start="8" end="30" time="3600" delay="1700" pulse="true" loop="true" condition="true">Conditional</animation>
     </control>
@@ -69,7 +71,7 @@
       <width>12</width>
       <height>12</height>
       <colordiffuse>33FFFFFF</colordiffuse>
-      <texture>star_twinkle.png</texture>
+      <texture>$VAR[ThemeTexturePrefix]star_twinkle.png</texture>
       <visible>!Skin.HasSetting(AmbientEffects.Disabled)</visible>
       <animation effect="fade" start="8" end="30" time="3600" delay="3200" pulse="true" loop="true" condition="true">Conditional</animation>
     </control>
@@ -355,7 +357,7 @@
         <top>0</top>
         <width>88</width>
         <height>88</height>
-        <texture>busy_horizon.png</texture>
+        <texture>$VAR[ThemeTexturePrefix]busy_horizon.png</texture>
         <visible>String.IsEmpty(Skin.String(Starlight.Config.Applied)) + !Skin.String(Starlight.Config.Status,damaged)</visible>
       </control>
       <control type="label" id="6902">

@@ -487,7 +487,7 @@ class NavigationTests(unittest.TestCase):
             group = next(n for n in kodi.tree.iter('control') if n.get('type') == 'group'
                          and any(c.get('id') == str(identity) for c in n.findall('control')))
             return any(kodi.visible(image) for image in group.iter('control')
-                       if image.get('type') == 'image' and image.findtext('texture') == 'frost_fill.png')
+                       if image.get('type') == 'image' and (image.findtext('texture') or '').endswith('frost_fill.png'))
         for navigation in NAVIGATION_LAYOUTS:
             first = 920 if navigation in ('rail', 'icons') else 940
             for order in (['a', 'b', 'c'], ['c', 'a', 'b'], ['b', 'c']):

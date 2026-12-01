@@ -4,7 +4,7 @@
     <definition>
       <include content="InfoBackground">
         <param name="bound" value="false" />
-        <param name="blur" value="image://special%3A%2F%2Fskin%2Ffanart.jpg/?width=16&amp;height=9" />
+        <param name="blur" value="$VAR[ThemeFallbackBlur]" />
       </include>
       <include content="InfoClock" />
     </definition>
@@ -34,7 +34,7 @@
       <aligny>center</aligny>
       <textoffsetx>24</textoffsetx>
       <textoffsety>0</textoffsety>
-      <texturefocus border="focus_border">focus_button.png</texturefocus>
+      <texturefocus border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texturefocus>
       <texturenofocus border="capsule_border">$VAR[SettingsRowSurface]</texturenofocus>
       <pulseonselect>false</pulseonselect>
     </definition>
@@ -45,10 +45,10 @@
       <radioposy>19</radioposy>
       <radiowidth>68</radiowidth>
       <radioheight>38</radioheight>
-      <textureradioonfocus>settings/toggle_on.png</textureradioonfocus>
-      <textureradioonnofocus>settings/toggle_on.png</textureradioonnofocus>
-      <textureradioofffocus>settings/toggle_off.png</textureradioofffocus>
-      <textureradiooffnofocus>settings/toggle_off.png</textureradiooffnofocus>
+      <textureradioonfocus>$VAR[ThemeTexturePrefix]settings/toggle_on.png</textureradioonfocus>
+      <textureradioonnofocus>$VAR[ThemeTexturePrefix]settings/toggle_on.png</textureradioonnofocus>
+      <textureradioofffocus>$VAR[ThemeTexturePrefix]settings/toggle_off.png</textureradioofffocus>
+      <textureradiooffnofocus>$VAR[ThemeTexturePrefix]settings/toggle_off.png</textureradiooffnofocus>
     </definition>
   </include>
   <include name="SettingsSpinStyle">
@@ -57,10 +57,10 @@
       <spinposy>20</spinposy>
       <spinwidth>32</spinwidth>
       <spinheight>36</spinheight>
-      <textureup>settings/arrow_right.png</textureup>
-      <texturedown>settings/arrow_left.png</texturedown>
-      <textureupfocus>settings/arrow_right.png</textureupfocus>
-      <texturedownfocus>settings/arrow_left.png</texturedownfocus>
+      <textureup colordiffuse="highlight">settings/arrow_right.png</textureup>
+      <texturedown colordiffuse="highlight">settings/arrow_left.png</texturedown>
+      <textureupfocus colordiffuse="highlight">settings/arrow_right.png</textureupfocus>
+      <texturedownfocus colordiffuse="highlight">settings/arrow_left.png</texturedownfocus>
       <showonepage>true</showonepage>
     </definition>
   </include>
@@ -97,9 +97,9 @@
         <width>6</width>
         <height>630</height>
         <orientation>vertical</orientation>
-        <texturesliderbackground>progress_track.png</texturesliderbackground>
-        <texturesliderbar>progress_frost.png</texturesliderbar>
-        <texturesliderbarfocus>progress_gold.png</texturesliderbarfocus>
+        <texturesliderbackground colordiffuse="highlight">progress_track.png</texturesliderbackground>
+        <texturesliderbar colordiffuse="highlight">progress_frost.png</texturesliderbar>
+        <texturesliderbarfocus colordiffuse="accent">progress_gold.png</texturesliderbarfocus>
         <textureslidernib />
         <textureslidernibfocus />
         <onleft>5</onleft>
@@ -134,7 +134,7 @@
         <include>SettingsRowStyle</include>
       </control>
       <control type="togglebutton" id="10">
-        <alttexturenofocus border="capsule_border">frost_fill.png</alttexturenofocus>
+        <alttexturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</alttexturenofocus>
         <texturenofocus border="capsule_border">$VAR[SettingsCategorySurface]</texturenofocus>
         <alttexturefocus border="focus_border">$VAR[SettingsCategoryFocus]</alttexturefocus>
         <texturefocus border="focus_border">$VAR[SettingsCategoryFocus]</texturefocus>
@@ -151,9 +151,9 @@
       <control type="sliderex" id="13">
         <sliderwidth>260</sliderwidth>
         <sliderheight>8</sliderheight>
-        <texturesliderbar>progress_track.png</texturesliderbar>
-        <textureslidernib>progress_playhead.png</textureslidernib>
-        <textureslidernibfocus>progress_playhead.png</textureslidernibfocus>
+        <texturesliderbar colordiffuse="highlight">progress_track.png</texturesliderbar>
+        <textureslidernib>$VAR[ThemeTexturePrefix]progress_playhead.png</textureslidernib>
+        <textureslidernibfocus>$VAR[ThemeTexturePrefix]progress_playhead.png</textureslidernibfocus>
         <include>SettingsRowStyle</include>
       </control>
       <control type="colorbutton" id="15">
@@ -166,7 +166,7 @@
         <top>0</top>
         <width>1644</width>
         <height>2</height>
-        <texture>progress_track.png</texture>
+        <texture colordiffuse="highlight">progress_track.png</texture>
       </control>
       <control type="label" id="14">
         <left>24</left>
@@ -248,7 +248,7 @@
               <top>0</top>
               <width>532</width>
               <height>154</height>
-              <texture border="panel_border">glass_panel.png</texture>
+              <texture border="panel_border">$VAR[ThemeTexturePrefix]glass_panel.png</texture>
               <visible>Control.HasFocus($PARAM[id])</visible>
             </control>
             <control type="image">
@@ -284,7 +284,7 @@
               <top>0</top>
               <width>532</width>
               <height>154</height>
-              <texture border="capsule_border">frost_fill.png</texture>
+              <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
               <visible>!Control.HasFocus($PARAM[id])</visible>
             </control>
             <control type="image">
@@ -292,7 +292,7 @@
               <top>-48</top>
               <width>628</width>
               <height>250</height>
-              <texture border="focus_glow_border">focus_glow.png</texture>
+              <texture border="focus_glow_border" colordiffuse="focus_glow">focus_glow.png</texture>
               <visible>Control.HasFocus($PARAM[id])</visible>
             </control>
             <control type="image">
@@ -300,7 +300,7 @@
               <top>0</top>
               <width>532</width>
               <height>154</height>
-              <texture border="focus_border">focus_button.png</texture>
+              <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
               <visible>Control.HasFocus($PARAM[id])</visible>
             </control>
             <control type="image">
@@ -334,7 +334,7 @@
               <top>146</top>
               <width>96</width>
               <height>16</height>
-              <texture>landing_glint.png</texture>
+              <texture>$VAR[ThemeTexturePrefix]landing_glint.png</texture>
               <visible>Control.HasFocus($PARAM[id]) + !Skin.HasSetting(AmbientEffects.Disabled)</visible>
               <animation effect="slide" start="0,0" end="400,0" time="500" delay="180">WindowOpen</animation>
               <animation effect="fade" start="100" end="0" time="100" delay="650">WindowOpen</animation>
@@ -409,7 +409,7 @@
             <top>210</top>
             <width>744</width>
             <height>64</height>
-            <texture border="capsule_border">glass_capsule.png</texture>
+            <texture border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texture>
             <visible>ControlGroup(600).HasFocus</visible>
           </control>
           <control type="image">
@@ -417,7 +417,7 @@
             <top>210</top>
             <width>240</width>
             <height>64</height>
-            <texture border="capsule_border">frost_fill.png</texture>
+            <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
             <visible>!ControlGroup(600).HasFocus</visible>
           </control>
           <control type="button" id="601">
@@ -515,14 +515,14 @@
           <top>0</top>
           <width>$PARAM[width]</width>
           <height>98</height>
-          <texture border="capsule_border">frost_fill.png</texture>
+          <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
           <visible>!Control.HasFocus($PARAM[id])</visible>
         </control>
         <control type="image">
           <left>-48</left>
           <top>-48</top>
           <height>194</height>
-          <texture border="focus_glow_border">focus_glow.png</texture>
+          <texture border="focus_glow_border" colordiffuse="focus_glow">focus_glow.png</texture>
           <visible>Control.HasFocus($PARAM[id])</visible>
           <right>-48</right>
         </control>
@@ -531,7 +531,7 @@
           <top>0</top>
           <width>$PARAM[width]</width>
           <height>98</height>
-          <texture border="focus_border">focus_button.png</texture>
+          <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
           <visible>Control.HasFocus($PARAM[id])</visible>
         </control>
         <control type="image">
@@ -570,7 +570,7 @@
   <variable name="PVRProgrammeArt">
     <value condition="!String.IsEmpty(ListItem.EpgEventIcon)">$INFO[ListItem.EpgEventIcon]</value>
     <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
-    <value>special://skin/fanart.jpg</value>
+    <value>$VAR[ThemeFallback]</value>
   </variable>
   <variable name="PVRChannelTitle">
     <value condition="!String.IsEmpty(ListItem.EpgEventTitle)">$INFO[ListItem.EpgEventTitle]</value>
@@ -599,7 +599,7 @@
             <top>0</top>
             <width>232</width>
             <height>64</height>
-            <texture border="capsule_border">frost_fill.png</texture>
+            <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
             <visible>ListItem.IsSelected</visible>
           </control>
           <control type="label">
@@ -618,7 +618,7 @@
             <top>0</top>
             <width>232</width>
             <height>64</height>
-            <texture border="capsule_border">frost_fill.png</texture>
+            <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
             <visible>!Control.HasFocus(11)</visible>
           </control>
           <control type="image">
@@ -626,7 +626,7 @@
             <top>0</top>
             <width>232</width>
             <height>64</height>
-            <texture border="focus_border">focus_button.png</texture>
+            <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
             <visible>Control.HasFocus(11)</visible>
           </control>
           <control type="label">
@@ -650,7 +650,7 @@
           <top>0</top>
           <width>1030</width>
           <height>118</height>
-          <texture border="capsule_border">glass_capsule.png</texture>
+          <texture border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texture>
           <visible>Control.HasFocus($PARAM[id])</visible>
         </control>
         <control type="label">
@@ -703,9 +703,9 @@
           <width>770</width>
           <height>4</height>
           <info>ListItem.Progress</info>
-          <texturebg border="progress_border">progress_track.png</texturebg>
+          <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
           <lefttexture />
-          <midtexture border="progress_border">progress_gold.png</midtexture>
+          <midtexture border="progress_border" colordiffuse="accent">progress_gold.png</midtexture>
           <righttexture />
           <overlaytexture />
         </control>
@@ -716,7 +716,7 @@
           <top>0</top>
           <width>1030</width>
           <height>118</height>
-          <texture border="capsule_border">frost_fill.png</texture>
+          <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
           <visible>!Control.HasFocus($PARAM[id])</visible>
         </control>
         <control type="image">
@@ -724,7 +724,7 @@
           <top>0</top>
           <width>1030</width>
           <height>118</height>
-          <texture border="focus_border">focus_button.png</texture>
+          <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
           <visible>Control.HasFocus($PARAM[id])</visible>
         </control>
         <control type="label">
@@ -777,9 +777,9 @@
           <width>770</width>
           <height>4</height>
           <info>ListItem.Progress</info>
-          <texturebg border="progress_border">progress_track.png</texturebg>
+          <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
           <lefttexture />
-          <midtexture border="progress_border">progress_gold.png</midtexture>
+          <midtexture border="progress_border" colordiffuse="accent">progress_gold.png</midtexture>
           <righttexture />
           <overlaytexture />
         </control>
@@ -807,7 +807,7 @@
             <top>0</top>
             <width>300</width>
             <height>169</height>
-            <texture>card_shade.png</texture>
+            <texture colordiffuse="void">card_shade.png</texture>
           </control>
           <control type="image">
             <left>14</left>
@@ -834,9 +834,9 @@
             <width>268</width>
             <height>4</height>
             <info>ListItem.Progress</info>
-            <texturebg border="progress_border">progress_track.png</texturebg>
+            <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
             <lefttexture />
-            <midtexture border="progress_border">progress_gold.png</midtexture>
+            <midtexture border="progress_border" colordiffuse="accent">progress_gold.png</midtexture>
             <righttexture />
             <overlaytexture />
           </control>
@@ -871,7 +871,7 @@
             <top>-48</top>
             <width>396</width>
             <height>265</height>
-            <texture border="card_glow_border">focus_card_glow.png</texture>
+            <texture border="card_glow_border" colordiffuse="focus_glow">focus_card_glow.png</texture>
             <visible>Control.HasFocus($PARAM[id])</visible>
           </control>
           <control type="image">
@@ -887,7 +887,7 @@
             <top>0</top>
             <width>300</width>
             <height>169</height>
-            <texture>card_shade.png</texture>
+            <texture colordiffuse="void">card_shade.png</texture>
           </control>
           <control type="image">
             <left>14</left>
@@ -914,9 +914,9 @@
             <width>268</width>
             <height>4</height>
             <info>ListItem.Progress</info>
-            <texturebg border="progress_border">progress_track.png</texturebg>
+            <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
             <lefttexture />
-            <midtexture border="progress_border">progress_gold.png</midtexture>
+            <midtexture border="progress_border" colordiffuse="accent">progress_gold.png</midtexture>
             <righttexture />
             <overlaytexture />
           </control>
@@ -925,7 +925,7 @@
             <top>0</top>
             <width>300</width>
             <height>169</height>
-            <texture border="card_border">focus_card.png</texture>
+            <texture border="card_border">$VAR[ThemeTexturePrefix]focus_card.png</texture>
             <visible>Control.HasFocus($PARAM[id])</visible>
           </control>
           <control type="label">
@@ -952,7 +952,7 @@
             <top>161</top>
             <width>96</width>
             <height>16</height>
-            <texture>landing_glint.png</texture>
+            <texture>$VAR[ThemeTexturePrefix]landing_glint.png</texture>
             <visible>Control.HasFocus($PARAM[id]) + !Skin.HasSetting(AmbientEffects.Disabled)</visible>
             <animation effect="slide" start="0,0" end="170,0" time="500" delay="180">WindowOpen</animation>
             <animation effect="fade" start="100" end="0" time="100" delay="650">WindowOpen</animation>
@@ -1059,11 +1059,11 @@
     <value />
   </variable>
   <variable name="SettingsCategoryFocus">
-    <value condition="ControlGroup(3).HasFocus">focus_button.png</value>
-    <value>frost_fill.png</value>
+    <value condition="ControlGroup(3).HasFocus">$VAR[ThemeTexturePrefix]focus_button.png</value>
+    <value>$VAR[ThemeTexturePrefix]frost_fill.png</value>
   </variable>
   <variable name="SettingsCategorySurface">
-    <value condition="ControlGroup(3).HasFocus">glass_capsule.png</value>
+    <value condition="ControlGroup(3).HasFocus">$VAR[ThemeTexturePrefix]glass_capsule.png</value>
     <value />
   </variable>
   <variable name="LiveTVContextPosition">

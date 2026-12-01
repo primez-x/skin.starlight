@@ -21,7 +21,7 @@
   <variable name="InfoFanart">
     <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
     <value condition="!String.IsEmpty(ListItem.Art(tvshow.fanart))">$INFO[ListItem.Art(tvshow.fanart)]</value>
-    <value>special://skin/fanart.jpg</value>
+    <value>$VAR[ThemeFallback]</value>
   </variable>
   <variable name="InfoWatchedLabel">
     <value condition="String.IsEqual(Window.Property(Starlight.Info.Watched),true)">$LOCALIZE[31062]</value>
@@ -29,7 +29,7 @@
   </variable>
   <variable name="PersonPortrait">
     <value condition="!String.IsEmpty(Window.Property(Starlight.Person.Thumb))">$INFO[Window.Property(Starlight.Person.Thumb)]</value>
-    <value>person_placeholder.png</value>
+    <value>$VAR[ThemeTexturePrefix]person_placeholder.png</value>
   </variable>
   <variable name="PersonBiography">
     <value condition="!String.IsEmpty(Window.Property(Starlight.Person.Biography))">$INFO[Window.Property(Starlight.Person.Biography)]</value>
@@ -54,16 +54,17 @@
         <top>0</top>
         <width>1920</width>
         <height>1080</height>
-        <texture>background_void.png</texture>
+        <texture colordiffuse="void">background_void.png</texture>
       </control>
       <control type="image">
         <left>-192</left>
         <top>-108</top>
         <width>2304</width>
         <height>1296</height>
-        <colordiffuse>FF616161</colordiffuse>
+        <colordiffuse>art_dim</colordiffuse>
         <texture>$PARAM[blur]</texture>
       </control>
+      <include content="ThemeBackdropTint" />
       <control type="image">
         <left>420</left>
         <top>0</top>
@@ -78,7 +79,7 @@
         <top>0</top>
         <width>1920</width>
         <height>1080</height>
-        <texture>home_shade.png</texture>
+        <texture colordiffuse="void">home_shade.png</texture>
       </control>
       <control type="image">
         <left>155</left>
@@ -87,7 +88,7 @@
         <height>12</height>
         <visible>!Skin.HasSetting(AmbientEffects.Disabled)</visible>
         <colordiffuse>33FFFFFF</colordiffuse>
-        <texture>star_twinkle.png</texture>
+        <texture>$VAR[ThemeTexturePrefix]star_twinkle.png</texture>
         <animation effect="fade" start="8" end="30" time="3600" condition="true" delay="0" pulse="true" loop="true">Conditional</animation>
       </control>
       <control type="image">
@@ -97,7 +98,7 @@
         <height>12</height>
         <visible>!Skin.HasSetting(AmbientEffects.Disabled)</visible>
         <colordiffuse>33FFFFFF</colordiffuse>
-        <texture>star_twinkle.png</texture>
+        <texture>$VAR[ThemeTexturePrefix]star_twinkle.png</texture>
         <animation effect="fade" start="8" end="30" time="3600" condition="true" delay="1700" pulse="true" loop="true">Conditional</animation>
       </control>
       <control type="image">
@@ -107,7 +108,7 @@
         <height>12</height>
         <visible>!Skin.HasSetting(AmbientEffects.Disabled)</visible>
         <colordiffuse>33FFFFFF</colordiffuse>
-        <texture>star_twinkle.png</texture>
+        <texture>$VAR[ThemeTexturePrefix]star_twinkle.png</texture>
         <animation effect="fade" start="8" end="30" time="3600" condition="true" delay="3200" pulse="true" loop="true">Conditional</animation>
       </control>
     </definition>
@@ -159,7 +160,7 @@
           <top>0</top>
           <width>200</width>
           <height>70</height>
-          <texture>status_corner.png</texture>
+          <texture colordiffuse="void">status_corner.png</texture>
         </control>
         <control type="image">
           <left>14</left>
@@ -167,7 +168,7 @@
           <width>26</width>
           <height>26</height>
           <visible>Integer.IsGreater(ListItem.PlayCount,0)</visible>
-          <texture>icons/check.png</texture>
+          <texture colordiffuse="highlight">icons/check.png</texture>
         </control>
         <control type="label">
           <left>14</left>
@@ -202,7 +203,7 @@
           <width>$PARAM[expanded]</width>
           <height>64</height>
           <visible>Control.HasFocus($PARAM[id])</visible>
-          <texture border="focus_border">focus_button.png</texture>
+          <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
         </control>
         <top>0</top>
         <width>$PARAM[width]</width>
@@ -214,7 +215,7 @@
           <width>$PARAM[expanded_glow]</width>
           <height>160</height>
           <visible>Control.HasFocus($PARAM[id])</visible>
-          <texture border="focus_glow_border">focus_glow.png</texture>
+          <texture border="focus_glow_border" colordiffuse="focus_glow">focus_glow.png</texture>
         </control>
         <control type="image">
           <left>0</left>
@@ -222,7 +223,7 @@
           <width>64</width>
           <height>64</height>
           <visible>ControlGroup(400).HasFocus + !Control.HasFocus($PARAM[id])</visible>
-          <texture border="capsule_border">glass_capsule.png</texture>
+          <texture border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texture>
         </control>
         <control type="image">
           <left>0</left>
@@ -230,7 +231,7 @@
           <width>64</width>
           <height>64</height>
           <visible>!ControlGroup(400).HasFocus + $PARAM[primary]</visible>
-          <texture border="capsule_border">frost_fill.png</texture>
+          <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
         </control>
         <control type="button" id="$PARAM[id]">
           <left>0</left>
@@ -414,7 +415,7 @@
           <width>$PARAM[width]</width>
           <height>64</height>
           <visible>!ControlGroup(705).HasFocus + String.IsEqual(Window.Property(Starlight.Person.Tab),$PARAM[key])</visible>
-          <texture border="capsule_border">frost_fill.png</texture>
+          <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
         </control>
         <control type="image">
           <left>-48</left>
@@ -422,7 +423,7 @@
           <width>$PARAM[width]</width>
           <height>160</height>
           <visible>Control.HasFocus($PARAM[id])</visible>
-          <texture border="focus_glow_border">focus_glow.png</texture>
+          <texture border="focus_glow_border" colordiffuse="focus_glow">focus_glow.png</texture>
         </control>
         <control type="button" id="$PARAM[id]">
           <left>0</left>
@@ -459,7 +460,7 @@
           <top>0</top>
           <width>96</width>
           <height>96</height>
-          <texture>busy/frame_00.png</texture>
+          <texture>$VAR[ThemeTexturePrefix]busy/frame_00.png</texture>
         </control>
         <control type="label">
           <left>0</left>

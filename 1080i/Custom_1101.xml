@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window id="1101">
+  <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <defaultcontrol always="true">510</defaultcontrol>
   <onload>SetProperty(Starlight.Discover.Hub,trending)</onload>
   <onload>RunScript(special://skin/resources/library.py,discover-monitor)</onload>

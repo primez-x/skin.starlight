@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
+  <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <defaultcontrol>11</defaultcontrol>
   <controls>
     <control type="image">
@@ -14,7 +15,7 @@
       <top>380</top>
       <width>960</width>
       <height>300</height>
-      <texture border="panel_border">glass_panel.png</texture>
+      <texture border="panel_border">$VAR[ThemeTexturePrefix]glass_panel.png</texture>
     </control>
     <control type="label" id="10">
       <left>528</left>
@@ -37,9 +38,9 @@
       <top>518</top>
       <width>864</width>
       <height>24</height>
-      <texturesliderbar>progress_track.png</texturesliderbar>
-      <textureslidernib>progress_playhead.png</textureslidernib>
-      <textureslidernibfocus>progress_playhead.png</textureslidernibfocus>
+      <texturesliderbar colordiffuse="highlight">progress_track.png</texturesliderbar>
+      <textureslidernib>$VAR[ThemeTexturePrefix]progress_playhead.png</textureslidernib>
+      <textureslidernibfocus>$VAR[ThemeTexturePrefix]progress_playhead.png</textureslidernibfocus>
       <onup>11</onup>
       <ondown>11</ondown>
     </control>
