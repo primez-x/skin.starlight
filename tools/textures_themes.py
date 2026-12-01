@@ -90,9 +90,9 @@ def includes(root):
     ET.SubElement(node, 'include').text = 'SettingsRowStyle'
     body = ET.SubElement(ET.SubElement(tree, 'include', name='ThemePicker'), 'definition')
     for key, x, width, ident, other in (('single', 144, 140, 617, 618), ('multi', 302, 310, 618, 617)):
-        fill = control(body, 'image', x, 204, width, 54, visible=('!String.IsEqual' if key == 'single' else 'String.IsEqual') + '(Window(home).Property(Starlight.Theme.Picker.Group),multi)')
+        fill = control(body, 'image', x, 200, width, 64, visible=('!String.IsEqual' if key == 'single' else 'String.IsEqual') + '(Window(home).Property(Starlight.Theme.Picker.Group),multi)')
         ET.SubElement(fill, 'texture', border='capsule_border').text = '$VAR[ThemeTexturePrefix]frost_fill.png'
-        node = control(body, 'button', x, 204, width, 54,
+        node = control(body, 'button', x, 200, width, 64,
                        label='$LOCALIZE[31901]' if key == 'single' else '$LOCALIZE[31902]',
                        onfocus=f'SetProperty(Starlight.Theme.Picker.Group,{key},home)',
                        onclick=f'SetFocus({619 if key == "single" else 620})',

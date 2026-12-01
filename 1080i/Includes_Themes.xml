@@ -108,17 +108,17 @@
     <definition>
       <control type="image">
         <left>144</left>
-        <top>204</top>
+        <top>200</top>
         <width>140</width>
-        <height>54</height>
+        <height>64</height>
         <visible>!String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),multi)</visible>
         <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
       </control>
       <control type="button" id="617">
         <left>144</left>
-        <top>204</top>
+        <top>200</top>
         <width>140</width>
-        <height>54</height>
+        <height>64</height>
         <label>$LOCALIZE[31901]</label>
         <onfocus>SetProperty(Starlight.Theme.Picker.Group,single,home)</onfocus>
         <onclick>SetFocus(619)</onclick>
@@ -130,17 +130,17 @@
       </control>
       <control type="image">
         <left>302</left>
-        <top>204</top>
+        <top>200</top>
         <width>310</width>
-        <height>54</height>
+        <height>64</height>
         <visible>String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),multi)</visible>
         <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
       </control>
       <control type="button" id="618">
         <left>302</left>
-        <top>204</top>
+        <top>200</top>
         <width>310</width>
-        <height>54</height>
+        <height>64</height>
         <label>$LOCALIZE[31902]</label>
         <onfocus>SetProperty(Starlight.Theme.Picker.Group,multi,home)</onfocus>
         <onclick>SetFocus(620)</onclick>
