@@ -48,7 +48,7 @@
         <onclick>$PARAM[onclick]</onclick>
         <textcolor>$PARAM[color]</textcolor>
         <focusedcolor>$PARAM[color]</focusedcolor>
-        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
+        <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
       </control>
     </definition>
   </include>
@@ -68,7 +68,7 @@
           <right>-48</right>
           <height>160</height>
           <visible>$PARAM[selected]</visible>
-          <texture border="focus_glow_border">focus_glow.png</texture>
+          <texture border="focus_glow_border" colordiffuse="focus_glow">focus_glow.png</texture>
         </control>
         <control type="image">
           <left>0</left>
@@ -76,7 +76,7 @@
           <width>$PARAM[width]</width>
           <height>64</height>
           <visible>$PARAM[selected]</visible>
-          <texture border="focus_border">focus_button.png</texture>
+          <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
         </control>
         <control type="image">
           <left>16</left>
@@ -121,7 +121,7 @@
           <width>24</width>
           <height>24</height>
           <visible>ListItem.IsSelected</visible>
-          <texture>icons/check.png</texture>
+          <texture colordiffuse="highlight">icons/check.png</texture>
         </control>
       </control>
     </definition>
@@ -147,7 +147,7 @@
         <width>18</width>
         <height>18</height>
         <visible>!$PARAM[front]</visible>
-        <texture>star_soft.png</texture>
+        <texture>$VAR[ThemeTexturePrefix]star_soft.png</texture>
         <animation effect="fade" start="15" end="65" time="900" condition="true" delay="0" pulse="true" loop="true">Conditional</animation>
       </control>
       <control type="image">
@@ -156,7 +156,7 @@
         <width>18</width>
         <height>18</height>
         <visible>!$PARAM[front]</visible>
-        <texture>star_soft.png</texture>
+        <texture>$VAR[ThemeTexturePrefix]star_soft.png</texture>
         <animation effect="fade" start="15" end="65" time="990" condition="true" delay="170" pulse="true" loop="true">Conditional</animation>
       </control>
       <control type="image">
@@ -165,7 +165,7 @@
         <width>18</width>
         <height>18</height>
         <visible>!$PARAM[front]</visible>
-        <texture>star_soft.png</texture>
+        <texture>$VAR[ThemeTexturePrefix]star_soft.png</texture>
         <animation effect="fade" start="15" end="65" time="1080" condition="true" delay="340" pulse="true" loop="true">Conditional</animation>
       </control>
       <control type="image">
@@ -174,7 +174,7 @@
         <width>18</width>
         <height>18</height>
         <visible>!$PARAM[front]</visible>
-        <texture>star_soft.png</texture>
+        <texture>$VAR[ThemeTexturePrefix]star_soft.png</texture>
         <animation effect="fade" start="15" end="65" time="1170" condition="true" delay="510" pulse="true" loop="true">Conditional</animation>
       </control>
       <control type="image">
@@ -183,7 +183,7 @@
         <width>18</width>
         <height>18</height>
         <visible>!$PARAM[front]</visible>
-        <texture>star_soft.png</texture>
+        <texture>$VAR[ThemeTexturePrefix]star_soft.png</texture>
         <animation effect="fade" start="15" end="65" time="1260" condition="true" delay="680" pulse="true" loop="true">Conditional</animation>
       </control>
       <control type="image">
@@ -192,7 +192,7 @@
         <width>18</width>
         <height>18</height>
         <visible>!$PARAM[front]</visible>
-        <texture>star_soft.png</texture>
+        <texture>$VAR[ThemeTexturePrefix]star_soft.png</texture>
         <animation effect="fade" start="15" end="65" time="1350" condition="true" delay="850" pulse="true" loop="true">Conditional</animation>
       </control>
       <control type="image">
@@ -201,7 +201,7 @@
         <width>18</width>
         <height>18</height>
         <visible>!$PARAM[front]</visible>
-        <texture>star_soft.png</texture>
+        <texture>$VAR[ThemeTexturePrefix]star_soft.png</texture>
         <animation effect="fade" start="15" end="65" time="1440" condition="true" delay="1020" pulse="true" loop="true">Conditional</animation>
       </control>
       <control type="image">
@@ -210,7 +210,7 @@
         <width>18</width>
         <height>18</height>
         <visible>!$PARAM[front]</visible>
-        <texture>star_soft.png</texture>
+        <texture>$VAR[ThemeTexturePrefix]star_soft.png</texture>
         <animation effect="fade" start="15" end="65" time="1530" condition="true" delay="1190" pulse="true" loop="true">Conditional</animation>
       </control>
       <control type="image">
@@ -219,7 +219,7 @@
         <width>18</width>
         <height>18</height>
         <visible>!$PARAM[front]</visible>
-        <texture>star_soft.png</texture>
+        <texture>$VAR[ThemeTexturePrefix]star_soft.png</texture>
         <animation effect="fade" start="15" end="65" time="1620" condition="true" delay="1360" pulse="true" loop="true">Conditional</animation>
       </control>
       <control type="image">
@@ -228,7 +228,7 @@
         <width>18</width>
         <height>18</height>
         <visible>!$PARAM[front]</visible>
-        <texture>star_soft.png</texture>
+        <texture>$VAR[ThemeTexturePrefix]star_soft.png</texture>
         <animation effect="fade" start="15" end="65" time="1710" condition="true" delay="1530" pulse="true" loop="true">Conditional</animation>
       </control>
       <control type="image">
@@ -237,7 +237,7 @@
         <width>18</width>
         <height>18</height>
         <visible>!$PARAM[front]</visible>
-        <texture>star_soft.png</texture>
+        <texture>$VAR[ThemeTexturePrefix]star_soft.png</texture>
         <animation effect="fade" start="15" end="65" time="1800" condition="true" delay="1700" pulse="true" loop="true">Conditional</animation>
       </control>
       <control type="image">
@@ -246,7 +246,7 @@
         <width>22</width>
         <height>22</height>
         <visible>$PARAM[front]</visible>
-        <texture>star_soft.png</texture>
+        <texture>$VAR[ThemeTexturePrefix]star_soft.png</texture>
         <animation effect="fade" start="15" end="85" time="900" condition="true" delay="0" pulse="true" loop="true">Conditional</animation>
       </control>
       <control type="image">
@@ -255,7 +255,7 @@
         <width>22</width>
         <height>22</height>
         <visible>$PARAM[front]</visible>
-        <texture>star_soft.png</texture>
+        <texture>$VAR[ThemeTexturePrefix]star_soft.png</texture>
         <animation effect="fade" start="15" end="85" time="990" condition="true" delay="170" pulse="true" loop="true">Conditional</animation>
       </control>
     </definition>
@@ -275,7 +275,7 @@
           <top>0</top>
           <width>$PARAM[size]</width>
           <height>$PARAM[size]</height>
-          <texture>busy_horizon.png</texture>
+          <texture>$VAR[ThemeTexturePrefix]busy_horizon.png</texture>
         </control>
         <control type="group">
           <width>80</width>
@@ -286,7 +286,7 @@
             <top>2</top>
             <width>16</width>
             <height>16</height>
-            <texture>star_soft.png</texture>
+            <texture>$VAR[ThemeTexturePrefix]star_soft.png</texture>
           </control>
         </control>
       </control>
@@ -306,7 +306,7 @@
           <top>0</top>
           <width>300</width>
           <height>80</height>
-          <texture border="capsule_border">glass_capsule.png</texture>
+          <texture border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texture>
         </control>
         <include content="MiniHorizon" />
         <control type="label">
@@ -346,7 +346,7 @@
           <top>0</top>
           <width>$PARAM[width]</width>
           <height>66</height>
-          <texture border="panel_border">glass_panel.png</texture>
+          <texture border="panel_border">$VAR[ThemeTexturePrefix]glass_panel.png</texture>
         </control>
         <control type="image">
           <left>-48</left>
@@ -354,7 +354,7 @@
           <right>-48</right>
           <height>162</height>
           <visible>Control.HasFocus($PARAM[id])</visible>
-          <texture border="focus_glow_border">focus_glow.png</texture>
+          <texture border="focus_glow_border" colordiffuse="focus_glow">focus_glow.png</texture>
         </control>
         <control type="image">
           <left>0</left>
@@ -362,7 +362,7 @@
           <width>$PARAM[width]</width>
           <height>66</height>
           <visible>$PARAM[done]</visible>
-          <texture border="panel_border">keyboard_done.png</texture>
+          <texture border="panel_border" colordiffuse="highlight">keyboard_done.png</texture>
         </control>
         <control type="button" id="$PARAM[id]">
           <left>0</left>
@@ -379,7 +379,7 @@
           <ondown>$PARAM[down]</ondown>
           <textcolor>$PARAM[color]</textcolor>
           <focusedcolor>$PARAM[color]</focusedcolor>
-          <texturefocus border="card_border">focus_card.png</texturefocus>
+          <texturefocus border="card_border">$VAR[ThemeTexturePrefix]focus_card.png</texturefocus>
           <texturenofocus />
         </control>
         <visible>!String.IsEmpty(Control.GetLabel($PARAM[id]))</visible>
@@ -409,9 +409,9 @@
         <ondown>$PARAM[id]</ondown>
         <onright>$PARAM[return]</onright>
         <onleft>$PARAM[return]</onleft>
-        <texturesliderbackground border="progress_border">progress_track.png</texturesliderbackground>
-        <texturesliderbar border="progress_border">progress_frost.png</texturesliderbar>
-        <texturesliderbarfocus border="progress_border">progress_gold.png</texturesliderbarfocus>
+        <texturesliderbackground border="progress_border" colordiffuse="highlight">progress_track.png</texturesliderbackground>
+        <texturesliderbar border="progress_border" colordiffuse="highlight">progress_frost.png</texturesliderbar>
+        <texturesliderbarfocus border="progress_border" colordiffuse="accent">progress_gold.png</texturesliderbarfocus>
         <textureslidernib />
         <textureslidernibfocus />
       </control>

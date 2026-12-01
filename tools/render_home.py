@@ -84,7 +84,10 @@ class HomePreview:
         self.natives = natives or {}
         self.updating = {int(identity) for identity in updating}
         self.focus = 902 if rail else 6011
-        self.settings = settings if settings is not None else configured_settings()
+        self.settings = (configured_settings() if settings is None
+                         else {**configured_settings(), **settings} if set(settings) == {'_theme'}
+                         else settings)
+        self.theme_name = self.settings.get('_theme', 'Event Horizon')
         self.properties = {'Starlight.Container': '6011', 'Starlight.Hub': 'home',
                            **getattr(self, 'properties', {}), **(properties or {})}
         self.item = {}
@@ -96,6 +99,9 @@ class HomePreview:
             self.constants.update({n.get('name'): n.text for n in tree.iter('constant')})
             self.variables.update({n.get('name'): n for n in tree.iter('variable')})
         self.colors = {n.get('name'): n.text for n in ET.parse(ROOT / 'colors/defaults.xml').iter('color')}
+        from themes import THEMES, colors
+        self.theme = next(row for row in THEMES if row['name'] == self.theme_name)
+        self.colors.update(colors(self.theme))
         self.fonts = {n.findtext('name'): n for n in ET.parse(ROOT / '1080i/Font.xml').iter('font')}
         source = (ROOT / 'language/resource.language.en_gb/strings.po').read_text()
         self.strings = dict(re.findall(r'msgctxt "#(\d+)"\s+msgid "([^"\n]*)"', source))
@@ -174,6 +180,8 @@ class HomePreview:
             return parts[1] + value + parts[2] if value else ''
         text = text.strip()
         if text.startswith('$'): return self.resolve(text)
+        if text == 'Skin.CurrentColourTheme': return self.theme['setting']
+        if text == 'Window(home).Property(Starlight.Theme.Name)': return self.theme['name']
         if text == 'System.Time': return '1:01 PM'
         if text == 'Weather.Temperature': return '64°'
         if text == 'Weather.Conditions': return 'Clear'
@@ -326,6 +334,8 @@ class HomePreview:
                 if tex.get('diffuse'):
                     mask = self.texture(self.resolve(tex.get('diffuse'))).resize(image.size, Image.Resampling.LANCZOS)
                     image.putalpha(ImageChops.multiply(image.getchannel('A'), mask.getchannel('A')))
+                tint = self.color(tex.get('colordiffuse', 'FFFFFFFF'))
+                image = ImageChops.multiply(image, Image.new('RGBA', image.size, tint))
                 tint = self.color(node.findtext('colordiffuse', 'FFFFFFFF'))
                 image = ImageChops.multiply(image, Image.new('RGBA', image.size, tint))
                 image.putalpha(image.getchannel('A').point(lambda a: round(a * opacity)))
@@ -334,7 +344,13 @@ class HomePreview:
                     source = node.findtext('info')
                     value = float((self.info(source) if source else self.resolve(node.findtext('percent', '0'))) or 0)
                     if value:
-                        fill = self.texture(node.findtext('midtexture')).resize((max(1, round(w*value/100)), h))
+                        fill_node = node.find('midtexture')
+                        fill = self.texture(self.resolve(fill_node.text)).resize((max(1, round(w*value/100)), h))
+                        tint = self.color(fill_node.get('colordiffuse', 'FFFFFFFF'))
+                        fill = ImageChops.multiply(fill, Image.new('RGBA', fill.size, tint))
+                        tint = self.color(node.findtext('colordiffuse', 'FFFFFFFF'))
+                        fill = ImageChops.multiply(fill, Image.new('RGBA', fill.size, tint))
+                        fill.putalpha(fill.getchannel('A').point(lambda a: round(a * opacity)))
                         self.canvas.alpha_composite(fill, (x,y))
             if kind in ('label', 'button', 'edit', 'fadelabel', 'textbox'):
                 text, font, aspect = self.label_style(node)

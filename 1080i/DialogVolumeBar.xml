@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
+  <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <zorder>60</zorder>
   <controls>
     <control type="group">
@@ -15,7 +16,7 @@
         <top>0</top>
         <width>488</width>
         <height>72</height>
-        <texture border="capsule_border">glass_capsule.png</texture>
+        <texture border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texture>
       </control>
       <control type="image">
         <left>28</left>
@@ -23,7 +24,7 @@
         <width>28</width>
         <height>28</height>
         <visible>!Player.Muted</visible>
-        <texture>icons/speaker.png</texture>
+        <texture colordiffuse="highlight">icons/speaker.png</texture>
       </control>
       <control type="image">
         <left>28</left>
@@ -31,7 +32,7 @@
         <width>28</width>
         <height>28</height>
         <visible>Player.Muted</visible>
-        <texture>icons/muted.png</texture>
+        <texture colordiffuse="highlight">icons/muted.png</texture>
       </control>
       <control type="progress" id="20">
         <left>72</left>
@@ -39,8 +40,8 @@
         <width>340</width>
         <height>8</height>
         <info>Player.Volume</info>
-        <texturebg border="progress_border">progress_track.png</texturebg>
-        <midtexture border="progress_border">progress_frost.png</midtexture>
+        <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
+        <midtexture border="progress_border" colordiffuse="highlight">progress_frost.png</midtexture>
         <lefttexture />
         <righttexture />
         <overlaytexture />

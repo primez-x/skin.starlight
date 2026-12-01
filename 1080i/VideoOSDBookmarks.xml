@@ -1,5 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <window>
+  <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <defaultcontrol always="true">11</defaultcontrol>
   <controls>
     <include content="DialogDim">
@@ -71,7 +72,7 @@
         <label>$LOCALIZE[31232]</label>
         <onup>11</onup>
         <ondown>11</ondown>
-        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
+        <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
       </control>
       <control type="label">
         <left>28</left>

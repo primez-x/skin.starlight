@@ -1,0 +1,450 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+  <variable name="ThemeTexturePrefix">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Quasar)">themes/quasar/</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Red Giant)">themes/red-giant/</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Pulsar)">themes/pulsar/</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Blue Supergiant)">themes/blue-supergiant/</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,White Dwarf)">themes/white-dwarf/</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Brown Dwarf)">themes/brown-dwarf/</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Solar Flare)">themes/solar-flare/</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Andromeda)">themes/andromeda/</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Orion)">themes/orion/</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Crab Nebula)">themes/crab-nebula/</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Carina)">themes/carina/</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Horsehead)">themes/horsehead/</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Pillars of Creation)">themes/pillars-of-creation/</value>
+    <value />
+  </variable>
+  <variable name="ThemeName">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Quasar)">Quasar</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Red Giant)">Red Giant</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Pulsar)">Pulsar</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Blue Supergiant)">Blue Supergiant</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,White Dwarf)">White Dwarf</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Brown Dwarf)">Brown Dwarf</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Solar Flare)">Solar Flare</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Andromeda)">Andromeda</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Orion)">Orion</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Crab Nebula)">Crab Nebula</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Carina)">Carina</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Horsehead)">Horsehead</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Pillars of Creation)">Pillars of Creation</value>
+    <value>Event Horizon</value>
+  </variable>
+  <variable name="ThemeFallback">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Quasar)">special://skin/media/themes/quasar/fanart.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Red Giant)">special://skin/media/themes/red-giant/fanart.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Pulsar)">special://skin/media/themes/pulsar/fanart.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Blue Supergiant)">special://skin/media/themes/blue-supergiant/fanart.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,White Dwarf)">special://skin/media/themes/white-dwarf/fanart.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Brown Dwarf)">special://skin/media/themes/brown-dwarf/fanart.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Solar Flare)">special://skin/media/themes/solar-flare/fanart.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Andromeda)">special://skin/media/themes/andromeda/fanart.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Orion)">special://skin/media/themes/orion/fanart.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Crab Nebula)">special://skin/media/themes/crab-nebula/fanart.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Carina)">special://skin/media/themes/carina/fanart.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Horsehead)">special://skin/media/themes/horsehead/fanart.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Pillars of Creation)">special://skin/media/themes/pillars-of-creation/fanart.jpg</value>
+    <value>special://skin/fanart.jpg</value>
+  </variable>
+  <variable name="ThemeFallbackBlur">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Quasar)">image://special%3A%2F%2Fskin%2Fmedia%2Fthemes%2Fquasar%2Ffanart.jpg/?width=16&amp;height=9</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Red Giant)">image://special%3A%2F%2Fskin%2Fmedia%2Fthemes%2Fred-giant%2Ffanart.jpg/?width=16&amp;height=9</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Pulsar)">image://special%3A%2F%2Fskin%2Fmedia%2Fthemes%2Fpulsar%2Ffanart.jpg/?width=16&amp;height=9</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Blue Supergiant)">image://special%3A%2F%2Fskin%2Fmedia%2Fthemes%2Fblue-supergiant%2Ffanart.jpg/?width=16&amp;height=9</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,White Dwarf)">image://special%3A%2F%2Fskin%2Fmedia%2Fthemes%2Fwhite-dwarf%2Ffanart.jpg/?width=16&amp;height=9</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Brown Dwarf)">image://special%3A%2F%2Fskin%2Fmedia%2Fthemes%2Fbrown-dwarf%2Ffanart.jpg/?width=16&amp;height=9</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Solar Flare)">image://special%3A%2F%2Fskin%2Fmedia%2Fthemes%2Fsolar-flare%2Ffanart.jpg/?width=16&amp;height=9</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Andromeda)">image://special%3A%2F%2Fskin%2Fmedia%2Fthemes%2Fandromeda%2Ffanart.jpg/?width=16&amp;height=9</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Orion)">image://special%3A%2F%2Fskin%2Fmedia%2Fthemes%2Forion%2Ffanart.jpg/?width=16&amp;height=9</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Crab Nebula)">image://special%3A%2F%2Fskin%2Fmedia%2Fthemes%2Fcrab-nebula%2Ffanart.jpg/?width=16&amp;height=9</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Carina)">image://special%3A%2F%2Fskin%2Fmedia%2Fthemes%2Fcarina%2Ffanart.jpg/?width=16&amp;height=9</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Horsehead)">image://special%3A%2F%2Fskin%2Fmedia%2Fthemes%2Fhorsehead%2Ffanart.jpg/?width=16&amp;height=9</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Pillars of Creation)">image://special%3A%2F%2Fskin%2Fmedia%2Fthemes%2Fpillars-of-creation%2Ffanart.jpg/?width=16&amp;height=9</value>
+    <value>image://special%3A%2F%2Fskin%2Ffanart.jpg/?width=16&amp;height=9</value>
+  </variable>
+  <variable name="ThemePickerPreview">
+    <value condition="String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),multi)">$INFO[Container(620).ListItem.Art(thumb)]</value>
+    <value>$INFO[Container(619).ListItem.Art(thumb)]</value>
+  </variable>
+  <variable name="ThemePickerName">
+    <value condition="String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),multi)">$INFO[Container(620).ListItem.Label]</value>
+    <value>$INFO[Container(619).ListItem.Label]</value>
+  </variable>
+  <variable name="ThemePickerSwatch">
+    <value condition="String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),multi)">$INFO[Container(620).ListItem.Art(icon)]</value>
+    <value>$INFO[Container(619).ListItem.Art(icon)]</value>
+  </variable>
+  <include name="ThemeBackdropTint">
+    <definition>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>1920</width>
+        <height>1080</height>
+        <texture>themes/backdrop.png</texture>
+        <colordiffuse>theme_wash</colordiffuse>
+      </control>
+    </definition>
+  </include>
+  <include name="ThemeSetting">
+    <definition>
+      <control type="button" id="720">
+        <left>0</left>
+        <top>0</top>
+        <width>1644</width>
+        <height>76</height>
+        <label>$LOCALIZE[31900]</label>
+        <label2>$VAR[ThemeName]</label2>
+        <visible>String.IsEqual(Window.Property(Starlight.Settings.Section),Appearance)</visible>
+        <onfocus>SetProperty(Starlight.Settings.Help,$LOCALIZE[31905])</onfocus>
+        <onclick>ActivateWindow(11108)</onclick>
+        <include>SettingsRowStyle</include>
+      </control>
+    </definition>
+  </include>
+  <include name="ThemePicker">
+    <definition>
+      <control type="image">
+        <left>144</left>
+        <top>204</top>
+        <width>140</width>
+        <height>54</height>
+        <visible>!String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),multi)</visible>
+        <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+      </control>
+      <control type="button" id="617">
+        <left>144</left>
+        <top>204</top>
+        <width>140</width>
+        <height>54</height>
+        <label>$LOCALIZE[31901]</label>
+        <onfocus>SetProperty(Starlight.Theme.Picker.Group,single,home)</onfocus>
+        <onclick>SetFocus(619)</onclick>
+        <ondown>619</ondown>
+        <onleft>618</onleft>
+        <onright>618</onright>
+        <texturefocus border="capsule_border">$VAR[ThemeTexturePrefix]focus_button.png</texturefocus>
+        <texturenofocus border="capsule_border" />
+      </control>
+      <control type="image">
+        <left>302</left>
+        <top>204</top>
+        <width>310</width>
+        <height>54</height>
+        <visible>String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),multi)</visible>
+        <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+      </control>
+      <control type="button" id="618">
+        <left>302</left>
+        <top>204</top>
+        <width>310</width>
+        <height>54</height>
+        <label>$LOCALIZE[31902]</label>
+        <onfocus>SetProperty(Starlight.Theme.Picker.Group,multi,home)</onfocus>
+        <onclick>SetFocus(620)</onclick>
+        <ondown>620</ondown>
+        <onleft>617</onleft>
+        <onright>617</onright>
+        <texturefocus border="capsule_border">$VAR[ThemeTexturePrefix]focus_button.png</texturefocus>
+        <texturenofocus border="capsule_border" />
+      </control>
+      <control type="list" id="619">
+        <left>144</left>
+        <top>292</top>
+        <width>690</width>
+        <height>624</height>
+        <orientation>vertical</orientation>
+        <visible>!String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),multi)</visible>
+        <onleft>617</onleft>
+        <onright>618</onright>
+        <onup>619</onup>
+        <ondown>619</ondown>
+        <scrolltime>180</scrolltime>
+        <itemlayout width="690" height="78">
+          <control type="image">
+            <left>20</left>
+            <top>17</top>
+            <width>34</width>
+            <height>34</height>
+            <texture>$INFO[ListItem.Art(icon)]</texture>
+          </control>
+          <control type="label">
+            <left>76</left>
+            <top>0</top>
+            <width>450</width>
+            <height>68</height>
+            <label>$INFO[ListItem.Label]</label>
+            <font>font_body_large</font>
+            <textcolor>frost</textcolor>
+          </control>
+          <control type="label">
+            <left>540</left>
+            <top>0</top>
+            <width>130</width>
+            <height>68</height>
+            <label>$LOCALIZE[31903]</label>
+            <font>font_body</font>
+            <textcolor>mist</textcolor>
+            <visible>String.IsEqual(Skin.CurrentColourTheme,$INFO[ListItem.Property(Theme.Setting)])</visible>
+          </control>
+        </itemlayout>
+        <focusedlayout width="690" height="78">
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>690</width>
+            <height>68</height>
+            <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
+          </control>
+          <control type="image">
+            <left>20</left>
+            <top>17</top>
+            <width>34</width>
+            <height>34</height>
+            <texture>$INFO[ListItem.Art(icon)]</texture>
+          </control>
+          <control type="label">
+            <left>76</left>
+            <top>0</top>
+            <width>450</width>
+            <height>68</height>
+            <label>$INFO[ListItem.Label]</label>
+            <font>font_body_large</font>
+            <textcolor>frost</textcolor>
+          </control>
+          <control type="label">
+            <left>540</left>
+            <top>0</top>
+            <width>130</width>
+            <height>68</height>
+            <label>$LOCALIZE[31903]</label>
+            <font>font_body</font>
+            <textcolor>mist</textcolor>
+            <visible>String.IsEqual(Skin.CurrentColourTheme,$INFO[ListItem.Property(Theme.Setting)])</visible>
+          </control>
+        </focusedlayout>
+        <content>
+          <item>
+            <label>Event Horizon</label>
+            <thumb>themes/previews/event-horizon.png</thumb>
+            <icon>themes/swatches/event-horizon.png</icon>
+            <property name="Theme.Setting">SKINDEFAULT</property>
+            <onclick>RunScript(script.starlight,theme,Event Horizon)</onclick>
+          </item>
+          <item>
+            <label>Quasar</label>
+            <thumb>themes/previews/quasar.png</thumb>
+            <icon>themes/swatches/quasar.png</icon>
+            <property name="Theme.Setting">Quasar</property>
+            <onclick>RunScript(script.starlight,theme,Quasar)</onclick>
+          </item>
+          <item>
+            <label>Red Giant</label>
+            <thumb>themes/previews/red-giant.png</thumb>
+            <icon>themes/swatches/red-giant.png</icon>
+            <property name="Theme.Setting">Red Giant</property>
+            <onclick>RunScript(script.starlight,theme,Red Giant)</onclick>
+          </item>
+          <item>
+            <label>Pulsar</label>
+            <thumb>themes/previews/pulsar.png</thumb>
+            <icon>themes/swatches/pulsar.png</icon>
+            <property name="Theme.Setting">Pulsar</property>
+            <onclick>RunScript(script.starlight,theme,Pulsar)</onclick>
+          </item>
+          <item>
+            <label>Blue Supergiant</label>
+            <thumb>themes/previews/blue-supergiant.png</thumb>
+            <icon>themes/swatches/blue-supergiant.png</icon>
+            <property name="Theme.Setting">Blue Supergiant</property>
+            <onclick>RunScript(script.starlight,theme,Blue Supergiant)</onclick>
+          </item>
+          <item>
+            <label>White Dwarf</label>
+            <thumb>themes/previews/white-dwarf.png</thumb>
+            <icon>themes/swatches/white-dwarf.png</icon>
+            <property name="Theme.Setting">White Dwarf</property>
+            <onclick>RunScript(script.starlight,theme,White Dwarf)</onclick>
+          </item>
+          <item>
+            <label>Brown Dwarf</label>
+            <thumb>themes/previews/brown-dwarf.png</thumb>
+            <icon>themes/swatches/brown-dwarf.png</icon>
+            <property name="Theme.Setting">Brown Dwarf</property>
+            <onclick>RunScript(script.starlight,theme,Brown Dwarf)</onclick>
+          </item>
+          <item>
+            <label>Solar Flare</label>
+            <thumb>themes/previews/solar-flare.png</thumb>
+            <icon>themes/swatches/solar-flare.png</icon>
+            <property name="Theme.Setting">Solar Flare</property>
+            <onclick>RunScript(script.starlight,theme,Solar Flare)</onclick>
+          </item>
+        </content>
+      </control>
+      <control type="list" id="620">
+        <left>144</left>
+        <top>292</top>
+        <width>690</width>
+        <height>624</height>
+        <orientation>vertical</orientation>
+        <visible>String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),multi)</visible>
+        <onleft>618</onleft>
+        <onright>617</onright>
+        <onup>620</onup>
+        <ondown>620</ondown>
+        <scrolltime>180</scrolltime>
+        <itemlayout width="690" height="78">
+          <control type="image">
+            <left>20</left>
+            <top>17</top>
+            <width>34</width>
+            <height>34</height>
+            <texture>$INFO[ListItem.Art(icon)]</texture>
+          </control>
+          <control type="label">
+            <left>76</left>
+            <top>0</top>
+            <width>450</width>
+            <height>68</height>
+            <label>$INFO[ListItem.Label]</label>
+            <font>font_body_large</font>
+            <textcolor>frost</textcolor>
+          </control>
+          <control type="label">
+            <left>540</left>
+            <top>0</top>
+            <width>130</width>
+            <height>68</height>
+            <label>$LOCALIZE[31903]</label>
+            <font>font_body</font>
+            <textcolor>mist</textcolor>
+            <visible>String.IsEqual(Skin.CurrentColourTheme,$INFO[ListItem.Property(Theme.Setting)])</visible>
+          </control>
+        </itemlayout>
+        <focusedlayout width="690" height="78">
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>690</width>
+            <height>68</height>
+            <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
+          </control>
+          <control type="image">
+            <left>20</left>
+            <top>17</top>
+            <width>34</width>
+            <height>34</height>
+            <texture>$INFO[ListItem.Art(icon)]</texture>
+          </control>
+          <control type="label">
+            <left>76</left>
+            <top>0</top>
+            <width>450</width>
+            <height>68</height>
+            <label>$INFO[ListItem.Label]</label>
+            <font>font_body_large</font>
+            <textcolor>frost</textcolor>
+          </control>
+          <control type="label">
+            <left>540</left>
+            <top>0</top>
+            <width>130</width>
+            <height>68</height>
+            <label>$LOCALIZE[31903]</label>
+            <font>font_body</font>
+            <textcolor>mist</textcolor>
+            <visible>String.IsEqual(Skin.CurrentColourTheme,$INFO[ListItem.Property(Theme.Setting)])</visible>
+          </control>
+        </focusedlayout>
+        <content>
+          <item>
+            <label>Andromeda</label>
+            <thumb>themes/previews/andromeda.png</thumb>
+            <icon>themes/swatches/andromeda.png</icon>
+            <property name="Theme.Setting">Andromeda</property>
+            <onclick>RunScript(script.starlight,theme,Andromeda)</onclick>
+          </item>
+          <item>
+            <label>Orion</label>
+            <thumb>themes/previews/orion.png</thumb>
+            <icon>themes/swatches/orion.png</icon>
+            <property name="Theme.Setting">Orion</property>
+            <onclick>RunScript(script.starlight,theme,Orion)</onclick>
+          </item>
+          <item>
+            <label>Crab Nebula</label>
+            <thumb>themes/previews/crab-nebula.png</thumb>
+            <icon>themes/swatches/crab-nebula.png</icon>
+            <property name="Theme.Setting">Crab Nebula</property>
+            <onclick>RunScript(script.starlight,theme,Crab Nebula)</onclick>
+          </item>
+          <item>
+            <label>Carina</label>
+            <thumb>themes/previews/carina.png</thumb>
+            <icon>themes/swatches/carina.png</icon>
+            <property name="Theme.Setting">Carina</property>
+            <onclick>RunScript(script.starlight,theme,Carina)</onclick>
+          </item>
+          <item>
+            <label>Horsehead</label>
+            <thumb>themes/previews/horsehead.png</thumb>
+            <icon>themes/swatches/horsehead.png</icon>
+            <property name="Theme.Setting">Horsehead</property>
+            <onclick>RunScript(script.starlight,theme,Horsehead)</onclick>
+          </item>
+          <item>
+            <label>Pillars of Creation</label>
+            <thumb>themes/previews/pillars-of-creation.png</thumb>
+            <icon>themes/swatches/pillars-of-creation.png</icon>
+            <property name="Theme.Setting">Pillars of Creation</property>
+            <onclick>RunScript(script.starlight,theme,Pillars of Creation)</onclick>
+          </item>
+        </content>
+      </control>
+      <control type="image">
+        <left>940</left>
+        <top>292</top>
+        <width>830</width>
+        <height>467</height>
+        <texture>$VAR[ThemePickerPreview]</texture>
+      </control>
+      <control type="label">
+        <left>940</left>
+        <top>790</top>
+        <width>830</width>
+        <height>64</height>
+        <label>$VAR[ThemePickerName]</label>
+        <font>font_heading</font>
+        <textcolor>frost</textcolor>
+      </control>
+      <control type="label">
+        <left>940</left>
+        <top>847</top>
+        <width>830</width>
+        <height>48</height>
+        <label>$LOCALIZE[31904]</label>
+        <font>font_body</font>
+        <textcolor>mist</textcolor>
+      </control>
+      <control type="image">
+        <left>940</left>
+        <top>900</top>
+        <width>34</width>
+        <height>34</height>
+        <texture>$VAR[ThemePickerSwatch]</texture>
+      </control>
+      <control type="label">
+        <left>144</left>
+        <top>978</top>
+        <width>1660</width>
+        <height>64</height>
+        <label>$LOCALIZE[31905]</label>
+        <font>font_body</font>
+        <textcolor>mist</textcolor>
+      </control>
+    </definition>
+  </include>
+</includes>

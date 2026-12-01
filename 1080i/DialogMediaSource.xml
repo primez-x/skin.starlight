@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
+  <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <defaultcontrol always="true">10</defaultcontrol>
   <controls>
     <include content="DialogDim" />
@@ -32,7 +33,7 @@
       <control type="edit" id="12">
         <left>40</left><top>430</top><width>1000</width><height>64</height><font>font_body</font>
         <textoffsetx>24</textoffsetx><label /><onup>10</onup><ondown>19</ondown><onleft>10</onleft><onright>19</onright>
-        <texturefocus border="focus_border">focus_button.png</texturefocus><texturenofocus border="capsule_border">frost_fill.png</texturenofocus>
+        <texturefocus border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texturefocus><texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texturenofocus>
       </control>
       <control type="button" id="18">
         <left>560</left><top>610</top><width>220</width><height>64</height><font>font_label_large</font><label>$LOCALIZE[186]</label>

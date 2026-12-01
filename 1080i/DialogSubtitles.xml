@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
+  <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <zorder>10</zorder>
   <defaultcontrol>120</defaultcontrol>
   <controls>
@@ -79,7 +80,7 @@
               <top>0</top>
               <width>340</width>
               <height>68</height>
-              <texture border="capsule_border">frost_fill.png</texture>
+              <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
               <visible>!Control.HasFocus(150)</visible>
             </control>
             <control type="image">
@@ -87,7 +88,7 @@
               <top>0</top>
               <width>340</width>
               <height>68</height>
-              <texture border="focus_border">focus_button.png</texture>
+              <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
               <visible>Control.HasFocus(150)</visible>
             </control>
             <control type="label">
@@ -161,7 +162,7 @@
               <top>0</top>
               <width>1224</width>
               <height>70</height>
-              <texture border="capsule_border">frost_fill.png</texture>
+              <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
               <visible>!Control.HasFocus(120)</visible>
             </control>
             <control type="image">
@@ -169,7 +170,7 @@
               <top>0</top>
               <width>1224</width>
               <height>70</height>
-              <texture border="focus_border">focus_button.png</texture>
+              <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
               <visible>Control.HasFocus(120)</visible>
             </control>
             <control type="label">
@@ -210,9 +211,9 @@
         <width>6</width>
         <height>592</height>
         <orientation>vertical</orientation>
-        <texturesliderbackground>progress_track.png</texturesliderbackground>
-        <texturesliderbar>progress_frost.png</texturesliderbar>
-        <texturesliderbarfocus>progress_gold.png</texturesliderbarfocus>
+        <texturesliderbackground colordiffuse="highlight">progress_track.png</texturesliderbackground>
+        <texturesliderbar colordiffuse="highlight">progress_frost.png</texturesliderbar>
+        <texturesliderbarfocus colordiffuse="accent">progress_gold.png</texturesliderbarfocus>
         <textureslidernib />
         <textureslidernibfocus />
         <onleft>120</onleft>
@@ -230,8 +231,8 @@
         <onright>120</onright>
         <onleft>150</onleft>
         <ondown>120</ondown>
-        <texturefocus border="focus_border">focus_button.png</texturefocus>
-        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
+        <texturefocus border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texturefocus>
+        <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
       </control>
     </control>
   </controls>

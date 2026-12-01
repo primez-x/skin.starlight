@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window id="1100">
+  <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <defaultcontrol always="true">30</defaultcontrol>
   <onload>SetProperty(Starlight.Hub,search,home)</onload>
   <onload>SetProperty(Starlight.Search.Source,top)</onload>
@@ -30,8 +31,8 @@
         <visible allowhiddenfocus="true">![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))]</visible>
         <label>$VAR[SearchField]</label>
         <font>font_heading</font>
-        <texturefocus border="focus_border">focus_button.png</texturefocus>
-        <texturenofocus border="capsule_border">frost_fill.png</texturenofocus>
+        <texturefocus border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texturefocus>
+        <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texturenofocus>
         <onclick>NotifyAll(skin.starlight,search.keyboard)</onclick>
         <onup>9000</onup>
         <ondown>40</ondown>
@@ -46,7 +47,7 @@
         <width>1644</width>
         <height>64</height>
         <visible>Control.HasFocus(40) | Control.HasFocus(41) | Control.HasFocus(42)</visible>
-        <texture border="capsule_border">glass_capsule.png</texture>
+        <texture border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texture>
       </control>
       <control type="list" id="40">
         <left>0</left>
@@ -850,7 +851,7 @@
         <width>96</width>
         <height>96</height>
         <visible>String.IsEmpty(Window(home).Property(Starlight.Search.Query)) | [[[String.IsEqual(Window.Property(Starlight.Search.Source),top) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.top),0) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.plex),0)] | [String.IsEqual(Window.Property(Starlight.Search.Source),movies) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.movies),0)] | [String.IsEqual(Window.Property(Starlight.Search.Source),tvshows) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.tvshows),0)] | [String.IsEqual(Window.Property(Starlight.Search.Source),episodes) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.episodes),0)] | [String.IsEqual(Window.Property(Starlight.Search.Source),music) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.music),0)] | [String.IsEqual(Window.Property(Starlight.Search.Source),spotify) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.spotify),0)] | [String.IsEqual(Window.Property(Starlight.Search.Source),people) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.people),0)] | [String.IsEqual(Window.Property(Starlight.Search.Source),collections) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.collections),0)] | [String.IsEqual(Window.Property(Starlight.Search.Source),genres) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.genres),0)] | [String.IsEqual(Window.Property(Starlight.Search.Source),plex) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.plex),0)]] + ![!String.IsEmpty(Window(home).Property(Starlight.Search.Busy)) + String.IsEqual(Window(home).Property(Starlight.Search.Busy),Window(home).Property(Starlight.Search.Request))]]</visible>
-        <texture>busy/frame_00.png</texture>
+        <texture>$VAR[ThemeTexturePrefix]busy/frame_00.png</texture>
       </control>
       <control type="label">
         <left>1120</left>

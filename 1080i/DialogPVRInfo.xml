@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
+  <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <defaultcontrol always="true">800</defaultcontrol>
   <controls>
     <include content="SettingsBackdrop" />
@@ -75,7 +76,7 @@
         <ondown>800</ondown>
         <align>left</align>
         <textoffsetx>24</textoffsetx>
-        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
+        <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
       </control>
       <control type="button" id="8">
         <left>0</left>
@@ -88,7 +89,7 @@
         <ondown>800</ondown>
         <align>left</align>
         <textoffsetx>24</textoffsetx>
-        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
+        <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
       </control>
       <control type="button" id="10">
         <left>0</left>
@@ -101,7 +102,7 @@
         <ondown>800</ondown>
         <align>left</align>
         <textoffsetx>24</textoffsetx>
-        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
+        <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
       </control>
       <control type="button" id="6">
         <left>0</left>
@@ -114,7 +115,7 @@
         <ondown>800</ondown>
         <align>left</align>
         <textoffsetx>24</textoffsetx>
-        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
+        <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
       </control>
       <control type="button" id="9">
         <left>0</left>
@@ -127,7 +128,7 @@
         <ondown>800</ondown>
         <align>left</align>
         <textoffsetx>24</textoffsetx>
-        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
+        <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
       </control>
       <control type="button" id="11">
         <left>0</left>
@@ -140,7 +141,7 @@
         <ondown>800</ondown>
         <align>left</align>
         <textoffsetx>24</textoffsetx>
-        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
+        <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
       </control>
       <control type="button" id="4">
         <left>0</left>
@@ -153,7 +154,7 @@
         <ondown>800</ondown>
         <align>left</align>
         <textoffsetx>24</textoffsetx>
-        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
+        <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
       </control>
       <control type="button" id="7">
         <left>0</left>
@@ -166,7 +167,7 @@
         <ondown>800</ondown>
         <align>left</align>
         <textoffsetx>24</textoffsetx>
-        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
+        <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
       </control>
     </control>
   </controls>

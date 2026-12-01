@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
+  <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <defaultcontrol always="true">450</defaultcontrol>
   <controls>
     <include content="SettingsBackdrop" />
@@ -77,7 +78,7 @@
           <top>0</top>
           <width>250</width>
           <height>176</height>
-          <texture border="card_border">focus_card.png</texture>
+          <texture border="card_border">$VAR[ThemeTexturePrefix]focus_card.png</texture>
         </control>
         <control type="label">
           <left>12</left>

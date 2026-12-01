@@ -1250,6 +1250,30 @@ msgctxt "#31480"
 msgid "Explore Spotify"
 msgstr ""
 
+msgctxt "#31900"
+msgid "Colour theme"
+msgstr ""
+
+msgctxt "#31901"
+msgid "Stars"
+msgstr ""
+
+msgctxt "#31902"
+msgid "Nebulae & Galaxies"
+msgstr ""
+
+msgctxt "#31903"
+msgid "Current"
+msgstr ""
+
+msgctxt "#31904"
+msgid "Preview · Home"
+msgstr ""
+
+msgctxt "#31905"
+msgid "Up and Down preview each theme. OK applies the focused theme and reloads the skin."
+msgstr ""
+
 msgctxt "#31711"
 msgid "Channel group"
 msgstr ""

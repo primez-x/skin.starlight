@@ -1,0 +1,312 @@
+{
+  "themes": [
+    {
+      "id": "event-horizon",
+      "name": "Event Horizon",
+      "group": "single",
+      "setting": "SKINDEFAULT",
+      "roles": {
+        "accent": "F5C27A",
+        "accent_2": "F5C27A",
+        "highlight": "F4F7FB",
+        "text": "F4F7FB",
+        "text_muted": "B7C2D2",
+        "surface": "080C14",
+        "void": "03050A",
+        "backdrop_tint": "111923",
+        "backdrop_tint_2": "23272A",
+        "progress": "F5C27A",
+        "focus_glow": "F5C27A",
+        "success": "A9D9B2",
+        "warning": "F4D28A",
+        "danger": "FFB4A8"
+      }
+    },
+    {
+      "id": "quasar",
+      "name": "Quasar",
+      "group": "single",
+      "setting": "Quasar",
+      "roles": {
+        "accent": "C4AEFF",
+        "accent_2": "C4AEFF",
+        "highlight": "F4F7FB",
+        "text": "F4F7FB",
+        "text_muted": "B7C2D2",
+        "surface": "0E0B19",
+        "void": "03050A",
+        "backdrop_tint": "1B1530",
+        "backdrop_tint_2": "292141",
+        "progress": "C4AEFF",
+        "focus_glow": "C4AEFF",
+        "success": "A9D9B2",
+        "warning": "F4D28A",
+        "danger": "FFB4A8"
+      }
+    },
+    {
+      "id": "red-giant",
+      "name": "Red Giant",
+      "group": "single",
+      "setting": "Red Giant",
+      "roles": {
+        "accent": "FFAB96",
+        "accent_2": "FFAB96",
+        "highlight": "F4F7FB",
+        "text": "F4F7FB",
+        "text_muted": "B7C2D2",
+        "surface": "170D11",
+        "void": "03050A",
+        "backdrop_tint": "2B1719",
+        "backdrop_tint_2": "3C2323",
+        "progress": "FFAB96",
+        "focus_glow": "FFAB96",
+        "success": "A9D9B2",
+        "warning": "F4D28A",
+        "danger": "FFB4A8"
+      }
+    },
+    {
+      "id": "pulsar",
+      "name": "Pulsar",
+      "group": "single",
+      "setting": "Pulsar",
+      "roles": {
+        "accent": "86DDF4",
+        "accent_2": "86DDF4",
+        "highlight": "F4F7FB",
+        "text": "F4F7FB",
+        "text_muted": "B7C2D2",
+        "surface": "07131B",
+        "void": "03050A",
+        "backdrop_tint": "0D2630",
+        "backdrop_tint_2": "173540",
+        "progress": "86DDF4",
+        "focus_glow": "86DDF4",
+        "success": "A9D9B2",
+        "warning": "F4D28A",
+        "danger": "FFB4A8"
+      }
+    },
+    {
+      "id": "blue-supergiant",
+      "name": "Blue Supergiant",
+      "group": "single",
+      "setting": "Blue Supergiant",
+      "roles": {
+        "accent": "9CBEFF",
+        "accent_2": "9CBEFF",
+        "highlight": "F4F7FB",
+        "text": "F4F7FB",
+        "text_muted": "B7C2D2",
+        "surface": "090F1C",
+        "void": "03050A",
+        "backdrop_tint": "101E38",
+        "backdrop_tint_2": "1B2B48",
+        "progress": "9CBEFF",
+        "focus_glow": "9CBEFF",
+        "success": "A9D9B2",
+        "warning": "F4D28A",
+        "danger": "FFB4A8"
+      }
+    },
+    {
+      "id": "white-dwarf",
+      "name": "White Dwarf",
+      "group": "single",
+      "setting": "White Dwarf",
+      "roles": {
+        "accent": "DCEBFF",
+        "accent_2": "DCEBFF",
+        "highlight": "F4F7FB",
+        "text": "F4F7FB",
+        "text_muted": "B7C2D2",
+        "surface": "0C1118",
+        "void": "03050A",
+        "backdrop_tint": "17212D",
+        "backdrop_tint_2": "27313E",
+        "progress": "DCEBFF",
+        "focus_glow": "DCEBFF",
+        "success": "A9D9B2",
+        "warning": "F4D28A",
+        "danger": "FFB4A8"
+      }
+    },
+    {
+      "id": "brown-dwarf",
+      "name": "Brown Dwarf",
+      "group": "single",
+      "setting": "Brown Dwarf",
+      "roles": {
+        "accent": "E6A8CA",
+        "accent_2": "E6A8CA",
+        "highlight": "F4F7FB",
+        "text": "F4F7FB",
+        "text_muted": "B7C2D2",
+        "surface": "160C14",
+        "void": "03050A",
+        "backdrop_tint": "291723",
+        "backdrop_tint_2": "382330",
+        "progress": "E6A8CA",
+        "focus_glow": "E6A8CA",
+        "success": "A9D9B2",
+        "warning": "F4D28A",
+        "danger": "FFB4A8"
+      }
+    },
+    {
+      "id": "solar-flare",
+      "name": "Solar Flare",
+      "group": "single",
+      "setting": "Solar Flare",
+      "roles": {
+        "accent": "FFBD86",
+        "accent_2": "FFBD86",
+        "highlight": "F4F7FB",
+        "text": "F4F7FB",
+        "text_muted": "B7C2D2",
+        "surface": "170F0A",
+        "void": "03050A",
+        "backdrop_tint": "2B1C14",
+        "backdrop_tint_2": "3C291D",
+        "progress": "FFBD86",
+        "focus_glow": "FFBD86",
+        "success": "A9D9B2",
+        "warning": "F4D28A",
+        "danger": "FFB4A8"
+      }
+    },
+    {
+      "id": "andromeda",
+      "name": "Andromeda",
+      "group": "multi",
+      "setting": "Andromeda",
+      "roles": {
+        "accent": "EFD19A",
+        "accent_2": "9EC9FF",
+        "highlight": "F4F7FB",
+        "text": "F4F7FB",
+        "text_muted": "B7C2D2",
+        "surface": "0B101B",
+        "void": "03050A",
+        "backdrop_tint": "12223A",
+        "backdrop_tint_2": "243042",
+        "progress": "EFD19A",
+        "focus_glow": "9EC9FF",
+        "success": "A9D9B2",
+        "warning": "F4D28A",
+        "danger": "FFB4A8"
+      }
+    },
+    {
+      "id": "orion",
+      "name": "Orion",
+      "group": "multi",
+      "setting": "Orion",
+      "roles": {
+        "accent": "F3ADD1",
+        "accent_2": "9ADCE8",
+        "highlight": "F4F7FB",
+        "text": "F4F7FB",
+        "text_muted": "B7C2D2",
+        "surface": "100D1B",
+        "void": "03050A",
+        "backdrop_tint": "27172F",
+        "backdrop_tint_2": "37233C",
+        "progress": "F3ADD1",
+        "focus_glow": "9ADCE8",
+        "success": "A9D9B2",
+        "warning": "F4D28A",
+        "danger": "FFB4A8"
+      }
+    },
+    {
+      "id": "crab-nebula",
+      "name": "Crab Nebula",
+      "group": "multi",
+      "setting": "Crab Nebula",
+      "roles": {
+        "accent": "FFBC91",
+        "accent_2": "8DDDEB",
+        "highlight": "F4F7FB",
+        "text": "F4F7FB",
+        "text_muted": "B7C2D2",
+        "surface": "091319",
+        "void": "03050A",
+        "backdrop_tint": "112A32",
+        "backdrop_tint_2": "24363A",
+        "progress": "FFBC91",
+        "focus_glow": "8DDDEB",
+        "success": "A9D9B2",
+        "warning": "F4D28A",
+        "danger": "FFB4A8"
+      }
+    },
+    {
+      "id": "carina",
+      "name": "Carina",
+      "group": "multi",
+      "setting": "Carina",
+      "roles": {
+        "accent": "F4BE89",
+        "accent_2": "9EC9F4",
+        "highlight": "F4F7FB",
+        "text": "F4F7FB",
+        "text_muted": "B7C2D2",
+        "surface": "0A101B",
+        "void": "03050A",
+        "backdrop_tint": "12263C",
+        "backdrop_tint_2": "243242",
+        "progress": "F4BE89",
+        "focus_glow": "9EC9F4",
+        "success": "A9D9B2",
+        "warning": "F4D28A",
+        "danger": "FFB4A8"
+      }
+    },
+    {
+      "id": "horsehead",
+      "name": "Horsehead",
+      "group": "multi",
+      "setting": "Horsehead",
+      "roles": {
+        "accent": "F0A5AF",
+        "accent_2": "D9B08B",
+        "highlight": "F4F7FB",
+        "text": "F4F7FB",
+        "text_muted": "B7C2D2",
+        "surface": "140D16",
+        "void": "03050A",
+        "backdrop_tint": "2C1724",
+        "backdrop_tint_2": "3C222F",
+        "progress": "F0A5AF",
+        "focus_glow": "D9B08B",
+        "success": "A9D9B2",
+        "warning": "F4D28A",
+        "danger": "FFB4A8"
+      }
+    },
+    {
+      "id": "pillars-of-creation",
+      "name": "Pillars of Creation",
+      "group": "multi",
+      "setting": "Pillars of Creation",
+      "roles": {
+        "accent": "ABD8A3",
+        "accent_2": "D3B17F",
+        "highlight": "F4F7FB",
+        "text": "F4F7FB",
+        "text_muted": "B7C2D2",
+        "surface": "0A1318",
+        "void": "03050A",
+        "backdrop_tint": "112A30",
+        "backdrop_tint_2": "1D3839",
+        "progress": "ABD8A3",
+        "focus_glow": "D3B17F",
+        "success": "A9D9B2",
+        "warning": "F4D28A",
+        "danger": "FFB4A8"
+      }
+    }
+  ]
+}

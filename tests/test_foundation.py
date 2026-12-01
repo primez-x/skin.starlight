@@ -64,7 +64,7 @@ class FoundationTests(unittest.TestCase):
                 diffuse = node.get('diffuse', '')
                 if diffuse and not diffuse.startswith('$'):
                     self.assertTrue((ROOT / 'media' / diffuse).is_file(), diffuse)
-                if node.tag == 'imagepath' and node.text:
+                if node.tag == 'imagepath' and node.text and '$' not in node.text:
                     frames = sorted((ROOT / 'media' / node.text).glob('*.png'))
                     self.assertEqual(len(frames), 24)
                     self.assertEqual(len({p.read_bytes() for p in frames}), 24)
@@ -116,7 +116,7 @@ class FoundationTests(unittest.TestCase):
             for match in pattern.finditer(path.read_text()):
                 with self.subTest(path=path.name, argument=match[1]):
                     # `$PARAM[progress]` always carries the info label of the card progress source.
-                    self.assertRegex(match[1], r'^(?:ListItem\.|Container(?:\(|\.)|Window(?:\(|\.)|Skin\.String\(|Control\.|System\.|Player\.|MusicPlayer\.|VideoPlayer\.|Weather\.|\$PARAM\[progress\]$)')
+                    self.assertRegex(match[1], r'^(?:ListItem\.|Container(?:\(|\.)|Window(?:\(|\.)|Skin\.(?:String\(|CurrentColourTheme)|Control\.|System\.|Player\.|MusicPlayer\.|VideoPlayer\.|Weather\.|\$PARAM\[progress\]$)')
 
     def test_item_layouts_use_fixed_controls(self):
         import sys
