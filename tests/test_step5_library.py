@@ -124,12 +124,13 @@ class LibraryTests(unittest.TestCase):
             include = source.find(f"include[@name='{name}']")
             widths = {node.get('value') for node in include.findall(".//include[@content='LibraryCard']/param[@name='width']")}
             self.assertEqual(len(widths), 1, name)
+        poster_art_top = int(source.find("include[@name='SearchResultCard']").find(".//include[@content='LibraryCard']/param[@name='art_top']").get('value'))
         page = ET.parse(ROOT / '1080i/Custom_1100.xml')
         for identity in range(1510, 1520):
             group = page.find(f".//control[@id='{identity}']")
             heading = group.find("control[@type='label']")
             row = group.find("control[@type='fixedlist']")
-            self.assertGreaterEqual(int(row.findtext('top')) - int(heading.findtext('height')), 40)
+            self.assertGreaterEqual(int(row.findtext('top')) + poster_art_top - int(heading.findtext('height')), 40)
 
     def test_provider_info_has_one_primary_and_one_cast_action(self):
         tree = self.expanded('DialogVideoInfo.xml')

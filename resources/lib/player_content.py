@@ -1,4 +1,39 @@
-"""Native audio queue snapshots and checked position playback."""
+"""Native audio queue snapshots, formatting, and checked position playback."""
+
+
+def track_duration(value):
+    """Format audio duration as m:ss (or h:mm:ss). Normalizes raw milliseconds (>86400)."""
+    try:
+        total = int(float(value))
+    except (TypeError, ValueError):
+        return ''
+    if total <= 0:
+        return ''
+    if total > 86400:
+        total //= 1000
+    minutes, seconds = divmod(total, 60)
+    if minutes >= 60:
+        hours, minutes = divmod(minutes, 60)
+        return '%d:%02d:%02d' % (hours, minutes, seconds)
+    return '%d:%02d' % (minutes, seconds)
+
+
+def track_artist(row):
+    display = row.get('displayartist') or ''
+    if display:
+        return str(display)
+    artist = row.get('artist')
+    if isinstance(artist, list):
+        return ' / '.join(str(part) for part in artist if part)
+    if artist:
+        return str(artist)
+    return str(row.get('album') or '')
+
+
+def track_thumb(row):
+    art = row.get('art') or {}
+    return (art.get('thumb') or art.get('poster') or art.get('icon')
+            or row.get('thumbnail') or 'special://skin/media/player/album_placeholder.png')
 
 
 def audio_state(rpc):
@@ -21,7 +56,7 @@ def queue_snapshot(rpc):
     while len(rows) < total:
         start = len(rows)
         result = rpc('Playlist.GetItems', {'playlistid': 0, 'limits': {'start': start, 'end': start + 200},
-                     'properties': ['title', 'artist', 'album', 'art', 'file', 'duration']})
+                     'properties': ['title', 'artist', 'displayartist', 'album', 'art', 'thumbnail', 'file', 'duration']})
         page = result.get('items', [])
         total = result.get('limits', {}).get('total', start + len(page))
         if not page and start < total:

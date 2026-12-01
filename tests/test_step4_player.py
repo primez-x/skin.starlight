@@ -143,6 +143,18 @@ class QueueTests(unittest.TestCase):
         self.assertEqual(calls[-1], ('Player.Open', {'item': {'playlistid': 0, 'position': 3}}))
         self.assertFalse(any(m in ('Playlist.Clear', 'Playlist.Add', 'Playlist.Remove') for m,p in calls))
 
+    def test_track_metadata_formatting_uses_m_ss_and_normalizes_milliseconds(self):
+        self.assertEqual(self.module.track_duration(235), '3:55')
+        self.assertEqual(self.module.track_duration(235000), '3:55')
+        self.assertEqual(self.module.track_duration(3725), '1:02:05')
+        self.assertEqual(self.module.track_duration(0), '')
+        self.assertEqual(self.module.track_duration(None), '')
+        self.assertEqual(self.module.track_artist({'displayartist': 'Vangelis', 'artist': ['Other']}), 'Vangelis')
+        self.assertEqual(self.module.track_artist({'artist': ['A', 'B']}), 'A / B')
+        self.assertEqual(self.module.track_artist({'album': 'Blade Runner'}), 'Blade Runner')
+        self.assertEqual(self.module.track_thumb({'thumbnail': 'cover.jpg'}), 'cover.jpg')
+        self.assertEqual(self.module.track_thumb({}), 'special://skin/media/player/album_placeholder.png')
+
     def test_closed_queue_request_cannot_replace_a_newer_queue(self):
         properties = {}
         window = SimpleNamespace(setProperty=lambda key,value:properties.__setitem__(key,value),

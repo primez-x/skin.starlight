@@ -58,14 +58,6 @@
           <top>0</top>
           <width>$PARAM[width]</width>
           <height>$PARAM[height]</height>
-          <visible>$PARAM[active] + !$PARAM[circle]</visible>
-          <texture border="panel_border" diffuse="$PARAM[mask]">glass_panel.png</texture>
-        </control>
-        <control type="image">
-          <left>0</left>
-          <top>0</top>
-          <width>$PARAM[width]</width>
-          <height>$PARAM[height]</height>
           <visible>$PARAM[active] + $PARAM[selected] + !$PARAM[circle]</visible>
           <texture border="card_border">focus_card.png</texture>
         </control>
@@ -138,7 +130,7 @@
         <textcolor>frost</textcolor>
         <include content="InactiveRowFade">
           <param name="active" value="$PARAM[active]" />
-          <param name="opacity" value="40" />
+          <param name="opacity" value="70" />
         </include>
       </control>
       <control type="label">
@@ -151,7 +143,7 @@
         <textcolor>mist</textcolor>
         <include content="InactiveRowFade">
           <param name="active" value="$PARAM[active]" />
-          <param name="opacity" value="40" />
+          <param name="opacity" value="70" />
         </include>
       </control>
     </definition>
@@ -791,14 +783,6 @@
               <top>0</top>
               <width>670</width>
               <height>70</height>
-              <visible>Control.HasFocus(4212)</visible>
-              <texture border="capsule_border">glass_capsule.png</texture>
-            </control>
-            <control type="image">
-              <left>0</left>
-              <top>0</top>
-              <width>670</width>
-              <height>70</height>
               <visible>false</visible>
               <texture border="capsule_border">frost_fill.png</texture>
             </control>
@@ -851,14 +835,6 @@
               <height>166</height>
               <visible>Control.HasFocus(4212)</visible>
               <texture border="focus_glow_border">focus_glow.png</texture>
-            </control>
-            <control type="image">
-              <left>0</left>
-              <top>0</top>
-              <width>670</width>
-              <height>70</height>
-              <visible>Control.HasFocus(4212)</visible>
-              <texture border="capsule_border">glass_capsule.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -950,14 +926,6 @@
               <top>0</top>
               <width>1160</width>
               <height>76</height>
-              <visible>Control.HasFocus(4213)</visible>
-              <texture border="capsule_border">glass_capsule.png</texture>
-            </control>
-            <control type="image">
-              <left>0</left>
-              <top>0</top>
-              <width>1160</width>
-              <height>76</height>
               <visible>false</visible>
               <texture border="capsule_border">frost_fill.png</texture>
             </control>
@@ -1028,14 +996,6 @@
               <height>172</height>
               <visible>Control.HasFocus(4213)</visible>
               <texture border="focus_glow_border">focus_glow.png</texture>
-            </control>
-            <control type="image">
-              <left>0</left>
-              <top>0</top>
-              <width>1160</width>
-              <height>76</height>
-              <visible>Control.HasFocus(4213)</visible>
-              <texture border="capsule_border">glass_capsule.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -1151,14 +1111,6 @@
               <top>0</top>
               <width>1160</width>
               <height>196</height>
-              <visible>Control.HasFocus(4215)</visible>
-              <texture border="capsule_border">glass_capsule.png</texture>
-            </control>
-            <control type="image">
-              <left>0</left>
-              <top>0</top>
-              <width>1160</width>
-              <height>196</height>
               <visible>false</visible>
               <texture border="capsule_border">frost_fill.png</texture>
             </control>
@@ -1220,14 +1172,6 @@
               <height>292</height>
               <visible>Control.HasFocus(4215)</visible>
               <texture border="focus_glow_border">focus_glow.png</texture>
-            </control>
-            <control type="image">
-              <left>0</left>
-              <top>0</top>
-              <width>1160</width>
-              <height>196</height>
-              <visible>Control.HasFocus(4215)</visible>
-              <texture border="capsule_border">glass_capsule.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -1705,14 +1649,6 @@
               <top>0</top>
               <width>1660</width>
               <height>76</height>
-              <visible>Control.HasFocus(4214)</visible>
-              <texture border="capsule_border">glass_capsule.png</texture>
-            </control>
-            <control type="image">
-              <left>0</left>
-              <top>0</top>
-              <width>1660</width>
-              <height>76</height>
               <visible>false</visible>
               <texture border="capsule_border">frost_fill.png</texture>
             </control>
@@ -1817,14 +1753,6 @@
               <height>172</height>
               <visible>Control.HasFocus(4214)</visible>
               <texture border="focus_glow_border">focus_glow.png</texture>
-            </control>
-            <control type="image">
-              <left>0</left>
-              <top>0</top>
-              <width>1660</width>
-              <height>76</height>
-              <visible>Control.HasFocus(4214)</visible>
-              <texture border="capsule_border">glass_capsule.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -1970,14 +1898,6 @@
               <top>0</top>
               <width>1660</width>
               <height>220</height>
-              <visible>Control.HasFocus(4216)</visible>
-              <texture border="capsule_border">glass_capsule.png</texture>
-            </control>
-            <control type="image">
-              <left>0</left>
-              <top>0</top>
-              <width>1660</width>
-              <height>220</height>
               <visible>false</visible>
               <texture border="capsule_border">frost_fill.png</texture>
             </control>
@@ -2039,14 +1959,6 @@
               <height>316</height>
               <visible>Control.HasFocus(4216)</visible>
               <texture border="focus_glow_border">focus_glow.png</texture>
-            </control>
-            <control type="image">
-              <left>0</left>
-              <top>0</top>
-              <width>1660</width>
-              <height>220</height>
-              <visible>Control.HasFocus(4216)</visible>
-              <texture border="capsule_border">glass_capsule.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -2489,14 +2401,6 @@
               <top>0</top>
               <width>1134</width>
               <height>196</height>
-              <visible>Control.HasFocus(4222)</visible>
-              <texture border="capsule_border">glass_capsule.png</texture>
-            </control>
-            <control type="image">
-              <left>0</left>
-              <top>0</top>
-              <width>1134</width>
-              <height>196</height>
               <visible>false</visible>
               <texture border="capsule_border">frost_fill.png</texture>
             </control>
@@ -2558,14 +2462,6 @@
               <height>292</height>
               <visible>Control.HasFocus(4222)</visible>
               <texture border="focus_glow_border">focus_glow.png</texture>
-            </control>
-            <control type="image">
-              <left>0</left>
-              <top>0</top>
-              <width>1134</width>
-              <height>196</height>
-              <visible>Control.HasFocus(4222)</visible>
-              <texture border="capsule_border">glass_capsule.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -2719,14 +2615,6 @@
               <top>0</top>
               <width>1160</width>
               <height>196</height>
-              <visible>Control.HasFocus(4224)</visible>
-              <texture border="capsule_border">glass_capsule.png</texture>
-            </control>
-            <control type="image">
-              <left>0</left>
-              <top>0</top>
-              <width>1160</width>
-              <height>196</height>
               <visible>false</visible>
               <texture border="capsule_border">frost_fill.png</texture>
             </control>
@@ -2788,14 +2676,6 @@
               <height>292</height>
               <visible>Control.HasFocus(4224)</visible>
               <texture border="focus_glow_border">focus_glow.png</texture>
-            </control>
-            <control type="image">
-              <left>0</left>
-              <top>0</top>
-              <width>1160</width>
-              <height>196</height>
-              <visible>Control.HasFocus(4224)</visible>
-              <texture border="capsule_border">glass_capsule.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -2899,14 +2779,6 @@
               <top>0</top>
               <width>1660</width>
               <height>220</height>
-              <visible>Control.HasFocus(4225)</visible>
-              <texture border="capsule_border">glass_capsule.png</texture>
-            </control>
-            <control type="image">
-              <left>0</left>
-              <top>0</top>
-              <width>1660</width>
-              <height>220</height>
               <visible>false</visible>
               <texture border="capsule_border">frost_fill.png</texture>
             </control>
@@ -2968,14 +2840,6 @@
               <height>316</height>
               <visible>Control.HasFocus(4225)</visible>
               <texture border="focus_glow_border">focus_glow.png</texture>
-            </control>
-            <control type="image">
-              <left>0</left>
-              <top>0</top>
-              <width>1660</width>
-              <height>220</height>
-              <visible>Control.HasFocus(4225)</visible>
-              <texture border="capsule_border">glass_capsule.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -3221,7 +3085,7 @@
         <left>0</left>
         <top>0</top>
         <width>280</width>
-        <height>360</height>
+        <height>392</height>
         <visible>String.IsEqual(ListItem.Property(Starlight.Search.Shape),poster)</visible>
         <include content="LibraryCard">
           <param name="id" value="$PARAM[id]" />
@@ -3232,13 +3096,13 @@
           <param name="art" value="$VAR[LibraryPoster]" />
           <param name="circle" value="false" />
           <param name="detail" value="$INFO[ListItem.Label2]" />
-          <param name="label_y" value="339" />
-          <param name="detail_y" value="369" />
+          <param name="label_y" value="331" />
+          <param name="detail_y" value="359" />
           <param name="glow_width" value="285" />
           <param name="glow_height" value="379" />
           <param name="active" value="Control.HasFocus($PARAM[id])" />
           <param name="center" value="94.5,283" />
-          <param name="art_top" value="40" />
+          <param name="art_top" value="36" />
           <param name="native_capsule_y" value="221" />
           <param name="native_capsule_width" value="165" />
           <param name="native_bar_width" value="109" />
@@ -3249,7 +3113,7 @@
         <left>0</left>
         <top>0</top>
         <width>280</width>
-        <height>360</height>
+        <height>392</height>
         <visible>String.IsEqual(ListItem.Property(Starlight.Search.Shape),landscape)</visible>
         <include content="LibraryCard">
           <param name="id" value="$PARAM[id]" />
@@ -3260,13 +3124,13 @@
           <param name="art" value="$VAR[LibraryLandscape]" />
           <param name="circle" value="false" />
           <param name="detail" value="$INFO[ListItem.Label2]" />
-          <param name="label_y" value="339" />
-          <param name="detail_y" value="369" />
+          <param name="label_y" value="331" />
+          <param name="detail_y" value="359" />
           <param name="glow_width" value="285" />
           <param name="glow_height" value="202" />
           <param name="active" value="Control.HasFocus($PARAM[id])" />
           <param name="center" value="94.5,106" />
-          <param name="art_top" value="217" />
+          <param name="art_top" value="213" />
           <param name="native_capsule_y" value="44" />
           <param name="native_capsule_width" value="165" />
           <param name="native_bar_width" value="109" />
@@ -3277,7 +3141,7 @@
         <left>0</left>
         <top>0</top>
         <width>280</width>
-        <height>360</height>
+        <height>392</height>
         <visible>String.IsEqual(ListItem.Property(Starlight.Search.Shape),square)</visible>
         <include content="LibraryCard">
           <param name="id" value="$PARAM[id]" />
@@ -3288,13 +3152,13 @@
           <param name="art" value="$VAR[LibrarySquare]" />
           <param name="circle" value="false" />
           <param name="detail" value="$INFO[ListItem.Label2]" />
-          <param name="label_y" value="339" />
-          <param name="detail_y" value="369" />
+          <param name="label_y" value="331" />
+          <param name="detail_y" value="359" />
           <param name="glow_width" value="285" />
           <param name="glow_height" value="285" />
           <param name="active" value="Control.HasFocus($PARAM[id])" />
           <param name="center" value="94.5,189" />
-          <param name="art_top" value="134" />
+          <param name="art_top" value="130" />
           <param name="native_capsule_y" value="127" />
           <param name="native_capsule_width" value="165" />
           <param name="native_bar_width" value="109" />
@@ -3305,7 +3169,7 @@
         <left>0</left>
         <top>0</top>
         <width>280</width>
-        <height>360</height>
+        <height>392</height>
         <visible>String.IsEqual(ListItem.Property(Starlight.Search.Shape),circle)</visible>
         <include content="LibraryCard">
           <param name="id" value="$PARAM[id]" />
@@ -3316,13 +3180,13 @@
           <param name="art" value="$VAR[LibrarySquare]" />
           <param name="circle" value="true" />
           <param name="detail" value="$INFO[ListItem.Label2]" />
-          <param name="label_y" value="339" />
-          <param name="detail_y" value="369" />
+          <param name="label_y" value="331" />
+          <param name="detail_y" value="359" />
           <param name="glow_width" value="285" />
           <param name="glow_height" value="285" />
           <param name="active" value="Control.HasFocus($PARAM[id])" />
           <param name="center" value="94.5,189" />
-          <param name="art_top" value="134" />
+          <param name="art_top" value="130" />
           <param name="native_capsule_y" value="127" />
           <param name="native_capsule_width" value="165" />
           <param name="native_bar_width" value="109" />
@@ -3470,24 +3334,15 @@
         <include content="InfoContentMotion" />
         <control type="label">
           <left>0</left>
-          <top>48</top>
-          <width>640</width>
-          <height>72</height>
-          <label>$VAR[LibraryTitle]</label>
-          <font>font_heading</font>
+          <top>56</top>
+          <width>880</width>
+          <height>56</height>
+          <label>$VAR[LibraryTitle][COLOR mist]   $INFO[Container.NumItems][/COLOR]</label>
+          <font>font_hub_title</font>
           <textcolor>frost</textcolor>
         </control>
-        <control type="label">
-          <left>650</left>
-          <top>58</top>
-          <width>130</width>
-          <height>52</height>
-          <label>$INFO[Container.NumItems]</label>
-          <font>font_label</font>
-          <textcolor>mist</textcolor>
-        </control>
         <control type="button" id="2">
-          <left>800</left>
+          <left>920</left>
           <top>52</top>
           <width>160</width>
           <height>64</height>
@@ -3500,7 +3355,7 @@
           <visible>false</visible>
         </control>
         <control type="button" id="3">
-          <left>980</left>
+          <left>1092</left>
           <top>52</top>
           <width>160</width>
           <height>64</height>
@@ -3511,7 +3366,7 @@
           <onright>4</onright>
         </control>
         <control type="button" id="4">
-          <left>1160</left>
+          <left>1264</left>
           <top>52</top>
           <width>160</width>
           <height>64</height>
@@ -3522,7 +3377,7 @@
           <onright>9000</onright>
         </control>
         <control type="button" id="22">
-          <left>800</left>
+          <left>920</left>
           <top>52</top>
           <width>160</width>
           <height>64</height>

@@ -79,6 +79,7 @@
       <width>1644</width>
       <height>1080</height>
       <animation effect="slide" start="0,0" end="204,0" time="220" condition="ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)">Conditional</animation>
+      <animation effect="zoom" start="100" end="87.5" center="196,210" time="220" condition="ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)">Conditional</animation>
       <animation effect="slide" start="0,0" end="-116,0" time="220" condition="Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)">Conditional</animation>
       <control type="label">
         <left>0</left>
@@ -347,6 +348,7 @@
       <width>1644</width>
       <height>300</height>
       <animation effect="slide" start="0,0" end="204,0" time="220" condition="ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)">Conditional</animation>
+      <animation effect="zoom" start="100" end="87.5" center="196,210" time="220" condition="ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)">Conditional</animation>
       <animation effect="slide" start="0,0" end="-116,0" time="220" condition="Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)">Conditional</animation>
       <control type="image">
         <left>0</left>

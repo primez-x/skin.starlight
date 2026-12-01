@@ -56,12 +56,12 @@
         <visible>!Player.Muted</visible>
       </control>
       <control type="label">
-        <left>414</left>
+        <left>404</left>
         <top>0</top>
-        <width>56</width>
+        <width>76</width>
         <height>72</height>
         <label>$LOCALIZE[31079]</label>
-        <font>font_label_small</font>
+        <font>font_body</font>
         <align>center</align>
         <visible>Player.Muted</visible>
       </control>
