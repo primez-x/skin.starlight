@@ -233,15 +233,19 @@ def add_videos(handle, rows, source):
         item.setProperty('Starlight.Blurred', cached_blurred_art(art.get('fanart') or art.get('tvshow.fanart', '')))
         item.setProperty('Starlight.Progress', str(state['progress']))
         item.setProperty('Starlight.Resume', 'true' if state['resume'] else '')
-        item.setProperty('Starlight.Action', xbmc.getLocalizedString(31016 if state['resume'] else 31017))
-        templates = (xbmc.getLocalizedString(31039), xbmc.getLocalizedString(31019))
+        item.setProperty('Starlight.Action', xbmc.getLocalizedString(31016 if state['resume'] else 31017)
+                         or ('Resume' if state['resume'] else 'Play'))
+        templates = (xbmc.getLocalizedString(31039) or '%d h %d m',
+                     xbmc.getLocalizedString(31019) or '%d m')
         duration = duration_label(state['minutes'], *templates)
         if source == 'infoepisodes' and not state['resume']:
             duration = duration_label(row.get('runtime', 0) // 60, *templates)
         item.setProperty('Starlight.Duration', duration_label(row.get('runtime', 0) / 60, *templates))
         item.setProperty('Starlight.Time', duration)
-        detail = xbmc.getLocalizedString(31018) % duration if state['resume'] else duration
-        detail = xbmc.getLocalizedString(31038) % (row['season'], row['episode'], detail) if row['media'] == 'episode' else detail
+        left_fmt = xbmc.getLocalizedString(31018) or '%s left'
+        ep_fmt = xbmc.getLocalizedString(31038) or 'S%d E%d · %s'
+        detail = left_fmt % duration if state['resume'] else duration
+        detail = ep_fmt % (row['season'], row['episode'], detail) if row['media'] == 'episode' else detail
         item.setProperty('Starlight.Detail', detail)
         item.setProperty('Starlight.Next', 'true' if row.get('next') else '')
         role_year = ' · '.join(str(value) for value in (row.get('role'), row.get('year')) if value)
