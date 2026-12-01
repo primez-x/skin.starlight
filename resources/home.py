@@ -13,7 +13,7 @@ import xbmcvfs
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'lib'))
 from home_content import (
     blurred_art, clear_snapshots, duration_label, library_items, native_cache_key,
-    native_items, partition, playback, rpc_result, shared_snapshot,
+    native_items, partition, playback, rpc_result, shared_snapshot, validate_native_path,
 )
 from info_content import episode_items, person_items
 
@@ -86,7 +86,7 @@ def listing():
     try:
         rows = shared_snapshot('source:' + source, active_board_token, BOARD_TTL,
                                lambda: library_items(source, rpc), snapshot_db())
-    except RuntimeError as error:
+    except (RuntimeError, ValueError) as error:
         xbmc.log(str(error), xbmc.LOGERROR)
         xbmcplugin.endOfDirectory(handle, succeeded=False)
         return
@@ -102,6 +102,7 @@ def native_listing(handle, args, part):
         xbmcplugin.endOfDirectory(handle, succeeded=False)
         return
     try:
+        validate_native_path(path)
         key = native_cache_key(media, path)
         rows = shared_snapshot(key, active_board_token, BOARD_TTL,
                                lambda: native_items(media, path, rpc), snapshot_db())
@@ -144,8 +145,8 @@ def add_native_items(handle, rows, media):
             tag = item.getMusicInfoTag()
             if row_type and row_type != 'unknown':
                 tag.setMediaType(row_type)
-            if isinstance(dbid, int) and dbid > 0:
-                tag.setDbId(dbid)
+            if isinstance(dbid, int) and dbid > 0 and row_type in ('song', 'album', 'artist'):
+                tag.setDbId(dbid, row_type)
             if title:
                 tag.setTitle(title)
             if row.get('artist'):
@@ -283,18 +284,23 @@ def info_listing(handle, source, args):
     xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
 
 
-def clear_home_cache():
+def clear_home_properties():
     home = xbmcgui.Window(10000)
     home.clearProperty(BOARD_TOKEN)
     for source in ('continue', 'next', 'movies', 'episodes'):
         home.clearProperty('Starlight.Source.' + source)
+
+
+def clear_home_cache():
+    clear_home_properties()
     clear_snapshots(snapshot_db())
 
 
 def play(media, dbid):
     if media in ('movie', 'episode') and dbid.isdecimal() and int(dbid) > 0:
-        clear_home_cache()
+        clear_home_properties()
         rpc('Player.Open', {'item': {media + 'id': int(dbid)}, 'options': {'resume': True}})
+        clear_snapshots(snapshot_db())
 
 
 def open_provider(path):

@@ -23,7 +23,10 @@ NATIVE_MUSIC_PROPERTIES = [
     'title', 'file', 'art', 'thumbnail', 'fanart', 'duration', 'year', 'playcount',
     'artist', 'displayartist', 'album', 'track', 'genre',
 ]
-SNAPSHOT_LOCK_TIMEOUT = 20
+SNAPSHOT_DB_TIMEOUT = 1.0
+SNAPSHOT_PENDING_TTL = 10.0
+SNAPSHOT_POLL_INTERVAL = 0.05
+SNAPSHOT_WAIT_LIMIT = 5.0
 
 
 def capacity():
@@ -143,6 +146,10 @@ def library_items(source, rpc):
 def validate_native_path(path):
     if not isinstance(path, str) or not 1 <= len(path) <= 1024 or CONTROL_CHARS.search(path):
         raise ValueError('That path is not allowed.')
+    try:
+        path.encode('utf-8')
+    except UnicodeEncodeError:
+        raise ValueError('That path is not allowed.')
     if path == 'favourites://':
         return path
     parts = urlsplit(path)
@@ -150,7 +157,7 @@ def validate_native_path(path):
         raise ValueError('That path is not allowed.')
     if parts.scheme not in NATIVE_SCHEMES or (not parts.netloc and parts.scheme not in ('videodb', 'musicdb')):
         raise ValueError('That path is not allowed.')
-    if parts.scheme == 'plugin' and not ADDON_ID.fullmatch(parts.netloc):
+    if parts.scheme == 'plugin' and (not ADDON_ID.fullmatch(parts.netloc) or parts.netloc.lower() == 'skin.starlight'):
         raise ValueError('That path is not allowed.')
     if parts.scheme == 'special' and (parts.netloc not in NATIVE_SPECIAL or (
             parts.netloc == 'profile' and not parts.path.startswith('/playlists/'))):
@@ -176,33 +183,70 @@ def native_items(media, path, rpc):
     return list(result.get('files', []))
 
 
-def shared_snapshot(key, token, ttl, fetcher, db_path, now=time.time):
-    """Share one fetched item list across concurrent Board plugin processes with a SQLite mutex."""
-    db_file = Path(db_path)
+def _is_corrupt_db_error(error):
+    if not isinstance(error, sqlite3.DatabaseError):
+        return False
+    message = str(error).lower()
+    if any(word in message for word in ('locked', 'busy', 'readonly', 'permission', 'unable to open', 'disk full')):
+        return False
+    return (type(error) is sqlite3.DatabaseError
+            or 'not a database' in message or 'malformed' in message or 'corrupt' in message)
+
+
+def _unlink_corrupt_db(db_file):
+    for suffix in ('', '-journal', '-wal', '-shm'):
+        target = Path(str(db_file) + suffix)
+        try:
+            target.unlink()
+        except OSError:
+            pass
+
+
+def _open_snapshot_db(db_file, timeout=SNAPSHOT_DB_TIMEOUT):
     db_file.parent.mkdir(parents=True, exist_ok=True)
-    database = sqlite3.connect(str(db_file), timeout=SNAPSHOT_LOCK_TIMEOUT, isolation_level=None)
+    database = sqlite3.connect(str(db_file), timeout=timeout, isolation_level=None)
     try:
         database.execute(
-            'CREATE TABLE IF NOT EXISTS snapshots '
-            '(key TEXT PRIMARY KEY, token TEXT NOT NULL, created REAL NOT NULL, payload TEXT NOT NULL)'
+            'CREATE TABLE IF NOT EXISTS snapshots_v2 '
+            '(key TEXT PRIMARY KEY, token TEXT NOT NULL, created REAL NOT NULL, '
+            'status TEXT NOT NULL, payload TEXT NOT NULL)'
         )
+        return database
+    except BaseException:
+        database.close()
+        raise
+
+
+def _claim_or_read(db_file, key, token, ttl, now, deadline):
+    database = _open_snapshot_db(db_file, timeout=SNAPSHOT_DB_TIMEOUT)
+    try:
         database.execute('BEGIN IMMEDIATE')
         try:
             active_token = token() if callable(token) else token
             current = now()
             row = database.execute(
-                'SELECT token, created, payload FROM snapshots WHERE key = ?', (key,)
+                'SELECT token, created, status, payload FROM snapshots_v2 WHERE key = ?', (key,)
             ).fetchone()
-            if row and row[0] == active_token and 0 <= current - row[1] < ttl:
-                database.execute('COMMIT')
-                return json.loads(row[2])
-            rows = fetcher()
+            if row and row[0] == active_token:
+                age = current - row[1]
+                if row[2] == 'ready' and 0 <= age < ttl:
+                    try:
+                        decoded = json.loads(row[3])
+                    except ValueError:
+                        decoded = None
+                    if isinstance(decoded, list):
+                        database.execute('COMMIT')
+                        return 'hit', decoded, active_token
+                elif row[2] == 'pending' and 0 <= age < SNAPSHOT_PENDING_TTL and current < deadline:
+                    database.execute('COMMIT')
+                    return 'wait', None, active_token
             database.execute(
-                'INSERT OR REPLACE INTO snapshots (key, token, created, payload) VALUES (?, ?, ?, ?)',
-                (key, active_token, now(), json.dumps(rows)),
+                'INSERT OR REPLACE INTO snapshots_v2 (key, token, created, status, payload) '
+                "VALUES (?, ?, ?, 'pending', '')",
+                (key, active_token, current),
             )
             database.execute('COMMIT')
-            return rows
+            return 'claimed', None, active_token
         except BaseException:
             if database.in_transaction:
                 database.execute('ROLLBACK')
@@ -211,17 +255,105 @@ def shared_snapshot(key, token, ttl, fetcher, db_path, now=time.time):
         database.close()
 
 
+def _release_pending(db_file, key, active_token):
+    try:
+        database = _open_snapshot_db(db_file, timeout=SNAPSHOT_DB_TIMEOUT)
+    except (sqlite3.Error, OSError):
+        return
+    try:
+        database.execute('BEGIN IMMEDIATE')
+        database.execute(
+            "DELETE FROM snapshots_v2 WHERE key = ? AND token = ? AND status = 'pending'",
+            (key, active_token),
+        )
+        database.execute('COMMIT')
+    except sqlite3.Error as error:
+        if database.in_transaction:
+            database.execute('ROLLBACK')
+        if _is_corrupt_db_error(error):
+            database.close()
+            _unlink_corrupt_db(db_file)
+            return
+    finally:
+        database.close()
+
+
+def _store_ready(db_file, key, active_token, rows, now):
+    try:
+        database = _open_snapshot_db(db_file, timeout=SNAPSHOT_DB_TIMEOUT)
+    except (sqlite3.Error, OSError) as error:
+        if _is_corrupt_db_error(error):
+            _unlink_corrupt_db(db_file)
+        return
+    try:
+        database.execute('BEGIN IMMEDIATE')
+        database.execute(
+            'INSERT OR REPLACE INTO snapshots_v2 (key, token, created, status, payload) '
+            "VALUES (?, ?, ?, 'ready', ?)",
+            (key, active_token, now(), json.dumps(rows)),
+        )
+        database.execute('COMMIT')
+    except sqlite3.Error as error:
+        if database.in_transaction:
+            database.execute('ROLLBACK')
+        if _is_corrupt_db_error(error):
+            database.close()
+            _unlink_corrupt_db(db_file)
+            return
+    finally:
+        database.close()
+
+
+def shared_snapshot(key, token, ttl, fetcher, db_path, now=time.time, sleep=time.sleep):
+    """Share one fetched list across concurrent Board processes without holding a DB lock during fetch."""
+    db_file = Path(db_path)
+    deadline = now() + SNAPSHOT_WAIT_LIMIT
+    active_token = None
+    while True:
+        try:
+            state, cached, active_token = _claim_or_read(db_file, key, token, ttl, now, deadline)
+        except (sqlite3.Error, OSError) as error:
+            if _is_corrupt_db_error(error):
+                _unlink_corrupt_db(db_file)
+            return fetcher()
+        if state == 'hit':
+            return cached
+        if state == 'wait':
+            sleep(SNAPSHOT_POLL_INTERVAL)
+            continue
+        break
+    try:
+        rows = fetcher()
+    except BaseException:
+        _release_pending(db_file, key, active_token)
+        raise
+    _store_ready(db_file, key, active_token, rows, now)
+    return rows
+
+
 def clear_snapshots(db_path):
     db_file = Path(db_path)
     if not db_file.exists():
         return
-    database = sqlite3.connect(str(db_file), timeout=SNAPSHOT_LOCK_TIMEOUT, isolation_level=None)
+    try:
+        database = sqlite3.connect(str(db_file), timeout=0.1, isolation_level=None)
+    except sqlite3.Error as error:
+        if _is_corrupt_db_error(error):
+            _unlink_corrupt_db(db_file)
+        return
     try:
         database.execute('BEGIN IMMEDIATE')
-        database.execute('DELETE FROM snapshots')
+        if database.execute(
+            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'snapshots_v2'"
+        ).fetchone():
+            database.execute('DELETE FROM snapshots_v2')
         database.execute('COMMIT')
-    except sqlite3.Error:
+    except sqlite3.Error as error:
         if database.in_transaction:
             database.execute('ROLLBACK')
+        if _is_corrupt_db_error(error):
+            database.close()
+            _unlink_corrupt_db(db_file)
+            return
     finally:
         database.close()

@@ -1337,6 +1337,9 @@ class NativeBoardSnapshotTests(unittest.TestCase):
             ('programs', 'videodb://movies/titles/'),
             ('video', ''),
             ('video', 'script://skin.starlight/'),
+            ('video', 'plugin://skin.starlight/?source=continue'),
+            ('video', 'plugin://SKIN.STARLIGHT/?source=continue'),
+            ('video', 'videodb://movies/\ud800'),
             ('video', 'videodb://movies/../secret/'),
             ('video', 'https://example.com/list'),
             ('music', 'favourites://bad'),
@@ -1518,6 +1521,192 @@ class NativeBoardSnapshotTests(unittest.TestCase):
             self.assertEqual(added[1][1].props.get('IsPlayable'), 'true')
             self.assertEqual(added[1][1].video_tag.calls.get('setResumePoint'), (1800, 9300))
             self.assertEqual(added[1][1].video_tag.calls.get('setDbId'), (9,))
+
+    def test_home_native_music_listing_uses_two_arg_music_setdbid(self):
+        import tempfile
+        added = []
+        content_set = []
+        ended = []
+
+        class FakeMusicTag:
+            def __init__(self):
+                self.calls = {}
+
+            def setDbId(self, dbid, kind):
+                self.calls['setDbId'] = (dbid, kind)
+
+            def __getattr__(self, name):
+                def record(*args):
+                    self.calls[name] = args
+                return record
+
+        class FakeListItem:
+            def __init__(self, label='', label2='', path=''):
+                self.label, self.label2, self.path = label, label2, path
+                self.props, self.art = {}, {}
+                self.music_tag = FakeMusicTag()
+
+            def setProperty(self, k, v): self.props[k] = v
+            def setArt(self, art): self.art.update(art)
+            def getMusicInfoTag(self): return self.music_tag
+
+        props = {}
+
+        class FakeWindow:
+            def getProperty(self, k): return props.get(k, '')
+            def setProperty(self, k, v): props[k] = v
+            def clearProperty(self, k): props.pop(k, None)
+
+        with tempfile.TemporaryDirectory() as folder:
+            fake_xbmc = ModuleType('xbmc')
+            fake_xbmc.LOGERROR = 4
+            fake_xbmc.log = lambda *a: None
+            fake_xbmc.VideoStreamDetail = lambda **kw: kw
+            fake_xbmc.getLocalizedString = lambda n: ''
+
+            def fake_rpc(payload):
+                req = json.loads(payload)
+                if req['method'] == 'Textures.GetTextures':
+                    return json.dumps({'result': {'textures': [{'cachedurl': 'a/a.jpg'}]}})
+                return json.dumps({'result': {'files': [
+                    {'label': 'Time', 'title': 'Time', 'file': 'musicdb://songs/42.flac',
+                     'filetype': 'file', 'type': 'song', 'id': 42, 'artist': ['Pink Floyd'],
+                     'album': 'DSOTM', 'duration': 413, 'track': 4, 'art': {}},
+                    {'label': 'Unknown', 'file': 'musicdb://songs/99.flac',
+                     'filetype': 'file', 'type': 'unknown', 'id': 99, 'art': {}},
+                ]}})
+
+            fake_xbmc.executeJSONRPC = fake_rpc
+            fake_gui = ModuleType('xbmcgui')
+            fake_gui.ListItem = FakeListItem
+            fake_gui.Window = lambda wid: FakeWindow()
+            fake_plugin = ModuleType('xbmcplugin')
+            fake_plugin.addDirectoryItem = lambda h, path, item, isFolder=False: added.append((path, item, isFolder))
+            fake_plugin.setContent = lambda h, kind: content_set.append(kind)
+            fake_plugin.endOfDirectory = lambda h, succeeded=True, cacheToDisc=True: ended.append(succeeded)
+            fake_vfs = ModuleType('xbmcvfs')
+            fake_vfs.translatePath = lambda p: folder + '/'
+
+            url = '?source=native&part=row&media=music&path=' + url_quote('musicdb://songs/', safe='')
+            with patch.dict(sys.modules, {'xbmc': fake_xbmc, 'xbmcgui': fake_gui, 'xbmcplugin': fake_plugin, 'xbmcvfs': fake_vfs}), \
+                 patch.object(sys, 'argv', ['home.py', '1', url]):
+                spec = importlib.util.spec_from_file_location('home_music_test_mod', ROOT / 'resources/home.py')
+                home_mod = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(home_mod)
+                home_mod.listing()
+
+            self.assertEqual(ended, [True])
+            self.assertEqual(content_set, ['songs'])
+            self.assertEqual(added[0][1].music_tag.calls.get('setDbId'), (42, 'song'))
+            self.assertNotIn('setDbId', added[1][1].music_tag.calls)
+
+    def test_shared_snapshot_recovers_from_corrupt_db_invalid_json_and_lock(self):
+        import sqlite3, tempfile
+        module = load('home_content')
+        with tempfile.TemporaryDirectory() as folder:
+            db_path = Path(folder) / 'board-cache.db'
+            # 1. Garbage file at DB path: unlinks corrupt file, falls back to fetcher, next call caches cleanly.
+            db_path.write_bytes(b'not a valid sqlite database file at all')
+            calls = [0]
+
+            def fetcher():
+                calls[0] += 1
+                return [{'label': f'Run {calls[0]}'}]
+
+            rows = module.shared_snapshot('native:bad', 'tok1', 15, fetcher, db_path)
+            self.assertEqual(rows, [{'label': 'Run 1'}])
+            rows2 = module.shared_snapshot('native:bad', 'tok1', 15, fetcher, db_path)
+            self.assertEqual(rows2, [{'label': 'Run 2'}])
+            rows3 = module.shared_snapshot('native:bad', 'tok1', 15, fetcher, db_path)
+            self.assertEqual(rows3, [{'label': 'Run 2'}])
+            self.assertEqual(calls[0], 2)
+
+            # 2. Invalid JSON payload row: falls back and repairs row.
+            conn = sqlite3.connect(str(db_path))
+            conn.execute("UPDATE snapshots_v2 SET payload = '{bad-json' WHERE key = ?", ('native:bad',))
+            conn.commit()
+            conn.close()
+            rows4 = module.shared_snapshot('native:bad', 'tok1', 15, fetcher, db_path)
+            self.assertEqual(rows4, [{'label': 'Run 3'}])
+            rows5 = module.shared_snapshot('native:bad', 'tok1', 15, fetcher, db_path)
+            self.assertEqual(rows5, [{'label': 'Run 3'}])
+            self.assertEqual(calls[0], 3)
+
+            # 3. External lock timeout: falls back to fetcher and keeps DB file intact.
+            blocker = sqlite3.connect(str(db_path), isolation_level=None)
+            blocker.execute('BEGIN EXCLUSIVE')
+            try:
+                with patch.object(module, 'SNAPSHOT_DB_TIMEOUT', 0.05):
+                    rows6 = module.shared_snapshot('native:locked', 'tok1', 15, fetcher, db_path)
+                self.assertEqual(rows6, [{'label': 'Run 4'}])
+                self.assertTrue(db_path.exists())
+            finally:
+                blocker.execute('ROLLBACK')
+                blocker.close()
+
+    def test_shared_snapshot_does_not_block_unrelated_keys_during_fetch(self):
+        import tempfile, threading
+        module = load('home_content')
+        with tempfile.TemporaryDirectory() as folder:
+            db_path = Path(folder) / 'board-cache.db'
+            entered_slow = threading.Event()
+            release_slow = threading.Event()
+            fast_done = threading.Event()
+            results = {}
+
+            def slow_fetcher():
+                entered_slow.set()
+                release_slow.wait(timeout=5)
+                return [{'label': 'Slow'}]
+
+            def fast_fetcher():
+                return [{'label': 'Fast'}]
+
+            def run_slow():
+                results['slow'] = module.shared_snapshot('native:slow', 'tok1', 15, slow_fetcher, db_path)
+
+            t = threading.Thread(target=run_slow)
+            t.start()
+            self.assertTrue(entered_slow.wait(timeout=2))
+            results['fast'] = module.shared_snapshot('native:fast', 'tok1', 15, fast_fetcher, db_path)
+            fast_done.set()
+            release_slow.set()
+            t.join(timeout=5)
+            self.assertTrue(fast_done.is_set())
+            self.assertEqual(results['fast'], [{'label': 'Fast'}])
+            self.assertEqual(results['slow'], [{'label': 'Slow'}])
+
+    def test_play_runs_player_open_before_clearing_snapshot_db(self):
+        events = []
+
+        class FakeWindow:
+            def getProperty(self, k): return ''
+            def setProperty(self, k, v): pass
+            def clearProperty(self, k): events.append(('clear_prop', k))
+
+        fake_xbmc = ModuleType('xbmc')
+        fake_xbmc.LOGERROR = 4
+        fake_xbmc.log = lambda *a: None
+        fake_xbmc.executeJSONRPC = lambda payload: (events.append(('rpc', json.loads(payload)['method'])) or '{"result": "OK"}')
+        fake_gui = ModuleType('xbmcgui')
+        fake_gui.ListItem = object
+        fake_gui.Window = lambda wid: FakeWindow()
+        fake_plugin = ModuleType('xbmcplugin')
+        fake_vfs = ModuleType('xbmcvfs')
+        fake_vfs.translatePath = lambda p: '/tmp/'
+
+        with patch.dict(sys.modules, {'xbmc': fake_xbmc, 'xbmcgui': fake_gui, 'xbmcplugin': fake_plugin, 'xbmcvfs': fake_vfs}):
+            spec = importlib.util.spec_from_file_location('home_play_test_mod', ROOT / 'resources/home.py')
+            home_mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(home_mod)
+            with patch.object(home_mod, 'clear_snapshots', side_effect=lambda p: events.append(('clear_snapshots', str(p)))):
+                home_mod.play('movie', '7')
+
+        rpc_index = next(i for i, e in enumerate(events) if e == ('rpc', 'Player.Open'))
+        clear_db_index = next(i for i, e in enumerate(events) if e[0] == 'clear_snapshots')
+        token_index = next(i for i, e in enumerate(events) if e == ('clear_prop', home_mod.BOARD_TOKEN))
+        self.assertLess(token_index, rpc_index)
+        self.assertLess(rpc_index, clear_db_index)
 
 
 def load(name):
