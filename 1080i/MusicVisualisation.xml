@@ -28,17 +28,17 @@
       <visible>Skin.HasSetting(Player.Visualiser.Disabled) | Player.Paused | !Visualisation.Enabled</visible>
     </control>
     <control type="image">
-      <left>800</left>
-      <top>222</top>
-      <width>320</width>
-      <height>320</height>
+      <left>784</left>
+      <top>206</top>
+      <width>352</width>
+      <height>352</height>
       <texture diffuse="circle_mask.png">$VAR[PlayerAlbum]</texture>
     </control>
     <control type="image">
-      <left>798</left>
-      <top>220</top>
-      <width>324</width>
-      <height>324</height>
+      <left>782</left>
+      <top>204</top>
+      <width>356</width>
+      <height>356</height>
       <texture colordiffuse="focus_glow">player/cover_rim.png</texture>
     </control>
     <control type="label">

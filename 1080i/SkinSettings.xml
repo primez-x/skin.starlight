@@ -99,7 +99,7 @@
         <control type="image">
           <left>196</left>
           <top>144</top>
-          <width>1448</width>
+          <width>840</width>
           <height>64</height>
           <texture border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texture>
           <visible>ControlGroup(600).HasFocus</visible>
@@ -107,7 +107,7 @@
         <control type="image">
           <left>196</left>
           <top>144</top>
-          <width>280</width>
+          <width>120</width>
           <height>64</height>
           <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
           <visible>!ControlGroup(600).HasFocus + String.IsEqual(Window.Property(Starlight.Settings.Section),Hub)</visible>
@@ -115,7 +115,7 @@
         <control type="button" id="601">
           <left>196</left>
           <top>144</top>
-          <width>280</width>
+          <width>120</width>
           <height>64</height>
           <label>$LOCALIZE[31626]</label>
           <onclick>SetFocus(700)</onclick>
@@ -128,17 +128,17 @@
           <texturenofocus border="capsule_border" />
         </control>
         <control type="image">
-          <left>488</left>
+          <left>324</left>
           <top>144</top>
-          <width>280</width>
+          <width>156</width>
           <height>64</height>
           <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
           <visible>!ControlGroup(600).HasFocus + String.IsEqual(Window.Property(Starlight.Settings.Section),Widgets)</visible>
         </control>
         <control type="button" id="602">
-          <left>488</left>
+          <left>324</left>
           <top>144</top>
-          <width>280</width>
+          <width>156</width>
           <height>64</height>
           <label>$LOCALIZE[31627]</label>
           <onclick>SetFocus(700)</onclick>
@@ -151,17 +151,17 @@
           <texturenofocus border="capsule_border" />
         </control>
         <control type="image">
-          <left>780</left>
+          <left>488</left>
           <top>144</top>
-          <width>280</width>
+          <width>200</width>
           <height>64</height>
           <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
           <visible>!ControlGroup(600).HasFocus + String.IsEqual(Window.Property(Starlight.Settings.Section),Appearance)</visible>
         </control>
         <control type="button" id="603">
-          <left>780</left>
+          <left>488</left>
           <top>144</top>
-          <width>280</width>
+          <width>200</width>
           <height>64</height>
           <label>$LOCALIZE[31628]</label>
           <onclick>SetFocus(700)</onclick>
@@ -174,17 +174,17 @@
           <texturenofocus border="capsule_border" />
         </control>
         <control type="image">
-          <left>1072</left>
+          <left>696</left>
           <top>144</top>
-          <width>280</width>
+          <width>136</width>
           <height>64</height>
           <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
           <visible>!ControlGroup(600).HasFocus + String.IsEqual(Window.Property(Starlight.Settings.Section),Music)</visible>
         </control>
         <control type="button" id="604">
-          <left>1072</left>
+          <left>696</left>
           <top>144</top>
-          <width>280</width>
+          <width>136</width>
           <height>64</height>
           <label>$LOCALIZE[31629]</label>
           <onclick>SetFocus(700)</onclick>
@@ -197,17 +197,17 @@
           <texturenofocus border="capsule_border" />
         </control>
         <control type="image">
-          <left>1364</left>
+          <left>840</left>
           <top>144</top>
-          <width>280</width>
+          <width>196</width>
           <height>64</height>
           <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
           <visible>!ControlGroup(600).HasFocus + String.IsEqual(Window.Property(Starlight.Settings.Section),Screensaver)</visible>
         </control>
         <control type="button" id="605">
-          <left>1364</left>
+          <left>840</left>
           <top>144</top>
-          <width>280</width>
+          <width>196</width>
           <height>64</height>
           <label>$LOCALIZE[31630]</label>
           <onclick>SetFocus(700)</onclick>

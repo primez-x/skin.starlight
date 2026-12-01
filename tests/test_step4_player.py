@@ -68,7 +68,9 @@ class PlayerWindowTests(unittest.TestCase):
             self.assertEqual(row.findtext('onup'), 'ActivateWindow(visualisation)')
             self.assertEqual(row.findtext('onback'), 'ActivateWindow(visualisation)')
             self.assertIn('queue-play', row.findtext('onclick'))
-            self.assertIn('Starlight.Action', ET.tostring(row.find('focusedlayout')).decode())
+            focused_xml = ET.tostring(row.find('focusedlayout')).decode()
+            self.assertIn('focus_card.png', focused_xml)
+            self.assertIn('focus_card_glow.png', focused_xml)
 
 
 class QueueTests(unittest.TestCase):

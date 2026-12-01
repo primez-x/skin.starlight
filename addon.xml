@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.starlight" name="Starlight" version="2.1.0" provider-name="primez-x">
+<addon id="skin.starlight" name="Starlight" version="2.2.0" provider-name="primez-x">
   <requires>
     <import addon="xbmc.gui" version="5.17.0"/>
     <import addon="xbmc.python" version="3.0.0"/>
@@ -16,7 +16,12 @@
     <description lang="en_GB">Starlight brings smoked glass, warm gold focus, and Manrope type to Kodi. Home presents a library board and a shared hub rail.</description>
     <platform>all</platform>
     <license>GPL-2.0-or-later</license>
-    <news>v2.1.0
+    <news>v2.2.0
+Match the locked Starlight design across Home, Library, Search, Movie and TV Info, Settings, Theme Picker, Music Queue, and Now Playing.
+Refine smoked glass focus surfaces, dual-lobe theme backdrops, distinct Settings Hub icons, compact Library icon controls, clean Search tabs and bottom-aligned cards, tighter Music visualiser cover framing, and single-dot seek alignment.
+Fix Kodi 21 static-control texture resolution across buttons, toggles, sliders, and progress bars, guard disabled header button labels and TV show finish times, fix the Theme Picker active-theme expression, and harden duration formatting during skin reload.
+
+v2.1.0
 Add 14 cosmic colour themes and a live Theme Picker under Appearance settings.
 Configure hub labels, icons, actions, order, and submenus, plus Home widget sources, titles, shapes, and Board or Hero layouts on stock Kodi 21 with Starlight helpers 1.1.0.
 Remove pale card focus washes with rim-only focus frames, flatten unfocused list rows, unify page headers, strengthen backdrop text protection, and raise modal dialog panel opacity.

@@ -46,27 +46,31 @@ def surface(size, radius, focus=False, selected=False, opacity=.42):
     if selected:
         canvas = Image.new('RGBA', (size[0] * SCALE, size[1] * SCALE), rgba(FROST, .16))
     elif focus:
-        canvas = gradient(size, [(0, rgba((255, 255, 255), .36)),
-                                 (.7, rgba((255, 255, 255), .14)), (1, rgba(GOLD, .18))])
+        canvas = Image.new('RGBA', (size[0] * SCALE, size[1] * SCALE), rgba((10, 15, 24), .56))
+        canvas = Image.alpha_composite(canvas, gradient(size, [
+            (0, rgba((255, 255, 255), .22)),
+            (.55, rgba((255, 255, 255), .08)),
+            (1, rgba(GOLD, .16)),
+        ]))
     else:
         canvas = Image.new('RGBA', (size[0] * SCALE, size[1] * SCALE), rgba((8, 12, 20), opacity))
         canvas = Image.alpha_composite(canvas, gradient(size, [
-            (0, rgba((255, 255, 255), .13)), (1, rgba((255, 255, 255), .05))]))
+            (0, rgba((255, 255, 255), .12)), (1, rgba((255, 255, 255), .04))]))
     shape = mask(size, radius)
     canvas.putalpha(ImageChops.multiply(canvas.getchannel('A'), shape))
     edge = ImageChops.subtract(shape, mask(size, radius, 1))
     rim = Image.new('RGBA', canvas.size, (255, 255, 255, 0))
-    rim.putalpha(edge.point(lambda a: round(a * (.3 if focus else .16 if selected else .08))))
+    rim.putalpha(edge.point(lambda a: round(a * (.22 if focus else .16 if selected else .09))))
     canvas = Image.alpha_composite(canvas, rim)
     if not selected:
-        # Shifted masks leave a one-pixel curved top rim and the warm focus foot.
+        # Shifted masks leave a crisp curved top rim and the warm focus foot.
         band = ImageChops.subtract(shape, mask(size, radius, 1.5 if focus else 1))
         rim = Image.new('RGBA', canvas.size)
         draw = ImageDraw.Draw(rim)
         draw.rectangle((0, 0, rim.width, round(radius * SCALE)),
-                       fill=rgba((255, 255, 255), .85 if focus else .35))
+                       fill=rgba((255, 255, 255), .82 if focus else .32))
         if focus:
-            draw.rectangle((0, (size[1] - radius) * SCALE, rim.width, rim.height), fill=rgba(GOLD, .85))
+            draw.rectangle((0, (size[1] - radius) * SCALE, rim.width, rim.height), fill=rgba(GOLD, .90))
         rim.putalpha(ImageChops.multiply(rim.getchannel('A'), band))
         canvas = Image.alpha_composite(canvas, rim)
     return canvas.resize(size, Image.Resampling.LANCZOS)
@@ -141,6 +145,16 @@ ICON_PATHS = {
     'notification': '<path d="M6 8a6 6 0 0 1 12 0c0 6 3 9 3 9H3s3-3 3-9M10 21h4"/>',
     'warning': '<path d="m12 3 10 18H2ZM12 9v5M12 17v.5"/>',
     'error': '<circle cx="12" cy="12" r="9"/><path d="m8 8 8 8M16 8l-8 8"/>',
+    'media': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>',
+    'library': '<path d="M4 19V5h4v14ZM10 19V5h4v14ZM16 19 18 5l4 .5L20 19Z"/>',
+    'services': '<path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/>',
+    'interface': '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+    'addons': '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/>',
+    'profiles': '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    'files': '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',
+    'filter': '<path d="M4 6h16M7 12h10M10 18h4"/>',
+    'sort': '<path d="M8 18V6M4 10l4-4 4 4M16 6v12M12 14l4 4 4-4"/>',
+    'view_grid': '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
 }
 
 
@@ -155,11 +169,25 @@ def backdrop_shade():
     pixels = canvas.load()
     for y in range(270):
         for x in range(480):
-            # Hold 85% void protection across the x=0..976 text zone (0..244 at 1/4 scale), then ease off.
+            # Protect the left text column while letting blurred art colour glow through.
             nx = x / 479
-            left = .85 if nx <= .48 else .85 * max(0, 1 - (nx - .48) / .42)
-            bottom = .88 * max(0, (y / 269 - .52) / .48)
+            left = .62 if nx <= .44 else .62 * max(0, 1 - (nx - .44) / .44)
+            bottom = .68 * max(0, (y / 269 - .56) / .44)
             pixels[x, y] = (3, 5, 10, round((1 - (1 - left) * (1 - bottom)) * 255))
+    return canvas
+
+
+def player_shade():
+    canvas = Image.new('RGBA', (480, 270))
+    pixels = canvas.load()
+    for y in range(270):
+        ny = y / 269
+        for x in range(480):
+            nx = x / 479
+            dist = math.hypot((nx - .5) / .68, (ny - .42) / .68)
+            edge = min(.46, .14 + .32 * min(1, dist * dist))
+            bottom = .48 * max(0, (ny - .62) / .38)
+            pixels[x, y] = (3, 5, 10, round((1 - (1 - edge) * (1 - bottom)) * 255))
     return canvas
 
 
@@ -224,12 +252,13 @@ def build(output):
     output.mkdir(parents=True, exist_ok=True)
     textures = {
         'glass_panel.png': surface((96, 96), CONSTANTS['panel_border'], opacity=.88),
-        'glass_capsule.png': surface((132, 68), CONSTANTS['capsule_border']),
-        'focus_button.png': surface((132, 68), CONSTANTS['focus_border'], focus=True),
-        'focus_glow.png': glow((132, 68), CONSTANTS['focus_border']),
+        'glass_tile.png': surface((96, 96), CONSTANTS['panel_border'], opacity=.42),
+        'glass_capsule.png': surface((132, 64), CONSTANTS['capsule_border'], opacity=.42),
+        'focus_button.png': surface((132, 64), CONSTANTS['focus_border'], focus=True),
+        'focus_glow.png': glow((132, 64), CONSTANTS['focus_border']),
         'focus_card.png': card_focus((68, 68), CONSTANTS['card_border']),
         'focus_card_glow.png': glow((68, 68), CONSTANTS['card_border']),
-        'frost_fill.png': surface((132, 68), CONSTANTS['capsule_border'], selected=True),
+        'frost_fill.png': surface((132, 64), CONSTANTS['capsule_border'], selected=True),
         'playhead_glow.png': point_sprite(),
         'progress_playhead.png': point_sprite().crop((16, 16, 48, 48)).resize((8, 8), Image.Resampling.LANCZOS),
         'star_soft.png': point_sprite(),
@@ -238,6 +267,7 @@ def build(output):
         'dim_soft.png': Image.new('RGBA', (1, 1), (0, 0, 0, 89)),
         'dim_modal.png': Image.new('RGBA', (1, 1), (0, 0, 0, 153)),
         'home_shade.png': backdrop_shade(),
+        'player_shade.png': player_shade(),
         'art_falloff.png': art_falloff(),
         'card_shade.png': gradient((220, 124), [(0, (3, 5, 10, 0)), (.38, (3, 5, 10, 0)),
                                                (.65, (3, 5, 10, 140)), (1, (3, 5, 10, 230))]).resize((220, 124)),
@@ -247,7 +277,7 @@ def build(output):
         'feature_mask.png': Image.new('RGBA', (880, 495), (255, 255, 255, 255)),
         'landing_glint.png': point_sprite(twinkle=True).resize((96, 16)),
         'play_capsule.png': surface((132, 50), 25, focus=True),
-        'glass_rail.png': surface((136, 136), 34),
+        'glass_rail.png': surface((136, 136), 34, opacity=.46),
         'person_rim.png': person_art(rim=True),
         'person_placeholder.png': person_art(),
         'status_corner.png': corner_shade(),

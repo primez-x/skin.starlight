@@ -120,7 +120,7 @@
           </control>
           <control type="button" id="$PARAM[id]">
             <width>300</width><height>168</height><label/>
-            <texturefocus border="card_border">$VAR[ThemeTexturePrefix]focus_card.png</texturefocus>
+            <texturefocus border="card_border">focus_card.png</texturefocus>
             <texturenofocus/>
             <onup>201</onup><ondown>201</ondown><onleft>201</onleft><onright>203</onright>
             <onclick>SetFocus(201)</onclick>

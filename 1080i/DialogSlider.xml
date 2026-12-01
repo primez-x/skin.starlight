@@ -39,8 +39,8 @@
       <width>864</width>
       <height>24</height>
       <texturesliderbar colordiffuse="highlight">progress_track.png</texturesliderbar>
-      <textureslidernib>$VAR[ThemeTexturePrefix]progress_playhead.png</textureslidernib>
-      <textureslidernibfocus>$VAR[ThemeTexturePrefix]progress_playhead.png</textureslidernibfocus>
+      <textureslidernib>progress_playhead.png</textureslidernib>
+      <textureslidernibfocus>progress_playhead.png</textureslidernibfocus>
       <onup>11</onup>
       <ondown>11</ondown>
     </control>

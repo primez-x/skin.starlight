@@ -72,7 +72,7 @@
         <label>$LOCALIZE[31232]</label>
         <onup>11</onup>
         <ondown>11</ondown>
-        <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
+        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
       </control>
       <control type="label">
         <left>28</left>

@@ -39,7 +39,7 @@
       <width>192</width>
       <height>88</height>
       <label>0</label>
-      <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
+      <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
       <onup>18</onup>
       <ondown>21</ondown>
       <onleft>19</onleft>
@@ -51,7 +51,7 @@
       <width>192</width>
       <height>88</height>
       <label>1</label>
-      <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
+      <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
       <onup>17</onup>
       <ondown>14</ondown>
       <onleft>10</onleft>
@@ -63,7 +63,7 @@
       <width>192</width>
       <height>88</height>
       <label>2</label>
-      <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
+      <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
       <onup>18</onup>
       <ondown>15</ondown>
       <onleft>11</onleft>
@@ -75,7 +75,7 @@
       <width>192</width>
       <height>88</height>
       <label>3</label>
-      <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
+      <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
       <onup>19</onup>
       <ondown>16</ondown>
       <onleft>12</onleft>
@@ -87,7 +87,7 @@
       <width>192</width>
       <height>88</height>
       <label>4</label>
-      <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
+      <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
       <onup>11</onup>
       <ondown>17</ondown>
       <onleft>13</onleft>
@@ -99,7 +99,7 @@
       <width>192</width>
       <height>88</height>
       <label>5</label>
-      <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
+      <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
       <onup>12</onup>
       <ondown>18</ondown>
       <onleft>14</onleft>
@@ -111,7 +111,7 @@
       <width>192</width>
       <height>88</height>
       <label>6</label>
-      <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
+      <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
       <onup>13</onup>
       <ondown>19</ondown>
       <onleft>15</onleft>
@@ -123,7 +123,7 @@
       <width>192</width>
       <height>88</height>
       <label>7</label>
-      <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
+      <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
       <onup>14</onup>
       <ondown>11</ondown>
       <onleft>16</onleft>
@@ -135,7 +135,7 @@
       <width>192</width>
       <height>88</height>
       <label>8</label>
-      <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
+      <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
       <onup>15</onup>
       <ondown>12</ondown>
       <onleft>17</onleft>
@@ -147,7 +147,7 @@
       <width>192</width>
       <height>88</height>
       <label>9</label>
-      <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
+      <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
       <onup>16</onup>
       <ondown>13</ondown>
       <onleft>18</onleft>
@@ -159,7 +159,7 @@
       <width>294</width>
       <height>68</height>
       <label>$LOCALIZE[31709]</label>
-      <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
+      <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
       <onup>10</onup>
       <ondown>11</ondown>
       <onleft>21</onleft>
@@ -171,7 +171,7 @@
       <width>294</width>
       <height>68</height>
       <label>$LOCALIZE[31710]</label>
-      <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
+      <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
       <onup>10</onup>
       <ondown>11</ondown>
       <onleft>20</onleft>
@@ -183,7 +183,7 @@
       <width>294</width>
       <height>68</height>
       <label>$LOCALIZE[31058]</label>
-      <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
+      <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
       <onup>10</onup>
       <ondown>11</ondown>
       <onleft>22</onleft>
@@ -195,7 +195,7 @@
       <width>294</width>
       <height>68</height>
       <label>$LOCALIZE[31600]</label>
-      <texturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texturenofocus>
+      <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
       <onup>10</onup>
       <ondown>11</ondown>
       <onleft>23</onleft>

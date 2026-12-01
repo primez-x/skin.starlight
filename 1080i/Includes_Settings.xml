@@ -34,8 +34,8 @@
       <aligny>center</aligny>
       <textoffsetx>24</textoffsetx>
       <textoffsety>0</textoffsety>
-      <texturefocus border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texturefocus>
-      <texturenofocus border="capsule_border">$VAR[SettingsRowSurface]</texturenofocus>
+      <texturefocus border="focus_border">focus_button.png</texturefocus>
+      <texturenofocus />
       <pulseonselect>false</pulseonselect>
     </definition>
   </include>
@@ -45,10 +45,10 @@
       <radioposy>19</radioposy>
       <radiowidth>68</radiowidth>
       <radioheight>38</radioheight>
-      <textureradioonfocus>$VAR[ThemeTexturePrefix]settings/toggle_on.png</textureradioonfocus>
-      <textureradioonnofocus>$VAR[ThemeTexturePrefix]settings/toggle_on.png</textureradioonnofocus>
-      <textureradioofffocus>$VAR[ThemeTexturePrefix]settings/toggle_off.png</textureradioofffocus>
-      <textureradiooffnofocus>$VAR[ThemeTexturePrefix]settings/toggle_off.png</textureradiooffnofocus>
+      <textureradioonfocus>settings/toggle_on.png</textureradioonfocus>
+      <textureradioonnofocus>settings/toggle_on.png</textureradioonnofocus>
+      <textureradioofffocus>settings/toggle_off.png</textureradioofffocus>
+      <textureradiooffnofocus>settings/toggle_off.png</textureradiooffnofocus>
     </definition>
   </include>
   <include name="SettingsSpinStyle">
@@ -92,27 +92,40 @@
         <pagecontrol>60</pagecontrol>
       </control>
       <control type="scrollbar" id="60">
-        <left>1860</left>
+        <left>1864</left>
         <top>240</top>
-        <width>6</width>
+        <width>4</width>
         <height>630</height>
         <orientation>vertical</orientation>
-        <texturesliderbackground colordiffuse="highlight">progress_track.png</texturesliderbackground>
-        <texturesliderbar colordiffuse="highlight">progress_frost.png</texturesliderbar>
+        <texturesliderbackground />
+        <texturesliderbar colordiffuse="selected_hairline">progress_frost.png</texturesliderbar>
         <texturesliderbarfocus colordiffuse="accent">progress_gold.png</texturesliderbarfocus>
         <textureslidernib />
         <textureslidernibfocus />
         <onleft>5</onleft>
         <onright>5</onright>
       </control>
-      <control type="label" id="2">
+      <control type="grouplist">
         <left>196</left>
         <top>56</top>
-        <width>1400</width>
+        <width>1240</width>
         <height>56</height>
-        <font>font_hub_title</font>
-        <textcolor>frost</textcolor>
-        <label />
+        <orientation>horizontal</orientation>
+        <itemgap>20</itemgap>
+        <control type="label" id="2">
+          <width min="1" max="900">auto</width>
+          <height>56</height>
+          <font>font_hub_title</font>
+          <textcolor>frost</textcolor>
+          <label />
+        </control>
+        <control type="label">
+          <width min="1" max="240">auto</width>
+          <height>56</height>
+          <font>font_body_large</font>
+          <textcolor>mist</textcolor>
+          <label>$LOCALIZE[31625]</label>
+        </control>
       </control>
       <control type="textbox" id="6">
         <left>220</left>
@@ -134,16 +147,21 @@
         <include>SettingsRowStyle</include>
       </control>
       <control type="togglebutton" id="10">
-        <alttexturenofocus border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</alttexturenofocus>
-        <texturenofocus border="capsule_border">$VAR[SettingsCategorySurface]</texturenofocus>
-        <alttexturefocus border="focus_border">$VAR[SettingsCategoryFocus]</alttexturefocus>
-        <texturefocus border="focus_border">$VAR[SettingsCategoryFocus]</texturefocus>
-        <width>240</width>
-        <height>64</height>
+        <width min="110" max="260">auto</width>
+        <height>60</height>
+        <font>font_body</font>
+        <textcolor>mist</textcolor>
+        <focusedcolor>frost</focusedcolor>
+        <disabledcolor>mist</disabledcolor>
         <align>center</align>
-        <textoffsetx>0</textoffsetx>
+        <aligny>center</aligny>
+        <textoffsetx>24</textoffsetx>
+        <alttexturenofocus border="capsule_border">frost_fill.png</alttexturenofocus>
+        <texturenofocus />
+        <alttexturefocus border="focus_border">focus_button.png</alttexturefocus>
+        <texturefocus border="focus_border">focus_button.png</texturefocus>
+        <pulseonselect>false</pulseonselect>
         <ondown>5</ondown>
-        <include>SettingsRowStyle</include>
       </control>
       <control type="edit" id="12">
         <include>SettingsRowStyle</include>
@@ -152,8 +170,8 @@
         <sliderwidth>260</sliderwidth>
         <sliderheight>8</sliderheight>
         <texturesliderbar colordiffuse="highlight">progress_track.png</texturesliderbar>
-        <textureslidernib>$VAR[ThemeTexturePrefix]progress_playhead.png</textureslidernib>
-        <textureslidernibfocus>$VAR[ThemeTexturePrefix]progress_playhead.png</textureslidernibfocus>
+        <textureslidernib>progress_playhead.png</textureslidernib>
+        <textureslidernibfocus>progress_playhead.png</textureslidernibfocus>
         <include>SettingsRowStyle</include>
       </control>
       <control type="colorbutton" id="15">
@@ -180,45 +198,61 @@
       <control type="button" id="20">
         <left>196</left>
         <top>994</top>
-        <width>280</width>
-        <height>64</height>
+        <width>240</width>
+        <height>60</height>
         <label />
+        <font>font_label</font>
+        <textcolor>mist</textcolor>
+        <focusedcolor>frost</focusedcolor>
+        <texturenofocus />
         <onclick>Action(SettingsLevelChange)</onclick>
         <onup>5</onup>
         <ondown>20</ondown>
         <onleft>9000</onleft>
-        <onright>29</onright>
+        <onright>30</onright>
       </control>
       <control type="button" id="28">
-        <left>1480</left>
+        <left>1560</left>
         <top>994</top>
-        <width>240</width>
-        <height>64</height>
+        <width>180</width>
+        <height>60</height>
         <label>$LOCALIZE[31600]</label>
+        <font>font_label</font>
+        <textcolor>mist</textcolor>
+        <focusedcolor>frost</focusedcolor>
+        <texturenofocus />
         <onup>5</onup>
         <onleft>29</onleft>
         <onright>28</onright>
       </control>
       <control type="button" id="29">
-        <left>1220</left>
+        <left>1360</left>
         <top>994</top>
-        <width>240</width>
-        <height>64</height>
+        <width>180</width>
+        <height>60</height>
         <label>$LOCALIZE[31601]</label>
+        <font>font_label</font>
+        <textcolor>mist</textcolor>
+        <focusedcolor>frost</focusedcolor>
+        <texturenofocus />
         <onup>5</onup>
-        <onleft>29</onleft>
+        <onleft>30</onleft>
         <onright>28</onright>
       </control>
       <control type="button" id="30">
-        <left>960</left>
+        <left>1160</left>
         <top>994</top>
-        <width>240</width>
-        <height>64</height>
+        <width>180</width>
+        <height>60</height>
         <label />
+        <font>font_label</font>
+        <textcolor>mist</textcolor>
+        <focusedcolor>frost</focusedcolor>
+        <texturenofocus />
         <onclick />
         <onup>5</onup>
-        <onleft>29</onleft>
-        <onright>28</onright>
+        <onleft>20</onleft>
+        <onright>29</onright>
       </control>
     </definition>
   </include>
@@ -235,9 +269,9 @@
         </include>
         <control type="panel" id="510">
           <left>196</left>
-          <top>310</top>
+          <top>244</top>
           <width>1644</width>
-          <height>718</height>
+          <height>740</height>
           <onup>601</onup>
           <onleft>9000</onleft>
           <onright>510</onright>
@@ -248,8 +282,7 @@
               <top>0</top>
               <width>532</width>
               <height>154</height>
-              <texture border="panel_border">$VAR[ThemeTexturePrefix]glass_panel.png</texture>
-              <visible>Control.HasFocus($PARAM[id])</visible>
+              <texture border="panel_border">$VAR[ThemeTexturePrefix]glass_tile.png</texture>
             </control>
             <control type="image">
               <left>24</left>
@@ -285,7 +318,7 @@
               <width>532</width>
               <height>154</height>
               <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
-              <visible>!Control.HasFocus($PARAM[id])</visible>
+              <visible>!Control.HasFocus(510)</visible>
             </control>
             <control type="image">
               <left>-48</left>
@@ -293,7 +326,7 @@
               <width>628</width>
               <height>250</height>
               <texture border="focus_glow_border" colordiffuse="focus_glow">focus_glow.png</texture>
-              <visible>Control.HasFocus($PARAM[id])</visible>
+              <visible>Control.HasFocus(510)</visible>
             </control>
             <control type="image">
               <left>0</left>
@@ -301,7 +334,7 @@
               <width>532</width>
               <height>154</height>
               <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
-              <visible>Control.HasFocus($PARAM[id])</visible>
+              <visible>Control.HasFocus(510)</visible>
             </control>
             <control type="image">
               <left>24</left>
@@ -335,7 +368,7 @@
               <width>96</width>
               <height>16</height>
               <texture>$VAR[ThemeTexturePrefix]landing_glint.png</texture>
-              <visible>Control.HasFocus($PARAM[id]) + !Skin.HasSetting(AmbientEffects.Disabled)</visible>
+              <visible>Control.HasFocus(510) + !Skin.HasSetting(AmbientEffects.Disabled)</visible>
               <animation effect="slide" start="0,0" end="400,0" time="500" delay="180">WindowOpen</animation>
               <animation effect="fade" start="100" end="0" time="100" delay="650">WindowOpen</animation>
             </control>
@@ -350,31 +383,31 @@
             <item id="1">
               <label>$LOCALIZE[31604]</label>
               <label2>$LOCALIZE[31605]</label2>
-              <icon>icons/movies.png</icon>
+              <icon>icons/media.png</icon>
               <onclick>ActivateWindow(MediaSettings)</onclick>
             </item>
             <item id="2">
               <label>$LOCALIZE[31606]</label>
               <label2>$LOCALIZE[31607]</label2>
-              <icon>icons/tv.png</icon>
+              <icon>icons/library.png</icon>
               <onclick>ActivateWindow(MediaSettings,videolibrary)</onclick>
             </item>
             <item id="3">
               <label>$LOCALIZE[31608]</label>
               <label2>$LOCALIZE[31609]</label2>
-              <icon>icons/tv.png</icon>
+              <icon>icons/livetv.png</icon>
               <onclick>ActivateWindow(PVRSettings)</onclick>
             </item>
             <item id="4">
               <label>$LOCALIZE[31610]</label>
               <label2>$LOCALIZE[31611]</label2>
-              <icon>icons/discover.png</icon>
+              <icon>icons/services.png</icon>
               <onclick>ActivateWindow(ServiceSettings)</onclick>
             </item>
             <item id="5">
               <label>$LOCALIZE[31612]</label>
               <label2>$LOCALIZE[31613]</label2>
-              <icon>icons/settings.png</icon>
+              <icon>icons/interface.png</icon>
               <onclick>ActivateWindow(InterfaceSettings)</onclick>
             </item>
             <item id="6">
@@ -386,19 +419,19 @@
             <item id="7">
               <label>$LOCALIZE[31616]</label>
               <label2>$LOCALIZE[31617]</label2>
-              <icon>icons/discover.png</icon>
+              <icon>icons/addons.png</icon>
               <onclick>ActivateWindow(AddonBrowser)</onclick>
             </item>
             <item id="8">
               <label>$LOCALIZE[31618]</label>
               <label2>$LOCALIZE[31619]</label2>
-              <icon>icons/home.png</icon>
+              <icon>icons/profiles.png</icon>
               <onclick>ActivateWindow(Profiles)</onclick>
             </item>
             <item id="9">
               <label>$LOCALIZE[31620]</label>
               <label2>$LOCALIZE[31621]</label2>
-              <icon>icons/movies.png</icon>
+              <icon>icons/files.png</icon>
               <onclick>ActivateWindow(FileManager)</onclick>
             </item>
           </content>
@@ -406,24 +439,24 @@
         <control type="group" id="600">
           <control type="image">
             <left>196</left>
-            <top>210</top>
-            <width>744</width>
+            <top>144</top>
+            <width>582</width>
             <height>64</height>
             <texture border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texture>
             <visible>ControlGroup(600).HasFocus</visible>
           </control>
           <control type="image">
             <left>196</left>
-            <top>210</top>
-            <width>240</width>
+            <top>144</top>
+            <width>176</width>
             <height>64</height>
             <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
             <visible>!ControlGroup(600).HasFocus</visible>
           </control>
           <control type="button" id="601">
             <left>196</left>
-            <top>210</top>
-            <width>240</width>
+            <top>144</top>
+            <width>176</width>
             <height>64</height>
             <label>$LOCALIZE[31622]</label>
             <onclick>SetFocus(510)</onclick>
@@ -434,9 +467,9 @@
             <texturenofocus border="capsule_border" />
           </control>
           <control type="button" id="602">
-            <left>448</left>
-            <top>210</top>
-            <width>240</width>
+            <left>380</left>
+            <top>144</top>
+            <width>214</width>
             <height>64</height>
             <label>$LOCALIZE[31623]</label>
             <onclick>ActivateWindow(SkinSettings)</onclick>
@@ -447,9 +480,9 @@
             <texturenofocus border="capsule_border" />
           </control>
           <control type="button" id="603">
-            <left>700</left>
-            <top>210</top>
-            <width>240</width>
+            <left>602</left>
+            <top>144</top>
+            <width>176</width>
             <height>64</height>
             <label>$LOCALIZE[31624]</label>
             <onclick>ActivateWindow(SystemInfo)</onclick>
@@ -1055,17 +1088,6 @@
       </control>
     </definition>
   </include>
-  <variable name="SettingsRowSurface">
-    <value />
-  </variable>
-  <variable name="SettingsCategoryFocus">
-    <value condition="ControlGroup(3).HasFocus">$VAR[ThemeTexturePrefix]focus_button.png</value>
-    <value>$VAR[ThemeTexturePrefix]frost_fill.png</value>
-  </variable>
-  <variable name="SettingsCategorySurface">
-    <value condition="ControlGroup(3).HasFocus">$VAR[ThemeTexturePrefix]glass_capsule.png</value>
-    <value />
-  </variable>
   <variable name="LiveTVContextPosition">
     <value condition="String.IsEqual(Window(home).Property(Starlight.Container),620)">$INFO[Container(620).Position]</value>
     <value>$INFO[Container(610).Position]</value>

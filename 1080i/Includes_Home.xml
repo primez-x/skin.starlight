@@ -701,7 +701,7 @@
           <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
           <lefttexture />
           <midtexture border="progress_border" colordiffuse="accent">progress_gold.png</midtexture>
-          <righttexture>$VAR[ThemeTexturePrefix]progress_playhead.png</righttexture>
+          <righttexture>progress_playhead.png</righttexture>
           <overlaytexture />
         </control>
         <control type="label">
@@ -757,7 +757,7 @@
             <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
             <lefttexture />
             <midtexture border="progress_border" colordiffuse="accent">progress_gold.png</midtexture>
-            <righttexture>$VAR[ThemeTexturePrefix]progress_playhead.png</righttexture>
+            <righttexture>progress_playhead.png</righttexture>
             <overlaytexture />
           </control>
         </control>
