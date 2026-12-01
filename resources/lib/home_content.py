@@ -1,10 +1,29 @@
 """Native Kodi library selection shared by the two board containers."""
+import hashlib
 import json
 import math
 from pathlib import Path
-from urllib.parse import quote, unquote
+import re
+import sqlite3
+import time
+from urllib.parse import quote, unquote, urlsplit
 
 CONFIGURATION = Path(__file__).resolve().parents[1] / 'configuration.json'
+NATIVE_MEDIA = ('video', 'music', 'tv')
+NATIVE_SCHEMES = ('videodb', 'musicdb', 'library', 'plugin', 'pvr', 'special', 'favourites')
+NATIVE_SPECIAL = ('videoplaylists', 'musicplaylists', 'profile')
+ADDON_ID = re.compile(r'[A-Za-z0-9_.\-]{1,100}')
+CONTROL_CHARS = re.compile(r'[\x00-\x1f\x7f]')
+NATIVE_VIDEO_PROPERTIES = [
+    'title', 'file', 'art', 'thumbnail', 'fanart', 'resume', 'runtime', 'duration',
+    'year', 'mpaa', 'playcount', 'showtitle', 'season', 'episode', 'streamdetails',
+    'plot', 'rating', 'genre',
+]
+NATIVE_MUSIC_PROPERTIES = [
+    'title', 'file', 'art', 'thumbnail', 'fanart', 'duration', 'year', 'playcount',
+    'artist', 'displayartist', 'album', 'track', 'genre',
+]
+SNAPSHOT_LOCK_TIMEOUT = 20
 
 
 def capacity():
@@ -117,3 +136,90 @@ def library_items(source, rpc):
         if len(rows) == 20:
             break
     return rows
+
+
+def validate_native_path(path):
+    if not isinstance(path, str) or not 1 <= len(path) <= 1024 or CONTROL_CHARS.search(path):
+        raise ValueError('That path is not allowed.')
+    if path == 'favourites://':
+        return path
+    parts = urlsplit(path)
+    if parts.scheme == 'favourites':
+        raise ValueError('That path is not allowed.')
+    if parts.scheme not in NATIVE_SCHEMES or (not parts.netloc and parts.scheme not in ('videodb', 'musicdb')):
+        raise ValueError('That path is not allowed.')
+    if parts.scheme == 'plugin' and not ADDON_ID.fullmatch(parts.netloc):
+        raise ValueError('That path is not allowed.')
+    if parts.scheme == 'special' and (parts.netloc not in NATIVE_SPECIAL or (
+            parts.netloc == 'profile' and not parts.path.startswith('/playlists/'))):
+        raise ValueError('That path is not allowed.')
+    if any(segment in ('.', '..') for segment in unquote(parts.path).replace('\\', '/').split('/')):
+        raise ValueError('That path is not allowed.')
+    return path
+
+
+def native_cache_key(media, path):
+    digest = hashlib.sha256((media + '\0' + path).encode('utf-8')).hexdigest()[:16]
+    return 'native:' + digest
+
+
+def native_items(media, path, rpc):
+    """Fetch a native Kodi directory through JSON-RPC for Board split rendering."""
+    if media not in NATIVE_MEDIA:
+        raise ValueError('Unknown native media type.')
+    validate_native_path(path)
+    rpc_media = 'music' if media == 'music' else 'video'
+    props = NATIVE_MUSIC_PROPERTIES if media == 'music' else NATIVE_VIDEO_PROPERTIES
+    result = rpc('Files.GetDirectory', {'directory': path, 'media': rpc_media, 'properties': props})
+    return list(result.get('files', []))
+
+
+def shared_snapshot(key, token, ttl, fetcher, db_path, now=time.time):
+    """Share one fetched item list across concurrent Board plugin processes with a SQLite mutex."""
+    db_file = Path(db_path)
+    db_file.parent.mkdir(parents=True, exist_ok=True)
+    database = sqlite3.connect(str(db_file), timeout=SNAPSHOT_LOCK_TIMEOUT, isolation_level=None)
+    try:
+        database.execute(
+            'CREATE TABLE IF NOT EXISTS snapshots '
+            '(key TEXT PRIMARY KEY, token TEXT NOT NULL, created REAL NOT NULL, payload TEXT NOT NULL)'
+        )
+        database.execute('BEGIN IMMEDIATE')
+        try:
+            active_token = token() if callable(token) else token
+            current = now()
+            row = database.execute(
+                'SELECT token, created, payload FROM snapshots WHERE key = ?', (key,)
+            ).fetchone()
+            if row and row[0] == active_token and 0 <= current - row[1] < ttl:
+                database.execute('COMMIT')
+                return json.loads(row[2])
+            rows = fetcher()
+            database.execute(
+                'INSERT OR REPLACE INTO snapshots (key, token, created, payload) VALUES (?, ?, ?, ?)',
+                (key, active_token, now(), json.dumps(rows)),
+            )
+            database.execute('COMMIT')
+            return rows
+        except BaseException:
+            if database.in_transaction:
+                database.execute('ROLLBACK')
+            raise
+    finally:
+        database.close()
+
+
+def clear_snapshots(db_path):
+    db_file = Path(db_path)
+    if not db_file.exists():
+        return
+    database = sqlite3.connect(str(db_file), timeout=SNAPSHOT_LOCK_TIMEOUT, isolation_level=None)
+    try:
+        database.execute('BEGIN IMMEDIATE')
+        database.execute('DELETE FROM snapshots')
+        database.execute('COMMIT')
+    except sqlite3.Error:
+        if database.in_transaction:
+            database.execute('ROLLBACK')
+    finally:
+        database.close()

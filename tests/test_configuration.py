@@ -4,13 +4,17 @@ Failure cases, written before the implementation:
 - capacity: asset missing, slot counts differ from the asset, duplicate control IDs.
 - navigation: targets missing, hidden slots blocking a Kodi move, zero hubs or widgets,
   four navigation layouts, focus router landing on a hidden hub.
-- first use: data shown while Applied is empty, repair gated on anything but native batch support.
+- first use: data shown while Applied is empty, repair gated on any custom core feature.
 - providers: native rows built in Python, skin actions replacing the provider click,
-  adapter Board losing partition paths, generic Board offsets and snapshot key.
+  adapter Board losing partition paths, native Board missing FeaturePath/TilesPath or using
+  custom offset/snapshot attributes.
 - adapters: a second Python copy of the adapter metadata, a plugin route that lists adapters, a manifest that
   differs from the locked v2 document.
 - boundaries: user text in skin actions, free-form builtins, obsolete layout keys.
-- states: old core, damaged document, unavailable and unsupported slots, native Board without contentoffset.
+- states: damaged document, unavailable and unsupported slots, zero Update Kodi branches.
+- native board snapshot: invalid media or unsafe path accepted, concurrent feature/tiles issuing two
+  fetches, token change or TTL expiry serving stale rows, fetch failure caching bad data, folder
+  marked playable, video resume point missing.
 - identity: configured hub selection by stable ID after reorder, directional return with submenu entries.
 - empty data: every layout keeps a focusable empty button; native Live TV keeps native order and every item.
 - empty text: source-neutral text, Edit widget with the captured slot ID, spinner only while the container updates,
@@ -28,7 +32,7 @@ import sys
 from types import ModuleType, SimpleNamespace
 import unittest
 from unittest.mock import patch
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, quote as url_quote, urlsplit
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -86,6 +90,7 @@ def custom(identity, **options):
 
 def widget(identity, layout='row', shape='landscape', mode='native', path=None, target='videos', state='ready'):
     path = path or f'videodb://{identity}/'
+    media = {'videos': 'video', 'music': 'music', 'tvchannels': 'tv'}.get(target, 'video')
     record = {'id': identity, 'title': identity.title(), 'layout': layout, 'shape': shape,
               'mode': mode, 'path': path, 'target': target, 'feature_path': '', 'tiles_path': '', 'state': state}
     if state != 'ready':
@@ -94,6 +99,10 @@ def widget(identity, layout='row', shape='landscape', mode='native', path=None, 
         record['path'] = f'plugin://skin.starlight/?source={identity}&part=row'
         record['feature_path'] = f'plugin://skin.starlight/?source={identity}&part=feature'
         record['tiles_path'] = f'plugin://skin.starlight/?source={identity}&part=tiles'
+    elif layout == 'board':
+        encoded = url_quote(path, safe='')
+        record['feature_path'] = f'plugin://skin.starlight/?source=native&part=feature&media={media}&path={encoded}'
+        record['tiles_path'] = f'plugin://skin.starlight/?source=native&part=tiles&media={media}&path={encoded}'
     return record
 
 
@@ -528,12 +537,14 @@ class NavigationTests(unittest.TestCase):
 
 
 class FirstUseTests(unittest.TestCase):
-    def test_every_home_entry_repairs_when_native_batch_is_supported(self):
+    def test_every_home_entry_repairs_and_invalidates_board_snapshot_unconditionally(self):
         window = ET.parse(ROOT / '1080i/Home.xml').getroot()
         calls = [n for n in window.findall('onload') if 'config.repair' in (n.text or '')]
         self.assertEqual(len(calls), 1)
-        self.assertEqual(calls[0].get('condition'), 'System.HasCoreFeature(skinsettingsbatch)')
+        self.assertIsNone(calls[0].get('condition'))
         self.assertEqual(calls[0].text, 'RunScript(script.starlight,config.repair)')
+        clears = [n.text for n in window.findall('onload') if n.text]
+        self.assertIn('ClearProperty(Starlight.Board.Token,home)', clears)
 
     def test_startup_never_repairs(self):
         text = (ROOT / '1080i/Startup.xml').read_text()
@@ -675,29 +686,27 @@ class WidgetContractTests(unittest.TestCase):
         self.assertIn(f'Container({row}).ListItem.Label', text)
         self.assertIsNone(tree.find(f".//control[@id='{slot_ids(1)['feature']}']"))
 
-    def test_native_board_uses_offset_limit_and_one_snapshot(self):
+    def test_native_board_uses_split_plugin_paths_without_custom_attributes(self):
         tree = scenario(widgets=[widget('n', 'board', mode='native', path='videodb://movies/titles/')]).home
         ids = slot_ids(1)
         feature, tiles = (self.contents(tree, ids[name]) for name in ('feature', 'tiles'))
-        self.assertEqual(feature.text, '$INFO[Skin.String(Home.Widget.1.Path)]')
-        self.assertEqual(tiles.text, '$INFO[Skin.String(Home.Widget.1.Path)]')
-        self.assertEqual((feature.get('offset'), feature.get('limit')), ('0', '1'))
-        self.assertEqual((tiles.get('offset'), tiles.get('limit')), ('1', '4'))
-        self.assertEqual(feature.get('snapshot'), 'starlight.widget.1')
-        self.assertEqual(tiles.get('snapshot'), 'starlight.widget.1')
+        self.assertEqual(feature.text, '$INFO[Skin.String(Home.Widget.1.FeaturePath)]')
+        self.assertEqual(tiles.text, '$INFO[Skin.String(Home.Widget.1.TilesPath)]')
+        for content in (feature, tiles):
+            for attribute in ('offset', 'limit', 'snapshot'):
+                self.assertNotIn(attribute, content.attrib)
         for name in ('feature', 'tiles'):
             self.assertEqual(tree.find(f".//control[@id='{ids[name]}']").findall('onclick'), [])
 
-    def test_adapter_board_keeps_partition_paths_and_snapshots(self):
+    def test_adapter_board_keeps_partition_paths_and_no_custom_attributes(self):
         tree = scenario().home
         ids = slot_ids(1)
         feature, tiles = (self.contents(tree, ids[name]) for name in ('feature', 'tiles'))
         self.assertEqual(feature.text, '$INFO[Skin.String(Home.Widget.1.FeaturePath)]')
         self.assertEqual(tiles.text, '$INFO[Skin.String(Home.Widget.1.TilesPath)]')
         for content in (feature, tiles):
-            self.assertIn(content.get('offset', ''), ('',))
-            self.assertIn(content.get('limit', ''), ('',))
-            self.assertIn(content.get('snapshot', ''), ('',))
+            for attribute in ('offset', 'limit', 'snapshot'):
+                self.assertNotIn(attribute, content.attrib)
 
     def test_board_has_one_feature_and_four_tiles(self):
         tree = scenario(widgets=[widget('b', 'board', mode='adapter')]).home
@@ -805,17 +814,15 @@ class SettingsTests(unittest.TestCase):
         self.assertIn('Hub.Navigation', text)
         self.assertIn('Home.Art.Mode', text)
 
-    def test_configuration_rows_need_native_batch_support_and_explain_the_requirement(self):
+    def test_configuration_rows_are_unconditional_on_stock_kodi(self):
         tree = ET.parse(ROOT / '1080i/SkinSettings.xml').getroot()
         for identity, command, help_id in (('719', 'config.hubs', '31467'), ('711', 'config.widgets', '31468')):
             row = next(n for n in tree.iter('control') if n.get('id') == identity)
-            gate = 'System.HasCoreFeature(skinsettingsbatch)'
             with self.subTest(row=identity):
                 self.assertEqual([(n.get('condition'), n.text) for n in row.findall('onclick')],
-                                 [(gate, f'RunScript(script.starlight,{command})')])
-                helps = {n.get('condition'): n.text for n in row.findall('onfocus')}
-                self.assertEqual(helps[gate], f'SetProperty(Starlight.Settings.Help,$LOCALIZE[{help_id}])')
-                self.assertEqual(helps['!' + gate], 'SetProperty(Starlight.Settings.Help,$LOCALIZE[31470])')
+                                 [(None, f'RunScript(script.starlight,{command})')])
+                self.assertEqual([(n.get('condition'), n.text) for n in row.findall('onfocus')],
+                                 [(None, f'SetProperty(Starlight.Settings.Help,$LOCALIZE[{help_id}])')])
 
     def test_obsolete_layout_choices_are_gone(self):
         for name in ('Custom_1106.xml', 'Includes_Settings.xml', 'SkinSettings.xml'):
@@ -848,10 +855,18 @@ class SettingsTests(unittest.TestCase):
 
     def test_new_labels_exist_without_ambiguous_pronouns(self):
         source = (ROOT / 'language/resource.language.en_gb/strings.po').read_text()
-        for number in (31463, 31464, 31465, 31466, 31467, 31470, 31471, 31472, 31473, 31474, 31475, 31476, 31711):
+        for number in (31463, 31464, 31465, 31466, 31467, 31471, 31472, 31473, 31474, 31475, 31477, 31711):
             self.assertIn(f'msgctxt "#{number}"', source)
+        for retired in (31470, 31476):
+            self.assertNotIn(f'msgctxt "#{retired}"', source)
         for text in re.findall(r'msgctxt "#(?:314(?:6[3-9]|7\d)|31711)"\s+msgid "([^"]*)"', source):
             self.assertNotRegex(text, r'\b(?:it|its|It|Its)\b')
+
+    def test_no_xml_uses_custom_core_features(self):
+        for path in (ROOT / '1080i').glob('*.xml'):
+            text = path.read_text()
+            for token in ('HasCoreFeature', 'skinsettingsbatch', 'contentoffset', 'snapshot=', 'offset='):
+                self.assertNotIn(token, text, f'{path.name} still contains {token}')
 
 
 def visible_labels(kodi, root=None):
@@ -860,34 +875,11 @@ def visible_labels(kodi, root=None):
 
 
 class HomeStateTests(unittest.TestCase):
-    """Old cores, damaged documents and first use. Fixed navigation stays usable in every state."""
+    """Damaged documents and first use. Fixed navigation stays usable in every state."""
 
     def assert_fixed_navigation(self, kodi):
         for identity in (901, 902, 907):
             self.assertTrue(kodi.focusable(kodi.controls[str(identity)]), identity)
-
-    def test_old_core_shows_the_update_kodi_state_instead_of_preparing(self):
-        kodi = Kodi(scenario(applied=False, features=()))
-        labels = visible_labels(kodi)
-        self.assertIn('$LOCALIZE[31470]', labels)
-        self.assertNotIn('$LOCALIZE[31466]', labels)
-        self.assertNotIn('$LOCALIZE[31471]', labels)
-        self.assertFalse(kodi.visible(kodi.controls['6902']))
-        self.assertFalse(kodi.visible(kodi.controls['6903']))
-        self.assertFalse(any(n.findtext('texture') == 'busy_horizon.png' and kodi.visible(n)
-                             for n in kodi.tree.iter('control')))
-        self.assertEqual(kodi.leaf('6900'), kodi.leaf('9000'))
-        self.assert_fixed_navigation(kodi)
-
-    def test_old_core_with_a_damaged_document_cannot_reset_and_asks_for_an_update(self):
-        kodi = Kodi(scenario(applied=False, status='damaged', features=()))
-        self.assertIn('$LOCALIZE[31470]', visible_labels(kodi))
-        self.assertNotIn('$LOCALIZE[31471]', visible_labels(kodi))
-        self.assertFalse(kodi.visible(kodi.controls['6903']))
-
-    def test_update_state_never_appears_on_a_supporting_core_or_with_applied_data(self):
-        for kodi in (Kodi(scenario()), Kodi(scenario(applied=False)), Kodi(scenario(features=()))):
-            self.assertNotIn('$LOCALIZE[31470]', visible_labels(kodi))
 
     def test_damaged_document_says_data_is_kept_and_offers_reset(self):
         for applied in (False, True):
@@ -919,11 +911,11 @@ class HomeStateTests(unittest.TestCase):
     def test_ready_home_never_shows_a_state_message(self):
         kodi = Kodi(scenario())
         labels = visible_labels(kodi)
-        for number in (31466, 31470, 31471):
+        for number in (31466, 31471):
             self.assertNotIn(f'$LOCALIZE[{number}]', labels)
         self.assertFalse(kodi.visible(kodi.controls['6903']))
 
-    def test_preparing_shows_only_on_a_supporting_core_with_a_readable_document(self):
+    def test_preparing_shows_when_applied_is_empty_and_not_damaged(self):
         self.assertIn('$LOCALIZE[31466]', visible_labels(Kodi(scenario(applied=False))))
         self.assertIn('$LOCALIZE[31466]', visible_labels(Kodi(scenario(applied=False, status=''))))
         self.assertNotIn('$LOCALIZE[31466]', visible_labels(Kodi(scenario(applied=False, status='damaged'))))
@@ -945,7 +937,7 @@ class WidgetStateTests(unittest.TestCase):
                         self.assertIsNone(group.find('.//content'))
                         labels = visible_labels(kodi, group)
                         self.assertIn('$INFO[Skin.String(Home.Widget.1.Title)]', labels)
-                        self.assertEqual([l for l in labels if l in ('$LOCALIZE[31474]', '$LOCALIZE[31475]', '$LOCALIZE[31476]')],
+                        self.assertEqual([l for l in labels if l in ('$LOCALIZE[31474]', '$LOCALIZE[31475]')],
                                          [f'$LOCALIZE[{reason}]'])
                         button = kodi.controls[ids['empty']]
                         self.assertTrue(kodi.visible(button))
@@ -986,20 +978,13 @@ class WidgetStateTests(unittest.TestCase):
                 self.assertIn('$LOCALIZE[31475]', visible_labels(kodi))
                 self.assertIsNone(kodi.controls[slot_ids(1)['group']].find('.//content'))
 
-    def test_native_board_needs_the_contentoffset_core_feature_on_its_own(self):
+    def test_native_board_expands_ready_on_stock_kodi(self):
         widgets = [widget('n', 'board', path='videodb://movies/titles/'), widget('r', 'row'), widget('h', 'hero'),
                    widget('continue', 'board', mode='adapter')]
-        old = Kodi(scenario(widgets=widgets, features=('skinsettingsbatch',)))
-        first = slot_ids(1)
-        self.assertIsNone(old.controls[first['group']].find('.//content'))
-        self.assertEqual(visible_labels(old, old.controls[first['group']]).count('$LOCALIZE[31476]'), 1)
-        self.assertEqual(old.leaf('6900'), first['empty'])
-        for slot in (2, 3, 4):
-            self.assertIsNotNone(old.controls[slot_ids(slot)['group']].find('.//content'), slot)
         current = Kodi(scenario(widgets=widgets))
+        first = slot_ids(1)
         self.assertIsNotNone(current.controls[first['group']].find('.//content'))
         self.assertEqual(current.leaf('6900'), first['feature'])
-        self.assertNotIn('$LOCALIZE[31476]', visible_labels(current))
 
     def test_every_state_and_layout_keeps_unique_ids_and_resolved_params(self):
         for state in ('ready', 'unavailable', 'unsupported'):
@@ -1308,12 +1293,14 @@ class GeometryTests(unittest.TestCase):
 
 
 class ContractDocumentTests(unittest.TestCase):
-    def test_agents_describe_the_native_batch_and_structure_contract(self):
+    def test_agents_describe_the_stock_kodi_and_structure_contract(self):
         text = (ROOT / 'AGENTS.md').read_text()
         self.assertNotIn('Widget structure changes require `ReloadSkin()`', text)
         self.assertNotIn('Startup and Home request', text)
         self.assertNotIn('config.submenu', text)
-        for needle in ('NeedLoad', 'skinsettingsbatch', 'Starlight.Config.Status', 'Home.Widget.N.State',
+        for forbidden in ('skinsettingsbatch', 'contentoffset', 'HasCoreFeature', 'Skin.SetStrings'):
+            self.assertNotIn(forbidden, text)
+        for needle in ('NeedLoad', 'home.json', 'Starlight.Config.Status', 'Home.Widget.N.State',
                        'Starlight.Hub.Id', 'config.focus', 'config.reset'):
             self.assertIn(needle, text)
 
@@ -1322,18 +1309,210 @@ class ContractDocumentTests(unittest.TestCase):
         self.assertNotIn('and an empty Applied value', text)
         self.assertNotIn('Hub, and Request', text)
         for needle in ('Every Home entry runs `config.repair`', 'Container(id).IsUpdating', '"v":2',
-                       'Helper stores `ready` for a native Board', 'Discover Board'):
+                       'source=native', 'Discover Board'):
             self.assertIn(needle, text)
 
-    def test_candidate_versions_are_preserved_with_the_new_requirements_in_the_news(self):
+    def test_candidate_versions_are_preserved_without_ambiguous_pronouns(self):
         addon = ET.parse(ROOT / 'addon.xml').getroot()
         self.assertEqual(addon.get('version'), '2.1.0')
         self.assertEqual(addon.find(".//import[@addon='script.starlight']").get('version'), '1.1.0')
         news = addon.findtext('.//news')
         self.assertEqual(news.splitlines()[0], 'v2.1.0')
-        self.assertIn('Requires a newer version of Kodi', news)
-        self.assertIn('Back from the root of a hub returns to Home', news)
         self.assertNotRegex(news, r'\b(?:it|its)\b')
+
+
+class NativeBoardSnapshotTests(unittest.TestCase):
+    """Failure tests for the stock-Kodi native Board route and locked cross-process snapshot."""
+
+    def test_native_items_rejects_invalid_media_and_unsafe_paths(self):
+        module = load('home_content')
+        called = []
+        rpc = lambda method, params: called.append((method, params)) or {}
+        for bad_media, bad_path in (
+            ('programs', 'videodb://movies/titles/'),
+            ('video', ''),
+            ('video', 'script://skin.starlight/'),
+            ('video', 'videodb://movies/../secret/'),
+            ('video', 'https://example.com/list'),
+            ('music', 'favourites://bad'),
+        ):
+            with self.subTest(media=bad_media, path=bad_path):
+                with self.assertRaises(ValueError):
+                    module.native_items(bad_media, bad_path, rpc)
+        self.assertEqual(called, [])
+
+    def test_native_items_queries_files_get_directory_with_expected_media_and_fields(self):
+        module = load('home_content')
+        calls = []
+
+        def rpc(method, params):
+            calls.append((method, params))
+            return {'files': [{'label': 'Dune', 'file': 'videodb://movies/titles/1', 'filetype': 'file', 'type': 'movie', 'id': 1}]}
+        rows = module.native_items('video', 'videodb://movies/titles/', rpc)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(calls[-1][0], 'Files.GetDirectory')
+        self.assertEqual(calls[-1][1]['media'], 'video')
+        self.assertEqual(calls[-1][1]['directory'], 'videodb://movies/titles/')
+        module.native_items('tv', 'pvr://channels/tv/All channels/', rpc)
+        self.assertEqual(calls[-1][1]['media'], 'video')
+        module.native_items('music', 'musicdb://albums/', rpc)
+        self.assertEqual(calls[-1][1]['media'], 'music')
+        self.assertIn('artist', calls[-1][1]['properties'])
+
+    def test_shared_snapshot_serializes_concurrent_board_halves_to_one_fetch(self):
+        import tempfile, threading, time
+        module = load('home_content')
+        with tempfile.TemporaryDirectory() as folder:
+            db_path = Path(folder) / 'board-cache.db'
+            fetch_count = [0]
+            gate = threading.Event()
+
+            def fetcher():
+                fetch_count[0] += 1
+                time.sleep(0.05)
+                return [{'label': f'Item {n}', 'file': f'videodb://movies/{n}'} for n in range(6)]
+
+            results = [None, None]
+            errors = []
+
+            def worker(idx, part):
+                try:
+                    gate.wait()
+                    rows = module.shared_snapshot('native:abc', 'tok1', 15, fetcher, db_path)
+                    results[idx] = module.partition(rows, part)
+                except Exception as exc:
+                    errors.append(exc)
+
+            t1 = threading.Thread(target=worker, args=(0, 'feature'))
+            t2 = threading.Thread(target=worker, args=(1, 'tiles'))
+            t1.start(); t2.start(); gate.set()
+            t1.join(); t2.join()
+            self.assertEqual(errors, [])
+            self.assertEqual(fetch_count[0], 1)
+            self.assertEqual([r['label'] for r in results[0]], ['Item 0'])
+            self.assertEqual([r['label'] for r in results[1]], ['Item 1', 'Item 2', 'Item 3', 'Item 4'])
+
+            # Token change invalidates immediately even within TTL.
+            module.shared_snapshot('native:abc', 'tok2', 15, fetcher, db_path)
+            self.assertEqual(fetch_count[0], 2)
+
+            # Expiry invalidates.
+            clock = [1000.0]
+            module.shared_snapshot('native:abc', 'tok2', 15, fetcher, db_path, now=lambda: clock[0])
+            self.assertEqual(fetch_count[0], 3)
+            clock[0] = 1010.0
+            module.shared_snapshot('native:abc', 'tok2', 15, fetcher, db_path, now=lambda: clock[0])
+            self.assertEqual(fetch_count[0], 3)
+            clock[0] = 1020.0
+            module.shared_snapshot('native:abc', 'tok2', 15, fetcher, db_path, now=lambda: clock[0])
+            self.assertEqual(fetch_count[0], 4)
+
+    def test_shared_snapshot_never_caches_errors_and_retries_cleanly(self):
+        import tempfile
+        module = load('home_content')
+        with tempfile.TemporaryDirectory() as folder:
+            db_path = Path(folder) / 'board-cache.db'
+            attempts = [0]
+
+            def flaky():
+                attempts[0] += 1
+                if attempts[0] == 1:
+                    raise RuntimeError('provider down')
+                return [{'label': 'Recovered'}]
+
+            with self.assertRaises(RuntimeError):
+                module.shared_snapshot('native:err', 'tok1', 15, flaky, db_path)
+            rows = module.shared_snapshot('native:err', 'tok1', 15, flaky, db_path)
+            self.assertEqual(rows, [{'label': 'Recovered'}])
+            self.assertEqual(attempts[0], 2)
+
+    def test_home_native_listing_preserves_folder_flag_resume_point_and_art(self):
+        import tempfile
+        added = []
+        content_set = []
+        ended = []
+
+        class FakeTag:
+            def __init__(self):
+                self.calls = {}
+
+            def __getattr__(self, name):
+                def record(*args):
+                    self.calls[name] = args
+                return record
+
+        class FakeListItem:
+            def __init__(self, label='', label2='', path=''):
+                self.label, self.label2, self.path = label, label2, path
+                self.props, self.art = {}, {}
+                self.video_tag, self.music_tag = FakeTag(), FakeTag()
+
+            def setProperty(self, k, v): self.props[k] = v
+            def setArt(self, art): self.art.update(art)
+            def getVideoInfoTag(self): return self.video_tag
+            def getMusicInfoTag(self): return self.music_tag
+
+        props = {}
+
+        class FakeWindow:
+            def getProperty(self, k): return props.get(k, '')
+            def setProperty(self, k, v): props[k] = v
+            def clearProperty(self, k): props.pop(k, None)
+
+        with tempfile.TemporaryDirectory() as folder:
+            fake_xbmc = ModuleType('xbmc')
+            fake_xbmc.LOGERROR = 4
+            fake_xbmc.log = lambda *a: None
+            fake_xbmc.VideoStreamDetail = lambda **kw: kw
+            fake_xbmc.getLocalizedString = lambda n: {31016: 'Resume', 31017: 'Play', 31018: '%s left', 31019: '%d m', 31038: 'S%d E%d · %s', 31039: '%d h %d m'}.get(n, '')
+            rpc_calls = []
+
+            def fake_rpc(payload):
+                req = json.loads(payload)
+                rpc_calls.append(req['method'])
+                if req['method'] == 'Textures.GetTextures':
+                    return json.dumps({'result': {'textures': [{'cachedurl': 'a/a.jpg'}]}})
+                return json.dumps({'result': {'files': [
+                    {'label': 'The Expanse', 'file': 'videodb://tvshows/titles/5/', 'filetype': 'directory',
+                     'type': 'tvshow', 'id': 5, 'year': 2015, 'art': {'fanart': 'f1.jpg'}},
+                    {'label': 'Dune', 'file': '/media/dune.mkv', 'filetype': 'file', 'type': 'movie',
+                     'id': 9, 'year': 2021, 'runtime': 9300, 'resume': {'position': 1800, 'total': 9300},
+                     'playcount': 0, 'art': {}},
+                ]}})
+
+            fake_xbmc.executeJSONRPC = fake_rpc
+            fake_gui = ModuleType('xbmcgui')
+            fake_gui.ListItem = FakeListItem
+            fake_gui.Window = lambda wid: FakeWindow()
+            fake_plugin = ModuleType('xbmcplugin')
+            fake_plugin.addDirectoryItem = lambda h, path, item, isFolder=False: added.append((path, item, isFolder))
+            fake_plugin.setContent = lambda h, kind: content_set.append(kind)
+            fake_plugin.endOfDirectory = lambda h, succeeded=True, cacheToDisc=True: ended.append(succeeded)
+            fake_vfs = ModuleType('xbmcvfs')
+            fake_vfs.translatePath = lambda p: folder + '/'
+
+            url = '?source=native&part=feature&media=video&path=' + url_quote('videodb://movies/titles/', safe='')
+            with patch.dict(sys.modules, {'xbmc': fake_xbmc, 'xbmcgui': fake_gui, 'xbmcplugin': fake_plugin, 'xbmcvfs': fake_vfs}), \
+                 patch.object(sys, 'argv', ['home.py', '1', url]):
+                spec = importlib.util.spec_from_file_location('home_test_mod', ROOT / 'resources/home.py')
+                home_mod = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(home_mod)
+                home_mod.listing()
+                # Now fetch tiles with the same token: must reuse the single Files.GetDirectory fetch!
+                sys.argv = ['home.py', '2', url.replace('part=feature', 'part=tiles')]
+                home_mod.listing()
+
+            self.assertEqual(ended, [True, True])
+            self.assertEqual(rpc_calls.count('Files.GetDirectory'), 1)
+            self.assertEqual(len(added), 2)
+            # Item 0 (feature) is a folder: isFolder=True, NOT IsPlayable=true.
+            self.assertTrue(added[0][2])
+            self.assertNotEqual(added[0][1].props.get('IsPlayable'), 'true')
+            # Item 1 (tiles[0]) is a playable movie with resume point set.
+            self.assertFalse(added[1][2])
+            self.assertEqual(added[1][1].props.get('IsPlayable'), 'true')
+            self.assertEqual(added[1][1].video_tag.calls.get('setResumePoint'), (1800, 9300))
+            self.assertEqual(added[1][1].video_tag.calls.get('setDbId'), (9,))
 
 
 def load(name):

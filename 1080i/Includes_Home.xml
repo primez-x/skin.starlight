@@ -1078,20 +1078,10 @@
           <top>100</top>
           <width>1500</width>
           <height>40</height>
-          <label>$LOCALIZE[31476]</label>
-          <font>font_body</font>
-          <textcolor>mist</textcolor>
-          <visible>Skin.String(Home.Widget.$PARAM[n].State,ready) + Skin.String(Home.Widget.$PARAM[n].Layout,board) + Skin.String(Home.Widget.$PARAM[n].BoardMode,native) + !System.HasCoreFeature(contentoffset)</visible>
-        </control>
-        <control type="label">
-          <left>0</left>
-          <top>100</top>
-          <width>1500</width>
-          <height>40</height>
           <label>$LOCALIZE[31475]</label>
           <font>font_body</font>
           <textcolor>mist</textcolor>
-          <visible>!Skin.String(Home.Widget.$PARAM[n].State,unavailable) + ![Skin.String(Home.Widget.$PARAM[n].State,ready) + Skin.String(Home.Widget.$PARAM[n].Layout,board) + Skin.String(Home.Widget.$PARAM[n].BoardMode,native) + !System.HasCoreFeature(contentoffset)]</visible>
+          <visible>!Skin.String(Home.Widget.$PARAM[n].State,unavailable)</visible>
         </control>
         <control type="button" id="$PARAM[empty]">
           <left>0</left>
@@ -1312,15 +1302,10 @@
         <param name="source" value="" />
         <param name="target" value="$INFO[Skin.String(Home.Widget.$PARAM[n].Target)]" />
         <param name="metadata" value="$INFO[ListItem.Year,,   ][COLOR mist]$INFO[ListItem.Mpaa,,   ]$INFO[ListItem.Duration,,   ]$VAR[HomeVideoQuality][/COLOR]" />
-        <param name="feature_url" value="$INFO[Skin.String(Home.Widget.$PARAM[n].Path)]" />
+        <param name="feature_url" value="$INFO[Skin.String(Home.Widget.$PARAM[n].FeaturePath)]" />
         <param name="feature_part" value="" />
-        <param name="tiles_url" value="$INFO[Skin.String(Home.Widget.$PARAM[n].Path)]" />
+        <param name="tiles_url" value="$INFO[Skin.String(Home.Widget.$PARAM[n].TilesPath)]" />
         <param name="tiles_part" value="" />
-        <param name="feature_offset" value="0" />
-        <param name="feature_limit" value="1" />
-        <param name="tiles_offset" value="1" />
-        <param name="tiles_limit" value="4" />
-        <param name="snapshot" value="starlight.widget.$PARAM[n]" />
       </include>
       <include content="HomeHeroWidget" condition="Skin.String(Home.Widget.$PARAM[n].Layout,hero) + !Skin.String(Home.Widget.$PARAM[n].BoardMode,native)">
         <param name="group" value="$PARAM[group]" />
@@ -1513,7 +1498,7 @@
     <param name="x" default="48" />
     <param name="visible" default="!String.IsEmpty(Skin.String(Starlight.Config.Applied)) + !Skin.String(Starlight.Config.Status,damaged)" />
     <definition>
-      <include content="HomeWidgetReady" condition="!String.IsEmpty(Skin.String(Home.Widget.$PARAM[n].Id)) + Skin.String(Home.Widget.$PARAM[n].State,ready) + !String.IsEmpty(Skin.String(Home.Widget.$PARAM[n].Layout)) + ![Skin.String(Home.Widget.$PARAM[n].Layout,board) + Skin.String(Home.Widget.$PARAM[n].BoardMode,native) + !System.HasCoreFeature(contentoffset)]">
+      <include content="HomeWidgetReady" condition="!String.IsEmpty(Skin.String(Home.Widget.$PARAM[n].Id)) + Skin.String(Home.Widget.$PARAM[n].State,ready) + !String.IsEmpty(Skin.String(Home.Widget.$PARAM[n].Layout))">
         <param name="n" value="$PARAM[n]" />
         <param name="group" value="$PARAM[group]" />
         <param name="feature" value="$PARAM[feature]" />
@@ -1525,7 +1510,7 @@
         <param name="x" value="$PARAM[x]" />
         <param name="visible" value="$PARAM[visible]" />
       </include>
-      <include content="HomeWidgetState" condition="!String.IsEmpty(Skin.String(Home.Widget.$PARAM[n].Id)) + ![Skin.String(Home.Widget.$PARAM[n].State,ready) + !String.IsEmpty(Skin.String(Home.Widget.$PARAM[n].Layout)) + ![Skin.String(Home.Widget.$PARAM[n].Layout,board) + Skin.String(Home.Widget.$PARAM[n].BoardMode,native) + !System.HasCoreFeature(contentoffset)]]">
+      <include content="HomeWidgetState" condition="!String.IsEmpty(Skin.String(Home.Widget.$PARAM[n].Id)) + ![Skin.String(Home.Widget.$PARAM[n].State,ready) + !String.IsEmpty(Skin.String(Home.Widget.$PARAM[n].Layout))]">
         <param name="n" value="$PARAM[n]" />
         <param name="group" value="$PARAM[group]" />
         <param name="feature" value="$PARAM[feature]" />
@@ -1557,11 +1542,6 @@
     <param name="feature_part" default="&amp;part=feature" />
     <param name="tiles_url" default="plugin://skin.starlight/?source=" />
     <param name="tiles_part" default="&amp;part=tiles" />
-    <param name="feature_offset" default="" />
-    <param name="feature_limit" default="" />
-    <param name="tiles_offset" default="" />
-    <param name="tiles_limit" default="" />
-    <param name="snapshot" default="" />
     <param name="playable" default="true" />
     <param name="feature_top" default="40" />
     <param name="feature_text_top" default="198" />
@@ -1589,7 +1569,7 @@
           <scrolltime>220</scrolltime>
           <onfocus>SetProperty(Starlight.Container,$PARAM[feature],home)</onfocus>
           <onback>SetFocus(9000)</onback>
-          <content target="$PARAM[target]" browse="never" offset="$PARAM[feature_offset]" limit="$PARAM[feature_limit]" snapshot="$PARAM[snapshot]">$PARAM[feature_url]$PARAM[source]$PARAM[feature_part]</content>
+          <content target="$PARAM[target]" browse="never">$PARAM[feature_url]$PARAM[source]$PARAM[feature_part]</content>
           <itemlayout width="968" height="575">
             <include content="HomeLibraryCard">
               <param name="id" value="$PARAM[feature]" />
@@ -1658,7 +1638,7 @@
           <scrolltime>220</scrolltime>
           <onfocus>SetProperty(Starlight.Container,$PARAM[tiles],home)</onfocus>
           <onback>SetFocus(9000)</onback>
-          <content target="$PARAM[target]" browse="never" offset="$PARAM[tiles_offset]" limit="$PARAM[tiles_limit]" snapshot="$PARAM[snapshot]">$PARAM[tiles_url]$PARAM[source]$PARAM[tiles_part]</content>
+          <content target="$PARAM[target]" browse="never">$PARAM[tiles_url]$PARAM[source]$PARAM[tiles_part]</content>
           <itemlayout width="365" height="268">
             <include content="HomeLibraryCard">
               <param name="id" value="$PARAM[tiles]" />

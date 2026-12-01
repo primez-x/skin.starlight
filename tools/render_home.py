@@ -54,9 +54,6 @@ DEFAULT_WIDGETS = [adapter_widget('continue', 'Continue watching', 'board'),
                     'path': 'pvr://channels/tv/All channels/?view=lastplayed'}]
 
 
-CORE_FEATURES = ('skinsettingsbatch', 'contentoffset')
-
-
 def configured_settings(hubs=None, widgets=None, navigation='rail', applied=True, status='ready'):
     """Skin strings the helper derives from the configuration document (compact, enabled entries only).
 
@@ -83,9 +80,7 @@ def configured_settings(hubs=None, widgets=None, navigation='rail', applied=True
 
 
 class HomePreview:
-    def __init__(self, art, rail=False, settings=None, properties=None, features=CORE_FEATURES, natives=None,
-                 updating=()):
-        self.features = set(features)
+    def __init__(self, art, rail=False, settings=None, properties=None, natives=None, updating=()):
         self.natives = natives or {}
         self.updating = {int(identity) for identity in updating}
         self.focus = 902 if rail else 6011
@@ -115,13 +110,17 @@ class HomePreview:
                 content = node.find('content')
                 url = self.resolve(content.text or '')
                 args = parse_qs(urlsplit(url).query)
-                rows = self.samples.get(args['source'][0], []) if 'source' in args else self.native_rows(url)
+                if args.get('source', [''])[0] == 'native':
+                    rows = self.native_rows(args.get('path', [''])[0])
+                elif 'source' in args:
+                    rows = self.samples.get(args['source'][0], [])
+                else:
+                    rows = self.native_rows(url)
                 part = args.get('part', ['row'])[0]
                 if 'source' in args:
                     rows = rows[:1] if part == 'feature' else rows[1:5] if part == 'tiles' else rows
-                start = int(content.get('offset') or 0)
-                stop = start + int(content.get('limit')) if content.get('limit') and 'source' not in args else None
-                self.containers[int(node.get('id'))] = rows[start:stop]
+                stop = int(content.get('limit')) if content.get('limit') and 'source' not in args else None
+                self.containers[int(node.get('id'))] = rows[:stop]
 
     def native_rows(self, url):
         """Provider folders keep their own FileItems; the preview shows library samples for library paths."""
@@ -223,8 +222,6 @@ class HomePreview:
         if match: return int(match[1]) in self.updating
         if expression.startswith('System.Time('): return expression == 'System.Time(12:00,18:00)'
         if expression.startswith('System.HasAddon('): return True
-        match = re.fullmatch(r'System.HasCoreFeature\(([^)]+)\)', expression)
-        if match: return match[1] in self.features
         match = re.fullmatch(r'ListItem\.(IsFolder|IsPlayable)', expression)
         if match: return self.item.get(match[1]) == 'true'
         match = re.fullmatch(r'Skin.HasSetting\(([^)]+)\)', expression)
@@ -383,9 +380,5 @@ if __name__ == '__main__':
     parser.add_argument('--art',type=Path,required=True)
     parser.add_argument('--rail-open',action='store_true')
     parser.add_argument('--setting',action='append',default=[],metavar='KEY=VALUE')
-    parser.add_argument('--without-feature',action='append',default=[],choices=CORE_FEATURES,
-                        help='Render as a Kodi core that lacks this feature.')
     args=parser.parse_args()
-    features=[name for name in CORE_FEATURES if name not in args.without_feature]
-    HomePreview(args.art,args.rail_open,{**configured_settings(),**dict(s.split('=',1) for s in args.setting)},
-                features=features).save(args.output)
+    HomePreview(args.art,args.rail_open,{**configured_settings(),**dict(s.split('=',1) for s in args.setting)}).save(args.output)
