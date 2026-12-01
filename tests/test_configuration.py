@@ -1324,6 +1324,11 @@ class ContractDocumentTests(unittest.TestCase):
 class NativeBoardSnapshotTests(unittest.TestCase):
     """Failure tests for the stock-Kodi native Board route and locked cross-process snapshot."""
 
+    def test_duration_label_falls_back_when_localized_templates_are_empty(self):
+        module = load('home_content')
+        self.assertEqual(module.duration_label(95, '', ''), '1 h 35 m')
+        self.assertEqual(module.duration_label(42, '', ''), '42 m')
+
     def test_native_items_rejects_invalid_media_and_unsafe_paths(self):
         module = load('home_content')
         called = []

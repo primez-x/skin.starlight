@@ -82,6 +82,8 @@ def playback(row):
 
 def duration_label(minutes, hours='%d h %d m', short='%d m'):
     total = max(0, math.ceil(minutes))
+    hours = hours or '%d h %d m'
+    short = short or '%d m'
     return hours % divmod(total, 60) if total >= 60 else short % total
 
 
