@@ -34,18 +34,18 @@
       </control>
       <control type="label" id="401">
         <left>88</left>
-        <top>14</top>
+        <top>12</top>
         <width>504</width>
-        <height>30</height>
+        <height>32</height>
         <label />
-        <font>font_label_large</font>
+        <font>font_body_large</font>
       </control>
       <control type="fadelabel" id="402">
         <left>88</left>
         <top>46</top>
         <width>504</width>
-        <height>26</height>
-        <font>font_body_small</font>
+        <height>28</height>
+        <font>font_body</font>
         <textcolor>mist</textcolor>
         <scrollout>false</scrollout>
         <pauseatend>2000</pauseatend>

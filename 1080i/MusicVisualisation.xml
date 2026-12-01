@@ -87,7 +87,7 @@
         <width>200</width>
         <height>28</height>
         <label>$LOCALIZE[31209]</label>
-        <font>font_label_small</font>
+        <font>font_body</font>
         <textcolor>mist</textcolor>
         <align>center</align>
       </control>

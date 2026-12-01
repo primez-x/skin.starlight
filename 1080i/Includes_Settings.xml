@@ -13,10 +13,10 @@
     <definition>
       <control type="label">
         <left>196</left>
-        <top>110</top>
+        <top>56</top>
         <width>1420</width>
-        <height>76</height>
-        <font>font_title</font>
+        <height>56</height>
+        <font>font_hub_title</font>
         <textcolor>frost</textcolor>
         <label>$PARAM[title]</label>
       </control>
@@ -53,7 +53,7 @@
   </include>
   <include name="SettingsSpinStyle">
     <definition>
-      <spinposx>1460</spinposx>
+      <spinposx>24</spinposx>
       <spinposy>20</spinposy>
       <spinwidth>32</spinwidth>
       <spinheight>36</spinheight>
@@ -68,7 +68,7 @@
     <definition>
       <control type="grouplist" id="3">
         <left>196</left>
-        <top>210</top>
+        <top>144</top>
         <width>1644</width>
         <height>64</height>
         <orientation>horizontal</orientation>
@@ -80,9 +80,9 @@
       </control>
       <control type="grouplist" id="5">
         <left>196</left>
-        <top>310</top>
+        <top>240</top>
         <width>1644</width>
-        <height>560</height>
+        <height>630</height>
         <orientation>vertical</orientation>
         <itemgap>6</itemgap>
         <onup>3</onup>
@@ -93,9 +93,9 @@
       </control>
       <control type="scrollbar" id="60">
         <left>1860</left>
-        <top>310</top>
+        <top>240</top>
         <width>6</width>
-        <height>560</height>
+        <height>630</height>
         <orientation>vertical</orientation>
         <texturesliderbackground>progress_track.png</texturesliderbackground>
         <texturesliderbar>progress_frost.png</texturesliderbar>
@@ -107,10 +107,10 @@
       </control>
       <control type="label" id="2">
         <left>196</left>
-        <top>110</top>
+        <top>56</top>
         <width>1400</width>
-        <height>76</height>
-        <font>font_title</font>
+        <height>56</height>
+        <font>font_hub_title</font>
         <textcolor>frost</textcolor>
         <label />
       </control>
@@ -480,20 +480,11 @@
     <definition>
       <itemlayout width="$PARAM[width]" height="104">
         <control type="image">
-          <left>0</left>
-          <top>0</top>
-          <width>$PARAM[width]</width>
-          <height>98</height>
-          <texture border="capsule_border">glass_capsule.png</texture>
-          <visible>Control.HasFocus($PARAM[id])</visible>
-        </control>
-        <control type="image">
           <left>20</left>
           <top>14</top>
           <width>90</width>
           <height>68</height>
           <texture>$INFO[ListItem.Icon]</texture>
-          <aspectratio>keep</aspectratio>
           <aspectratio>keep</aspectratio>
         </control>
         <control type="label">
@@ -1065,7 +1056,6 @@
     </definition>
   </include>
   <variable name="SettingsRowSurface">
-    <value condition="ControlGroup(5).HasFocus | ControlGroup(700).HasFocus">glass_capsule.png</value>
     <value />
   </variable>
   <variable name="SettingsCategoryFocus">

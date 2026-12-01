@@ -176,7 +176,7 @@
             <width>170</width>
             <height>28</height>
             <label>$INFO[ListItem.Label2]</label>
-            <font>font_label_small</font>
+            <font>font_body</font>
             <textcolor>mist</textcolor>
           </control>
         </control>
@@ -243,7 +243,7 @@
             <width>170</width>
             <height>28</height>
             <label>$INFO[ListItem.Label2]</label>
-            <font>font_label_small</font>
+            <font>font_body</font>
             <textcolor>mist</textcolor>
           </control>
         </control>

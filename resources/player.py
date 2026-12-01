@@ -10,8 +10,10 @@ import xbmcgui
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'lib'))
 from home import cached_blurred_art, rpc
-from home_content import duration_label
-from player_content import audio_state, queue_snapshot, play_queue_item, pill_geometry
+from player_content import (
+    audio_state, pill_geometry, play_queue_item, queue_snapshot,
+    track_artist, track_duration, track_thumb,
+)
 
 VISUALISATION = 12006
 QUEUE = 11104
@@ -66,13 +68,13 @@ def queue_listing(handle, args):
         return
     snapshot = json.loads(xbmcgui.Window(QUEUE).getProperty('Starlight.Queue.Items') or '{}')
     for row in snapshot.get(key, []):
-        item = xbmcgui.ListItem(label=row.get('title') or row.get('label', ''),
-                               label2=' / '.join(row.get('artist', [])), path=row.get('file', ''))
-        art = row.get('art', {})
-        item.setArt({'thumb': art.get('thumb') or art.get('poster') or 'special://skin/media/player/album_placeholder.png'})
+        title = row.get('title') or row.get('label') or Path(row.get('file', '')).stem
+        item = xbmcgui.ListItem(label=title, label2=track_artist(row), path=row.get('file', ''))
+        item.setArt({'thumb': track_thumb(row)})
         item.setProperty('Starlight.Action', xbmc.getLocalizedString(31201))
-        if row.get('duration'):
-            item.setProperty('Starlight.Time', duration_label(row['duration'] / 60, xbmc.getLocalizedString(31039), xbmc.getLocalizedString(31019)))
+        formatted = track_duration(row.get('duration'))
+        if formatted:
+            item.setProperty('Starlight.Time', formatted)
         item.setProperty('Starlight.Queue.Position', str(row['position']))
         item.setProperty('Starlight.Queue.File', row.get('file', ''))
         xbmcplugin.addDirectoryItem(handle, '', item, isFolder=False)

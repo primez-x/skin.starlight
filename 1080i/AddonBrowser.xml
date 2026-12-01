@@ -15,18 +15,18 @@
       </include>
       <control type="label">
         <left>196</left>
-        <top>210</top>
+        <top>124</top>
         <width>1644</width>
-        <height>54</height>
-        <font>font_label</font>
+        <height>44</height>
+        <font>font_body</font>
         <textcolor>mist</textcolor>
-        <label>$INFO[Container.FolderPath]</label>
+        <label>$INFO[Container.FolderName]</label>
       </control>
       <control type="list" id="50">
         <left>196</left>
-        <top>310</top>
+        <top>188</top>
         <width>1644</width>
-        <height>630</height>
+        <height>760</height>
         <orientation>vertical</orientation>
         <onleft>9000</onleft>
         <onup>9000</onup>

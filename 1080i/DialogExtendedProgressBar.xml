@@ -10,7 +10,6 @@
       <include content="StatusSlot">
         <param name="background" value="true" />
       </include>
-      <include content="BusyStars" />
       <control type="image">
         <left>0</left>
         <top>0</top>
@@ -25,17 +24,17 @@
         <left>102</left>
         <top>10</top>
         <width>490</width>
-        <height>36</height>
+        <height>34</height>
         <label />
-        <font>font_label_large</font>
+        <font>font_body_large</font>
       </control>
       <control type="label" id="31">
         <left>102</left>
-        <top>42</top>
+        <top>44</top>
         <width>490</width>
         <height>28</height>
         <label />
-        <font>font_label_small</font>
+        <font>font_body</font>
         <textcolor>mist</textcolor>
       </control>
       <control type="progress" id="32">
@@ -49,9 +48,6 @@
         <righttexture />
         <overlaytexture />
       </control>
-      <include content="BusyStars">
-        <param name="front" value="true" />
-      </include>
     </control>
   </controls>
 </window>

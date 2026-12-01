@@ -841,15 +841,6 @@
           <top>0</top>
           <width>$PARAM[width]</width>
           <height>$PARAM[height]</height>
-          <colordiffuse>44FFFFFF</colordiffuse>
-          <texture border="panel_border">glass_panel.png</texture>
-          <visible>$PARAM[active]</visible>
-        </control>
-        <control type="image">
-          <left>0</left>
-          <top>0</top>
-          <width>$PARAM[width]</width>
-          <height>$PARAM[height]</height>
           <texture diffuse="$PARAM[mask]">card_shade.png</texture>
           <visible>!$PARAM[feature] + Control.HasFocus($PARAM[id]) + $PARAM[selected]</visible>
         </control>
@@ -971,7 +962,7 @@
         <visible>!$PARAM[feature]</visible>
         <include content="InactiveRowFade">
           <param name="active" value="$PARAM[active]" />
-          <param name="opacity" value="40" />
+          <param name="opacity" value="70" />
         </include>
       </control>
       <control type="label">
@@ -984,7 +975,7 @@
         <visible>!$PARAM[feature]</visible>
         <include content="InactiveRowFade">
           <param name="active" value="$PARAM[active]" />
-          <param name="opacity" value="40" />
+          <param name="opacity" value="70" />
         </include>
         <textcolor>mist</textcolor>
       </control>
@@ -2062,23 +2053,6 @@
           <height>64</height>
           <texture border="capsule_border">frost_fill.png</texture>
           <visible>[$PARAM[active]] + [ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
-          <animation effect="fade" start="0" end="100" time="160">Visible</animation>
-        </control>
-        <control type="image">
-          <left>0</left>
-          <top>0</top>
-          <width>68</width>
-          <height>64</height>
-          <texture border="capsule_border">glass_capsule.png</texture>
-          <visible>[ControlGroup(9000).HasFocus + !Control.HasFocus($PARAM[id])] + ![ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
-        </control>
-        <control type="image">
-          <left>0</left>
-          <top>0</top>
-          <width>272</width>
-          <height>64</height>
-          <texture border="capsule_border">glass_capsule.png</texture>
-          <visible>[ControlGroup(9000).HasFocus + !Control.HasFocus($PARAM[id])] + [ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
           <animation effect="fade" start="0" end="100" time="160">Visible</animation>
         </control>
         <control type="image">

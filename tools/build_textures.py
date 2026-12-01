@@ -42,14 +42,14 @@ def gradient(size, stops):
     return canvas
 
 
-def surface(size, radius, focus=False, selected=False):
+def surface(size, radius, focus=False, selected=False, opacity=.42):
     if selected:
         canvas = Image.new('RGBA', (size[0] * SCALE, size[1] * SCALE), rgba(FROST, .16))
     elif focus:
         canvas = gradient(size, [(0, rgba((255, 255, 255), .36)),
                                  (.7, rgba((255, 255, 255), .14)), (1, rgba(GOLD, .18))])
     else:
-        canvas = Image.new('RGBA', (size[0] * SCALE, size[1] * SCALE), rgba((8, 12, 20), .42))
+        canvas = Image.new('RGBA', (size[0] * SCALE, size[1] * SCALE), rgba((8, 12, 20), opacity))
         canvas = Image.alpha_composite(canvas, gradient(size, [
             (0, rgba((255, 255, 255), .13)), (1, rgba((255, 255, 255), .05))]))
     shape = mask(size, radius)
@@ -70,6 +70,15 @@ def surface(size, radius, focus=False, selected=False):
         rim.putalpha(ImageChops.multiply(rim.getchannel('A'), band))
         canvas = Image.alpha_composite(canvas, rim)
     return canvas.resize(size, Image.Resampling.LANCZOS)
+
+
+def card_focus(size, radius):
+    """Rim-only focus G frame for image cards: white upper rim, gold lower rim, zero interior wash."""
+    canvas = surface(size, radius, focus=True)
+    inner = mask(size, radius, 2).resize(canvas.size)
+    zero = Image.new('L', canvas.size, 0)
+    canvas.putalpha(Image.composite(zero, canvas.getchannel('A'), inner))
+    return canvas
 
 
 def glow(size, radius):
@@ -146,8 +155,10 @@ def backdrop_shade():
     pixels = canvas.load()
     for y in range(270):
         for x in range(480):
-            left = .55 * max(0, 1 - x / 336)
-            bottom = .85 * max(0, (y / 269 - .55) / .45)
+            # Hold 85% void protection across the x=0..976 text zone (0..244 at 1/4 scale), then ease off.
+            nx = x / 479
+            left = .85 if nx <= .48 else .85 * max(0, 1 - (nx - .48) / .42)
+            bottom = .88 * max(0, (y / 269 - .52) / .48)
             pixels[x, y] = (3, 5, 10, round((1 - (1 - left) * (1 - bottom)) * 255))
     return canvas
 
@@ -157,17 +168,14 @@ def art_falloff():
     pixels = canvas.load()
     for y in range(300):
         for x in range(500):
-            radius = math.hypot((x / 500 - .72) / .62, (y / 300 - .28) / .70)
-            pixels[x, y] = (255, 255, 255, round(255 * min(1, max(0, (1 - radius) / .55))))
+            # Keep sharp fanart in the upper-right region and clear of the x=196..976 text zone.
+            radius = math.hypot((x / 500 - .76) / .46, (y / 300 - .28) / .58)
+            pixels[x, y] = (255, 255, 255, round(255 * min(1, max(0, (1 - radius) / .50))))
     return canvas
 
 
 def feature_focus():
-    canvas = surface((104, 104), 26, focus=True)
-    inner = mask((104, 104), 26, 2).resize(canvas.size)
-    alpha = canvas.getchannel('A')
-    canvas.putalpha(Image.composite(alpha.point(lambda a: round(a * .3)), alpha, inner))
-    return canvas
+    return card_focus((104, 104), 26)
 
 
 def feature_shade():
@@ -215,11 +223,11 @@ def corner_shade():
 def build(output):
     output.mkdir(parents=True, exist_ok=True)
     textures = {
-        'glass_panel.png': surface((96, 96), CONSTANTS['panel_border']),
+        'glass_panel.png': surface((96, 96), CONSTANTS['panel_border'], opacity=.88),
         'glass_capsule.png': surface((132, 68), CONSTANTS['capsule_border']),
         'focus_button.png': surface((132, 68), CONSTANTS['focus_border'], focus=True),
         'focus_glow.png': glow((132, 68), CONSTANTS['focus_border']),
-        'focus_card.png': surface((68, 68), CONSTANTS['card_border'], focus=True),
+        'focus_card.png': card_focus((68, 68), CONSTANTS['card_border']),
         'focus_card_glow.png': glow((68, 68), CONSTANTS['card_border']),
         'frost_fill.png': surface((132, 68), CONSTANTS['capsule_border'], selected=True),
         'playhead_glow.png': point_sprite(),
@@ -286,7 +294,7 @@ def build(output):
     for frame in range(24):
         textures[f'busy/frame_{frame:02d}.png'] = busy_frame(frame)
     textures.update(__import__('textures_player').player_textures())
-    build_library_textures(textures, mask, surface, glow)
+    build_library_textures(textures, mask, surface, glow, card_focus)
     for name, texture in sorted(textures.items()):
         target = output / name
         target.parent.mkdir(parents=True, exist_ok=True)
