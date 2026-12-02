@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.starlight" name="Starlight" version="2.3.0" provider-name="primez-x">
+<addon id="skin.starlight" name="Starlight" version="2.3.1" provider-name="primez-x">
   <requires>
     <import addon="xbmc.gui" version="5.17.0"/>
     <import addon="xbmc.python" version="3.0.0"/>
@@ -16,7 +16,12 @@
     <description lang="en_GB">Starlight brings smoked glass, warm gold focus, and Manrope type to Kodi. Home presents a library board and a shared hub rail.</description>
     <platform>all</platform>
     <license>GPL-2.0-or-later</license>
-    <news>v2.3.0
+    <news>v2.3.1
+Music art that fails to load (a missing file or an unreachable server) now shows the album placeholder on the Now Playing stage, in the queue, and in the Up next pill. Before, the art spot stayed empty.
+The Up next pill art has 14 px rounded corners, as in the design.
+Queue covers for music files outside the library now show their folder art. Kodi reports no art for those files in the play queue.
+
+v2.3.0
 Music OSD: the control bar is a full round pill with Like, shuffle, previous, play/pause, next, repeat and More, as in the design. Play/pause sits in the centre of the screen. The Stop button is gone from the music bar. The remote's Stop key still stops playback.
 Like now works for YouTube Music tracks (YTM4K) as well as Spotify. For other tracks the heart shows dimmed and cannot be selected.
 The Up next pill at the end of a track and the video OSD control bar have full round ends. The focus glow on the end buttons of the music bar is no longer cut off.

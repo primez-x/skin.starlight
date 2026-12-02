@@ -13,13 +13,13 @@
       <height>156</height>
       <texture colordiffuse="accent">player/cover_rim.png</texture>
     </control>
-    <control type="image">
-      <left>120</left>
-      <top>70</top>
-      <width>150</width>
-      <height>150</height>
-      <texture diffuse="circle_mask.png">$VAR[PlayerAlbum]</texture>
-    </control>
+    <include content="PlayerArt">
+      <param name="left" value="120" />
+      <param name="top" value="70" />
+      <param name="size" value="150" />
+      <param name="mask" value="circle_mask.png" />
+      <param name="art" value="$INFO[MusicPlayer.Cover]" />
+    </include>
     <control type="label">
       <left>304</left>
       <top>74</top>
@@ -133,13 +133,10 @@
             <texture border="card_glow_border" colordiffuse="focus_glow">focus_card_glow.png</texture>
             <visible>false + Control.HasFocus(520)</visible>
           </control>
-          <control type="image">
-            <left>0</left>
-            <top>0</top>
-            <width>170</width>
-            <height>170</height>
-            <texture diffuse="home_square_mask.png">$INFO[ListItem.Art(thumb)]</texture>
-          </control>
+          <include content="PlayerArt">
+            <param name="size" value="170" />
+            <param name="art" value="$INFO[ListItem.Art(thumb)]" />
+          </include>
           <control type="image">
             <left>0</left>
             <top>0</top>
@@ -184,13 +181,10 @@
             <texture border="card_glow_border" colordiffuse="focus_glow">focus_card_glow.png</texture>
             <visible>true + Control.HasFocus(520)</visible>
           </control>
-          <control type="image">
-            <left>0</left>
-            <top>0</top>
-            <width>170</width>
-            <height>170</height>
-            <texture diffuse="home_square_mask.png">$INFO[ListItem.Art(thumb)]</texture>
-          </control>
+          <include content="PlayerArt">
+            <param name="size" value="170" />
+            <param name="art" value="$INFO[ListItem.Art(thumb)]" />
+          </include>
           <control type="image">
             <left>0</left>
             <top>0</top>

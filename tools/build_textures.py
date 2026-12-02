@@ -310,6 +310,7 @@ def build(output):
     for name, size, radius, color in [
             ('card_mask.png', (68, 68), CONSTANTS['card_border'], (255, 255, 255, 255)),
             ('circle_mask.png', (128, 128), 64, (255, 255, 255, 255)),
+            ('player/next_art_mask.png', (60, 60), 14, (255, 255, 255, 255)),
             ('progress_track.png', (132, 8), CONSTANTS['progress_border'], rgba(FROST, .16)),
             ('progress_frost.png', (132, 8), CONSTANTS['progress_border'], (*FROST, 255)),
             ('progress_gold.png', (132, 8), CONSTANTS['progress_border'], (*GOLD, 255))]:

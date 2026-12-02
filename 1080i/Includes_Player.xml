@@ -1,9 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <includes>
-  <variable name="PlayerAlbum">
-    <value condition="!String.IsEmpty(MusicPlayer.Cover)">$INFO[MusicPlayer.Cover]</value>
-    <value>$VAR[ThemeTexturePrefix]player/album_placeholder.png</value>
-  </variable>
   <variable name="PlayerPlayIcon">
     <value condition="Player.Paused">icons/play.png</value>
     <value>player/pause.png</value>
@@ -40,10 +36,6 @@
     <value condition="Integer.IsLess(Window(home).Property(Starlight.NextTrack.Remaining),10)">0:0$INFO[Window(home).Property(Starlight.NextTrack.Remaining)]</value>
     <value>0:$INFO[Window(home).Property(Starlight.NextTrack.Remaining)]</value>
   </variable>
-  <variable name="PlayerNextArt">
-    <value condition="!String.IsEmpty(Window(home).Property(Starlight.NextTrack.Art))">$INFO[Window(home).Property(Starlight.NextTrack.Art)]</value>
-    <value>$VAR[ThemeTexturePrefix]player/album_placeholder.png</value>
-  </variable>
   <variable name="PlayerQueueEmpty">
     <value condition="String.IsEqual(Window.Property(Starlight.Queue.Error),true)">$LOCALIZE[31219]</value>
     <value>$LOCALIZE[31217]</value>
@@ -72,6 +64,30 @@
     <value condition="!String.IsEmpty(VideoPlayer.Genre)">$INFO[VideoPlayer.Genre]$INFO[VideoPlayer.Director, · ,]</value>
     <value>$INFO[VideoPlayer.Director]</value>
   </variable>
+  <!-- Music art over the themed placeholder: empty art and art that fails to load both show the placeholder. -->
+  <include name="PlayerArt">
+    <param name="left" default="0" />
+    <param name="top" default="0" />
+    <param name="size" default="60" />
+    <param name="mask" default="home_square_mask.png" />
+    <param name="art" default="" />
+    <definition>
+      <control type="image">
+        <left>$PARAM[left]</left>
+        <top>$PARAM[top]</top>
+        <width>$PARAM[size]</width>
+        <height>$PARAM[size]</height>
+        <texture diffuse="$PARAM[mask]">$VAR[ThemeTexturePrefix]player/album_placeholder.png</texture>
+      </control>
+      <control type="image">
+        <left>$PARAM[left]</left>
+        <top>$PARAM[top]</top>
+        <width>$PARAM[size]</width>
+        <height>$PARAM[size]</height>
+        <texture diffuse="$PARAM[mask]">$PARAM[art]</texture>
+      </control>
+    </definition>
+  </include>
   <include name="PlayerBackground">
     <definition>
       <control type="image">
@@ -402,13 +418,12 @@
           <height>80</height>
           <texture border="next_pill_border">$VAR[ThemeTexturePrefix]player/next_pill.png</texture>
         </control>
-        <control type="image">
-          <left>10</left>
-          <top>10</top>
-          <width>60</width>
-          <height>60</height>
-          <texture diffuse="home_square_mask.png">$VAR[PlayerNextArt]</texture>
-        </control>
+        <include content="PlayerArt">
+          <param name="left" value="10" />
+          <param name="top" value="10" />
+          <param name="mask" value="player/next_art_mask.png" />
+          <param name="art" value="$INFO[Window(home).Property(Starlight.NextTrack.Art)]" />
+        </include>
         <control type="label">
           <left>86</left>
           <top>7</top>
@@ -575,13 +590,10 @@
           <texture border="card_glow_border" colordiffuse="focus_glow">focus_card_glow.png</texture>
           <visible>$PARAM[focus] + Control.HasFocus($PARAM[row])</visible>
         </control>
-        <control type="image">
-          <left>0</left>
-          <top>0</top>
-          <width>$PARAM[size]</width>
-          <height>$PARAM[size]</height>
-          <texture diffuse="home_square_mask.png">$INFO[ListItem.Art(thumb)]</texture>
-        </control>
+        <include content="PlayerArt">
+          <param name="size" value="$PARAM[size]" />
+          <param name="art" value="$INFO[ListItem.Art(thumb)]" />
+        </include>
         <control type="image">
           <left>0</left>
           <top>0</top>

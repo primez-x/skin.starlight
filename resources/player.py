@@ -78,7 +78,9 @@ def queue_listing(handle, args):
     for row in snapshot.get(key, [])[:100]:
         title = row.get('title') or row.get('label') or Path(row.get('file', '')).stem
         item = xbmcgui.ListItem(label=title, label2=track_artist(row), path=row.get('file', ''))
-        item.setArt({'thumb': track_thumb(row)})
+        # JSON-RPC fills art only for library items. The player label also finds folder art.
+        thumb = track_thumb(row) or xbmc.getInfoLabel('MusicPlayer.Position(%d).Cover' % row['position'])
+        item.setArt({'thumb': '' if thumb == 'DefaultAlbumCover.png' else thumb})
         item.setProperty('Starlight.Action', xbmc.getLocalizedString(31201))
         formatted = track_duration(row.get('duration'))
         if formatted:

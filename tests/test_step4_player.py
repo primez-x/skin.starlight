@@ -155,7 +155,7 @@ class QueueTests(unittest.TestCase):
         self.assertEqual(self.module.track_artist({'artist': ['A', 'B']}), 'A / B')
         self.assertEqual(self.module.track_artist({'album': 'Blade Runner'}), 'Blade Runner')
         self.assertEqual(self.module.track_thumb({'thumbnail': 'cover.jpg'}), 'cover.jpg')
-        self.assertEqual(self.module.track_thumb({}), 'special://skin/media/player/album_placeholder.png')
+        self.assertEqual(self.module.track_thumb({}), '')
 
     def test_closed_queue_request_cannot_replace_a_newer_queue(self):
         properties = {}
@@ -199,9 +199,7 @@ class QueueTests(unittest.TestCase):
     def test_countdown_bar_follows_the_next_track_progress(self):
         # Kodi progress <info> cannot read a window property (GUIControlsGUIInfo::GetInt), so the
         # monitor pushes the countdown into control 603 and the XML leaves the bar unbound.
-        source = (ROOT / '1080i/Includes_Player.xml').read_text()
-        pill = ET.fromstring(source[source.index('<include name="PlayerNextPill">'):
-                                    source.index('</include>', source.index('<include name="PlayerNextPill">')) + 10])
+        pill = ET.parse(ROOT / '1080i/Includes_Player.xml').getroot().find("include[@name='PlayerNextPill']")
         self.assertIsNone(pill.find(".//control[@id='603']/info"))
         home = {'Starlight.NextTrack.Progress': '73'}
         controls = {}
