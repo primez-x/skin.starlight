@@ -6,6 +6,9 @@
   <constant name="panel_border">28</constant>
   <constant name="capsule_border">28</constant>
   <constant name="tab_border">20</constant>
+  <!-- Music transport bar (90 high) and Up next pill (80 high): radius is half the height. -->
+  <constant name="transport_border">45</constant>
+  <constant name="next_pill_border">40</constant>
   <constant name="focus_border">28</constant>
   <constant name="focus_glow_border">76</constant>
   <constant name="card_border">16</constant>

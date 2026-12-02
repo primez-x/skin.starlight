@@ -159,8 +159,10 @@
 - The pill pads countdown seconds, measures native labels 601 and 604, and resizes group 600, background 602, and progress 603.
 - The capsule stays at y=832, height 90. The pill starts at y=972. The gap is 50 pixels.
 - `script.starlight` supplies next-track data and music provider actions. Search requires the helper dependency.
-- Without that helper, the pill, heart, and More hide. Native transport, the music stage, and the skin-owned queue remain available.
-- Spotify heart state reads `Spotify.CurrentTrackLiked`. `RunScript(script.starlight,spotify.like)` sends the contract's toggle notification.
+- Transport (round 47 A, play on the screen centre): Like | shuffle, previous, play/pause, next, repeat | More. The music bar has no Stop button.
+- The heart always shows. `$EXP[PlayerLikeAvailable]` enables the heart when Spotify (`Spotify.CurrentTrackId`) or YTM4K (`YTM4K.CurrentTrackId`) owns the track. Otherwise the heart is a dim placeholder that cannot take focus.
+- Liked state reads `<prefix>.CurrentTrackLiked`. `RunScript(script.starlight,music.like)` sends `Other.ToggleLike` to the owning add-on.
+- Without the helper, the pill hides.
 - Spotify More commands: `spotify.playlist`, `spotify.radio`, `music.artist`, `music.album`, and `spotify.follow`.
 - Non-Spotify More shows only `music.artist` and `music.album`. The helper resolves local library identities.
 - Visualisation control 2 occupies `(600,22,720,720)`. The centre is `(960,382)`. Album art occupies `(800,222,320,320)`.

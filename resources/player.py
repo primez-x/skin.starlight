@@ -26,6 +26,7 @@ def monitor_stage():
     monitor = xbmc.Monitor()
     previous_art = None
     previous_geometry = None
+    previous_progress = None
     while not monitor.abortRequested() and home.getProperty('Starlight.Player.Monitor') == token:
         if not any(xbmc.getCondVisibility(f'Window.IsActive({identity})') for identity in (VISUALISATION, QUEUE)):
             break
@@ -46,6 +47,11 @@ def monitor_stage():
                 window.getControl(602).setWidth(width)
                 window.getControl(603).setWidth(width - 144)
                 previous_geometry = left, width
+            # Kodi progress <info> cannot read a window property, so the countdown is pushed here.
+            progress = home.getProperty('Starlight.NextTrack.Progress')
+            if progress != previous_progress:
+                window.getControl(603).setPercent(float(progress or 0))
+                previous_progress = progress
         if monitor.waitForAbort(.25):
             break
     if home.getProperty('Starlight.Player.Monitor') == token:

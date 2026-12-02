@@ -52,7 +52,6 @@ class PlayerWindowTests(unittest.TestCase):
         self.assertIn('Player.Paused', ET.tostring(tree).decode())
         self.assertIn('System.HasAddon(script.starlight)', source)
         self.assertIn('Spotify.CurrentTrackLiked', source)
-        self.assertIn('Starlight.NextTrack.Progress', source)
         addon = ET.parse(ROOT / 'addon.xml')
         self.assertIn('script.starlight', [n.get('addon') for n in addon.iter('import')])
 
@@ -196,6 +195,44 @@ class QueueTests(unittest.TestCase):
         exec(compile(ast.Module(body=[node], type_ignores=[]), '<queue>', 'exec'), namespace)
         namespace['queue_play']('510')
         self.assertEqual(calls, [])
+
+    def test_countdown_bar_follows_the_next_track_progress(self):
+        # Kodi progress <info> cannot read a window property (GUIControlsGUIInfo::GetInt), so the
+        # monitor pushes the countdown into control 603 and the XML leaves the bar unbound.
+        source = (ROOT / '1080i/Includes_Player.xml').read_text()
+        pill = ET.fromstring(source[source.index('<include name="PlayerNextPill">'):
+                                    source.index('</include>', source.index('<include name="PlayerNextPill">')) + 10])
+        self.assertIsNone(pill.find(".//control[@id='603']/info"))
+        home = {'Starlight.NextTrack.Progress': '73'}
+        controls = {}
+        class Control:
+            def __init__(self): self.calls = []
+            def getWidth(self): return 200
+            def setPosition(self, *a): self.calls.append(('pos', a))
+            def setWidth(self, w): self.calls.append(('width', w))
+            def setPercent(self, value): self.calls.append(('percent', value))
+        window = SimpleNamespace(getControl=lambda i: controls.setdefault(i, Control()))
+        home_window = SimpleNamespace(getProperty=lambda k: home.get(k, ''),
+                                      setProperty=lambda k, v: home.__setitem__(k, v),
+                                      clearProperty=lambda k: home.pop(k, None))
+        ticks = []
+        class Monitor:
+            def abortRequested(self): return False
+            def waitForAbort(self, seconds):
+                ticks.append(seconds)
+                if len(ticks) == 1:
+                    home['Starlight.NextTrack.Progress'] = '40'
+                return len(ticks) >= 2
+        xbmc = SimpleNamespace(Monitor=Monitor, getCondVisibility=lambda expression: True,
+                               getInfoLabel=lambda label: 'cover.png')
+        xbmcgui = SimpleNamespace(Window=lambda identity: home_window if identity == 10000 else window)
+        spec = importlib.util.spec_from_file_location('step4_pill', ROOT / 'resources/player.py')
+        adapter = importlib.util.module_from_spec(spec)
+        with patch.dict(sys.modules, {'xbmc': xbmc, 'xbmcgui': xbmcgui,
+                                      'home': SimpleNamespace(rpc=None, cached_blurred_art=lambda art: art)}):
+            spec.loader.exec_module(adapter)
+            adapter.monitor_stage()
+        self.assertEqual([c for c in controls[603].calls if c[0] == 'percent'], [('percent', 73.0), ('percent', 40.0)])
 
     def test_pill_grows_and_remains_centred_with_a_width_cap(self):
         self.assertEqual(self.module.pill_geometry(300), (738, 444))

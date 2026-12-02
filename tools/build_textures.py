@@ -262,6 +262,8 @@ def build(output):
         'tab_capsule.png': surface((96, 48), 22, opacity=.42),
         'tab_focus.png': surface((96, 48), 22, focus=True),
         'player/focus_circle.png': surface((68, 68), 34, focus=True),
+        'player/transport_capsule.png': surface((180, 90), CONSTANTS['transport_border'], opacity=.42),
+        'player/next_pill.png': surface((160, 80), CONSTANTS['next_pill_border'], opacity=.42),
         'tab_fill.png': surface((96, 48), 22, selected=True),
         'focus_glow.png': glow((132, 64), CONSTANTS['focus_border']),
         'focus_card.png': card_focus((68, 68), CONSTANTS['card_border']),
