@@ -264,7 +264,7 @@
         <onright>29</onright>
       </control>
     </definition>
-    <param name="list_height" default="760" />
+    <param name="list_height" default="748" />
     <param name="help_top" default="944" />
     <param name="buttons" default="false" />
   </include>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.starlight" name="Starlight" version="2.2.2" provider-name="primez-x">
+<addon id="skin.starlight" name="Starlight" version="2.3.0" provider-name="primez-x">
   <requires>
     <import addon="xbmc.gui" version="5.17.0"/>
     <import addon="xbmc.python" version="3.0.0"/>
-    <import addon="script.starlight" version="1.1.0"/>
+    <import addon="script.starlight" version="2.0.0"/>
   </requires>
   <extension point="xbmc.gui.skin" effectslowdown="1.0" debugging="false">
     <res width="1920" height="1080" aspect="16:9" default="true" folder="1080i"/>
@@ -16,7 +16,14 @@
     <description lang="en_GB">Starlight brings smoked glass, warm gold focus, and Manrope type to Kodi. Home presents a library board and a shared hub rail.</description>
     <platform>all</platform>
     <license>GPL-2.0-or-later</license>
-    <news>v2.2.2
+    <news>v2.3.0
+Music OSD: the control bar is a full round pill with Like, shuffle, previous, play/pause, next, repeat and More, as in the design. Play/pause sits in the centre of the screen. The Stop button is gone from the music bar. The remote's Stop key still stops playback.
+Like now works for YouTube Music tracks (YTM4K) as well as Spotify. For other tracks the heart shows dimmed and cannot be selected.
+The Up next pill at the end of a track and the video OSD control bar have full round ends. The focus glow on the end buttons of the music bar is no longer cut off.
+The gold countdown bar in the Up next pill now runs down with the last 15 seconds. Before, the bar stayed empty.
+Kodi Settings no longer shows a half-cut row above the help text.
+
+v2.2.2
 Kodi Settings, system settings dialogs, and add-on settings use the left category column with the setting list on the right. The current category keeps a quiet fill. Long help text scrolls.
 Settings Hub tiles use the 536 x 120 design grid. The focus glow is no longer cut off at the edges.
 The Music OSD play/pause focus is a true circle, and the Up next hint uses the small capital style.

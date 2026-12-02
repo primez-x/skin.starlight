@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 FOCUS = {'focus_button.png', 'focus_card.png', 'focus_feature.png', 'play_capsule.png',
          'tab_focus.png', 'library/key_focus.png', 'library/circle_focus.png',
          'player/focus_circle.png'}
-GLASS = {'glass_panel.png', 'glass_capsule.png', 'glass_rail.png', 'glass_tile.png', 'tab_capsule.png'}
+GLASS = {'glass_panel.png', 'glass_capsule.png', 'glass_rail.png', 'glass_tile.png', 'tab_capsule.png',
+         'player/transport_capsule.png', 'player/next_pill.png'}
 
 
 def save(image, path):

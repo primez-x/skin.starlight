@@ -174,6 +174,8 @@ VARIANTS = (
     'play_capsule.png',
     'player/album_placeholder.png',
     'player/focus_circle.png',
+    'player/next_pill.png',
+    'player/transport_capsule.png',
     'playhead_glow.png',
     'progress_playhead.png',
     'settings/guide_airing.png',
