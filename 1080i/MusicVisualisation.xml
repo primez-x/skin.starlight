@@ -27,13 +27,13 @@
       <texture colordiffuse="focus_glow">player/dotted_ring.png</texture>
       <visible>Skin.HasSetting(Player.Visualiser.Disabled) | Player.Paused | !Visualisation.Enabled</visible>
     </control>
-    <control type="image">
-      <left>784</left>
-      <top>206</top>
-      <width>352</width>
-      <height>352</height>
-      <texture diffuse="circle_mask.png">$VAR[PlayerAlbum]</texture>
-    </control>
+    <include content="PlayerArt">
+      <param name="left" value="784" />
+      <param name="top" value="206" />
+      <param name="size" value="352" />
+      <param name="mask" value="circle_mask.png" />
+      <param name="art" value="$INFO[MusicPlayer.Cover]" />
+    </include>
     <control type="image">
       <left>782</left>
       <top>204</top>

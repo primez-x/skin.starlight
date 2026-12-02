@@ -33,7 +33,7 @@ def track_artist(row):
 def track_thumb(row):
     art = row.get('art') or {}
     return (art.get('thumb') or art.get('poster') or art.get('icon')
-            or row.get('thumbnail') or 'special://skin/media/player/album_placeholder.png')
+            or row.get('thumbnail') or '')
 
 
 def audio_state(rpc):
