@@ -64,7 +64,7 @@ def smoothstep(low, high, value):
 
 
 @lru_cache(maxsize=8)
-def horizon(size, radius, tilt=-8):
+def horizon(size, radius, tilt=-8, neutral=False):
     """D1: an eight-degree near disk, two lens images and a black shadow.
 
     Sample each radial filament across a narrow Gaussian band. Pillow rotates
@@ -124,7 +124,8 @@ def horizon(size, radius, tilt=-8):
     back_soft, back_wide = blur(back_raw, radius*.10), blur(back_raw, radius*.32)
     near_soft, near_wide = blur(near_raw, radius*.055), blur(near_raw, radius*.21)
     pixels = bytearray(count*4)
-    gold, frost = (245/255, 194/255, 122/255), (244/255, 247/255, 251/255)
+    gold = (1.0, 1.0, 1.0) if neutral else (245/255, 194/255, 122/255)
+    frost = (1.0, 1.0, 1.0) if neutral else (244/255, 247/255, 251/255)
     for row in range(height):
         y = (row-(height-1)/2)/radius
         for column in range(width):
@@ -149,11 +150,14 @@ def horizon(size, radius, tilt=-8):
     return Image.frombytes('RGBA', size, bytes(pixels)).rotate(-tilt, Image.Resampling.BICUBIC)
 
 
-def starfield(size, count, seed, avoid=None, icon=False, transparent=False):
+def starfield(size, count, seed, avoid=None, icon=False, transparent=False, neutral=False):
     """Use the approved seeded starfield and deep-blue radial backdrop."""
     width, height = size
     cx, cy = (.5, .45) if icon else (.70, .4)
-    blue, void = ((20,32,58) if icon else (11,20,36)), (3,5,10)
+    if neutral:
+        blue, void = (22, 22, 22), (5, 5, 5)
+    else:
+        blue, void = ((20,32,58) if icon else (11,20,36)), (3,5,10)
     image = Image.new('RGBA', size)
     if not transparent:
         pixels = bytearray(width*height*3)
@@ -187,8 +191,8 @@ def build():
     ImageDraw.Draw(mask).rounded_rectangle((0,0,1023,1023),radius=225,fill=255)
     icon.putalpha(mask)
     icon.resize((512,512),Image.Resampling.LANCZOS).save(ROOT/'icon.png',compress_level=9)
-    fanart = starfield((1920,1080),260,7,(1300,520,420))
-    fanart.alpha_composite(horizon((1180,940),190),(710,50))
+    fanart = starfield((1920,1080),260,7,(1300,520,420),neutral=True)
+    fanart.alpha_composite(horizon((1180,940),190,neutral=True),(710,50))
     draw = ImageDraw.Draw(fanart)
     font = ImageFont.truetype(str(ROOT/'fonts/manrope-light.ttf'),76)
     x = 196

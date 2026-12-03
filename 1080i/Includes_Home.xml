@@ -230,7 +230,15 @@
             <top>0</top>
             <width>96</width>
             <height>1000</height>
-            <texture border="rail_border">$VAR[ThemeTexturePrefix]glass_rail.png</texture>
+            <texture border="rail_border" colordiffuse="$VAR[ColorSurface]">glass_rail_base.png</texture>
+            <visible>![ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>96</width>
+            <height>1000</height>
+            <texture border="rail_border">glass_rail.png</texture>
             <visible>![ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
           </control>
           <left>40</left>
@@ -243,7 +251,16 @@
             <top>0</top>
             <width>300</width>
             <height>1000</height>
-            <texture border="rail_border">$VAR[ThemeTexturePrefix]glass_rail.png</texture>
+            <texture border="rail_border" colordiffuse="$VAR[ColorSurface]">glass_rail_base.png</texture>
+            <animation effect="zoom" start="32,100" end="100,100" time="220" center="0,0" reversible="true">Visible</animation>
+            <visible>ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)</visible>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>300</width>
+            <height>1000</height>
+            <texture border="rail_border">glass_rail.png</texture>
             <animation effect="zoom" start="32,100" end="100,100" time="220" center="0,0" reversible="true">Visible</animation>
             <visible>ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)</visible>
           </control>
@@ -426,7 +443,15 @@
             <top>-6</top>
             <width>1640</width>
             <height>76</height>
-            <texture border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texture>
+            <texture border="capsule_border" colordiffuse="$VAR[ColorSurface]">glass_capsule_base.png</texture>
+            <visible>ControlGroup(9000).HasFocus</visible>
+          </control>
+          <control type="image">
+            <left>-8</left>
+            <top>-6</top>
+            <width>1640</width>
+            <height>76</height>
+            <texture border="capsule_border">glass_capsule.png</texture>
             <visible>ControlGroup(9000).HasFocus</visible>
           </control>
           <control type="grouplist">
@@ -448,146 +473,146 @@
               <width>40</width>
               <height>1</height>
             </control>
-              <include content="HubTopItem">
-                <param name="id" value="911" />
-                <param name="hub" value="search" />
-                <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),search)" />
-                <param name="label" value="$LOCALIZE[31001]" />
-                <param name="onleft" value="917" />
-                <param name="onright" value="912" />
-                <param name="return" value="$PARAM[return]" />
-                <param name="onclick" value="ActivateWindow(11100)" />
-              </include>
-              <include content="HubTopItem">
-                <param name="id" value="912" />
-                <param name="hub" value="home" />
-                <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),home)" />
-                <param name="label" value="$LOCALIZE[31002]" />
-                <param name="onleft" value="911" />
-                <param name="onright" value="941" />
-                <param name="return" value="$PARAM[return]" />
-                <param name="onclick" value="ActivateWindow(Home)" />
-              </include>
-              <include content="HubTopItem">
-                <param name="id" value="941" />
-                <param name="fixed" value="false" />
-                <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.1.Id))" />
-                <param name="label" value="$INFO[Skin.String(Hub.1.Label)]" />
-                <param name="onleft" value="912" />
-                <param name="onright" value="942" />
-                <param name="return" value="$PARAM[return]" />
-                <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.1.Id)])" />
-                <param name="visible" value="!String.IsEmpty(Skin.String(Hub.1.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
-              </include>
-              <include content="HubTopItem">
-                <param name="id" value="942" />
-                <param name="fixed" value="false" />
-                <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.2.Id))" />
-                <param name="label" value="$INFO[Skin.String(Hub.2.Label)]" />
-                <param name="onleft" value="941" />
-                <param name="onright" value="943" />
-                <param name="return" value="$PARAM[return]" />
-                <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.2.Id)])" />
-                <param name="visible" value="!String.IsEmpty(Skin.String(Hub.2.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
-              </include>
-              <include content="HubTopItem">
-                <param name="id" value="943" />
-                <param name="fixed" value="false" />
-                <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.3.Id))" />
-                <param name="label" value="$INFO[Skin.String(Hub.3.Label)]" />
-                <param name="onleft" value="942" />
-                <param name="onright" value="944" />
-                <param name="return" value="$PARAM[return]" />
-                <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.3.Id)])" />
-                <param name="visible" value="!String.IsEmpty(Skin.String(Hub.3.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
-              </include>
-              <include content="HubTopItem">
-                <param name="id" value="944" />
-                <param name="fixed" value="false" />
-                <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.4.Id))" />
-                <param name="label" value="$INFO[Skin.String(Hub.4.Label)]" />
-                <param name="onleft" value="943" />
-                <param name="onright" value="945" />
-                <param name="return" value="$PARAM[return]" />
-                <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.4.Id)])" />
-                <param name="visible" value="!String.IsEmpty(Skin.String(Hub.4.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
-              </include>
-              <include content="HubTopItem">
-                <param name="id" value="945" />
-                <param name="fixed" value="false" />
-                <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.5.Id))" />
-                <param name="label" value="$INFO[Skin.String(Hub.5.Label)]" />
-                <param name="onleft" value="944" />
-                <param name="onright" value="946" />
-                <param name="return" value="$PARAM[return]" />
-                <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.5.Id)])" />
-                <param name="visible" value="!String.IsEmpty(Skin.String(Hub.5.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
-              </include>
-              <include content="HubTopItem">
-                <param name="id" value="946" />
-                <param name="fixed" value="false" />
-                <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.6.Id))" />
-                <param name="label" value="$INFO[Skin.String(Hub.6.Label)]" />
-                <param name="onleft" value="945" />
-                <param name="onright" value="947" />
-                <param name="return" value="$PARAM[return]" />
-                <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.6.Id)])" />
-                <param name="visible" value="!String.IsEmpty(Skin.String(Hub.6.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
-              </include>
-              <include content="HubTopItem">
-                <param name="id" value="947" />
-                <param name="fixed" value="false" />
-                <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.7.Id))" />
-                <param name="label" value="$INFO[Skin.String(Hub.7.Label)]" />
-                <param name="onleft" value="946" />
-                <param name="onright" value="948" />
-                <param name="return" value="$PARAM[return]" />
-                <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.7.Id)])" />
-                <param name="visible" value="!String.IsEmpty(Skin.String(Hub.7.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
-              </include>
-              <include content="HubTopItem">
-                <param name="id" value="948" />
-                <param name="fixed" value="false" />
-                <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.8.Id))" />
-                <param name="label" value="$INFO[Skin.String(Hub.8.Label)]" />
-                <param name="onleft" value="947" />
-                <param name="onright" value="949" />
-                <param name="return" value="$PARAM[return]" />
-                <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.8.Id)])" />
-                <param name="visible" value="!String.IsEmpty(Skin.String(Hub.8.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
-              </include>
-              <include content="HubTopItem">
-                <param name="id" value="949" />
-                <param name="fixed" value="false" />
-                <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.9.Id))" />
-                <param name="label" value="$INFO[Skin.String(Hub.9.Label)]" />
-                <param name="onleft" value="948" />
-                <param name="onright" value="950" />
-                <param name="return" value="$PARAM[return]" />
-                <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.9.Id)])" />
-                <param name="visible" value="!String.IsEmpty(Skin.String(Hub.9.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
-              </include>
-              <include content="HubTopItem">
-                <param name="id" value="950" />
-                <param name="fixed" value="false" />
-                <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.10.Id))" />
-                <param name="label" value="$INFO[Skin.String(Hub.10.Label)]" />
-                <param name="onleft" value="949" />
-                <param name="onright" value="917" />
-                <param name="return" value="$PARAM[return]" />
-                <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.10.Id)])" />
-                <param name="visible" value="!String.IsEmpty(Skin.String(Hub.10.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
-              </include>
-              <include content="HubTopItem">
-                <param name="id" value="917" />
-                <param name="hub" value="settings" />
-                <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),settings)" />
-                <param name="label" value="$LOCALIZE[31010]" />
-                <param name="onleft" value="950" />
-                <param name="onright" value="911" />
-                <param name="return" value="$PARAM[return]" />
-                <param name="onclick" value="ActivateWindow(11102)" />
-              </include>
+            <include content="HubTopItem">
+              <param name="id" value="911" />
+              <param name="hub" value="search" />
+              <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),search)" />
+              <param name="label" value="$LOCALIZE[31001]" />
+              <param name="onleft" value="917" />
+              <param name="onright" value="912" />
+              <param name="return" value="$PARAM[return]" />
+              <param name="onclick" value="ActivateWindow(11100)" />
+            </include>
+            <include content="HubTopItem">
+              <param name="id" value="912" />
+              <param name="hub" value="home" />
+              <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),home)" />
+              <param name="label" value="$LOCALIZE[31002]" />
+              <param name="onleft" value="911" />
+              <param name="onright" value="941" />
+              <param name="return" value="$PARAM[return]" />
+              <param name="onclick" value="ActivateWindow(Home)" />
+            </include>
+            <include content="HubTopItem">
+              <param name="id" value="941" />
+              <param name="fixed" value="false" />
+              <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.1.Id))" />
+              <param name="label" value="$INFO[Skin.String(Hub.1.Label)]" />
+              <param name="onleft" value="912" />
+              <param name="onright" value="942" />
+              <param name="return" value="$PARAM[return]" />
+              <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.1.Id)])" />
+              <param name="visible" value="!String.IsEmpty(Skin.String(Hub.1.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
+            </include>
+            <include content="HubTopItem">
+              <param name="id" value="942" />
+              <param name="fixed" value="false" />
+              <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.2.Id))" />
+              <param name="label" value="$INFO[Skin.String(Hub.2.Label)]" />
+              <param name="onleft" value="941" />
+              <param name="onright" value="943" />
+              <param name="return" value="$PARAM[return]" />
+              <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.2.Id)])" />
+              <param name="visible" value="!String.IsEmpty(Skin.String(Hub.2.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
+            </include>
+            <include content="HubTopItem">
+              <param name="id" value="943" />
+              <param name="fixed" value="false" />
+              <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.3.Id))" />
+              <param name="label" value="$INFO[Skin.String(Hub.3.Label)]" />
+              <param name="onleft" value="942" />
+              <param name="onright" value="944" />
+              <param name="return" value="$PARAM[return]" />
+              <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.3.Id)])" />
+              <param name="visible" value="!String.IsEmpty(Skin.String(Hub.3.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
+            </include>
+            <include content="HubTopItem">
+              <param name="id" value="944" />
+              <param name="fixed" value="false" />
+              <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.4.Id))" />
+              <param name="label" value="$INFO[Skin.String(Hub.4.Label)]" />
+              <param name="onleft" value="943" />
+              <param name="onright" value="945" />
+              <param name="return" value="$PARAM[return]" />
+              <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.4.Id)])" />
+              <param name="visible" value="!String.IsEmpty(Skin.String(Hub.4.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
+            </include>
+            <include content="HubTopItem">
+              <param name="id" value="945" />
+              <param name="fixed" value="false" />
+              <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.5.Id))" />
+              <param name="label" value="$INFO[Skin.String(Hub.5.Label)]" />
+              <param name="onleft" value="944" />
+              <param name="onright" value="946" />
+              <param name="return" value="$PARAM[return]" />
+              <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.5.Id)])" />
+              <param name="visible" value="!String.IsEmpty(Skin.String(Hub.5.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
+            </include>
+            <include content="HubTopItem">
+              <param name="id" value="946" />
+              <param name="fixed" value="false" />
+              <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.6.Id))" />
+              <param name="label" value="$INFO[Skin.String(Hub.6.Label)]" />
+              <param name="onleft" value="945" />
+              <param name="onright" value="947" />
+              <param name="return" value="$PARAM[return]" />
+              <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.6.Id)])" />
+              <param name="visible" value="!String.IsEmpty(Skin.String(Hub.6.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
+            </include>
+            <include content="HubTopItem">
+              <param name="id" value="947" />
+              <param name="fixed" value="false" />
+              <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.7.Id))" />
+              <param name="label" value="$INFO[Skin.String(Hub.7.Label)]" />
+              <param name="onleft" value="946" />
+              <param name="onright" value="948" />
+              <param name="return" value="$PARAM[return]" />
+              <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.7.Id)])" />
+              <param name="visible" value="!String.IsEmpty(Skin.String(Hub.7.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
+            </include>
+            <include content="HubTopItem">
+              <param name="id" value="948" />
+              <param name="fixed" value="false" />
+              <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.8.Id))" />
+              <param name="label" value="$INFO[Skin.String(Hub.8.Label)]" />
+              <param name="onleft" value="947" />
+              <param name="onright" value="949" />
+              <param name="return" value="$PARAM[return]" />
+              <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.8.Id)])" />
+              <param name="visible" value="!String.IsEmpty(Skin.String(Hub.8.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
+            </include>
+            <include content="HubTopItem">
+              <param name="id" value="949" />
+              <param name="fixed" value="false" />
+              <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.9.Id))" />
+              <param name="label" value="$INFO[Skin.String(Hub.9.Label)]" />
+              <param name="onleft" value="948" />
+              <param name="onright" value="950" />
+              <param name="return" value="$PARAM[return]" />
+              <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.9.Id)])" />
+              <param name="visible" value="!String.IsEmpty(Skin.String(Hub.9.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
+            </include>
+            <include content="HubTopItem">
+              <param name="id" value="950" />
+              <param name="fixed" value="false" />
+              <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.10.Id))" />
+              <param name="label" value="$INFO[Skin.String(Hub.10.Label)]" />
+              <param name="onleft" value="949" />
+              <param name="onright" value="917" />
+              <param name="return" value="$PARAM[return]" />
+              <param name="onclick" value="RunScript(script.starlight,config.open,id=$INFO[Skin.String(Hub.10.Id)])" />
+              <param name="visible" value="!String.IsEmpty(Skin.String(Hub.10.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
+            </include>
+            <include content="HubTopItem">
+              <param name="id" value="917" />
+              <param name="hub" value="settings" />
+              <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),settings)" />
+              <param name="label" value="$LOCALIZE[31010]" />
+              <param name="onleft" value="950" />
+              <param name="onright" value="911" />
+              <param name="return" value="$PARAM[return]" />
+              <param name="onclick" value="ActivateWindow(11102)" />
+            </include>
             <control type="group">
               <left>0</left>
               <top>0</top>
@@ -621,7 +646,7 @@
           <top>0</top>
           <width>196</width>
           <height>64</height>
-          <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+          <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
           <visible>$PARAM[active]</visible>
         </control>
         <control type="image">
@@ -630,7 +655,7 @@
           <width>292</width>
           <height>160</height>
           <visible>Control.HasFocus($PARAM[id])</visible>
-          <texture border="focus_glow_border" colordiffuse="focus_glow">focus_glow.png</texture>
+          <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
         </control>
         <control type="button" id="$PARAM[id]">
           <left>0</left>
@@ -666,7 +691,15 @@
           <top>0</top>
           <width>312</width>
           <height>50</height>
-          <texture border="play_capsule_border">$VAR[ThemeTexturePrefix]play_capsule.png</texture>
+          <texture border="play_capsule_border">play_capsule.png</texture>
+          <visible>!String.IsEmpty(ListItem.Property(Starlight.Resume))</visible>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>312</width>
+          <height>50</height>
+          <texture border="play_capsule_border" colordiffuse="$VAR[ColorAccent]">play_capsule_accent.png</texture>
           <visible>!String.IsEmpty(ListItem.Property(Starlight.Resume))</visible>
         </control>
         <control type="image">
@@ -674,7 +707,15 @@
           <top>0</top>
           <width>196</width>
           <height>50</height>
-          <texture border="play_capsule_border">$VAR[ThemeTexturePrefix]play_capsule.png</texture>
+          <texture border="play_capsule_border">play_capsule.png</texture>
+          <visible>String.IsEmpty(ListItem.Property(Starlight.Resume))</visible>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>196</width>
+          <height>50</height>
+          <texture border="play_capsule_border" colordiffuse="$VAR[ColorAccent]">play_capsule_accent.png</texture>
           <visible>String.IsEmpty(ListItem.Property(Starlight.Resume))</visible>
         </control>
         <control type="image">
@@ -682,7 +723,7 @@
           <top>14</top>
           <width>22</width>
           <height>22</height>
-          <texture colordiffuse="highlight">icons/play.png</texture>
+          <texture colordiffuse="$VAR[ColorHighlight]">icons/play.png</texture>
         </control>
         <control type="label">
           <left>48</left>
@@ -697,7 +738,7 @@
           <height>50</height>
           <label>$INFO[ListItem.Property(Starlight.Time)]</label>
           <font>font_label</font>
-          <textcolor>mist</textcolor>
+          <textcolor>$VAR[ColorMist]</textcolor>
           <visible>String.IsEmpty(ListItem.Property(Starlight.Resume)) + !String.IsEmpty(ListItem.Property(Starlight.Time))</visible>
         </control>
         <control type="progress">
@@ -707,10 +748,10 @@
           <height>5</height>
           <info>ListItem.Property(Starlight.Progress)</info>
           <visible>!String.IsEmpty(ListItem.Property(Starlight.Resume))</visible>
-          <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
+          <texturebg border="progress_border" colordiffuse="$VAR[ColorHighlight]">progress_track.png</texturebg>
           <lefttexture />
-          <midtexture border="progress_border" colordiffuse="accent">progress_gold.png</midtexture>
-          <righttexture>progress_playhead.png</righttexture>
+          <midtexture border="progress_border" colordiffuse="$VAR[ColorAccent]">progress_gold.png</midtexture>
+          <righttexture colordiffuse="$VAR[ColorFocusGlow]">progress_playhead.png</righttexture>
           <overlaytexture />
         </control>
         <control type="label">
@@ -733,14 +774,21 @@
           <top>0</top>
           <width>$PARAM[width]</width>
           <height>92</height>
-          <texture border="play_capsule_border">$VAR[ThemeTexturePrefix]play_capsule.png</texture>
+          <texture border="play_capsule_border">play_capsule.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>$PARAM[width]</width>
+          <height>92</height>
+          <texture border="play_capsule_border" colordiffuse="$VAR[ColorAccent]">play_capsule_accent.png</texture>
         </control>
         <control type="image">
           <left>10</left>
           <top>12</top>
           <width>22</width>
           <height>22</height>
-          <texture colordiffuse="highlight">icons/play.png</texture>
+          <texture colordiffuse="$VAR[ColorHighlight]">icons/play.png</texture>
         </control>
         <control type="label">
           <left>36</left>
@@ -763,10 +811,10 @@
             <height>5</height>
             <info>ListItem.Property(Starlight.Progress)</info>
             <visible>!String.IsEmpty(ListItem.Property(Starlight.Resume))</visible>
-            <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
+            <texturebg border="progress_border" colordiffuse="$VAR[ColorHighlight]">progress_track.png</texturebg>
             <lefttexture />
-            <midtexture border="progress_border" colordiffuse="accent">progress_gold.png</midtexture>
-            <righttexture>progress_playhead.png</righttexture>
+            <midtexture border="progress_border" colordiffuse="$VAR[ColorAccent]">progress_gold.png</midtexture>
+            <righttexture colordiffuse="$VAR[ColorFocusGlow]">progress_playhead.png</righttexture>
             <overlaytexture />
           </control>
         </control>
@@ -826,7 +874,7 @@
           <top>-48</top>
           <width>$PARAM[glow_width]</width>
           <height>$PARAM[glow_height]</height>
-          <texture border="card_glow_border" colordiffuse="focus_glow">focus_card_glow.png</texture>
+          <texture border="card_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_card_glow.png</texture>
           <visible>Control.HasFocus($PARAM[id]) + $PARAM[selected] + !$PARAM[feature] + !$PARAM[circle]</visible>
         </control>
         <control type="image">
@@ -834,7 +882,7 @@
           <top>-48</top>
           <width>$PARAM[glow_width]</width>
           <height>$PARAM[glow_height]</height>
-          <texture colordiffuse="focus_glow">library/circle_glow.png</texture>
+          <texture colordiffuse="$VAR[ColorFocusGlow]">library/circle_glow.png</texture>
           <visible>Control.HasFocus($PARAM[id]) + $PARAM[selected] + !$PARAM[feature] + $PARAM[circle]</visible>
         </control>
         <control type="image">
@@ -842,7 +890,7 @@
           <top>-48</top>
           <width>$PARAM[glow_width]</width>
           <height>$PARAM[glow_height]</height>
-          <texture border="feature_glow_border" colordiffuse="focus_glow">focus_feature_glow.png</texture>
+          <texture border="feature_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_feature_glow.png</texture>
           <visible>Control.HasFocus($PARAM[id]) + $PARAM[selected] + $PARAM[feature]</visible>
         </control>
         <control type="image">
@@ -859,7 +907,7 @@
           <top>0</top>
           <width>$PARAM[width]</width>
           <height>$PARAM[height]</height>
-          <texture diffuse="$PARAM[mask]" colordiffuse="void">card_shade.png</texture>
+          <texture diffuse="$PARAM[mask]" colordiffuse="$VAR[ColorVoid]">card_shade.png</texture>
           <visible>!$PARAM[feature] + !$PARAM[circle] + Control.HasFocus($PARAM[id]) + $PARAM[selected]</visible>
         </control>
         <control type="image">
@@ -867,7 +915,7 @@
           <top>0</top>
           <width>$PARAM[width]</width>
           <height>$PARAM[height]</height>
-          <texture colordiffuse="void">feature_shade.png</texture>
+          <texture colordiffuse="$VAR[ColorVoid]">feature_shade.png</texture>
           <visible>$PARAM[feature]</visible>
         </control>
         <control type="image">
@@ -875,7 +923,7 @@
           <top>0</top>
           <width>$PARAM[width]</width>
           <height>$PARAM[height]</height>
-          <texture border="card_border">$VAR[ThemeTexturePrefix]focus_card.png</texture>
+          <texture border="card_border">focus_card.png</texture>
           <visible>Control.HasFocus($PARAM[id]) + $PARAM[selected] + !$PARAM[feature] + !$PARAM[circle]</visible>
         </control>
         <control type="image">
@@ -883,7 +931,15 @@
           <top>0</top>
           <width>$PARAM[width]</width>
           <height>$PARAM[height]</height>
-          <texture>$VAR[ThemeTexturePrefix]library/circle_focus.png</texture>
+          <texture border="card_border" colordiffuse="$VAR[ColorAccent]">focus_card_accent.png</texture>
+          <visible>Control.HasFocus($PARAM[id]) + $PARAM[selected] + !$PARAM[feature] + !$PARAM[circle]</visible>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>$PARAM[width]</width>
+          <height>$PARAM[height]</height>
+          <texture>library/circle_focus.png</texture>
           <visible>Control.HasFocus($PARAM[id]) + $PARAM[selected] + !$PARAM[feature] + $PARAM[circle]</visible>
         </control>
         <control type="image">
@@ -891,7 +947,23 @@
           <top>0</top>
           <width>$PARAM[width]</width>
           <height>$PARAM[height]</height>
-          <texture border="feature_border">$VAR[ThemeTexturePrefix]focus_feature.png</texture>
+          <texture colordiffuse="$VAR[ColorAccent]">library/circle_focus_accent.png</texture>
+          <visible>Control.HasFocus($PARAM[id]) + $PARAM[selected] + !$PARAM[feature] + $PARAM[circle]</visible>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>$PARAM[width]</width>
+          <height>$PARAM[height]</height>
+          <texture border="feature_border">focus_feature.png</texture>
+          <visible>Control.HasFocus($PARAM[id]) + $PARAM[selected] + $PARAM[feature]</visible>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>$PARAM[width]</width>
+          <height>$PARAM[height]</height>
+          <texture border="feature_border" colordiffuse="$VAR[ColorAccent]">focus_feature_accent.png</texture>
           <visible>Control.HasFocus($PARAM[id]) + $PARAM[selected] + $PARAM[feature]</visible>
         </control>
         <control type="group">
@@ -907,7 +979,7 @@
             <height>28</height>
             <label>$PARAM[label]</label>
             <font>font_kicker</font>
-            <textcolor>gold</textcolor>
+            <textcolor>$VAR[ColorGold]</textcolor>
           </control>
           <control type="image">
             <left>0</left>
@@ -934,7 +1006,7 @@
             <height>36</height>
             <label>$PARAM[metadata]</label>
             <font>font_body</font>
-            <textcolor>frost</textcolor>
+            <textcolor>$VAR[ColorFrost]</textcolor>
           </control>
         </control>
         <include content="HomePlayCapsule" condition="$PARAM[feature] + $PARAM[playable]">
@@ -949,7 +1021,7 @@
           <top>486</top>
           <width>96</width>
           <height>16</height>
-          <texture>$VAR[ThemeTexturePrefix]landing_glint.png</texture>
+          <texture colordiffuse="$VAR[ColorFocusGlow]">landing_glint.png</texture>
           <visible>$PARAM[feature] + $PARAM[selected] + Control.HasFocus($PARAM[id]) + Control.HasFocus(510) + !Skin.HasSetting(AmbientEffects.Disabled)</visible>
           <animation effect="slide" start="0,0" end="732,0" time="650" delay="450" tween="sine">WindowOpen</animation>
           <animation effect="fade" start="100" end="0" time="100" delay="1000">WindowOpen</animation>
@@ -968,9 +1040,9 @@
           <height>5</height>
           <info>$PARAM[progress]</info>
           <visible>Integer.IsGreater($PARAM[progress],0) + ![Control.HasFocus($PARAM[id]) + $PARAM[selected]] + !$PARAM[feature]</visible>
-          <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
+          <texturebg border="progress_border" colordiffuse="$VAR[ColorHighlight]">progress_track.png</texturebg>
           <lefttexture />
-          <midtexture border="progress_border" colordiffuse="highlight">progress_frost.png</midtexture>
+          <midtexture border="progress_border" colordiffuse="$VAR[ColorHighlight]">progress_frost.png</midtexture>
           <righttexture />
           <overlaytexture />
         </control>
@@ -1003,7 +1075,7 @@
           <param name="active" value="$PARAM[active]" />
           <param name="opacity" value="70" />
         </include>
-        <textcolor>mist</textcolor>
+        <textcolor>$VAR[ColorMist]</textcolor>
       </control>
     </definition>
     <param name="compact" default="false" />
@@ -1087,7 +1159,7 @@
           <height>40</height>
           <label>$LOCALIZE[31474]</label>
           <font>font_body</font>
-          <textcolor>mist</textcolor>
+          <textcolor>$VAR[ColorMist]</textcolor>
           <visible>Skin.String(Home.Widget.$PARAM[n].State,unavailable)</visible>
         </control>
         <control type="label">
@@ -1097,7 +1169,7 @@
           <height>40</height>
           <label>$LOCALIZE[31475]</label>
           <font>font_body</font>
-          <textcolor>mist</textcolor>
+          <textcolor>$VAR[ColorMist]</textcolor>
           <visible>!Skin.String(Home.Widget.$PARAM[n].State,unavailable)</visible>
         </control>
         <control type="button" id="$PARAM[empty]">
@@ -1954,7 +2026,7 @@
               <param name="compact" value="$PARAM[compact]" />
               <param name="playable" value="$PARAM[playable]" />
               <param name="detail" value="$PARAM[detail]" />
-            <param name="progress" value="$PARAM[progress]" />
+              <param name="progress" value="$PARAM[progress]" />
             </include>
           </itemlayout>
           <focusedlayout width="$PARAM[stride]" height="$PARAM[container_height]">
@@ -1978,7 +2050,7 @@
               <param name="compact" value="$PARAM[compact]" />
               <param name="playable" value="$PARAM[playable]" />
               <param name="detail" value="$PARAM[detail]" />
-            <param name="progress" value="$PARAM[progress]" />
+              <param name="progress" value="$PARAM[progress]" />
             </include>
           </focusedlayout>
           <include content="HomeClick" condition="$PARAM[adapter]">
@@ -2054,7 +2126,7 @@
           <width>368</width>
           <height>160</height>
           <visible>Control.HasFocus($PARAM[id]) + [ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
-          <texture border="focus_glow_border" colordiffuse="focus_glow">focus_glow.png</texture>
+          <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
         </control>
         <control type="image">
           <left>-48</left>
@@ -2062,14 +2134,14 @@
           <width>164</width>
           <height>160</height>
           <visible>Control.HasFocus($PARAM[id]) + ![ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
-          <texture border="focus_glow_border" colordiffuse="focus_glow">focus_glow.png</texture>
+          <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
         </control>
         <control type="image">
           <left>0</left>
           <top>0</top>
           <width>68</width>
           <height>64</height>
-          <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+          <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
           <visible>[$PARAM[active]] + ![ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
         </control>
         <control type="image">
@@ -2077,7 +2149,7 @@
           <top>0</top>
           <width>272</width>
           <height>64</height>
-          <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+          <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
           <visible>[$PARAM[active]] + [ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
           <animation effect="fade" start="0" end="100" time="160">Visible</animation>
         </control>
@@ -2086,7 +2158,15 @@
           <top>0</top>
           <width>68</width>
           <height>64</height>
-          <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
+          <texture border="focus_border">focus_button.png</texture>
+          <visible>[Control.HasFocus($PARAM[id])] + ![ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>68</width>
+          <height>64</height>
+          <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
           <visible>[Control.HasFocus($PARAM[id])] + ![ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
         </control>
         <control type="image">
@@ -2094,7 +2174,16 @@
           <top>0</top>
           <width>272</width>
           <height>64</height>
-          <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
+          <texture border="focus_border">focus_button.png</texture>
+          <visible>[Control.HasFocus($PARAM[id])] + [ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
+          <animation effect="fade" start="0" end="100" time="160">Visible</animation>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>272</width>
+          <height>64</height>
+          <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
           <visible>[Control.HasFocus($PARAM[id])] + [ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
           <animation effect="fade" start="0" end="100" time="160">Visible</animation>
         </control>

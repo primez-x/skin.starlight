@@ -11,7 +11,7 @@
       <top>0</top>
       <width>1920</width>
       <height>1080</height>
-      <texture colordiffuse="void">keyboard_fade.png</texture>
+      <texture colordiffuse="$VAR[ColorVoid]">keyboard_fade.png</texture>
     </control>
     <control type="label" id="311">
       <left>196</left>
@@ -27,15 +27,15 @@
       <width>1644</width>
       <height>76</height>
       <font>font_heading</font>
-      <textcolor>frost</textcolor>
-      <focusedcolor>frost</focusedcolor>
+      <textcolor>$VAR[ColorFrost]</textcolor>
+      <focusedcolor>$VAR[ColorFrost]</focusedcolor>
       <label />
       <onup>100</onup>
       <ondown>100</ondown>
       <textoffsetx>28</textoffsetx>
       <textoffsety>0</textoffsety>
-      <texturefocus border="capsule_border">frost_fill.png</texturefocus>
-      <texturenofocus border="capsule_border">frost_fill.png</texturenofocus>
+      <texturefocus border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texturefocus>
+      <texturenofocus border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texturenofocus>
     </control>
     <control type="label" id="313">
       <left>196</left>
@@ -1054,7 +1054,7 @@
         <font>font_label</font>
         <onup>312</onup>
         <ondown>100</ondown>
-        <textcolor>mist</textcolor>
+        <textcolor>$VAR[ColorMist]</textcolor>
       </control>
       <control type="button" id="305">
         <left>0</left>
@@ -1065,7 +1065,7 @@
         <font>font_label</font>
         <onup>312</onup>
         <ondown>100</ondown>
-        <textcolor>mist</textcolor>
+        <textcolor>$VAR[ColorMist]</textcolor>
       </control>
       <control type="button" id="306">
         <left>0</left>
@@ -1076,7 +1076,7 @@
         <font>font_label</font>
         <onup>312</onup>
         <ondown>100</ondown>
-        <textcolor>mist</textcolor>
+        <textcolor>$VAR[ColorMist]</textcolor>
       </control>
       <control type="button" id="308">
         <left>0</left>
@@ -1087,7 +1087,7 @@
         <font>font_label</font>
         <onup>312</onup>
         <ondown>100</ondown>
-        <textcolor>mist</textcolor>
+        <textcolor>$VAR[ColorMist]</textcolor>
       </control>
       <control type="button" id="309">
         <left>0</left>
@@ -1098,7 +1098,7 @@
         <font>font_label</font>
         <onup>312</onup>
         <ondown>100</ondown>
-        <textcolor>mist</textcolor>
+        <textcolor>$VAR[ColorMist]</textcolor>
       </control>
       <control type="button" id="310">
         <left>0</left>
@@ -1109,7 +1109,7 @@
         <font>font_label</font>
         <onup>312</onup>
         <ondown>100</ondown>
-        <textcolor>mist</textcolor>
+        <textcolor>$VAR[ColorMist]</textcolor>
       </control>
       <control type="button" id="301">
         <left>0</left>
@@ -1120,7 +1120,7 @@
         <font>font_label</font>
         <onup>312</onup>
         <ondown>100</ondown>
-        <textcolor>mist</textcolor>
+        <textcolor>$VAR[ColorMist]</textcolor>
       </control>
       <visible>Control.HasFocus(312)</visible>
     </control>

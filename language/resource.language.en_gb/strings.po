@@ -1274,6 +1274,66 @@ msgctxt "#31905"
 msgid "Up and Down preview each theme. OK applies the focused theme and reloads the skin."
 msgstr ""
 
+msgctxt "#31906"
+msgid "Palettes"
+msgstr ""
+
+msgctxt "#31907"
+msgid "Manual"
+msgstr ""
+
+msgctxt "#31908"
+msgid "Base (Deep)"
+msgstr ""
+
+msgctxt "#31909"
+msgid "Secondary (Mid)"
+msgstr ""
+
+msgctxt "#31910"
+msgid "Accent (Primary)"
+msgstr ""
+
+msgctxt "#31911"
+msgid "Peak (Glow)"
+msgstr ""
+
+msgctxt "#31912"
+msgid "Copy from preset"
+msgstr ""
+
+msgctxt "#31913"
+msgid "Apply manual theme"
+msgstr ""
+
+msgctxt "#31914"
+msgid "Live preview · Manual 4-colour palette"
+msgstr ""
+
+msgctxt "#31915"
+msgid "Select any slot to pick a swatch or enter a 6-digit hex code."
+msgstr ""
+
+msgctxt "#31916"
+msgid "Visualiser colour"
+msgstr ""
+
+msgctxt "#31917"
+msgid "Choose whether the music visualiser follows all four skin palette colours, uses silver monochrome, or uses a single accent."
+msgstr ""
+
+msgctxt "#31918"
+msgid "Skin palette"
+msgstr ""
+
+msgctxt "#31919"
+msgid "Silver monochrome"
+msgstr ""
+
+msgctxt "#31920"
+msgid "Single accent"
+msgstr ""
+
 msgctxt "#31711"
 msgid "Channel group"
 msgstr ""

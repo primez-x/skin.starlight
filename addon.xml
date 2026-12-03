@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.starlight" name="Starlight" version="2.3.3" provider-name="primez-x">
+<addon id="skin.starlight" name="Starlight" version="2.4.0" provider-name="primez-x">
   <requires>
     <import addon="xbmc.gui" version="5.17.0"/>
     <import addon="xbmc.python" version="3.0.0"/>
-    <import addon="script.starlight" version="2.0.0"/>
+    <import addon="script.starlight" version="2.1.0"/>
   </requires>
   <extension point="xbmc.gui.skin" effectslowdown="1.0" debugging="false">
     <res width="1920" height="1080" aspect="16:9" default="true" folder="1080i"/>
@@ -16,7 +16,12 @@
     <description lang="en_GB">Starlight brings smoked glass, warm gold focus, and Manrope type to Kodi. Home presents a library board and a shared hub rail.</description>
     <platform>all</platform>
     <license>GPL-2.0-or-later</license>
-    <news>v2.3.3
+    <news>v2.4.0
+Added 20 curated 4-stop colour palettes (Palettes tab) and a live Manual 4-colour theme builder in the Theme Picker.
+Moved every UI texture to neutral GPU-tinted layers so buttons, toggles, sliders, progress playheads, tabs, EPG guides, glass panels, busy horizons and dialogs all change colour together across every preset and manual palette.
+Added Visualiser colour mode (Skin palette, Silver monochrome, Single accent) in Skin Settings under Music.
+
+v2.3.3
 Home and Library context menus now appear right away instead of staying hidden for several seconds while XML layouts expand, and closing a context menu early no longer logs a control error.
 Added VideoFullScreen.xml so fullscreen video playback loads without missing-window errors and shows codec info and buffering indicators.
 

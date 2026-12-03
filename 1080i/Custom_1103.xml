@@ -30,7 +30,7 @@
         <top>62</top>
         <width>396</width>
         <height>396</height>
-        <texture colordiffuse="focus_glow">person_rim.png</texture>
+        <texture colordiffuse="$VAR[ColorFocusGlow]">person_rim.png</texture>
       </control>
       <control type="label">
         <left>356</left>
@@ -47,7 +47,7 @@
         <height>42</height>
         <label>$INFO[Window.Property(Starlight.Person.Meta)]</label>
         <font>font_body_large</font>
-        <textcolor>mist</textcolor>
+        <textcolor>$VAR[ColorMist]</textcolor>
       </control>
       <control type="textbox">
         <left>356</left>
@@ -56,7 +56,7 @@
         <height>120</height>
         <font>font_body_large</font>
         <label>$VAR[PersonBiography]</label>
-        <textcolor>frost</textcolor>
+        <textcolor>$VAR[ColorFrost]</textcolor>
         <autoscroll>false</autoscroll>
       </control>
       <control type="image">
@@ -65,7 +65,15 @@
         <width>836</width>
         <height>76</height>
         <visible>ControlGroup(705).HasFocus</visible>
-        <texture border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texture>
+        <texture border="capsule_border" colordiffuse="$VAR[ColorSurface]">glass_capsule_base.png</texture>
+      </control>
+      <control type="image">
+        <left>-8</left>
+        <top>486</top>
+        <width>836</width>
+        <height>76</height>
+        <visible>ControlGroup(705).HasFocus</visible>
+        <texture border="capsule_border">glass_capsule.png</texture>
       </control>
       <control type="grouplist" id="705">
         <left>0</left>

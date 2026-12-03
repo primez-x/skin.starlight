@@ -34,12 +34,19 @@
       <width>760</width>
       <height>760</height>
       <visible>String.IsEqual(Window.Property(Starlight.Context.Ready),true)</visible>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>760</width>
+        <height>500</height>
+        <texture border="panel_border" colordiffuse="$VAR[ColorSurface]">glass_panel_base.png</texture>
+      </control>
       <control type="image" id="998">
         <left>0</left>
         <top>0</top>
         <width>760</width>
         <height>500</height>
-        <texture border="panel_border">$VAR[ThemeTexturePrefix]glass_panel.png</texture>
+        <texture border="panel_border">glass_panel.png</texture>
       </control>
       <control type="grouplist" id="996">
         <left>14</left>
@@ -60,7 +67,7 @@
           <textoffsetx>24</textoffsetx>
           <onup>996</onup>
           <ondown>996</ondown>
-          <texturefocus border="focus_border">focus_button.png</texturefocus>
+          <texturefocus border="focus_border" colordiffuse="$VAR[ColorFocusBtn]">focus_button_mask.png</texturefocus>
           <texturenofocus />
         </control>
       </control>

@@ -28,7 +28,7 @@
         <width>1040</width>
         <height>550</height>
         <font>font_body</font>
-        <textcolor>frost</textcolor>
+        <textcolor>$VAR[ColorFrost]</textcolor>
         <autoscroll>false</autoscroll>
         <pagecontrol>60</pagecontrol>
         <onup>5</onup>

@@ -19,14 +19,14 @@
         <width min="1" max="800">auto</width>
         <height>56</height>
         <font>font_hub_title</font>
-        <textcolor>frost</textcolor>
+        <textcolor>$VAR[ColorFrost]</textcolor>
         <label>$LOCALIZE[31900]</label>
       </control>
       <control type="label">
         <width min="1" max="240">auto</width>
         <height>56</height>
         <font>font_body_large</font>
-        <textcolor>mist</textcolor>
+        <textcolor>$VAR[ColorMist]</textcolor>
         <label>$LOCALIZE[31010]</label>
       </control>
     </control>

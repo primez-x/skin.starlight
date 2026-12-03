@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <colors>
+  <color name="stop_1">FF0E0B19</color>
+  <color name="stop_2">FF1B1530</color>
+  <color name="stop_3">FFC4AEFF</color>
+  <color name="stop_4">FFC4AEFF</color>
   <color name="accent">FFC4AEFF</color>
   <color name="accent_2">FFC4AEFF</color>
   <color name="highlight">FFF4F7FB</color>
@@ -8,7 +12,8 @@
   <color name="surface">FF0E0B19</color>
   <color name="void">FF03050A</color>
   <color name="backdrop_tint">FF1B1530</color>
-  <color name="backdrop_tint_2">FF292141</color>
+  <color name="backdrop_tint_2">FF2F2849</color>
+  <color name="wash_2">FF7869A2</color>
   <color name="progress">FFC4AEFF</color>
   <color name="focus_glow">FFC4AEFF</color>
   <color name="success">FFA9D9B2</color>
@@ -18,24 +23,32 @@
   <color name="mist">FFB7C2D2</color>
   <color name="gold">FFC4AEFF</color>
   <color name="frost_fill">29F4F7FB</color>
+  <color name="frost_dim">4DF4F7FB</color>
   <color name="hairline">14F4F7FB</color>
   <color name="selected_hairline">29F4F7FB</color>
   <color name="inactive_selected">FFF4F7FB</color>
   <color name="inactive_other">D9F4F7FB</color>
   <color name="glass_base">6B0E0B19</color>
+  <color name="glass_panel_base">E00E0B19</color>
+  <color name="glass_rail_base">750E0B19</color>
   <color name="glass_top">21F4F7FB</color>
   <color name="glass_bottom">0DF4F7FB</color>
   <color name="glass_rim">59F4F7FB</color>
   <color name="focus_top">5CF4F7FB</color>
   <color name="focus_bottom">24F4F7FB</color>
-  <color name="focus_warm">2EC4AEFF</color>
+  <color name="focus_warm">38C4AEFF</color>
   <color name="focus_rim">D9F4F7FB</color>
-  <color name="focus_gold_rim">D9C4AEFF</color>
+  <color name="focus_gold_rim">E6C4AEFF</color>
+  <color name="shadow_dark">FF03050A</color>
+  <color name="shadow_soft">8803050A</color>
+  <color name="focus_btn">FFD6CAFD</color>
+  <color name="glass_btn">D42E2C39</color>
   <color name="dim_soft">59000000</color>
   <color name="dim_modal">99000000</color>
   <color name="transparent">00000000</color>
   <color name="art_dim">FFA8A8A8</color>
   <color name="player_art_dim">FFC4C4C4</color>
-  <color name="theme_wash">BA3D2F6C</color>
-  <color name="theme_wash_2">2EC4AEFF</color>
+  <color name="theme_wash">BA3A2D67</color>
+  <color name="theme_wash_2">2E7869A2</color>
+  <color name="theme_wash_3">28C4AEFF</color>
 </colors>

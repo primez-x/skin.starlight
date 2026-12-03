@@ -68,7 +68,7 @@
         <width>1200</width>
         <height>50</height>
         <font>font_heading</font>
-        <textcolor>frost</textcolor>
+        <textcolor>$VAR[ColorFrost]</textcolor>
         <label>$LOCALIZE[31689]</label>
       </control>
       <include content="LiveTVRecentRow" />
@@ -78,7 +78,7 @@
         <width>1200</width>
         <height>50</height>
         <font>font_heading</font>
-        <textcolor>frost</textcolor>
+        <textcolor>$VAR[ColorFrost]</textcolor>
         <label>$LOCALIZE[31704]</label>
       </control>
       <control type="list" id="620">
@@ -104,7 +104,7 @@
         <top>428</top>
         <width>100</width>
         <height>100</height>
-        <texture>$VAR[ThemeTexturePrefix]busy_horizon.png</texture>
+        <texture colordiffuse="$VAR[ColorAccent]">busy_horizon.png</texture>
         <visible>Integer.IsEqual(Container(610).NumItems,0) + Container(610).IsUpdating</visible>
       </control>
       <control type="label">
@@ -113,7 +113,7 @@
         <width>900</width>
         <height>48</height>
         <font>font_body</font>
-        <textcolor>mist</textcolor>
+        <textcolor>$VAR[ColorMist]</textcolor>
         <label>$LOCALIZE[31705]</label>
         <visible>Integer.IsEqual(Container(610).NumItems,0) + !Container(610).IsUpdating</visible>
       </control>
@@ -136,7 +136,7 @@
         <width>1500</width>
         <height>70</height>
         <font>font_body</font>
-        <textcolor>mist</textcolor>
+        <textcolor>$VAR[ColorMist]</textcolor>
         <label>$LOCALIZE[31707]</label>
         <visible>!System.HasAddon(plugin.video.smarttube)</visible>
       </control>
@@ -146,7 +146,7 @@
         <width>1300</width>
         <height>48</height>
         <font>font_body</font>
-        <textcolor>mist</textcolor>
+        <textcolor>$VAR[ColorMist]</textcolor>
         <label>$LOCALIZE[31708]</label>
         <visible>System.HasAddon(plugin.video.smarttube) + Integer.IsEqual(Container(620).NumItems,0)</visible>
       </control>

@@ -16,7 +16,14 @@
         <top>0</top>
         <width>620</width>
         <height>88</height>
-        <texture border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texture>
+        <texture border="capsule_border" colordiffuse="$VAR[ColorSurface]">glass_capsule_base.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>620</width>
+        <height>88</height>
+        <texture border="capsule_border">glass_capsule.png</texture>
       </control>
       <control type="image">
         <left>18</left>
@@ -24,14 +31,14 @@
         <width>52</width>
         <height>52</height>
         <colordiffuse>40FFFFFF</colordiffuse>
-        <texture colordiffuse="accent">palette_gold.png</texture>
+        <texture colordiffuse="$VAR[ColorAccent]">palette_gold.png</texture>
       </control>
       <control type="image" id="400">
         <left>31</left>
         <top>31</top>
         <width>26</width>
         <height>26</height>
-        <texture colordiffuse="highlight">icons/notification.png</texture>
+        <texture colordiffuse="$VAR[ColorHighlight]">icons/notification.png</texture>
       </control>
       <control type="label" id="401">
         <left>88</left>
@@ -47,7 +54,7 @@
         <width>504</width>
         <height>28</height>
         <font>font_body</font>
-        <textcolor>mist</textcolor>
+        <textcolor>$VAR[ColorMist]</textcolor>
         <scrollout>false</scrollout>
         <pauseatend>2000</pauseatend>
       </control>

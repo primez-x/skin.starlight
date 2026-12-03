@@ -8,28 +8,28 @@
       <top>0</top>
       <width>40</width>
       <height>48</height>
-      <texture>$VAR[ThemeTexturePrefix]settings/pointer_1.png</texture>
+      <texture colordiffuse="$VAR[ColorFrost]">settings/pointer_1.png</texture>
     </control>
     <control type="image" id="2">
       <left>0</left>
       <top>0</top>
       <width>40</width>
       <height>48</height>
-      <texture>$VAR[ThemeTexturePrefix]settings/pointer_2.png</texture>
+      <texture colordiffuse="$VAR[ColorAccent]">settings/pointer_2.png</texture>
     </control>
     <control type="image" id="3">
       <left>0</left>
       <top>0</top>
       <width>40</width>
       <height>48</height>
-      <texture>$VAR[ThemeTexturePrefix]settings/pointer_3.png</texture>
+      <texture colordiffuse="$VAR[ColorAccent]">settings/pointer_3.png</texture>
     </control>
     <control type="image" id="4">
       <left>0</left>
       <top>0</top>
       <width>40</width>
       <height>48</height>
-      <texture>$VAR[ThemeTexturePrefix]settings/pointer_4.png</texture>
+      <texture colordiffuse="$VAR[ColorAccent]">settings/pointer_4.png</texture>
     </control>
   </controls>
 </window>

@@ -31,8 +31,8 @@
         <visible allowhiddenfocus="true">![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))]</visible>
         <label>$VAR[SearchField]</label>
         <font>font_heading_small</font>
-        <texturefocus border="focus_border">focus_button.png</texturefocus>
-        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
+        <texturefocus border="focus_border" colordiffuse="$VAR[ColorFocusBtn]">focus_button_mask.png</texturefocus>
+        <texturenofocus border="capsule_border" colordiffuse="$VAR[ColorGlassBtn]">glass_capsule_mask.png</texturenofocus>
         <onclick>NotifyAll(skin.starlight,search.keyboard)</onclick>
         <onup>9000</onup>
         <ondown>40</ondown>
@@ -47,7 +47,7 @@
         <width>26</width>
         <height>26</height>
         <visible>![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))]</visible>
-        <texture colordiffuse="mist">icons/search.png</texture>
+        <texture colordiffuse="$VAR[ColorMist]">icons/search.png</texture>
       </control>
       <control type="image">
         <left>0</left>
@@ -55,7 +55,15 @@
         <width>1644</width>
         <height>64</height>
         <visible>![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))]</visible>
-        <texture border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texture>
+        <texture border="capsule_border" colordiffuse="$VAR[ColorSurface]">glass_capsule_base.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>138</top>
+        <width>1644</width>
+        <height>64</height>
+        <visible>![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))]</visible>
+        <texture border="capsule_border">glass_capsule.png</texture>
       </control>
       <control type="list" id="40">
         <left>16</left>
@@ -239,7 +247,7 @@
         <onright>50</onright>
         <onclick>NotifyAll(skin.starlight,search.recent.$INFO[Container(50).CurrentItem])</onclick>
         <content target="videos" browse="never">plugin://skin.starlight/?source=searchresults&amp;row=recent&amp;revision=$INFO[Window.Property(Starlight.Search.RecentRevision)]</content>
-            <itemlayout width="220" height="52">
+        <itemlayout width="220" height="52">
           <include content="LibraryTab">
             <param name="id" value="50" />
             <param name="selected" value="false" />
@@ -360,7 +368,7 @@
             <height>36</height>
             <label>$LOCALIZE[31444]</label>
             <font>font_heading_small</font>
-            <textcolor>frost</textcolor>
+            <textcolor>$VAR[ColorFrost]</textcolor>
           </control>
           <control type="fixedlist" id="610">
             <visible allowhiddenfocus="true">true</visible>
@@ -418,7 +426,7 @@
             <height>36</height>
             <label>$LOCALIZE[31436]</label>
             <font>font_heading_small</font>
-            <textcolor>frost</textcolor>
+            <textcolor>$VAR[ColorFrost]</textcolor>
           </control>
           <control type="fixedlist" id="611">
             <visible allowhiddenfocus="true">true</visible>
@@ -464,7 +472,7 @@
             <height>36</height>
             <label>$LOCALIZE[31437]</label>
             <font>font_heading_small</font>
-            <textcolor>frost</textcolor>
+            <textcolor>$VAR[ColorFrost]</textcolor>
           </control>
           <control type="fixedlist" id="612">
             <visible allowhiddenfocus="true">true</visible>
@@ -510,7 +518,7 @@
             <height>36</height>
             <label>$LOCALIZE[31438]</label>
             <font>font_heading_small</font>
-            <textcolor>frost</textcolor>
+            <textcolor>$VAR[ColorFrost]</textcolor>
           </control>
           <control type="fixedlist" id="613">
             <visible allowhiddenfocus="true">true</visible>
@@ -556,7 +564,7 @@
             <height>36</height>
             <label>$LOCALIZE[31400]</label>
             <font>font_heading_small</font>
-            <textcolor>frost</textcolor>
+            <textcolor>$VAR[ColorFrost]</textcolor>
           </control>
           <control type="fixedlist" id="614">
             <visible allowhiddenfocus="true">true</visible>
@@ -602,7 +610,7 @@
             <height>36</height>
             <label>$LOCALIZE[31439]</label>
             <font>font_heading_small</font>
-            <textcolor>frost</textcolor>
+            <textcolor>$VAR[ColorFrost]</textcolor>
           </control>
           <control type="fixedlist" id="615">
             <visible allowhiddenfocus="true">true</visible>
@@ -648,7 +656,7 @@
             <height>36</height>
             <label>$LOCALIZE[31440]</label>
             <font>font_heading_small</font>
-            <textcolor>frost</textcolor>
+            <textcolor>$VAR[ColorFrost]</textcolor>
           </control>
           <control type="fixedlist" id="616">
             <visible allowhiddenfocus="true">true</visible>
@@ -694,7 +702,7 @@
             <height>36</height>
             <label>$LOCALIZE[31441]</label>
             <font>font_heading_small</font>
-            <textcolor>frost</textcolor>
+            <textcolor>$VAR[ColorFrost]</textcolor>
           </control>
           <control type="fixedlist" id="617">
             <visible allowhiddenfocus="true">true</visible>
@@ -740,7 +748,7 @@
             <height>36</height>
             <label>$LOCALIZE[31442]</label>
             <font>font_heading_small</font>
-            <textcolor>frost</textcolor>
+            <textcolor>$VAR[ColorFrost]</textcolor>
           </control>
           <control type="fixedlist" id="618">
             <visible allowhiddenfocus="true">true</visible>
@@ -786,7 +794,7 @@
             <height>36</height>
             <label>$LOCALIZE[31443]</label>
             <font>font_heading_small</font>
-            <textcolor>frost</textcolor>
+            <textcolor>$VAR[ColorFrost]</textcolor>
           </control>
           <control type="fixedlist" id="619">
             <visible allowhiddenfocus="true">true</visible>
@@ -836,7 +844,7 @@
         <onfocus>SetProperty(Starlight.Search.Container,620)</onfocus>
         <onback>SetFocus(600)</onback>
         <content target="videos" browse="never">plugin://skin.starlight/?source=searchresults&amp;row=$INFO[Window.Property(Starlight.Search.Source)]&amp;revision=$INFO[Window.Property(Starlight.Search.Revision)]</content>
-            <itemlayout width="229" height="392">
+        <itemlayout width="229" height="392">
           <include content="SearchResultCard">
             <param name="id" value="620" />
             <param name="selected" value="false" />
@@ -857,7 +865,7 @@
         <visible>String.IsEmpty(Window(home).Property(Starlight.Search.Query)) | [[[String.IsEqual(Window.Property(Starlight.Search.Source),top) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.top),0) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.plex),0)] | [String.IsEqual(Window.Property(Starlight.Search.Source),movies) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.movies),0)] | [String.IsEqual(Window.Property(Starlight.Search.Source),tvshows) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.tvshows),0)] | [String.IsEqual(Window.Property(Starlight.Search.Source),episodes) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.episodes),0)] | [String.IsEqual(Window.Property(Starlight.Search.Source),music) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.music),0)] | [String.IsEqual(Window.Property(Starlight.Search.Source),spotify) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.spotify),0)] | [String.IsEqual(Window.Property(Starlight.Search.Source),people) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.people),0)] | [String.IsEqual(Window.Property(Starlight.Search.Source),collections) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.collections),0)] | [String.IsEqual(Window.Property(Starlight.Search.Source),genres) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.genres),0)] | [String.IsEqual(Window.Property(Starlight.Search.Source),plex) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.plex),0)]] + ![!String.IsEmpty(Window(home).Property(Starlight.Search.Busy)) + String.IsEqual(Window(home).Property(Starlight.Search.Busy),Window(home).Property(Starlight.Search.Request))]]</visible>
         <label>$VAR[SearchEmptyMessage]</label>
         <font>font_heading</font>
-        <textcolor>mist</textcolor>
+        <textcolor>$VAR[ColorMist]</textcolor>
         <align>center</align>
       </control>
       <control type="image">
@@ -866,7 +874,7 @@
         <width>96</width>
         <height>96</height>
         <visible>String.IsEmpty(Window(home).Property(Starlight.Search.Query)) | [[[String.IsEqual(Window.Property(Starlight.Search.Source),top) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.top),0) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.plex),0)] | [String.IsEqual(Window.Property(Starlight.Search.Source),movies) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.movies),0)] | [String.IsEqual(Window.Property(Starlight.Search.Source),tvshows) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.tvshows),0)] | [String.IsEqual(Window.Property(Starlight.Search.Source),episodes) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.episodes),0)] | [String.IsEqual(Window.Property(Starlight.Search.Source),music) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.music),0)] | [String.IsEqual(Window.Property(Starlight.Search.Source),spotify) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.spotify),0)] | [String.IsEqual(Window.Property(Starlight.Search.Source),people) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.people),0)] | [String.IsEqual(Window.Property(Starlight.Search.Source),collections) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.collections),0)] | [String.IsEqual(Window.Property(Starlight.Search.Source),genres) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.genres),0)] | [String.IsEqual(Window.Property(Starlight.Search.Source),plex) + Integer.IsEqual(Window(home).Property(Starlight.Search.Count.plex),0)]] + ![!String.IsEmpty(Window(home).Property(Starlight.Search.Busy)) + String.IsEqual(Window(home).Property(Starlight.Search.Busy),Window(home).Property(Starlight.Search.Request))]]</visible>
-        <texture>$VAR[ThemeTexturePrefix]busy/frame_00.png</texture>
+        <texture colordiffuse="$VAR[ColorAccent]">busy/frame_00.png</texture>
       </control>
       <control type="label">
         <left>1120</left>
@@ -875,7 +883,7 @@
         <height>64</height>
         <label>$VAR[SearchStatus]</label>
         <font>font_label</font>
-        <textcolor>mist</textcolor>
+        <textcolor>$VAR[ColorMist]</textcolor>
         <align>right</align>
       </control>
       <control type="scrollbar" id="6500">

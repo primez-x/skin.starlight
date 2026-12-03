@@ -15,7 +15,14 @@
       <top>100</top>
       <width>1200</width>
       <height>880</height>
-      <texture border="panel_border">$VAR[ThemeTexturePrefix]glass_panel.png</texture>
+      <texture border="panel_border" colordiffuse="$VAR[ColorSurface]">glass_panel_base.png</texture>
+    </control>
+    <control type="image">
+      <left>360</left>
+      <top>100</top>
+      <width>1200</width>
+      <height>880</height>
+      <texture border="panel_border">glass_panel.png</texture>
     </control>
     <control type="label">
       <left>408</left>
@@ -23,7 +30,7 @@
       <width>1104</width>
       <height>80</height>
       <font>font_heading</font>
-      <textcolor>frost</textcolor>
+      <textcolor>$VAR[ColorFrost]</textcolor>
       <label>$LOCALIZE[31701]</label>
     </control>
     <control type="list" id="11">

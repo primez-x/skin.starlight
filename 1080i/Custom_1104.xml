@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <window id="1104">
   <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <defaultcontrol always="true">510</defaultcontrol>
@@ -11,7 +11,7 @@
       <top>67</top>
       <width>156</width>
       <height>156</height>
-      <texture colordiffuse="accent">player/cover_rim.png</texture>
+      <texture colordiffuse="$VAR[ColorAccent]">player/cover_rim.png</texture>
     </control>
     <include content="PlayerArt">
       <param name="left" value="120" />
@@ -27,7 +27,7 @@
       <height>65</height>
       <label>$INFO[MusicPlayer.Title]</label>
       <font>font_heading_large</font>
-      <textcolor>frost</textcolor>
+      <textcolor>$VAR[ColorFrost]</textcolor>
     </control>
     <control type="label">
       <left>304</left>
@@ -36,7 +36,7 @@
       <height>40</height>
       <label>$VAR[PlayerMusicDetail]</label>
       <font>font_body_large</font>
-      <textcolor>mist</textcolor>
+      <textcolor>$VAR[ColorMist]</textcolor>
     </control>
     <include content="PlayerSeek">
       <param name="x" value="304" />
@@ -55,14 +55,14 @@
         <width min="1" max="400">auto</width>
         <height>40</height>
         <font>font_heading_small</font>
-        <textcolor>frost</textcolor>
+        <textcolor>$VAR[ColorFrost]</textcolor>
         <label>$LOCALIZE[31209]</label>
       </control>
       <control type="label">
         <width min="1" max="400">auto</width>
         <height>40</height>
         <font>font_label</font>
-        <textcolor>mist</textcolor>
+        <textcolor>$VAR[ColorMist]</textcolor>
         <label>$INFO[Container(510).CurrentItem] $LOCALIZE[31216] $INFO[Window.Property(Starlight.Queue.NextCount)]</label>
       </control>
     </control>
@@ -73,7 +73,7 @@
       <height>40</height>
       <label>$LOCALIZE[31210]</label>
       <font>font_heading_small</font>
-      <textcolor>frost</textcolor>
+      <textcolor>$VAR[ColorFrost]</textcolor>
       <visible>Integer.IsGreater(Container(520).NumItems,0)</visible>
     </control>
     <control type="fixedlist" id="510">
@@ -130,7 +130,7 @@
             <top>-48</top>
             <width>266</width>
             <height>266</height>
-            <texture border="card_glow_border" colordiffuse="focus_glow">focus_card_glow.png</texture>
+            <texture border="card_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_card_glow.png</texture>
             <visible>false + Control.HasFocus(520)</visible>
           </control>
           <include content="PlayerArt">
@@ -142,7 +142,15 @@
             <top>0</top>
             <width>170</width>
             <height>170</height>
-            <texture border="card_border">$VAR[ThemeTexturePrefix]focus_card.png</texture>
+            <texture border="card_border">focus_card.png</texture>
+            <visible>false + Control.HasFocus(520)</visible>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>170</width>
+            <height>170</height>
+            <texture border="card_border" colordiffuse="$VAR[ColorAccent]">focus_card_accent.png</texture>
             <visible>false + Control.HasFocus(520)</visible>
           </control>
           <control type="label">
@@ -152,7 +160,7 @@
             <height>31</height>
             <label>$INFO[ListItem.Label]</label>
             <font>font_label_semibold</font>
-            <textcolor>frost</textcolor>
+            <textcolor>$VAR[ColorFrost]</textcolor>
           </control>
           <control type="label">
             <left>0</left>
@@ -161,7 +169,7 @@
             <height>28</height>
             <label>$INFO[ListItem.Label2]</label>
             <font>font_body</font>
-            <textcolor>mist</textcolor>
+            <textcolor>$VAR[ColorMist]</textcolor>
           </control>
         </control>
       </itemlayout>
@@ -178,7 +186,7 @@
             <top>-48</top>
             <width>266</width>
             <height>266</height>
-            <texture border="card_glow_border" colordiffuse="focus_glow">focus_card_glow.png</texture>
+            <texture border="card_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_card_glow.png</texture>
             <visible>true + Control.HasFocus(520)</visible>
           </control>
           <include content="PlayerArt">
@@ -190,7 +198,15 @@
             <top>0</top>
             <width>170</width>
             <height>170</height>
-            <texture border="card_border">$VAR[ThemeTexturePrefix]focus_card.png</texture>
+            <texture border="card_border">focus_card.png</texture>
+            <visible>true + Control.HasFocus(520)</visible>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>170</width>
+            <height>170</height>
+            <texture border="card_border" colordiffuse="$VAR[ColorAccent]">focus_card_accent.png</texture>
             <visible>true + Control.HasFocus(520)</visible>
           </control>
           <control type="label">
@@ -200,7 +216,7 @@
             <height>31</height>
             <label>$INFO[ListItem.Label]</label>
             <font>font_label_semibold</font>
-            <textcolor>frost</textcolor>
+            <textcolor>$VAR[ColorFrost]</textcolor>
           </control>
           <control type="label">
             <left>0</left>
@@ -209,7 +225,7 @@
             <height>28</height>
             <label>$INFO[ListItem.Label2]</label>
             <font>font_body</font>
-            <textcolor>mist</textcolor>
+            <textcolor>$VAR[ColorMist]</textcolor>
           </control>
         </control>
       </focusedlayout>
@@ -225,7 +241,7 @@
         <top>400</top>
         <width>120</width>
         <height>120</height>
-        <texture>$VAR[ThemeTexturePrefix]busy_horizon.png</texture>
+        <texture colordiffuse="$VAR[ColorAccent]">busy_horizon.png</texture>
       </control>
       <control type="label">
         <left>420</left>
@@ -234,7 +250,7 @@
         <height>70</height>
         <label>$VAR[PlayerQueueEmpty]</label>
         <font>font_body_large</font>
-        <textcolor>mist</textcolor>
+        <textcolor>$VAR[ColorMist]</textcolor>
         <align>center</align>
       </control>
     </control>

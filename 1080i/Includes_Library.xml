@@ -36,7 +36,7 @@
           <width>$PARAM[glow_width]</width>
           <height>$PARAM[glow_height]</height>
           <visible>$PARAM[circle] + $PARAM[active] + $PARAM[selected]</visible>
-          <texture colordiffuse="focus_glow">library/circle_glow.png</texture>
+          <texture colordiffuse="$VAR[ColorFocusGlow]">library/circle_glow.png</texture>
         </control>
         <control type="image">
           <left>-48</left>
@@ -44,7 +44,7 @@
           <width>$PARAM[glow_width]</width>
           <height>$PARAM[glow_height]</height>
           <visible>!$PARAM[circle] + $PARAM[active] + $PARAM[selected]</visible>
-          <texture border="card_glow_border" colordiffuse="focus_glow">focus_card_glow.png</texture>
+          <texture border="card_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_card_glow.png</texture>
         </control>
         <control type="image">
           <left>0</left>
@@ -60,7 +60,15 @@
           <width>$PARAM[width]</width>
           <height>$PARAM[height]</height>
           <visible>$PARAM[active] + $PARAM[selected] + !$PARAM[circle]</visible>
-          <texture border="card_border">$VAR[ThemeTexturePrefix]focus_card.png</texture>
+          <texture border="card_border">focus_card.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>$PARAM[width]</width>
+          <height>$PARAM[height]</height>
+          <visible>$PARAM[active] + $PARAM[selected] + !$PARAM[circle]</visible>
+          <texture border="card_border" colordiffuse="$VAR[ColorAccent]">focus_card_accent.png</texture>
         </control>
         <control type="image">
           <left>0</left>
@@ -68,7 +76,15 @@
           <width>$PARAM[width]</width>
           <height>$PARAM[height]</height>
           <visible>$PARAM[active] + $PARAM[selected] + $PARAM[circle]</visible>
-          <texture>$VAR[ThemeTexturePrefix]library/circle_focus.png</texture>
+          <texture>library/circle_focus.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>$PARAM[width]</width>
+          <height>$PARAM[height]</height>
+          <visible>$PARAM[active] + $PARAM[selected] + $PARAM[circle]</visible>
+          <texture colordiffuse="$VAR[ColorAccent]">library/circle_focus_accent.png</texture>
         </control>
         <include content="HomePlayCapsule" condition="$PARAM[playable]">
           <param name="id" value="$PARAM[id]" />
@@ -85,14 +101,19 @@
           <control type="image">
             <width>$PARAM[native_capsule_width]</width>
             <height>50</height>
-            <texture border="play_capsule_border">$VAR[ThemeTexturePrefix]play_capsule.png</texture>
+            <texture border="play_capsule_border">play_capsule.png</texture>
+          </control>
+          <control type="image">
+            <width>$PARAM[native_capsule_width]</width>
+            <height>50</height>
+            <texture border="play_capsule_border" colordiffuse="$VAR[ColorAccent]">play_capsule_accent.png</texture>
           </control>
           <control type="image">
             <left>12</left>
             <top>14</top>
             <width>22</width>
             <height>22</height>
-            <texture colordiffuse="highlight">icons/play.png</texture>
+            <texture colordiffuse="$VAR[ColorHighlight]">icons/play.png</texture>
           </control>
           <control type="label">
             <left>44</left>
@@ -115,9 +136,9 @@
             <width>$PARAM[native_bar_width]</width>
             <height>4</height>
             <info>ListItem.PercentPlayed</info>
-            <texturebg colordiffuse="highlight">progress_track.png</texturebg>
-            <midtexture colordiffuse="accent">progress_gold.png</midtexture>
-            <righttexture>progress_playhead.png</righttexture>
+            <texturebg colordiffuse="$VAR[ColorHighlight]">progress_track.png</texturebg>
+            <midtexture colordiffuse="$VAR[ColorAccent]">progress_gold.png</midtexture>
+            <righttexture colordiffuse="$VAR[ColorFocusGlow]">progress_playhead.png</righttexture>
           </control>
         </control>
       </control>
@@ -128,7 +149,7 @@
         <height>28</height>
         <label>$PARAM[title]</label>
         <font>font_label_semibold</font>
-        <textcolor>frost</textcolor>
+        <textcolor>$VAR[ColorFrost]</textcolor>
         <include content="InactiveRowFade">
           <param name="active" value="$PARAM[active]" />
           <param name="opacity" value="70" />
@@ -141,7 +162,7 @@
         <height>28</height>
         <label>$PARAM[detail]</label>
         <font>font_label_small</font>
-        <textcolor>mist</textcolor>
+        <textcolor>$VAR[ColorMist]</textcolor>
         <include content="InactiveRowFade">
           <param name="active" value="$PARAM[active]" />
           <param name="opacity" value="70" />
@@ -162,18 +183,18 @@
   <variable name="LibraryPoster">
     <value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
     <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
-    <value>$VAR[ThemeTexturePrefix]card_demo.png</value>
+    <value>card_demo.png</value>
   </variable>
   <variable name="LibraryLandscape">
     <value condition="!String.IsEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape)]</value>
     <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
     <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
-    <value>$VAR[ThemeTexturePrefix]card_demo.png</value>
+    <value>card_demo.png</value>
   </variable>
   <variable name="LibrarySquare">
     <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
     <value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
-    <value>$VAR[ThemeTexturePrefix]card_demo.png</value>
+    <value>card_demo.png</value>
   </variable>
   <variable name="LibraryDetail">
     <value condition="!String.IsEmpty(ListItem.Artist)">$INFO[ListItem.Artist]</value>
@@ -249,7 +270,7 @@
           <top>0</top>
           <width>96</width>
           <height>96</height>
-          <texture>$VAR[ThemeTexturePrefix]busy/frame_00.png</texture>
+          <texture colordiffuse="$VAR[ColorAccent]">busy/frame_00.png</texture>
         </control>
         <control type="label">
           <left>0</left>
@@ -258,7 +279,7 @@
           <height>50</height>
           <label>$PARAM[message]</label>
           <font>font_heading</font>
-          <textcolor>frost</textcolor>
+          <textcolor>$VAR[ColorFrost]</textcolor>
           <align>center</align>
         </control>
       </control>
@@ -296,7 +317,7 @@
           <height>$PARAM[title_height]</height>
           <label>$PARAM[title]</label>
           <font>$PARAM[title_font]</font>
-          <textcolor>frost</textcolor>
+          <textcolor>$VAR[ColorFrost]</textcolor>
           <visible>String.IsEmpty(Container($PARAM[id]).ListItem.Art(clearlogo))</visible>
         </control>
         <control type="label">
@@ -306,7 +327,7 @@
           <height>40</height>
           <label>$PARAM[metadata]</label>
           <font>font_body</font>
-          <textcolor>mist</textcolor>
+          <textcolor>$VAR[ColorMist]</textcolor>
         </control>
         <control type="textbox">
           <left>0</left>
@@ -316,7 +337,7 @@
           <visible>$PARAM[show_plot]</visible>
           <label>$INFO[Container($PARAM[id]).ListItem.Plot]</label>
           <font>font_body</font>
-          <textcolor>frost</textcolor>
+          <textcolor>$VAR[ColorFrost]</textcolor>
         </control>
       </control>
       <control type="image">
@@ -354,7 +375,15 @@
         <width>440</width>
         <height>760</height>
         <visible>Control.HasFocus(701)</visible>
-        <texture border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texture>
+        <texture border="capsule_border" colordiffuse="$VAR[ColorSurface]">glass_capsule_base.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>160</top>
+        <width>440</width>
+        <height>760</height>
+        <visible>Control.HasFocus(701)</visible>
+        <texture border="capsule_border">glass_capsule.png</texture>
       </control>
       <control type="image">
         <left>0</left>
@@ -362,7 +391,16 @@
         <width>1644</width>
         <height>72</height>
         <visible>Control.HasFocus(700)</visible>
-        <texture border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texture>
+        <texture border="capsule_border" colordiffuse="$VAR[ColorSurface]">glass_capsule_base.png</texture>
+        <animation effect="slide" start="0,0" end="0,-310" time="0" condition="Control.IsVisible(4224) | Control.IsVisible(4225)">Conditional</animation>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>460</top>
+        <width>1644</width>
+        <height>72</height>
+        <visible>Control.HasFocus(700)</visible>
+        <texture border="capsule_border">glass_capsule.png</texture>
         <animation effect="slide" start="0,0" end="0,-310" time="0" condition="Control.IsVisible(4224) | Control.IsVisible(4225)">Conditional</animation>
       </control>
       <control type="fixedlist" id="4206">
@@ -817,7 +855,7 @@
               <width>766</width>
               <height>166</height>
               <visible>false</visible>
-              <texture border="focus_glow_border" colordiffuse="focus_glow">focus_glow.png</texture>
+              <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -825,7 +863,7 @@
               <width>670</width>
               <height>70</height>
               <visible>false</visible>
-              <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -833,7 +871,15 @@
               <width>670</width>
               <height>70</height>
               <visible>false</visible>
-              <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
+              <texture border="focus_border">focus_button.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>670</width>
+              <height>70</height>
+              <visible>false</visible>
+              <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
             </control>
             <control type="image">
               <left>16</left>
@@ -850,7 +896,7 @@
               <height>70</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_label_large</font>
-              <textcolor>frost</textcolor>
+              <textcolor>$VAR[ColorFrost]</textcolor>
             </control>
             <control type="label">
               <left>560</left>
@@ -859,7 +905,7 @@
               <height>70</height>
               <label>$INFO[ListItem.Year]</label>
               <font>font_label</font>
-              <textcolor>mist</textcolor>
+              <textcolor>$VAR[ColorMist]</textcolor>
             </control>
           </control>
         </itemlayout>
@@ -875,7 +921,7 @@
               <width>766</width>
               <height>166</height>
               <visible>Control.HasFocus(4212)</visible>
-              <texture border="focus_glow_border" colordiffuse="focus_glow">focus_glow.png</texture>
+              <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -883,7 +929,7 @@
               <width>670</width>
               <height>70</height>
               <visible>!Control.HasFocus(4212)</visible>
-              <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -891,7 +937,15 @@
               <width>670</width>
               <height>70</height>
               <visible>Control.HasFocus(4212)</visible>
-              <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
+              <texture border="focus_border">focus_button.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>670</width>
+              <height>70</height>
+              <visible>Control.HasFocus(4212)</visible>
+              <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
             </control>
             <control type="image">
               <left>16</left>
@@ -908,7 +962,7 @@
               <height>70</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_label_large</font>
-              <textcolor>frost</textcolor>
+              <textcolor>$VAR[ColorFrost]</textcolor>
             </control>
             <control type="label">
               <left>560</left>
@@ -917,7 +971,7 @@
               <height>70</height>
               <label>$INFO[ListItem.Year]</label>
               <font>font_label</font>
-              <textcolor>mist</textcolor>
+              <textcolor>$VAR[ColorMist]</textcolor>
             </control>
           </control>
         </focusedlayout>
@@ -960,7 +1014,7 @@
               <width>1256</width>
               <height>172</height>
               <visible>false</visible>
-              <texture border="focus_glow_border" colordiffuse="focus_glow">focus_glow.png</texture>
+              <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -968,7 +1022,7 @@
               <width>1160</width>
               <height>76</height>
               <visible>false</visible>
-              <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -976,7 +1030,15 @@
               <width>1160</width>
               <height>76</height>
               <visible>false</visible>
-              <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
+              <texture border="focus_border">focus_button.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>1160</width>
+              <height>76</height>
+              <visible>false</visible>
+              <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
             </control>
             <control type="image">
               <left>16</left>
@@ -993,7 +1055,7 @@
               <height>34</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_label_large</font>
-              <textcolor>frost</textcolor>
+              <textcolor>$VAR[ColorFrost]</textcolor>
             </control>
             <control type="label">
               <left>90</left>
@@ -1002,7 +1064,7 @@
               <height>30</height>
               <label>$INFO[ListItem.Artist]</label>
               <font>font_label</font>
-              <textcolor>mist</textcolor>
+              <textcolor>$VAR[ColorMist]</textcolor>
             </control>
             <control type="label">
               <left>700</left>
@@ -1011,7 +1073,7 @@
               <height>76</height>
               <label>$INFO[ListItem.Album]</label>
               <font>font_label</font>
-              <textcolor>mist</textcolor>
+              <textcolor>$VAR[ColorMist]</textcolor>
             </control>
             <control type="label">
               <left>1054</left>
@@ -1020,7 +1082,7 @@
               <height>76</height>
               <label>$INFO[ListItem.Duration]</label>
               <font>font_label</font>
-              <textcolor>mist</textcolor>
+              <textcolor>$VAR[ColorMist]</textcolor>
             </control>
           </control>
         </itemlayout>
@@ -1036,7 +1098,7 @@
               <width>1256</width>
               <height>172</height>
               <visible>Control.HasFocus(4213)</visible>
-              <texture border="focus_glow_border" colordiffuse="focus_glow">focus_glow.png</texture>
+              <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -1044,7 +1106,7 @@
               <width>1160</width>
               <height>76</height>
               <visible>!Control.HasFocus(4213)</visible>
-              <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -1052,7 +1114,15 @@
               <width>1160</width>
               <height>76</height>
               <visible>Control.HasFocus(4213)</visible>
-              <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
+              <texture border="focus_border">focus_button.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>1160</width>
+              <height>76</height>
+              <visible>Control.HasFocus(4213)</visible>
+              <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
             </control>
             <control type="image">
               <left>16</left>
@@ -1069,7 +1139,7 @@
               <height>34</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_label_large</font>
-              <textcolor>frost</textcolor>
+              <textcolor>$VAR[ColorFrost]</textcolor>
             </control>
             <control type="label">
               <left>90</left>
@@ -1078,7 +1148,7 @@
               <height>30</height>
               <label>$INFO[ListItem.Artist]</label>
               <font>font_label</font>
-              <textcolor>mist</textcolor>
+              <textcolor>$VAR[ColorMist]</textcolor>
             </control>
             <control type="label">
               <left>700</left>
@@ -1087,7 +1157,7 @@
               <height>76</height>
               <label>$INFO[ListItem.Album]</label>
               <font>font_label</font>
-              <textcolor>mist</textcolor>
+              <textcolor>$VAR[ColorMist]</textcolor>
             </control>
             <control type="label">
               <left>1054</left>
@@ -1096,7 +1166,7 @@
               <height>76</height>
               <label>$INFO[ListItem.Duration]</label>
               <font>font_label</font>
-              <textcolor>mist</textcolor>
+              <textcolor>$VAR[ColorMist]</textcolor>
             </control>
           </control>
         </focusedlayout>
@@ -1146,7 +1216,7 @@
               <width>1256</width>
               <height>292</height>
               <visible>false</visible>
-              <texture border="focus_glow_border" colordiffuse="focus_glow">focus_glow.png</texture>
+              <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -1154,7 +1224,7 @@
               <width>1160</width>
               <height>196</height>
               <visible>false</visible>
-              <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -1162,7 +1232,15 @@
               <width>1160</width>
               <height>196</height>
               <visible>false</visible>
-              <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
+              <texture border="focus_border">focus_button.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>1160</width>
+              <height>196</height>
+              <visible>false</visible>
+              <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
             </control>
             <control type="image">
               <left>18</left>
@@ -1179,7 +1257,7 @@
               <height>48</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_heading_small</font>
-              <textcolor>frost</textcolor>
+              <textcolor>$VAR[ColorFrost]</textcolor>
             </control>
             <control type="label">
               <left>332</left>
@@ -1188,7 +1266,7 @@
               <height>36</height>
               <label>$VAR[LibraryVideoMeta]</label>
               <font>font_label</font>
-              <textcolor>mist</textcolor>
+              <textcolor>$VAR[ColorMist]</textcolor>
             </control>
             <control type="textbox">
               <left>332</left>
@@ -1197,7 +1275,7 @@
               <height>72</height>
               <label>$INFO[ListItem.Plot]</label>
               <font>font_body_small</font>
-              <textcolor>frost</textcolor>
+              <textcolor>$VAR[ColorFrost]</textcolor>
             </control>
           </control>
         </itemlayout>
@@ -1213,7 +1291,7 @@
               <width>1256</width>
               <height>292</height>
               <visible>Control.HasFocus(4215)</visible>
-              <texture border="focus_glow_border" colordiffuse="focus_glow">focus_glow.png</texture>
+              <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -1221,7 +1299,7 @@
               <width>1160</width>
               <height>196</height>
               <visible>!Control.HasFocus(4215)</visible>
-              <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -1229,7 +1307,15 @@
               <width>1160</width>
               <height>196</height>
               <visible>Control.HasFocus(4215)</visible>
-              <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
+              <texture border="focus_border">focus_button.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>1160</width>
+              <height>196</height>
+              <visible>Control.HasFocus(4215)</visible>
+              <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
             </control>
             <control type="image">
               <left>18</left>
@@ -1246,7 +1332,7 @@
               <height>48</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_heading_small</font>
-              <textcolor>frost</textcolor>
+              <textcolor>$VAR[ColorFrost]</textcolor>
             </control>
             <control type="label">
               <left>332</left>
@@ -1255,7 +1341,7 @@
               <height>36</height>
               <label>$VAR[LibraryVideoMeta]</label>
               <font>font_label</font>
-              <textcolor>mist</textcolor>
+              <textcolor>$VAR[ColorMist]</textcolor>
             </control>
             <control type="textbox">
               <left>332</left>
@@ -1264,7 +1350,7 @@
               <height>72</height>
               <label>$INFO[ListItem.Plot]</label>
               <font>font_body_small</font>
-              <textcolor>frost</textcolor>
+              <textcolor>$VAR[ColorFrost]</textcolor>
             </control>
           </control>
         </focusedlayout>
@@ -1688,7 +1774,7 @@
               <width>1756</width>
               <height>172</height>
               <visible>false</visible>
-              <texture border="focus_glow_border" colordiffuse="focus_glow">focus_glow.png</texture>
+              <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -1696,7 +1782,7 @@
               <width>1660</width>
               <height>76</height>
               <visible>false</visible>
-              <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -1704,7 +1790,15 @@
               <width>1660</width>
               <height>76</height>
               <visible>false</visible>
-              <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
+              <texture border="focus_border">focus_button.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>1660</width>
+              <height>76</height>
+              <visible>false</visible>
+              <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
             </control>
             <control type="image">
               <left>16</left>
@@ -1722,7 +1816,7 @@
               <height>34</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_label_large</font>
-              <textcolor>frost</textcolor>
+              <textcolor>$VAR[ColorFrost]</textcolor>
               <animation effect="slide" start="0,0" end="-74,0" time="0" condition="!Window.IsActive(music)">Conditional</animation>
             </control>
             <control type="label">
@@ -1732,7 +1826,7 @@
               <height>30</height>
               <label>$INFO[ListItem.Artist]</label>
               <font>font_label</font>
-              <textcolor>mist</textcolor>
+              <textcolor>$VAR[ColorMist]</textcolor>
               <visible>Window.IsActive(music)</visible>
             </control>
             <control type="label">
@@ -1742,7 +1836,7 @@
               <height>76</height>
               <label>$INFO[ListItem.Album]</label>
               <font>font_label</font>
-              <textcolor>mist</textcolor>
+              <textcolor>$VAR[ColorMist]</textcolor>
               <visible>Window.IsActive(music)</visible>
             </control>
             <control type="label">
@@ -1752,7 +1846,7 @@
               <height>76</height>
               <label>$INFO[ListItem.Duration]</label>
               <font>font_label</font>
-              <textcolor>mist</textcolor>
+              <textcolor>$VAR[ColorMist]</textcolor>
             </control>
             <control type="label">
               <left>1000</left>
@@ -1761,7 +1855,7 @@
               <height>76</height>
               <label>$INFO[ListItem.Year]</label>
               <font>font_label</font>
-              <textcolor>mist</textcolor>
+              <textcolor>$VAR[ColorMist]</textcolor>
               <visible>!Window.IsActive(music)</visible>
             </control>
             <control type="label">
@@ -1771,7 +1865,7 @@
               <height>76</height>
               <label>$INFO[ListItem.Mpaa]</label>
               <font>font_label</font>
-              <textcolor>mist</textcolor>
+              <textcolor>$VAR[ColorMist]</textcolor>
               <visible>!Window.IsActive(music)</visible>
             </control>
             <control type="label">
@@ -1781,7 +1875,7 @@
               <height>76</height>
               <label>$VAR[HomeVideoQuality]</label>
               <font>font_label</font>
-              <textcolor>mist</textcolor>
+              <textcolor>$VAR[ColorMist]</textcolor>
               <visible>!Window.IsActive(music)</visible>
             </control>
           </control>
@@ -1798,7 +1892,7 @@
               <width>1756</width>
               <height>172</height>
               <visible>Control.HasFocus(4214)</visible>
-              <texture border="focus_glow_border" colordiffuse="focus_glow">focus_glow.png</texture>
+              <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -1806,7 +1900,7 @@
               <width>1660</width>
               <height>76</height>
               <visible>!Control.HasFocus(4214)</visible>
-              <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -1814,7 +1908,15 @@
               <width>1660</width>
               <height>76</height>
               <visible>Control.HasFocus(4214)</visible>
-              <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
+              <texture border="focus_border">focus_button.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>1660</width>
+              <height>76</height>
+              <visible>Control.HasFocus(4214)</visible>
+              <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
             </control>
             <control type="image">
               <left>16</left>
@@ -1832,7 +1934,7 @@
               <height>34</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_label_large</font>
-              <textcolor>frost</textcolor>
+              <textcolor>$VAR[ColorFrost]</textcolor>
               <animation effect="slide" start="0,0" end="-74,0" time="0" condition="!Window.IsActive(music)">Conditional</animation>
             </control>
             <control type="label">
@@ -1842,7 +1944,7 @@
               <height>30</height>
               <label>$INFO[ListItem.Artist]</label>
               <font>font_label</font>
-              <textcolor>mist</textcolor>
+              <textcolor>$VAR[ColorMist]</textcolor>
               <visible>Window.IsActive(music)</visible>
             </control>
             <control type="label">
@@ -1852,7 +1954,7 @@
               <height>76</height>
               <label>$INFO[ListItem.Album]</label>
               <font>font_label</font>
-              <textcolor>mist</textcolor>
+              <textcolor>$VAR[ColorMist]</textcolor>
               <visible>Window.IsActive(music)</visible>
             </control>
             <control type="label">
@@ -1862,7 +1964,7 @@
               <height>76</height>
               <label>$INFO[ListItem.Duration]</label>
               <font>font_label</font>
-              <textcolor>mist</textcolor>
+              <textcolor>$VAR[ColorMist]</textcolor>
             </control>
             <control type="label">
               <left>1000</left>
@@ -1871,7 +1973,7 @@
               <height>76</height>
               <label>$INFO[ListItem.Year]</label>
               <font>font_label</font>
-              <textcolor>mist</textcolor>
+              <textcolor>$VAR[ColorMist]</textcolor>
               <visible>!Window.IsActive(music)</visible>
             </control>
             <control type="label">
@@ -1881,7 +1983,7 @@
               <height>76</height>
               <label>$INFO[ListItem.Mpaa]</label>
               <font>font_label</font>
-              <textcolor>mist</textcolor>
+              <textcolor>$VAR[ColorMist]</textcolor>
               <visible>!Window.IsActive(music)</visible>
             </control>
             <control type="label">
@@ -1891,7 +1993,7 @@
               <height>76</height>
               <label>$VAR[HomeVideoQuality]</label>
               <font>font_label</font>
-              <textcolor>mist</textcolor>
+              <textcolor>$VAR[ColorMist]</textcolor>
               <visible>!Window.IsActive(music)</visible>
             </control>
           </control>
@@ -1911,7 +2013,7 @@
         <visible>Control.IsVisible(4214)</visible>
         <label>$INFO[Container(4214).ListItem.Comment]</label>
         <font>font_body</font>
-        <textcolor>mist</textcolor>
+        <textcolor>$VAR[ColorMist]</textcolor>
       </control>
       <include content="LibraryEmpty">
         <param name="container" value="4214" />
@@ -1937,7 +2039,7 @@
               <width>1756</width>
               <height>316</height>
               <visible>false</visible>
-              <texture border="focus_glow_border" colordiffuse="focus_glow">focus_glow.png</texture>
+              <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -1945,7 +2047,7 @@
               <width>1660</width>
               <height>220</height>
               <visible>false</visible>
-              <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -1953,7 +2055,15 @@
               <width>1660</width>
               <height>220</height>
               <visible>false</visible>
-              <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
+              <texture border="focus_border">focus_button.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>1660</width>
+              <height>220</height>
+              <visible>false</visible>
+              <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
             </control>
             <control type="image">
               <left>18</left>
@@ -1970,7 +2080,7 @@
               <height>48</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_heading_small</font>
-              <textcolor>frost</textcolor>
+              <textcolor>$VAR[ColorFrost]</textcolor>
             </control>
             <control type="label">
               <left>384</left>
@@ -1979,7 +2089,7 @@
               <height>36</height>
               <label>$VAR[LibraryVideoMeta]</label>
               <font>font_label</font>
-              <textcolor>mist</textcolor>
+              <textcolor>$VAR[ColorMist]</textcolor>
             </control>
             <control type="textbox">
               <left>384</left>
@@ -1988,7 +2098,7 @@
               <height>90</height>
               <label>$INFO[ListItem.Plot]</label>
               <font>font_body_small</font>
-              <textcolor>frost</textcolor>
+              <textcolor>$VAR[ColorFrost]</textcolor>
             </control>
           </control>
         </itemlayout>
@@ -2004,7 +2114,7 @@
               <width>1756</width>
               <height>316</height>
               <visible>Control.HasFocus(4216)</visible>
-              <texture border="focus_glow_border" colordiffuse="focus_glow">focus_glow.png</texture>
+              <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -2012,7 +2122,7 @@
               <width>1660</width>
               <height>220</height>
               <visible>!Control.HasFocus(4216)</visible>
-              <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -2020,7 +2130,15 @@
               <width>1660</width>
               <height>220</height>
               <visible>Control.HasFocus(4216)</visible>
-              <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
+              <texture border="focus_border">focus_button.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>1660</width>
+              <height>220</height>
+              <visible>Control.HasFocus(4216)</visible>
+              <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
             </control>
             <control type="image">
               <left>18</left>
@@ -2037,7 +2155,7 @@
               <height>48</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_heading_small</font>
-              <textcolor>frost</textcolor>
+              <textcolor>$VAR[ColorFrost]</textcolor>
             </control>
             <control type="label">
               <left>384</left>
@@ -2046,7 +2164,7 @@
               <height>36</height>
               <label>$VAR[LibraryVideoMeta]</label>
               <font>font_label</font>
-              <textcolor>mist</textcolor>
+              <textcolor>$VAR[ColorMist]</textcolor>
             </control>
             <control type="textbox">
               <left>384</left>
@@ -2055,7 +2173,7 @@
               <height>90</height>
               <label>$INFO[ListItem.Plot]</label>
               <font>font_body_small</font>
-              <textcolor>frost</textcolor>
+              <textcolor>$VAR[ColorFrost]</textcolor>
             </control>
           </control>
         </focusedlayout>
@@ -2440,7 +2558,7 @@
               <width>1230</width>
               <height>292</height>
               <visible>false</visible>
-              <texture border="focus_glow_border" colordiffuse="focus_glow">focus_glow.png</texture>
+              <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -2448,7 +2566,7 @@
               <width>1134</width>
               <height>196</height>
               <visible>false</visible>
-              <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -2456,7 +2574,15 @@
               <width>1134</width>
               <height>196</height>
               <visible>false</visible>
-              <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
+              <texture border="focus_border">focus_button.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>1134</width>
+              <height>196</height>
+              <visible>false</visible>
+              <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
             </control>
             <control type="image">
               <left>18</left>
@@ -2473,7 +2599,7 @@
               <height>48</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_heading_small</font>
-              <textcolor>frost</textcolor>
+              <textcolor>$VAR[ColorFrost]</textcolor>
             </control>
             <control type="label">
               <left>332</left>
@@ -2482,7 +2608,7 @@
               <height>36</height>
               <label>$VAR[LibraryVideoMeta]</label>
               <font>font_label</font>
-              <textcolor>mist</textcolor>
+              <textcolor>$VAR[ColorMist]</textcolor>
             </control>
             <control type="textbox">
               <left>332</left>
@@ -2491,7 +2617,7 @@
               <height>72</height>
               <label>$INFO[ListItem.Plot]</label>
               <font>font_body_small</font>
-              <textcolor>frost</textcolor>
+              <textcolor>$VAR[ColorFrost]</textcolor>
             </control>
           </control>
         </itemlayout>
@@ -2507,7 +2633,7 @@
               <width>1230</width>
               <height>292</height>
               <visible>Control.HasFocus(4222)</visible>
-              <texture border="focus_glow_border" colordiffuse="focus_glow">focus_glow.png</texture>
+              <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -2515,7 +2641,7 @@
               <width>1134</width>
               <height>196</height>
               <visible>!Control.HasFocus(4222)</visible>
-              <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -2523,7 +2649,15 @@
               <width>1134</width>
               <height>196</height>
               <visible>Control.HasFocus(4222)</visible>
-              <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
+              <texture border="focus_border">focus_button.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>1134</width>
+              <height>196</height>
+              <visible>Control.HasFocus(4222)</visible>
+              <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
             </control>
             <control type="image">
               <left>18</left>
@@ -2540,7 +2674,7 @@
               <height>48</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_heading_small</font>
-              <textcolor>frost</textcolor>
+              <textcolor>$VAR[ColorFrost]</textcolor>
             </control>
             <control type="label">
               <left>332</left>
@@ -2549,7 +2683,7 @@
               <height>36</height>
               <label>$VAR[LibraryVideoMeta]</label>
               <font>font_label</font>
-              <textcolor>mist</textcolor>
+              <textcolor>$VAR[ColorMist]</textcolor>
             </control>
             <control type="textbox">
               <left>332</left>
@@ -2558,7 +2692,7 @@
               <height>72</height>
               <label>$INFO[ListItem.Plot]</label>
               <font>font_body_small</font>
-              <textcolor>frost</textcolor>
+              <textcolor>$VAR[ColorFrost]</textcolor>
             </control>
           </control>
         </focusedlayout>
@@ -2654,7 +2788,7 @@
               <width>1256</width>
               <height>292</height>
               <visible>false</visible>
-              <texture border="focus_glow_border" colordiffuse="focus_glow">focus_glow.png</texture>
+              <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -2662,7 +2796,7 @@
               <width>1160</width>
               <height>196</height>
               <visible>false</visible>
-              <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -2670,7 +2804,15 @@
               <width>1160</width>
               <height>196</height>
               <visible>false</visible>
-              <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
+              <texture border="focus_border">focus_button.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>1160</width>
+              <height>196</height>
+              <visible>false</visible>
+              <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
             </control>
             <control type="image">
               <left>18</left>
@@ -2687,7 +2829,7 @@
               <height>48</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_heading_small</font>
-              <textcolor>frost</textcolor>
+              <textcolor>$VAR[ColorFrost]</textcolor>
             </control>
             <control type="label">
               <left>332</left>
@@ -2696,7 +2838,7 @@
               <height>36</height>
               <label>$VAR[LibraryVideoMeta]</label>
               <font>font_label</font>
-              <textcolor>mist</textcolor>
+              <textcolor>$VAR[ColorMist]</textcolor>
             </control>
             <control type="textbox">
               <left>332</left>
@@ -2705,7 +2847,7 @@
               <height>72</height>
               <label>$INFO[ListItem.Plot]</label>
               <font>font_body_small</font>
-              <textcolor>frost</textcolor>
+              <textcolor>$VAR[ColorFrost]</textcolor>
             </control>
           </control>
         </itemlayout>
@@ -2721,7 +2863,7 @@
               <width>1256</width>
               <height>292</height>
               <visible>Control.HasFocus(4224)</visible>
-              <texture border="focus_glow_border" colordiffuse="focus_glow">focus_glow.png</texture>
+              <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -2729,7 +2871,7 @@
               <width>1160</width>
               <height>196</height>
               <visible>!Control.HasFocus(4224)</visible>
-              <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -2737,7 +2879,15 @@
               <width>1160</width>
               <height>196</height>
               <visible>Control.HasFocus(4224)</visible>
-              <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
+              <texture border="focus_border">focus_button.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>1160</width>
+              <height>196</height>
+              <visible>Control.HasFocus(4224)</visible>
+              <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
             </control>
             <control type="image">
               <left>18</left>
@@ -2754,7 +2904,7 @@
               <height>48</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_heading_small</font>
-              <textcolor>frost</textcolor>
+              <textcolor>$VAR[ColorFrost]</textcolor>
             </control>
             <control type="label">
               <left>332</left>
@@ -2763,7 +2913,7 @@
               <height>36</height>
               <label>$VAR[LibraryVideoMeta]</label>
               <font>font_label</font>
-              <textcolor>mist</textcolor>
+              <textcolor>$VAR[ColorMist]</textcolor>
             </control>
             <control type="textbox">
               <left>332</left>
@@ -2772,7 +2922,7 @@
               <height>72</height>
               <label>$INFO[ListItem.Plot]</label>
               <font>font_body_small</font>
-              <textcolor>frost</textcolor>
+              <textcolor>$VAR[ColorFrost]</textcolor>
             </control>
           </control>
         </focusedlayout>
@@ -2822,7 +2972,7 @@
               <width>1756</width>
               <height>316</height>
               <visible>false</visible>
-              <texture border="focus_glow_border" colordiffuse="focus_glow">focus_glow.png</texture>
+              <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -2830,7 +2980,7 @@
               <width>1660</width>
               <height>220</height>
               <visible>false</visible>
-              <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -2838,7 +2988,15 @@
               <width>1660</width>
               <height>220</height>
               <visible>false</visible>
-              <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
+              <texture border="focus_border">focus_button.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>1660</width>
+              <height>220</height>
+              <visible>false</visible>
+              <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
             </control>
             <control type="image">
               <left>18</left>
@@ -2855,7 +3013,7 @@
               <height>48</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_heading_small</font>
-              <textcolor>frost</textcolor>
+              <textcolor>$VAR[ColorFrost]</textcolor>
             </control>
             <control type="label">
               <left>384</left>
@@ -2864,7 +3022,7 @@
               <height>36</height>
               <label>$VAR[LibraryVideoMeta]</label>
               <font>font_label</font>
-              <textcolor>mist</textcolor>
+              <textcolor>$VAR[ColorMist]</textcolor>
             </control>
             <control type="textbox">
               <left>384</left>
@@ -2873,7 +3031,7 @@
               <height>90</height>
               <label>$INFO[ListItem.Plot]</label>
               <font>font_body_small</font>
-              <textcolor>frost</textcolor>
+              <textcolor>$VAR[ColorFrost]</textcolor>
             </control>
           </control>
         </itemlayout>
@@ -2889,7 +3047,7 @@
               <width>1756</width>
               <height>316</height>
               <visible>Control.HasFocus(4225)</visible>
-              <texture border="focus_glow_border" colordiffuse="focus_glow">focus_glow.png</texture>
+              <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -2897,7 +3055,7 @@
               <width>1660</width>
               <height>220</height>
               <visible>!Control.HasFocus(4225)</visible>
-              <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -2905,7 +3063,15 @@
               <width>1660</width>
               <height>220</height>
               <visible>Control.HasFocus(4225)</visible>
-              <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
+              <texture border="focus_border">focus_button.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>1660</width>
+              <height>220</height>
+              <visible>Control.HasFocus(4225)</visible>
+              <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
             </control>
             <control type="image">
               <left>18</left>
@@ -2922,7 +3088,7 @@
               <height>48</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_heading_small</font>
-              <textcolor>frost</textcolor>
+              <textcolor>$VAR[ColorFrost]</textcolor>
             </control>
             <control type="label">
               <left>384</left>
@@ -2931,7 +3097,7 @@
               <height>36</height>
               <label>$VAR[LibraryVideoMeta]</label>
               <font>font_label</font>
-              <textcolor>mist</textcolor>
+              <textcolor>$VAR[ColorMist]</textcolor>
             </control>
             <control type="textbox">
               <left>384</left>
@@ -2940,7 +3106,7 @@
               <height>90</height>
               <label>$INFO[ListItem.Plot]</label>
               <font>font_body_small</font>
-              <textcolor>frost</textcolor>
+              <textcolor>$VAR[ColorFrost]</textcolor>
             </control>
           </control>
         </focusedlayout>
@@ -2972,7 +3138,15 @@
             <width>230</width>
             <height>64</height>
             <visible>Control.HasFocus(700)</visible>
-            <texture border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texture>
+            <texture border="capsule_border" colordiffuse="$VAR[ColorSurface]">glass_capsule_base.png</texture>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>230</width>
+            <height>64</height>
+            <visible>Control.HasFocus(700)</visible>
+            <texture border="capsule_border">glass_capsule.png</texture>
           </control>
           <control type="image">
             <left>0</left>
@@ -2980,7 +3154,7 @@
             <width>230</width>
             <height>64</height>
             <visible>false</visible>
-            <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
+            <texture border="focus_border">focus_button.png</texture>
           </control>
           <control type="image">
             <left>0</left>
@@ -2988,7 +3162,15 @@
             <width>230</width>
             <height>64</height>
             <visible>false</visible>
-            <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+            <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>230</width>
+            <height>64</height>
+            <visible>false</visible>
+            <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
           </control>
           <control type="label">
             <left>22</left>
@@ -2997,7 +3179,7 @@
             <height>64</height>
             <label>$INFO[ListItem.Label]</label>
             <font>font_label_large</font>
-            <textcolor>frost</textcolor>
+            <textcolor>$VAR[ColorFrost]</textcolor>
           </control>
         </itemlayout>
         <focusedlayout width="230" height="72">
@@ -3007,7 +3189,7 @@
             <width>230</width>
             <height>64</height>
             <visible>Control.HasFocus(700)</visible>
-            <texture border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texture>
+            <texture border="capsule_border" colordiffuse="$VAR[ColorSurface]">glass_capsule_base.png</texture>
           </control>
           <control type="image">
             <left>0</left>
@@ -3015,7 +3197,23 @@
             <width>230</width>
             <height>64</height>
             <visible>Control.HasFocus(700)</visible>
-            <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
+            <texture border="capsule_border">glass_capsule.png</texture>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>230</width>
+            <height>64</height>
+            <visible>Control.HasFocus(700)</visible>
+            <texture border="focus_border">focus_button.png</texture>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>230</width>
+            <height>64</height>
+            <visible>Control.HasFocus(700)</visible>
+            <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
           </control>
           <control type="image">
             <left>0</left>
@@ -3023,7 +3221,7 @@
             <width>230</width>
             <height>64</height>
             <visible>!Control.HasFocus(700)</visible>
-            <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+            <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
           </control>
           <control type="label">
             <left>22</left>
@@ -3032,7 +3230,7 @@
             <height>64</height>
             <label>$INFO[ListItem.Label]</label>
             <font>font_label_large</font>
-            <textcolor>frost</textcolor>
+            <textcolor>$VAR[ColorFrost]</textcolor>
           </control>
         </focusedlayout>
         <onup>22</onup>
@@ -3056,7 +3254,15 @@
             <width>440</width>
             <height>64</height>
             <visible>Control.HasFocus(701)</visible>
-            <texture border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texture>
+            <texture border="capsule_border" colordiffuse="$VAR[ColorSurface]">glass_capsule_base.png</texture>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>440</width>
+            <height>64</height>
+            <visible>Control.HasFocus(701)</visible>
+            <texture border="capsule_border">glass_capsule.png</texture>
           </control>
           <control type="image">
             <left>0</left>
@@ -3064,7 +3270,7 @@
             <width>440</width>
             <height>64</height>
             <visible>false</visible>
-            <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
+            <texture border="focus_border">focus_button.png</texture>
           </control>
           <control type="image">
             <left>0</left>
@@ -3072,7 +3278,15 @@
             <width>440</width>
             <height>64</height>
             <visible>false</visible>
-            <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+            <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>440</width>
+            <height>64</height>
+            <visible>false</visible>
+            <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
           </control>
           <control type="label">
             <left>22</left>
@@ -3081,7 +3295,7 @@
             <height>64</height>
             <label>$INFO[ListItem.Label]</label>
             <font>font_label_large</font>
-            <textcolor>frost</textcolor>
+            <textcolor>$VAR[ColorFrost]</textcolor>
           </control>
         </itemlayout>
         <focusedlayout width="440" height="72">
@@ -3091,7 +3305,7 @@
             <width>440</width>
             <height>64</height>
             <visible>Control.HasFocus(701)</visible>
-            <texture border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texture>
+            <texture border="capsule_border" colordiffuse="$VAR[ColorSurface]">glass_capsule_base.png</texture>
           </control>
           <control type="image">
             <left>0</left>
@@ -3099,7 +3313,23 @@
             <width>440</width>
             <height>64</height>
             <visible>Control.HasFocus(701)</visible>
-            <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
+            <texture border="capsule_border">glass_capsule.png</texture>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>440</width>
+            <height>64</height>
+            <visible>Control.HasFocus(701)</visible>
+            <texture border="focus_border">focus_button.png</texture>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>440</width>
+            <height>64</height>
+            <visible>Control.HasFocus(701)</visible>
+            <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
           </control>
           <control type="image">
             <left>0</left>
@@ -3107,7 +3337,7 @@
             <width>440</width>
             <height>64</height>
             <visible>!Control.HasFocus(701)</visible>
-            <texture border="capsule_border">$VAR[ThemeTexturePrefix]frost_fill.png</texture>
+            <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
           </control>
           <control type="label">
             <left>22</left>
@@ -3116,7 +3346,7 @@
             <height>64</height>
             <label>$INFO[ListItem.Label]</label>
             <font>font_label_large</font>
-            <textcolor>frost</textcolor>
+            <textcolor>$VAR[ColorFrost]</textcolor>
           </control>
         </focusedlayout>
         <onup>22</onup>
@@ -3257,7 +3487,15 @@
         <width>$PARAM[width]</width>
         <height>48</height>
         <visible>Control.HasFocus($PARAM[id])</visible>
-        <texture border="tab_border">$VAR[ThemeTexturePrefix]tab_capsule.png</texture>
+        <texture border="tab_border" colordiffuse="$VAR[ColorSurface]">tab_capsule_base.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>$PARAM[width]</width>
+        <height>48</height>
+        <visible>Control.HasFocus($PARAM[id])</visible>
+        <texture border="tab_border">tab_capsule.png</texture>
       </control>
       <control type="image">
         <left>0</left>
@@ -3265,7 +3503,15 @@
         <width>$PARAM[width]</width>
         <height>48</height>
         <visible>Control.HasFocus($PARAM[id]) + $PARAM[selected]</visible>
-        <texture border="tab_border">$VAR[ThemeTexturePrefix]tab_focus.png</texture>
+        <texture border="tab_border">tab_focus.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>$PARAM[width]</width>
+        <height>48</height>
+        <visible>Control.HasFocus($PARAM[id]) + $PARAM[selected]</visible>
+        <texture border="tab_border" colordiffuse="$VAR[ColorAccent]">tab_focus_accent.png</texture>
       </control>
       <control type="image">
         <left>0</left>
@@ -3273,7 +3519,7 @@
         <width>$PARAM[width]</width>
         <height>48</height>
         <visible>!Control.HasFocus($PARAM[id]) + $PARAM[selected]</visible>
-        <texture border="tab_border">$VAR[ThemeTexturePrefix]tab_fill.png</texture>
+        <texture border="tab_border" colordiffuse="$VAR[ColorHighlight]">tab_fill.png</texture>
       </control>
       <control type="label">
         <left>8</left>
@@ -3283,7 +3529,7 @@
         <align>center</align>
         <label>$PARAM[label]</label>
         <font>font_label</font>
-        <textcolor>frost</textcolor>
+        <textcolor>$VAR[ColorFrost]</textcolor>
       </control>
     </definition>
     <param name="label_width" default="180" />
@@ -3411,7 +3657,7 @@
             <height>56</height>
             <label>$VAR[LibraryTitle]</label>
             <font>font_hub_title</font>
-            <textcolor>frost</textcolor>
+            <textcolor>$VAR[ColorFrost]</textcolor>
           </control>
           <control type="label">
             <left>0</left>
@@ -3420,7 +3666,7 @@
             <height>52</height>
             <label>$INFO[Container.NumItems]</label>
             <font>font_body_large</font>
-            <textcolor>mist</textcolor>
+            <textcolor>$VAR[ColorMist]</textcolor>
             <visible>!String.IsEmpty(Container.NumItems)</visible>
           </control>
           <control type="group">
@@ -3433,7 +3679,7 @@
               <top>-46</top>
               <width>156</width>
               <height>156</height>
-              <texture border="focus_glow_border" colordiffuse="focus_glow">focus_glow.png</texture>
+              <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
               <visible>Control.HasFocus(3)</visible>
             </control>
             <control type="image">
@@ -3441,7 +3687,7 @@
               <top>2</top>
               <width>60</width>
               <height>60</height>
-              <texture border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texture>
+              <texture border="capsule_border" colordiffuse="$VAR[ColorSurface]">glass_capsule_base.png</texture>
               <visible>!Control.HasFocus(3)</visible>
             </control>
             <control type="image">
@@ -3449,7 +3695,23 @@
               <top>2</top>
               <width>60</width>
               <height>60</height>
-              <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
+              <texture border="capsule_border">glass_capsule.png</texture>
+              <visible>!Control.HasFocus(3)</visible>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>2</top>
+              <width>60</width>
+              <height>60</height>
+              <texture border="focus_border">focus_button.png</texture>
+              <visible>Control.HasFocus(3)</visible>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>2</top>
+              <width>60</width>
+              <height>60</height>
+              <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
               <visible>Control.HasFocus(3)</visible>
             </control>
             <control type="button" id="3">
@@ -3473,7 +3735,7 @@
               <top>20</top>
               <width>24</width>
               <height>24</height>
-              <texture colordiffuse="highlight">icons/sort.png</texture>
+              <texture colordiffuse="$VAR[ColorHighlight]">icons/sort.png</texture>
             </control>
           </control>
           <control type="group">
@@ -3486,7 +3748,7 @@
               <top>-46</top>
               <width>156</width>
               <height>156</height>
-              <texture border="focus_glow_border" colordiffuse="focus_glow">focus_glow.png</texture>
+              <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
               <visible>Control.HasFocus(4)</visible>
             </control>
             <control type="image">
@@ -3494,7 +3756,7 @@
               <top>2</top>
               <width>60</width>
               <height>60</height>
-              <texture border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texture>
+              <texture border="capsule_border" colordiffuse="$VAR[ColorSurface]">glass_capsule_base.png</texture>
               <visible>!Control.HasFocus(4)</visible>
             </control>
             <control type="image">
@@ -3502,7 +3764,23 @@
               <top>2</top>
               <width>60</width>
               <height>60</height>
-              <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
+              <texture border="capsule_border">glass_capsule.png</texture>
+              <visible>!Control.HasFocus(4)</visible>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>2</top>
+              <width>60</width>
+              <height>60</height>
+              <texture border="focus_border">focus_button.png</texture>
+              <visible>Control.HasFocus(4)</visible>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>2</top>
+              <width>60</width>
+              <height>60</height>
+              <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
               <visible>Control.HasFocus(4)</visible>
             </control>
             <control type="button" id="4">
@@ -3526,7 +3804,7 @@
               <top>20</top>
               <width>24</width>
               <height>24</height>
-              <texture colordiffuse="highlight">icons/filter.png</texture>
+              <texture colordiffuse="$VAR[ColorHighlight]">icons/filter.png</texture>
             </control>
           </control>
           <control type="group">
@@ -3539,7 +3817,7 @@
               <top>-46</top>
               <width>156</width>
               <height>156</height>
-              <texture border="focus_glow_border" colordiffuse="focus_glow">focus_glow.png</texture>
+              <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
               <visible>Control.HasFocus(22)</visible>
             </control>
             <control type="image">
@@ -3547,7 +3825,7 @@
               <top>2</top>
               <width>60</width>
               <height>60</height>
-              <texture border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texture>
+              <texture border="capsule_border" colordiffuse="$VAR[ColorSurface]">glass_capsule_base.png</texture>
               <visible>!Control.HasFocus(22)</visible>
             </control>
             <control type="image">
@@ -3555,7 +3833,23 @@
               <top>2</top>
               <width>60</width>
               <height>60</height>
-              <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
+              <texture border="capsule_border">glass_capsule.png</texture>
+              <visible>!Control.HasFocus(22)</visible>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>2</top>
+              <width>60</width>
+              <height>60</height>
+              <texture border="focus_border">focus_button.png</texture>
+              <visible>Control.HasFocus(22)</visible>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>2</top>
+              <width>60</width>
+              <height>60</height>
+              <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
               <visible>Control.HasFocus(22)</visible>
             </control>
             <control type="button" id="22">
@@ -3580,7 +3874,7 @@
               <top>20</top>
               <width>24</width>
               <height>24</height>
-              <texture colordiffuse="highlight">icons/view_grid.png</texture>
+              <texture colordiffuse="$VAR[ColorHighlight]">icons/view_grid.png</texture>
             </control>
           </control>
           <control type="label">
@@ -3589,7 +3883,7 @@
             <width min="1" max="320">auto</width>
             <height>52</height>
             <font>font_body</font>
-            <textcolor>mist</textcolor>
+            <textcolor>$VAR[ColorMist]</textcolor>
             <label>$INFO[Control.GetLabel(3)]</label>
             <visible>Control.HasFocus(3)</visible>
           </control>
@@ -3599,7 +3893,7 @@
             <width min="1" max="320">auto</width>
             <height>52</height>
             <font>font_body</font>
-            <textcolor>mist</textcolor>
+            <textcolor>$VAR[ColorMist]</textcolor>
             <label>$INFO[Control.GetLabel(4)]</label>
             <visible>Control.HasFocus(4)</visible>
           </control>
@@ -3609,7 +3903,7 @@
             <width min="1" max="320">auto</width>
             <height>52</height>
             <font>font_body</font>
-            <textcolor>mist</textcolor>
+            <textcolor>$VAR[ColorMist]</textcolor>
             <label>$LOCALIZE[31431]</label>
             <visible>Control.HasFocus(22)</visible>
           </control>
@@ -3657,7 +3951,7 @@
         <top>-39</top>
         <width>142</width>
         <height>142</height>
-        <texture colordiffuse="focus_glow">library/key_glow.png</texture>
+        <texture colordiffuse="$VAR[ColorFocusGlow]">library/key_glow.png</texture>
         <visible>Control.HasFocus(40) + $PARAM[selected]</visible>
       </control>
       <control type="image">
@@ -3665,7 +3959,7 @@
         <top>9</top>
         <width>46</width>
         <height>46</height>
-        <texture>$VAR[ThemeTexturePrefix]library/key_focus.png</texture>
+        <texture>library/key_focus.png</texture>
         <visible>Control.HasFocus(40) + $PARAM[selected]</visible>
       </control>
       <control type="image">
@@ -3673,7 +3967,15 @@
         <top>9</top>
         <width>46</width>
         <height>46</height>
-        <texture>$VAR[ThemeTexturePrefix]library/key_fill.png</texture>
+        <texture colordiffuse="$VAR[ColorAccent]">library/key_focus_accent.png</texture>
+        <visible>Control.HasFocus(40) + $PARAM[selected]</visible>
+      </control>
+      <control type="image">
+        <left>-3</left>
+        <top>9</top>
+        <width>46</width>
+        <height>46</height>
+        <texture colordiffuse="$VAR[ColorHighlight]">library/key_fill.png</texture>
         <visible>!Control.HasFocus(40) + $PARAM[selected]</visible>
       </control>
       <control type="label">

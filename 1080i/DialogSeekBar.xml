@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <window>
   <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <controls>
@@ -13,7 +13,7 @@
         <top>0</top>
         <width>1920</width>
         <height>1080</height>
-        <texture colordiffuse="void">player/video_shade.png</texture>
+        <texture colordiffuse="$VAR[ColorVoid]">player/video_shade.png</texture>
       </control>
       <include content="PlayerSeek">
         <param name="x" value="80" />
@@ -34,7 +34,7 @@
         <height>40</height>
         <label>$INFO[Player.SeekOffset]</label>
         <font>font_body</font>
-        <textcolor>gold</textcolor>
+        <textcolor>$VAR[ColorGold]</textcolor>
       </control>
     </control>
     <include content="PlayerBuffering" />

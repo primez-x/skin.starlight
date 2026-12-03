@@ -16,7 +16,14 @@
         <top>0</top>
         <width>488</width>
         <height>72</height>
-        <texture border="capsule_border">$VAR[ThemeTexturePrefix]glass_capsule.png</texture>
+        <texture border="capsule_border" colordiffuse="$VAR[ColorSurface]">glass_capsule_base.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>488</width>
+        <height>72</height>
+        <texture border="capsule_border">glass_capsule.png</texture>
       </control>
       <control type="image">
         <left>28</left>
@@ -24,7 +31,7 @@
         <width>28</width>
         <height>28</height>
         <visible>!Player.Muted</visible>
-        <texture colordiffuse="highlight">icons/speaker.png</texture>
+        <texture colordiffuse="$VAR[ColorHighlight]">icons/speaker.png</texture>
       </control>
       <control type="image">
         <left>28</left>
@@ -32,7 +39,7 @@
         <width>28</width>
         <height>28</height>
         <visible>Player.Muted</visible>
-        <texture colordiffuse="highlight">icons/muted.png</texture>
+        <texture colordiffuse="$VAR[ColorHighlight]">icons/muted.png</texture>
       </control>
       <control type="progress" id="20">
         <left>72</left>
@@ -40,8 +47,8 @@
         <width>340</width>
         <height>8</height>
         <info>Player.Volume</info>
-        <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
-        <midtexture border="progress_border" colordiffuse="highlight">progress_frost.png</midtexture>
+        <texturebg border="progress_border" colordiffuse="$VAR[ColorHighlight]">progress_track.png</texturebg>
+        <midtexture border="progress_border" colordiffuse="$VAR[ColorHighlight]">progress_frost.png</midtexture>
         <lefttexture />
         <righttexture />
         <overlaytexture />

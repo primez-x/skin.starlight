@@ -20,7 +20,7 @@
         <width>1644</width>
         <height>44</height>
         <font>font_body</font>
-        <textcolor>mist</textcolor>
+        <textcolor>$VAR[ColorMist]</textcolor>
         <label>$INFO[Container.FolderName]</label>
       </control>
       <control type="list" id="50">

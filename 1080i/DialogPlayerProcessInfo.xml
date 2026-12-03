@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <window>
   <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <controls>
@@ -7,7 +7,7 @@
       <top>0</top>
       <width>1920</width>
       <height>1080</height>
-      <texture colordiffuse="void">player/video_shade.png</texture>
+      <texture colordiffuse="$VAR[ColorVoid]">player/video_shade.png</texture>
     </control>
     <control type="label">
       <left>112</left>
@@ -16,7 +16,7 @@
       <height>64</height>
       <label>$LOCALIZE[31227]</label>
       <font>font_heading</font>
-      <textcolor>frost</textcolor>
+      <textcolor>$VAR[ColorFrost]</textcolor>
     </control>
     <control type="label">
       <left>112</left>
@@ -25,7 +25,7 @@
       <height>64</height>
       <label>$LOCALIZE[31228]</label>
       <font>font_label_large</font>
-      <textcolor>gold</textcolor>
+      <textcolor>$VAR[ColorGold]</textcolor>
     </control>
     <control type="label">
       <left>312</left>
@@ -34,7 +34,7 @@
       <height>64</height>
       <label>$INFO[Player.Process(videodecoder)] · $INFO[Player.Process(videowidth)] × $INFO[Player.Process(videoheight)] · $INFO[Player.Process(videofps)] fps</label>
       <font>font_body</font>
-      <textcolor>frost</textcolor>
+      <textcolor>$VAR[ColorFrost]</textcolor>
     </control>
     <control type="label">
       <left>112</left>
@@ -43,7 +43,7 @@
       <height>64</height>
       <label>$LOCALIZE[31229]</label>
       <font>font_label_large</font>
-      <textcolor>gold</textcolor>
+      <textcolor>$VAR[ColorGold]</textcolor>
     </control>
     <control type="label">
       <left>312</left>
@@ -52,7 +52,7 @@
       <height>64</height>
       <label>$INFO[Player.Process(audiodecoder)] · $INFO[Player.Process(audiochannels)] · $INFO[Player.Process(audiosamplerate)] Hz</label>
       <font>font_body</font>
-      <textcolor>frost</textcolor>
+      <textcolor>$VAR[ColorFrost]</textcolor>
     </control>
     <control type="label">
       <left>112</left>
@@ -61,7 +61,7 @@
       <height>64</height>
       <label>$LOCALIZE[31230]</label>
       <font>font_label_large</font>
-      <textcolor>gold</textcolor>
+      <textcolor>$VAR[ColorGold]</textcolor>
     </control>
     <control type="label">
       <left>312</left>
@@ -70,7 +70,7 @@
       <height>64</height>
       <label>$INFO[Player.Time] / $INFO[Player.Duration]</label>
       <font>font_body</font>
-      <textcolor>frost</textcolor>
+      <textcolor>$VAR[ColorFrost]</textcolor>
     </control>
   </controls>
 </window>

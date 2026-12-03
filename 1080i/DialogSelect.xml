@@ -29,7 +29,7 @@
         <height>40</height>
         <label />
         <font>font_label</font>
-        <textcolor>mist</textcolor>
+        <textcolor>$VAR[ColorMist]</textcolor>
         <align>right</align>
       </control>
       <control type="list" id="3">

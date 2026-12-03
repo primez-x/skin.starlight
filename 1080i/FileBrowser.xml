@@ -10,7 +10,7 @@
       <width>1550</width>
       <height>76</height>
       <font>font_title</font>
-      <textcolor>frost</textcolor>
+      <textcolor>$VAR[ColorFrost]</textcolor>
       <label />
     </control>
     <control type="label" id="412">
@@ -19,7 +19,7 @@
       <width>1600</width>
       <height>54</height>
       <font>font_body</font>
-      <textcolor>mist</textcolor>
+      <textcolor>$VAR[ColorMist]</textcolor>
       <label />
     </control>
     <control type="list" id="450">
@@ -78,7 +78,14 @@
           <top>0</top>
           <width>250</width>
           <height>176</height>
-          <texture border="card_border">$VAR[ThemeTexturePrefix]focus_card.png</texture>
+          <texture border="card_border">focus_card.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>250</width>
+          <height>176</height>
+          <texture border="card_border" colordiffuse="$VAR[ColorAccent]">focus_card_accent.png</texture>
         </control>
         <control type="label">
           <left>12</left>
@@ -156,7 +163,7 @@
       <width>860</width>
       <height>54</height>
       <font>font_body</font>
-      <textcolor>mist</textcolor>
+      <textcolor>$VAR[ColorMist]</textcolor>
       <label>$INFO[Container(450).ListItem.Label2]</label>
     </control>
     <control type="label">
@@ -165,7 +172,7 @@
       <width>860</width>
       <height>54</height>
       <font>font_label</font>
-      <textcolor>mist</textcolor>
+      <textcolor>$VAR[ColorMist]</textcolor>
       <label>$INFO[Container(450).ListItem.Size]  $INFO[Container(450).ListItem.Date]</label>
     </control>
   </controls>
