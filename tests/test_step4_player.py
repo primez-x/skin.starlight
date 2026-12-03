@@ -15,7 +15,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 sys.path.insert(0, str(ROOT / 'resources/lib'))
-WINDOWS = ('VideoOSD.xml', 'DialogSeekBar.xml', 'MusicVisualisation.xml',
+WINDOWS = ('VideoFullScreen.xml', 'VideoOSD.xml', 'DialogSeekBar.xml', 'MusicVisualisation.xml',
            'MusicOSD.xml', 'DialogFullScreenInfo.xml', 'Custom_1104.xml',
            'Custom_1105.xml', 'DialogPlayerProcessInfo.xml', 'VideoOSDBookmarks.xml',
            'MyPlaylist.xml', 'DialogSubtitles.xml')

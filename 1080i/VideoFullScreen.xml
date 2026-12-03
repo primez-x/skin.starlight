@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<window>
+  <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
+  <controls>
+    <control type="group" id="0">
+      <control type="label" id="10">
+        <left>48</left>
+        <top>24</top>
+        <width>1824</width>
+        <height>36</height>
+        <label />
+        <font>font_body</font>
+        <textcolor>frost</textcolor>
+        <shadowcolor>FF03050A</shadowcolor>
+      </control>
+      <control type="label" id="11">
+        <left>48</left>
+        <top>60</top>
+        <width>1824</width>
+        <height>36</height>
+        <label />
+        <font>font_body</font>
+        <textcolor>frost</textcolor>
+        <shadowcolor>FF03050A</shadowcolor>
+      </control>
+      <control type="label" id="12">
+        <left>48</left>
+        <top>96</top>
+        <width>1824</width>
+        <height>36</height>
+        <label />
+        <font>font_body</font>
+        <textcolor>frost</textcolor>
+        <shadowcolor>FF03050A</shadowcolor>
+      </control>
+    </control>
+    <include content="PlayerBuffering" />
+  </controls>
+</window>
