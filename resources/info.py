@@ -304,13 +304,19 @@ def context():
             dialog.clearProperty('Starlight.Context.Card')
     else:
         dialog.clearProperty('Starlight.Context.Card')
-    dialog.getControl(997).setPosition(x, y)
-    dialog.getControl(997).setWidth(width)
-    dialog.getControl(998).setWidth(width)
-    dialog.getControl(998).setHeight(height)
-    for index in range(count):
-        dialog.getControl(1001 + index).setWidth(width - 28)
-    dialog.setProperty('Starlight.Context.Ready', 'true')
+    if xbmcgui.getCurrentWindowDialogId() != 10106:
+        return
+    try:
+        dialog.getControl(997).setPosition(x, y)
+        dialog.getControl(997).setWidth(width)
+        dialog.getControl(998).setWidth(width)
+        dialog.getControl(998).setHeight(height)
+        for index in range(count):
+            dialog.getControl(1001 + index).setWidth(width - 28)
+        dialog.setProperty('Starlight.Context.Ready', 'true')
+    except RuntimeError:
+        # The user closed the context menu while layout was running.
+        return
 
 
 def context_anchor(window):
@@ -329,15 +335,23 @@ def context_anchor(window):
         includes.update({node.get('name'): node for node in tree.iter('include') if node.get('name')})
         constants.update({node.get('name'): node.text for node in tree.iter('constant')})
 
+    cond_cache = {}
+
     def condition(expression):
+        cached = cond_cache.get(expression)
+        if cached is not None:
+            return cached
         # The native context dialog holds focus now. Evaluate Home's card focus
         # against the retained Home control, while skin settings stay global.
-        expression = re.sub(r'Control.HasFocus\((\d+)\)',
-                            lambda match: 'true' if int(match[1]) == focused else 'false', expression)
-        expression = expression.replace('Window.Property(', f'Window({window_id}).Property(')
-        return xbmc.getCondVisibility(expression)
+        evaluated = re.sub(r'Control.HasFocus\((\d+)\)',
+                           lambda match: 'true' if int(match[1]) == focused else 'false', expression)
+        evaluated = evaluated.replace('Window.Property(', f'Window({window_id}).Property(')
+        result = xbmc.getCondVisibility(evaluated)
+        cond_cache[expression] = result
+        return result
 
-    tree = expand(ET.parse(directory / ('Home.xml' if home else 'Custom_1107.xml' if live else 'Custom_1103.xml')).getroot(), includes, condition)
+    tree = expand(ET.parse(directory / ('Home.xml' if home else 'Custom_1107.xml' if live else 'Custom_1103.xml')).getroot(),
+                  includes, condition, prune_hidden=True)
     scroll = int(window.getControl(5501).getLabel().split('/')[0] or 0) if home else 0
     cursor = int(window.getControl(5502).getLabel() or 0) if home or live else 0
     return card_rect(tree, focused, cursor, scroll, constants, condition)

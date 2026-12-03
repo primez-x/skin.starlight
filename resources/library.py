@@ -533,13 +533,20 @@ def library_context_anchor(window, window_id, focused):
         includes.update({node.get('name'): node for node in root.iter('include') if node.get('name')})
         constants.update({node.get('name'): node.text for node in root.iter('constant')})
 
-    def condition(expression):
-        expression = re.sub(r'Control.HasFocus\((\d+)\)',
-                            lambda match: 'true' if int(match[1]) == focused else 'false', expression)
-        expression = expression.replace('Window.Property(', f'Window({window_id}).Property(')
-        return xbmc.getCondVisibility(expression)
+    cond_cache = {}
 
-    tree = expand(ET.parse(directory / filenames[window_id]).getroot(), includes, condition)
+    def condition(expression):
+        cached = cond_cache.get(expression)
+        if cached is not None:
+            return cached
+        evaluated = re.sub(r'Control.HasFocus\((\d+)\)',
+                           lambda match: 'true' if int(match[1]) == focused else 'false', expression)
+        evaluated = evaluated.replace('Window.Property(', f'Window({window_id}).Property(')
+        result = xbmc.getCondVisibility(evaluated)
+        cond_cache[expression] = result
+        return result
+
+    tree = expand(ET.parse(directory / filenames[window_id]).getroot(), includes, condition, prune_hidden=True)
     cursor = int(window.getControl(6502).getLabel() or 0)
     if window_id == SEARCH:
         shape = window.getControl(6503).getLabel()

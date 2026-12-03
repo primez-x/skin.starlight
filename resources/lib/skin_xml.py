@@ -1,37 +1,66 @@
 """Shared include expansion and card geometry. No graphics dependency."""
-from copy import deepcopy
 import math
 import re
+import xml.etree.ElementTree as ET
+
+_PARAM_RE = re.compile(r'\$PARAM\[([^]]+)\]')
+_LAYOUT_TAGS = frozenset({'controls', 'control', 'include', 'focusedlayout', 'left', 'top',
+                          'width', 'height', 'orientation', 'itemgap', 'visible', 'animation'})
+_LAYOUT_CONTROLS = frozenset({'group', 'grouplist', 'list', 'fixedlist', 'panel', 'wraplist'})
 
 
-def expand(raw, includes, condition, parameters=None):
-    node = deepcopy(raw)
+def _substitute(value, params):
+    if not params or not value or '$PARAM[' not in value:
+        return value
+    return _PARAM_RE.sub(lambda match: params.get(match[1], match[0]), value)
+
+
+def expand(raw, includes, condition, parameters=None, prune_hidden=False):
     params = parameters or {}
-    for element in node.iter():
-        for key, value in element.attrib.items():
-            element.set(key, re.sub(r'\$PARAM\[([^]]+)\]', lambda match: params.get(match[1], match[0]), value))
-        if element.text:
-            element.text = re.sub(r'\$PARAM\[([^]]+)\]', lambda match: params.get(match[1], match[0]), element.text)
-    children = []
-    for child in node:
+    if prune_hidden:
+        if raw.tag == 'control':
+            ctrl_type = _substitute(raw.get('type', ''), params)
+            if ctrl_type and ctrl_type not in _LAYOUT_CONTROLS:
+                return None
+            vis_node = raw.find('visible')
+            if vis_node is not None and vis_node.text:
+                if not condition(_substitute(vis_node.text, params)):
+                    return None
+    attrib = {key: _substitute(value, params) for key, value in raw.attrib.items()}
+    node = ET.Element(raw.tag, attrib)
+    node.text = _substitute(raw.text, params)
+    node.tail = raw.tail
+    for child in raw:
+        if prune_hidden and child.tag not in _LAYOUT_TAGS:
+            continue
         if child.tag != 'include':
-            children.append(expand(child, includes, condition))
+            expanded_child = expand(child, includes, condition, params, prune_hidden)
+            if expanded_child is not None:
+                node.append(expanded_child)
             continue
-        if not condition(child.get('condition', 'true')):
+        cond_text = _substitute(child.get('condition', 'true'), params)
+        if not condition(cond_text):
             continue
-        definition = includes[child.get('content') or child.text]
+        name = _substitute(child.get('content') or child.text or '', params)
+        definition = includes[name]
         local = {param.get('name'): param.get('default') for param in definition.findall('param')}
-        local.update({param.get('name'): param.get('value') for param in child.findall('param')})
+        local.update({param.get('name'): _substitute(param.get('value'), params)
+                      for param in child.findall('param')})
         body = definition.find('definition')
-        children.extend(expand(body if body is not None else definition, includes, condition, local))
-    node[:] = children
+        expanded = expand(body if body is not None else definition, includes, condition, local, prune_hidden)
+        if expanded is not None:
+            node.extend(expanded)
     return node
 
 
 def card_rect(tree, control_id, position, scroll, constants, condition):
     """Find the focused card through the actual window groups and layouts."""
     def number(value):
-        return float(constants.get(value, value))
+        resolved = constants.get(value, value)
+        try:
+            return float(resolved)
+        except (TypeError, ValueError):
+            return 0.0
 
     def walk(node, origin=(0, 0)):
         x = origin[0] + number(node.findtext('left', '0'))
