@@ -184,6 +184,7 @@
         <texturefocus />
         <texturenofocus />
       </control>
+      <control type="group" id="616">
       <control type="list" id="619">
         <left>196</left>
         <top>240</top>
@@ -451,6 +452,7 @@
             <onclick>RunScript(script.starlight,theme,Pillars of Creation)</onclick>
           </item>
         </content>
+      </control>
       </control>
       <control type="image">
         <left>936</left>

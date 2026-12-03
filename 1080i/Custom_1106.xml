@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window type="dialog" id="1106">
   <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
-  <defaultcontrol always="true">610</defaultcontrol>
+  <defaultcontrol always="true">600</defaultcontrol>
   <onload condition="String.IsEqual(Window(home).Property(Starlight.Settings.Key),Hub.Navigation)">SetFocus(610)</onload>
   <onload condition="String.IsEqual(Window(home).Property(Starlight.Settings.Key),Home.Art.Mode)">SetFocus(615)</onload>
   <controls>
@@ -28,6 +28,7 @@
       <textcolor>frost</textcolor>
       <label>$INFO[Window(home).Property(Starlight.Settings.Title)]</label>
     </control>
+    <control type="group" id="600">
     <control type="list" id="610">
       <left>614</left>
       <top>370</top>
@@ -141,6 +142,7 @@
           <onclick>ReloadSkin()</onclick>
         </item>
       </content>
+    </control>
     </control>
   </controls>
   <onload condition="String.IsEqual(Window(home).Property(Starlight.Settings.Key),Hub.Navigation) + Skin.String(Hub.Navigation,rail)">SetFocus(610,0,absolute)</onload>

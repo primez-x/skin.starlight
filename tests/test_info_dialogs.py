@@ -248,7 +248,13 @@ class WindowTests(unittest.TestCase):
     def test_confirmation_default_is_safe(self):
         path = ROOT / '1080i/DialogConfirm.xml'
         self.assertTrue(path.exists(), 'Confirmation sheet is missing')
-        self.assertEqual(ET.parse(path).findtext('defaultcontrol'), '10')
+        tree = ET.parse(path)
+        self.assertEqual(tree.findtext('defaultcontrol'), '9000')
+        group = tree.find(".//control[@id='9000']")
+        self.assertIsNotNone(group)
+        buttons = [node.find("param[@name='id']").get('value')
+                   for node in group.findall("include[@content='DialogButton']")]
+        self.assertEqual(buttons[0], '10')
 
 
 class InfoContentTests(unittest.TestCase):
