@@ -15,5 +15,7 @@
       <texturenofocus />
     </control>
   </controls>
-  <onload>ReplaceWindow(11104)</onload>
+  <!-- Defer ReplaceWindow past CGUIWindowMusicBase::OnInitWindow; a synchronous ReplaceWindow closes m_musicdatabase before GetMusicNeedsTagScan/SetMusicTagScanVersion run. -->
+  <onload>AlarmClock(StarlightMusicPlaylist,ReplaceWindow(11104),00:00:00,silent)</onload>
+  <onunload>CancelAlarm(StarlightMusicPlaylist,true)</onunload>
 </window>

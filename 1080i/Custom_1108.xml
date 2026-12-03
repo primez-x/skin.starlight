@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window id="1108">
   <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
-  <defaultcontrol always="true">619</defaultcontrol>
+  <defaultcontrol always="true">616</defaultcontrol>
   <onload>RunScript(script.starlight,theme.restore)</onload>
   <controls>
     <include content="SettingsBackdrop" />
     <include content="HubRail">
-      <param name="return" value="619" />
+      <param name="return" value="616" />
     </include>
     <control type="grouplist">
       <left>196</left>

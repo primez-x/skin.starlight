@@ -2,7 +2,7 @@
 <window>
   <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <zorder>10</zorder>
-  <defaultcontrol>10</defaultcontrol>
+  <defaultcontrol>9000</defaultcontrol>
   <controls>
     <include content="DialogDim" />
     <control type="group">
@@ -42,7 +42,7 @@
         <righttexture />
         <overlaytexture />
       </control>
-      <control type="grouplist">
+      <control type="grouplist" id="9000">
         <left>40</left>
         <top>222</top>
         <width>640</width>
