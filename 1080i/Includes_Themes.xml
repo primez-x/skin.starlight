@@ -130,23 +130,23 @@
   </variable>
   <variable name="ManualPreviewVoid">
     <value condition="!String.IsEmpty(Skin.String(Theme.Custom.void))">$INFO[Skin.String(Theme.Custom.void)]</value>
-    <value>FF03050A</value>
+    <value>FF04060A</value>
   </variable>
   <variable name="ManualPreviewSurface">
     <value condition="!String.IsEmpty(Skin.String(Theme.Custom.surface))">$INFO[Skin.String(Theme.Custom.surface)]</value>
-    <value>FF080C14</value>
+    <value>FF0B0D13</value>
   </variable>
   <variable name="ManualPreviewWash1">
     <value condition="!String.IsEmpty(Skin.String(Theme.Custom.theme_wash))">$INFO[Skin.String(Theme.Custom.theme_wash)]</value>
-    <value>BA25364B</value>
+    <value>40202B3C</value>
   </variable>
   <variable name="ManualPreviewWash2">
     <value condition="!String.IsEmpty(Skin.String(Theme.Custom.theme_wash_2))">$INFO[Skin.String(Theme.Custom.theme_wash_2)]</value>
-    <value>2E8E7653</value>
+    <value>1C8F7552</value>
   </variable>
   <variable name="ManualPreviewWash3">
     <value condition="!String.IsEmpty(Skin.String(Theme.Custom.theme_wash_3))">$INFO[Skin.String(Theme.Custom.theme_wash_3)]</value>
-    <value>28F5C27A</value>
+    <value>16F5C27A</value>
   </variable>
   <variable name="ManualPreviewAccent">
     <value condition="!String.IsEmpty(Skin.String(Theme.Custom.accent))">$INFO[Skin.String(Theme.Custom.accent)]</value>
@@ -162,7 +162,7 @@
   </variable>
   <variable name="ManualPreviewMist">
     <value condition="!String.IsEmpty(Skin.String(Theme.Custom.mist))">$INFO[Skin.String(Theme.Custom.mist)]</value>
-    <value>FFB7C2D2</value>
+    <value>FFB4BECC</value>
   </variable>
   <variable name="ManualHex1">
     <value condition="!String.IsEmpty(Skin.String(Theme.Custom.hex_1))">#$INFO[Skin.String(Theme.Custom.hex_1)]</value>
