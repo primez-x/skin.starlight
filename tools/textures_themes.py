@@ -442,12 +442,12 @@ def build(output):
             ((60, -80, 560, 280), (180, 140, 640, 420), (-40, 80, 320, 380)),
         ]
         box1, box2, box3 = shifts[index % len(shifts)]
-        c1 = tuple(min(255, round(v * 2.4)) for v in tint)
+        c1 = tuple(min(255, round(v * 1.45)) for v in tint)
         c2 = s2 if theme['group'] == 'palettes' else accent
         c3 = glow if index % 2 else accent
-        draw.ellipse(box1, fill=(*c1, 210))
-        draw.ellipse(box2, fill=(*c2, 130))
-        draw.ellipse(box3, fill=(*c3, 95))
+        draw.ellipse(box1, fill=(*c1, 115))
+        draw.ellipse(box2, fill=(*c2, 58))
+        draw.ellipse(box3, fill=(*c3, 48))
         canvas = Image.alpha_composite(canvas, lobe.filter(ImageFilter.GaussianBlur(72)))
         if index == 0:
             mark = horizon((360, 360), 66, neutral=True)

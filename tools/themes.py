@@ -86,31 +86,38 @@ def _lift_luma(rgb, min_luma):
 
 
 def derive_roles(stop_1, stop_2, stop_3, stop_4, *, surface=None, backdrop=None, cosmic=False):
-    """Derive cohesive dark-UI semantic roles from four 6-digit hex stops."""
+    """Derive neutral dark-glass primaries with 4-stop theme accents and subtle ambient washes."""
     r1, r2, r3, r4 = (_hex_to_rgb(s) for s in (stop_1, stop_2, stop_3, stop_4))
+    neutral_void = (5, 7, 11)
+    neutral_surface = (12, 14, 19)
+    neutral_backdrop = (18, 22, 30)
     if cosmic and surface and backdrop:
-        surface_rgb = _hex_to_rgb(surface)
-        backdrop_rgb = _hex_to_rgb(backdrop)
-        void_rgb = (3, 5, 10)
+        raw_surface = _hex_to_rgb(surface)
+        raw_backdrop = _hex_to_rgb(backdrop)
+        surface_rgb = _blend(neutral_surface, raw_surface, 0.30)
+        backdrop_rgb = _blend(neutral_backdrop, raw_backdrop, 0.42)
+        void_rgb = (4, 6, 10)
         accent_rgb = r3
         accent2_rgb = r4
         glow_rgb = r4
+        wash1_rgb = _blend((24, 28, 38), _scale_peak(raw_backdrop, 86, floor=18), 0.45)
         wash2_rgb = _blend(backdrop_rgb, r4, 0.55)
         frost_rgb = (244, 247, 251)
-        mist_rgb = (183, 194, 210)
+        mist_rgb = (180, 190, 204)
     else:
         base_hue = _blend(r1, r2, 0.35) if max(r1) < 28 else r1
-        surface_rgb = _scale_peak(base_hue, 26, floor=6)
-        backdrop_rgb = _scale_peak(base_hue, 56, floor=10)
-        void_rgb = _scale_peak(base_hue, 11, floor=3)
+        surface_rgb = _blend(neutral_surface, _scale_peak(base_hue, 24, floor=8), 0.22)
+        backdrop_rgb = _blend(neutral_backdrop, _scale_peak(base_hue, 44, floor=12), 0.35)
+        void_rgb = _blend(neutral_void, _scale_peak(base_hue, 12, floor=4), 0.18)
         accent_rgb = _lift_luma(r3, 0.28)
         accent2_rgb = _lift_luma(r2, 0.24)
         glow_rgb = _lift_luma(r4, 0.32)
+        wash1_rgb = _blend((24, 28, 38), _scale_peak(base_hue, 88, floor=18), 0.48)
         wash2_rgb = accent2_rgb
-        frost_rgb = _blend((244, 247, 251), glow_rgb, 0.05)
-        mist_rgb = _blend((183, 194, 210), glow_rgb, 0.14)
+        frost_rgb = (244, 247, 251)
+        mist_rgb = _blend((176, 185, 198), glow_rgb, 0.06)
 
-    backdrop2_rgb = _blend(backdrop_rgb, wash2_rgb, 0.22)
+    backdrop2_rgb = _blend(backdrop_rgb, wash2_rgb, 0.18)
     return {
         'stop_1': stop_1.upper(),
         'stop_2': stop_2.upper(),
@@ -125,6 +132,7 @@ def derive_roles(stop_1, stop_2, stop_3, stop_4, *, surface=None, backdrop=None,
         'void': _rgb_to_hex(void_rgb),
         'backdrop_tint': _rgb_to_hex(backdrop_rgb),
         'backdrop_tint_2': _rgb_to_hex(backdrop2_rgb),
+        'wash_1': _rgb_to_hex(wash1_rgb),
         'wash_2': _rgb_to_hex(wash2_rgb),
         'progress': _rgb_to_hex(accent_rgb),
         'focus_glow': _rgb_to_hex(glow_rgb),
@@ -321,12 +329,8 @@ def colors(theme_entry):
         result[name] = alpha + roles[role]
     accent_rgb = _hex_to_rgb(roles['accent'])
     surface_rgb = _hex_to_rgb(roles['surface'])
-    focus_btn_hex = _rgb_to_hex(_blend(accent_rgb, (244, 247, 251), 0.38))
-    glass_btn_hex = _rgb_to_hex(_blend(surface_rgb, (244, 247, 251), 0.14))
-    lifted = ''.join(f'{min(255, round(int(roles["backdrop_tint"][n:n + 2], 16) * 2.15)):02X}' for n in (0, 2, 4))
-    is_curated = theme_entry.get('group') == 'palettes' or theme_entry.get('id') == 'custom'
-    wash2_alpha = '48' if is_curated else '2E'
-    wash3_alpha = '34' if is_curated else '28'
+    focus_btn_hex = _rgb_to_hex(_blend(accent_rgb, (244, 247, 251), 0.45))
+    glass_btn_hex = _rgb_to_hex(_blend(surface_rgb, (244, 247, 251), 0.10))
     result.update(
         focus_btn='FF' + focus_btn_hex,
         glass_btn='D4' + glass_btn_hex,
@@ -335,9 +339,9 @@ def colors(theme_entry):
         transparent='00000000',
         art_dim='FFA8A8A8',
         player_art_dim='FFC4C4C4',
-        theme_wash='BA' + lifted,
-        theme_wash_2=wash2_alpha + roles['wash_2'],
-        theme_wash_3=wash3_alpha + roles['accent'],
+        theme_wash='40' + roles['wash_1'],
+        theme_wash_2='1C' + roles['wash_2'],
+        theme_wash_3='16' + roles['accent'],
     )
     return result
 

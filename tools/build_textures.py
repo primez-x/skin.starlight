@@ -116,16 +116,16 @@ def focus_accent(size, radius):
 
 
 def focus_btn_mask(size, radius):
-    """Single-slot pure white Focus G mask for native button texturefocus + ColorFocusBtn."""
+    """Single-slot smoked Focus G mask: quiet translucent interior with crisp glowing accent border."""
     canvas = gradient(size, [
-        (0, rgba(WHITE, .36)), (.55, rgba(WHITE, .22)), (1, rgba(WHITE, .40))])
+        (0, rgba(WHITE, .15)), (.55, rgba(WHITE, .08)), (1, rgba(WHITE, .20))])
     shape = mask(size, radius)
     canvas.putalpha(ImageChops.multiply(canvas.getchannel('A'), shape))
     band = ImageChops.subtract(shape, mask(size, radius, 1.5))
     rim = Image.new('RGBA', canvas.size)
     draw = ImageDraw.Draw(rim)
-    draw.rectangle((0, 0, rim.width, rim.height), fill=rgba(WHITE, .32))
-    draw.rectangle((0, 0, rim.width, round(radius * SCALE)), fill=rgba(WHITE, .88))
+    draw.rectangle((0, 0, rim.width, rim.height), fill=rgba(WHITE, .30))
+    draw.rectangle((0, 0, rim.width, round(radius * SCALE)), fill=rgba(WHITE, .86))
     draw.rectangle((0, (size[1] - radius) * SCALE, rim.width, rim.height), fill=rgba(WHITE, .94))
     rim.putalpha(ImageChops.multiply(rim.getchannel('A'), band))
     canvas = Image.alpha_composite(canvas, rim)
