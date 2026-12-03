@@ -50,7 +50,7 @@
         <width>130</width>
         <height>38</height>
         <font>font_kicker</font>
-        <textcolor>gold</textcolor>
+        <textcolor>$VAR[ColorGold]</textcolor>
         <label>$LOCALIZE[31687]</label>
       </control>
       <control type="videowindow">
@@ -66,7 +66,7 @@
         <width>540</width>
         <height>72</height>
         <font>font_heading</font>
-        <textcolor>frost</textcolor>
+        <textcolor>$VAR[ColorFrost]</textcolor>
         <label>$VAR[PVRChannelTitle]</label>
       </control>
       <control type="textbox">
@@ -75,7 +75,7 @@
         <width>540</width>
         <height>170</height>
         <font>font_body</font>
-        <textcolor>mist</textcolor>
+        <textcolor>$VAR[ColorMist]</textcolor>
         <label>$INFO[ListItem.Plot]</label>
       </control>
       <control type="button" id="28">

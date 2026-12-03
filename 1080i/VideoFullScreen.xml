@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <window>
   <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <controls>
@@ -10,8 +10,8 @@
         <height>36</height>
         <label />
         <font>font_body</font>
-        <textcolor>frost</textcolor>
-        <shadowcolor>FF03050A</shadowcolor>
+        <textcolor>$VAR[ColorFrost]</textcolor>
+        <shadowcolor>$VAR[ColorShadowDark]</shadowcolor>
       </control>
       <control type="label" id="11">
         <left>48</left>
@@ -20,8 +20,8 @@
         <height>36</height>
         <label />
         <font>font_body</font>
-        <textcolor>frost</textcolor>
-        <shadowcolor>FF03050A</shadowcolor>
+        <textcolor>$VAR[ColorFrost]</textcolor>
+        <shadowcolor>$VAR[ColorShadowDark]</shadowcolor>
       </control>
       <control type="label" id="12">
         <left>48</left>
@@ -30,8 +30,8 @@
         <height>36</height>
         <label />
         <font>font_body</font>
-        <textcolor>frost</textcolor>
-        <shadowcolor>FF03050A</shadowcolor>
+        <textcolor>$VAR[ColorFrost]</textcolor>
+        <shadowcolor>$VAR[ColorShadowDark]</shadowcolor>
       </control>
     </control>
     <include content="PlayerBuffering" />

@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <includes>
   <variable name="PlayerPlayIcon">
     <value condition="Player.Paused">icons/play.png</value>
@@ -9,18 +9,21 @@
     <value>$LOCALIZE[31202]</value>
   </variable>
   <variable name="PlayerShuffleColor">
+    <value condition="Playlist.IsRandom + String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.gold))">$INFO[Skin.String(Theme.Custom.gold)]</value>
     <value condition="Playlist.IsRandom">gold</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.frost))">$INFO[Skin.String(Theme.Custom.frost)]</value>
     <value>frost</value>
   </variable>
   <variable name="PlayerRepeatColor">
+    <value condition="[Playlist.IsRepeat | Playlist.IsRepeatOne] + String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.gold))">$INFO[Skin.String(Theme.Custom.gold)]</value>
     <value condition="Playlist.IsRepeat | Playlist.IsRepeatOne">gold</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.frost))">$INFO[Skin.String(Theme.Custom.frost)]</value>
     <value>frost</value>
   </variable>
   <variable name="PlayerRepeatIcon">
     <value condition="Playlist.IsRepeatOne">player/repeat_one.png</value>
     <value>player/repeat.png</value>
   </variable>
-  <!-- Like works for providers that publish CurrentTrackId and take Other.ToggleLike (script.starlight music.like). -->
   <expression name="PlayerLikeAvailable">System.HasAddon(script.starlight) + [[!String.IsEmpty(Window(home).Property(Spotify.CurrentTrackId)) + System.HasAddon(plugin.audio.spotifykodiconnect)] | [!String.IsEmpty(Window(home).Property(YTM4K.CurrentTrackId)) + System.HasAddon(plugin.audio.ytm4k)]]</expression>
   <expression name="PlayerTrackLiked">$EXP[PlayerLikeAvailable] + [[!String.IsEmpty(Window(home).Property(Spotify.CurrentTrackId)) + String.IsEqual(Window(home).Property(Spotify.CurrentTrackLiked),true)] | [String.IsEmpty(Window(home).Property(Spotify.CurrentTrackId)) + String.IsEqual(Window(home).Property(YTM4K.CurrentTrackLiked),true)]]</expression>
   <variable name="PlayerHeartIcon">
@@ -28,9 +31,12 @@
     <value>player/heart.png</value>
   </variable>
   <variable name="PlayerHeartColor">
+    <value condition="$EXP[PlayerTrackLiked] + String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.gold))">$INFO[Skin.String(Theme.Custom.gold)]</value>
     <value condition="$EXP[PlayerTrackLiked]">gold</value>
+    <value condition="$EXP[PlayerLikeAvailable] + String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.frost))">$INFO[Skin.String(Theme.Custom.frost)]</value>
     <value condition="$EXP[PlayerLikeAvailable]">frost</value>
-    <value>4DF4F7FB</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.frost_dim))">$INFO[Skin.String(Theme.Custom.frost_dim)]</value>
+    <value>frost_dim</value>
   </variable>
   <variable name="PlayerCountdown">
     <value condition="Integer.IsLess(Window(home).Property(Starlight.NextTrack.Remaining),10)">0:0$INFO[Window(home).Property(Starlight.NextTrack.Remaining)]</value>
@@ -64,7 +70,6 @@
     <value condition="!String.IsEmpty(VideoPlayer.Genre)">$INFO[VideoPlayer.Genre]$INFO[VideoPlayer.Director, · ,]</value>
     <value>$INFO[VideoPlayer.Director]</value>
   </variable>
-  <!-- Music art over the themed placeholder: empty art and art that fails to load both show the placeholder. -->
   <include name="PlayerArt">
     <param name="left" default="0" />
     <param name="top" default="0" />
@@ -77,7 +82,14 @@
         <top>$PARAM[top]</top>
         <width>$PARAM[size]</width>
         <height>$PARAM[size]</height>
-        <texture diffuse="$PARAM[mask]">$VAR[ThemeTexturePrefix]player/album_placeholder.png</texture>
+        <texture diffuse="$PARAM[mask]" colordiffuse="$VAR[ColorSurface]">background_void.png</texture>
+      </control>
+      <control type="image">
+        <left>$PARAM[left]</left>
+        <top>$PARAM[top]</top>
+        <width>$PARAM[size]</width>
+        <height>$PARAM[size]</height>
+        <texture diffuse="$PARAM[mask]" colordiffuse="$VAR[ColorMist]">player/album_placeholder.png</texture>
       </control>
       <control type="image">
         <left>$PARAM[left]</left>
@@ -95,7 +107,7 @@
         <top>0</top>
         <width>1920</width>
         <height>1080</height>
-        <texture colordiffuse="void">background_void.png</texture>
+        <texture colordiffuse="$VAR[ColorVoid]">background_void.png</texture>
       </control>
       <control type="image">
         <left>-192</left>
@@ -111,7 +123,7 @@
         <top>0</top>
         <width>1920</width>
         <height>1080</height>
-        <texture colordiffuse="void">player_shade.png</texture>
+        <texture colordiffuse="$VAR[ColorVoid]">player_shade.png</texture>
       </control>
     </definition>
   </include>
@@ -140,7 +152,7 @@
           <top>-44</top>
           <width>164</width>
           <height>164</height>
-          <texture border="focus_glow_border" colordiffuse="focus_glow">focus_glow.png</texture>
+          <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
           <visible>Control.HasFocus($PARAM[id])</visible>
         </control>
         <control type="image">
@@ -148,7 +160,15 @@
           <top>4</top>
           <width>68</width>
           <height>68</height>
-          <texture>$VAR[ThemeTexturePrefix]player/focus_circle.png</texture>
+          <texture>player/focus_circle.png</texture>
+          <visible>Control.HasFocus($PARAM[id])</visible>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>4</top>
+          <width>68</width>
+          <height>68</height>
+          <texture colordiffuse="$VAR[ColorAccent]">player/focus_circle_accent.png</texture>
           <visible>Control.HasFocus($PARAM[id])</visible>
         </control>
         <control type="button" id="$PARAM[id]">
@@ -180,7 +200,7 @@
           <top>64</top>
           <width>96</width>
           <height>16</height>
-          <texture>$VAR[ThemeTexturePrefix]landing_glint.png</texture>
+          <texture colordiffuse="$VAR[ColorFocusGlow]">landing_glint.png</texture>
           <visible>Control.HasFocus($PARAM[id]) + !Skin.HasSetting(AmbientEffects.Disabled)</visible>
           <animation effect="slide" start="-28,0" end="28,0" time="400">WindowOpen</animation>
           <animation effect="fade" start="80" end="0" time="400">WindowOpen</animation>
@@ -209,7 +229,7 @@
           <height>40</height>
           <label>$VAR[PlayerTime]</label>
           <font>font_label</font>
-          <textcolor>mist</textcolor>
+          <textcolor>$VAR[ColorMist]</textcolor>
         </control>
         <control type="label">
           <left>0</left>
@@ -218,7 +238,7 @@
           <height>40</height>
           <label>$PARAM[endlabel]</label>
           <font>font_label</font>
-          <textcolor>mist</textcolor>
+          <textcolor>$VAR[ColorMist]</textcolor>
           <align>right</align>
           <right>0</right>
         </control>
@@ -228,8 +248,8 @@
           <height>6</height>
           <info>Player.Progress</info>
           <right>$PARAM[barright]</right>
-          <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
-          <midtexture border="progress_border" colordiffuse="accent">progress_gold.png</midtexture>
+          <texturebg border="progress_border" colordiffuse="$VAR[ColorHighlight]">progress_track.png</texturebg>
+          <midtexture border="progress_border" colordiffuse="$VAR[ColorAccent]">progress_gold.png</midtexture>
           <lefttexture />
           <righttexture />
         </control>
@@ -247,9 +267,9 @@
           <texturesliderbar>player/slider_track.png</texturesliderbar>
           <texturesliderbarfocus>player/slider_track.png</texturesliderbarfocus>
           <texturesliderbardisabled>player/slider_track.png</texturesliderbardisabled>
-          <textureslidernib>playhead_glow.png</textureslidernib>
-          <textureslidernibfocus>playhead_glow.png</textureslidernibfocus>
-          <textureslidernibdisabled>playhead_glow.png</textureslidernibdisabled>
+          <textureslidernib colordiffuse="$VAR[ColorFocusGlow]">playhead_glow.png</textureslidernib>
+          <textureslidernibfocus colordiffuse="$VAR[ColorFocusGlow]">playhead_glow.png</textureslidernibfocus>
+          <textureslidernibdisabled colordiffuse="$VAR[ColorFocusGlow]">playhead_glow.png</textureslidernibdisabled>
         </control>
       </control>
     </definition>
@@ -262,7 +282,6 @@
   </include>
   <include name="MusicActions">
     <definition>
-      <!-- Round 47 A: Like | shuffle, previous, play/pause, next, repeat | More. Play sits on the screen centre. -->
       <control type="group" id="400">
         <left>659</left>
         <top>832</top>
@@ -274,9 +293,15 @@
           <top>0</top>
           <width>602</width>
           <height>90</height>
-          <texture border="transport_border">$VAR[ThemeTexturePrefix]player/transport_capsule.png</texture>
+          <texture border="transport_border" colordiffuse="$VAR[ColorSurface]">player/transport_capsule_base.png</texture>
         </control>
-        <!-- The list clips: 48 px of room on each side keeps the focus glow whole. -->
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>602</width>
+          <height>90</height>
+          <texture border="transport_border">player/transport_capsule.png</texture>
+        </control>
         <control type="grouplist">
           <left>-37</left>
           <top>-41</top>
@@ -309,7 +334,7 @@
               <top>12</top>
               <width>1</width>
               <height>52</height>
-              <texture colordiffuse="highlight">progress_frost.png</texture>
+              <texture colordiffuse="$VAR[ColorHighlight]">progress_frost.png</texture>
               <colordiffuse>29FFFFFF</colordiffuse>
             </control>
           </control>
@@ -383,7 +408,7 @@
               <top>12</top>
               <width>1</width>
               <height>52</height>
-              <texture colordiffuse="highlight">progress_frost.png</texture>
+              <texture colordiffuse="$VAR[ColorHighlight]">progress_frost.png</texture>
               <colordiffuse>29FFFFFF</colordiffuse>
             </control>
           </control>
@@ -416,7 +441,14 @@
           <top>0</top>
           <width>444</width>
           <height>80</height>
-          <texture border="next_pill_border">$VAR[ThemeTexturePrefix]player/next_pill.png</texture>
+          <texture border="next_pill_border" colordiffuse="$VAR[ColorSurface]">player/next_pill_base.png</texture>
+        </control>
+        <control type="image" id="605">
+          <left>0</left>
+          <top>0</top>
+          <width>444</width>
+          <height>80</height>
+          <texture border="next_pill_border">player/next_pill.png</texture>
         </control>
         <include content="PlayerArt">
           <param name="left" value="10" />
@@ -431,11 +463,15 @@
           <height>19</height>
           <label>$LOCALIZE[31209] · $VAR[PlayerCountdown]</label>
           <font>font_player_kicker</font>
-          <textcolor>gold</textcolor>
+          <textcolor>$VAR[ColorGold]</textcolor>
         </control>
         <control type="grouplist">
-          <left>86</left><top>25</top><width>1000</width><height>31</height>
-          <orientation>horizontal</orientation><itemgap>0</itemgap>
+          <left>86</left>
+          <top>25</top>
+          <width>1000</width>
+          <height>31</height>
+          <orientation>horizontal</orientation>
+          <itemgap>0</itemgap>
           <control type="label" id="601">
             <left>0</left>
             <top>0</top>
@@ -443,7 +479,7 @@
             <height>31</height>
             <label>$INFO[Window(home).Property(Starlight.NextTrack.Title)]</label>
             <font>font_label_large</font>
-            <textcolor>frost</textcolor>
+            <textcolor>$VAR[ColorFrost]</textcolor>
           </control>
           <control type="label" id="604">
             <left>0</left>
@@ -452,7 +488,7 @@
             <height>31</height>
             <label>$INFO[Window(home).Property(Starlight.NextTrack.Artist), · ,]</label>
             <font>font_body</font>
-            <textcolor>mist</textcolor>
+            <textcolor>$VAR[ColorMist]</textcolor>
           </control>
         </control>
         <control type="progress" id="603">
@@ -460,8 +496,8 @@
           <top>61</top>
           <width>300</width>
           <height>4</height>
-          <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
-          <midtexture border="progress_border" colordiffuse="accent">progress_gold.png</midtexture>
+          <texturebg border="progress_border" colordiffuse="$VAR[ColorHighlight]">progress_track.png</texturebg>
+          <midtexture border="progress_border" colordiffuse="$VAR[ColorAccent]">progress_gold.png</midtexture>
           <lefttexture />
           <righttexture />
         </control>
@@ -486,12 +522,12 @@
         <onclick>Skin.ToggleSetting(Player.Visualiser.Disabled)</onclick>
         <onup>$PARAM[up]</onup>
         <ondown>$PARAM[down]</ondown>
-        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
-        <texturefocus border="focus_border">focus_button.png</texturefocus>
-        <textureradioonfocus colordiffuse="accent">player/toggle_on.png</textureradioonfocus>
-        <textureradioonnofocus colordiffuse="accent">player/toggle_on.png</textureradioonnofocus>
-        <textureradioofffocus colordiffuse="text_muted">player/toggle_off.png</textureradioofffocus>
-        <textureradiooffnofocus colordiffuse="text_muted">player/toggle_off.png</textureradiooffnofocus>
+        <texturenofocus border="capsule_border" colordiffuse="$VAR[ColorGlassBtn]">glass_capsule_mask.png</texturenofocus>
+        <texturefocus border="focus_border" colordiffuse="$VAR[ColorFocusBtn]">focus_button_mask.png</texturefocus>
+        <textureradioonfocus colordiffuse="$VAR[ColorAccent]">player/toggle_on.png</textureradioonfocus>
+        <textureradioonnofocus colordiffuse="$VAR[ColorAccent]">player/toggle_on.png</textureradioonnofocus>
+        <textureradioofffocus colordiffuse="$VAR[ColorMist]">player/toggle_off.png</textureradioofffocus>
+        <textureradiooffnofocus colordiffuse="$VAR[ColorMist]">player/toggle_off.png</textureradiooffnofocus>
       </control>
     </definition>
   </include>
@@ -512,7 +548,7 @@
         <height>70</height>
         <label>$VAR[PlayerVideoTitle]</label>
         <font>font_heading_large</font>
-        <textcolor>frost</textcolor>
+        <textcolor>$VAR[ColorFrost]</textcolor>
         <visible>String.IsEmpty(Player.Art(clearlogo)) + String.IsEmpty(Player.Art(tvshow.clearlogo))</visible>
       </control>
       <control type="label">
@@ -522,7 +558,7 @@
         <height>70</height>
         <label>$VAR[PlayerVideoEdition]</label>
         <font>font_body</font>
-        <textcolor>mist</textcolor>
+        <textcolor>$VAR[ColorMist]</textcolor>
         <visible>!String.IsEmpty(Player.Art(clearlogo)) | !String.IsEmpty(Player.Art(tvshow.clearlogo))</visible>
       </control>
       <control type="label">
@@ -532,7 +568,7 @@
         <height>38</height>
         <label>$VAR[PlayerVideoEdition]</label>
         <font>font_body</font>
-        <textcolor>mist</textcolor>
+        <textcolor>$VAR[ColorMist]</textcolor>
         <visible>String.IsEmpty(Player.Art(clearlogo)) + String.IsEmpty(Player.Art(tvshow.clearlogo))</visible>
       </control>
       <control type="label">
@@ -542,7 +578,7 @@
         <height>60</height>
         <label>$INFO[System.Time]</label>
         <font>font_clock</font>
-        <textcolor>frost</textcolor>
+        <textcolor>$VAR[ColorFrost]</textcolor>
         <align>right</align>
       </control>
       <control type="label">
@@ -552,7 +588,7 @@
         <height>30</height>
         <label>$LOCALIZE[31215] $INFO[Player.FinishTime]</label>
         <font>font_label</font>
-        <textcolor>mist</textcolor>
+        <textcolor>$VAR[ColorMist]</textcolor>
         <align>right</align>
       </control>
     </definition>
@@ -587,7 +623,7 @@
           <top>-48</top>
           <width>326</width>
           <height>326</height>
-          <texture border="card_glow_border" colordiffuse="focus_glow">focus_card_glow.png</texture>
+          <texture border="card_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_card_glow.png</texture>
           <visible>$PARAM[focus] + Control.HasFocus($PARAM[row])</visible>
         </control>
         <include content="PlayerArt">
@@ -599,7 +635,15 @@
           <top>0</top>
           <width>$PARAM[size]</width>
           <height>$PARAM[size]</height>
-          <texture border="card_border">$VAR[ThemeTexturePrefix]focus_card.png</texture>
+          <texture border="card_border">focus_card.png</texture>
+          <visible>$PARAM[focus] + Control.HasFocus($PARAM[row])</visible>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>$PARAM[size]</width>
+          <height>$PARAM[size]</height>
+          <texture border="card_border" colordiffuse="$VAR[ColorAccent]">focus_card_accent.png</texture>
           <visible>$PARAM[focus] + Control.HasFocus($PARAM[row])</visible>
         </control>
         <control type="image">
@@ -607,7 +651,7 @@
           <top>222</top>
           <width>96</width>
           <height>16</height>
-          <texture>$VAR[ThemeTexturePrefix]landing_glint.png</texture>
+          <texture colordiffuse="$VAR[ColorFocusGlow]">landing_glint.png</texture>
           <visible>$PARAM[focus] + Control.HasFocus($PARAM[row]) + !Skin.HasSetting(AmbientEffects.Disabled)</visible>
           <animation effect="slide" start="-28,0" end="28,0" time="400">WindowOpen</animation>
           <animation effect="fade" start="80" end="0" time="400">WindowOpen</animation>
@@ -620,7 +664,7 @@
         <height>31</height>
         <label>$INFO[ListItem.Label]</label>
         <font>font_label_semibold</font>
-        <textcolor>frost</textcolor>
+        <textcolor>$VAR[ColorFrost]</textcolor>
         <animation effect="fade" start="100" end="70" time="180" condition="!Control.HasFocus($PARAM[row])">Conditional</animation>
       </control>
       <control type="label">
@@ -630,7 +674,7 @@
         <height>28</height>
         <label>$INFO[ListItem.Label2]</label>
         <font>font_label_small</font>
-        <textcolor>mist</textcolor>
+        <textcolor>$VAR[ColorMist]</textcolor>
         <animation effect="fade" start="100" end="70" time="180" condition="!Control.HasFocus($PARAM[row])">Conditional</animation>
       </control>
     </definition>

@@ -29,7 +29,7 @@
       <width>1000</width>
       <height>50</height>
       <font>font_heading_small</font>
-      <textcolor>frost</textcolor>
+      <textcolor>$VAR[ColorFrost]</textcolor>
       <label>$INFO[ListItem.ChannelNumberLabel]  $INFO[ListItem.ChannelName]</label>
     </control>
     <control type="label">
@@ -38,7 +38,7 @@
       <width>1000</width>
       <height>44</height>
       <font>font_body</font>
-      <textcolor>mist</textcolor>
+      <textcolor>$VAR[ColorMist]</textcolor>
       <label>$INFO[ListItem.StartDate]   $INFO[ListItem.StartTime] – $INFO[ListItem.EndTime]</label>
     </control>
     <control type="label">
@@ -47,7 +47,7 @@
       <width>1000</width>
       <height>44</height>
       <font>font_body</font>
-      <textcolor>mist</textcolor>
+      <textcolor>$VAR[ColorMist]</textcolor>
       <label>$INFO[ListItem.Genre]   $INFO[ListItem.EpisodeName]</label>
     </control>
     <control type="textbox">
@@ -76,7 +76,7 @@
         <ondown>800</ondown>
         <align>left</align>
         <textoffsetx>24</textoffsetx>
-        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
+        <texturenofocus border="capsule_border" colordiffuse="$VAR[ColorGlassBtn]">glass_capsule_mask.png</texturenofocus>
       </control>
       <control type="button" id="8">
         <left>0</left>
@@ -89,7 +89,7 @@
         <ondown>800</ondown>
         <align>left</align>
         <textoffsetx>24</textoffsetx>
-        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
+        <texturenofocus border="capsule_border" colordiffuse="$VAR[ColorGlassBtn]">glass_capsule_mask.png</texturenofocus>
       </control>
       <control type="button" id="10">
         <left>0</left>
@@ -102,7 +102,7 @@
         <ondown>800</ondown>
         <align>left</align>
         <textoffsetx>24</textoffsetx>
-        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
+        <texturenofocus border="capsule_border" colordiffuse="$VAR[ColorGlassBtn]">glass_capsule_mask.png</texturenofocus>
       </control>
       <control type="button" id="6">
         <left>0</left>
@@ -115,7 +115,7 @@
         <ondown>800</ondown>
         <align>left</align>
         <textoffsetx>24</textoffsetx>
-        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
+        <texturenofocus border="capsule_border" colordiffuse="$VAR[ColorGlassBtn]">glass_capsule_mask.png</texturenofocus>
       </control>
       <control type="button" id="9">
         <left>0</left>
@@ -128,7 +128,7 @@
         <ondown>800</ondown>
         <align>left</align>
         <textoffsetx>24</textoffsetx>
-        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
+        <texturenofocus border="capsule_border" colordiffuse="$VAR[ColorGlassBtn]">glass_capsule_mask.png</texturenofocus>
       </control>
       <control type="button" id="11">
         <left>0</left>
@@ -141,7 +141,7 @@
         <ondown>800</ondown>
         <align>left</align>
         <textoffsetx>24</textoffsetx>
-        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
+        <texturenofocus border="capsule_border" colordiffuse="$VAR[ColorGlassBtn]">glass_capsule_mask.png</texturenofocus>
       </control>
       <control type="button" id="4">
         <left>0</left>
@@ -154,7 +154,7 @@
         <ondown>800</ondown>
         <align>left</align>
         <textoffsetx>24</textoffsetx>
-        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
+        <texturenofocus border="capsule_border" colordiffuse="$VAR[ColorGlassBtn]">glass_capsule_mask.png</texturenofocus>
       </control>
       <control type="button" id="7">
         <left>0</left>
@@ -167,7 +167,7 @@
         <ondown>800</ondown>
         <align>left</align>
         <textoffsetx>24</textoffsetx>
-        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
+        <texturenofocus border="capsule_border" colordiffuse="$VAR[ColorGlassBtn]">glass_capsule_mask.png</texturenofocus>
       </control>
     </control>
   </controls>

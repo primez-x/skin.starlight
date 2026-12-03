@@ -45,6 +45,10 @@ def monitor_stage():
             if (left, width) != previous_geometry:
                 window.getControl(600).setPosition(left, 972)
                 window.getControl(602).setWidth(width)
+                try:
+                    window.getControl(605).setWidth(width)
+                except RuntimeError:
+                    pass
                 window.getControl(603).setWidth(width - 144)
                 previous_geometry = left, width
             # Kodi progress <info> cannot read a window property, so the countdown is pushed here.

@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <window>
   <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <defaultcontrol always="true">11</defaultcontrol>
@@ -43,7 +43,7 @@
             <height>64</height>
             <label>$INFO[ListItem.Label2]</label>
             <font>font_label</font>
-            <textcolor>mist</textcolor>
+            <textcolor>$VAR[ColorMist]</textcolor>
             <align>right</align>
           </control>
         </itemlayout>
@@ -59,7 +59,7 @@
             <height>64</height>
             <label>$INFO[ListItem.Label2]</label>
             <font>font_label</font>
-            <textcolor>mist</textcolor>
+            <textcolor>$VAR[ColorMist]</textcolor>
             <align>right</align>
           </control>
         </focusedlayout>
@@ -72,7 +72,7 @@
         <label>$LOCALIZE[31232]</label>
         <onup>11</onup>
         <ondown>11</ondown>
-        <texturenofocus border="capsule_border">glass_capsule.png</texturenofocus>
+        <texturenofocus border="capsule_border" colordiffuse="$VAR[ColorGlassBtn]">glass_capsule_mask.png</texturenofocus>
       </control>
       <control type="label">
         <left>28</left>
@@ -82,7 +82,7 @@
         <label>$LOCALIZE[31233]</label>
         <font>font_body_large</font>
         <align>center</align>
-        <textcolor>mist</textcolor>
+        <textcolor>$VAR[ColorMist]</textcolor>
         <visible>Integer.IsEqual(Container(11).NumItems,0)</visible>
       </control>
     </control>

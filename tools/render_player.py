@@ -158,7 +158,7 @@ class PlayerPreview(HomePreview):
             width=self.number(raw.findtext('width','1000'))
             if raw.find('right') is not None: width=parent[0]-left-self.number(raw.findtext('right'))
             progress=float(self.info(raw.findtext('info','Player.Progress')) or 0)/100
-            point=self.texture(self.variable('ThemeTexturePrefix') + 'playhead_glow.png')
+            point=self.texture('playhead_glow.png')
             self.canvas.alpha_composite(point,(round(origin[0]+left+width*progress-32),origin[1]+top))
             return
         if raw.get('id') == '600':

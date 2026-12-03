@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <window>
   <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <controls>
@@ -7,7 +7,7 @@
       <top>0</top>
       <width>1920</width>
       <height>1080</height>
-      <texture colordiffuse="void">player/video_shade.png</texture>
+      <texture colordiffuse="$VAR[ColorVoid]">player/video_shade.png</texture>
     </control>
     <include content="PlayerVideoHeader" />
     <control type="label">
@@ -17,7 +17,7 @@
       <height>76</height>
       <label>$VAR[PlayerVideoTitle]</label>
       <font>font_heading_large</font>
-      <textcolor>frost</textcolor>
+      <textcolor>$VAR[ColorFrost]</textcolor>
     </control>
     <control type="label">
       <left>80</left>
@@ -26,7 +26,7 @@
       <height>42</height>
       <label>$VAR[PlayerVideoPeople]</label>
       <font>font_body_large</font>
-      <textcolor>mist</textcolor>
+      <textcolor>$VAR[ColorMist]</textcolor>
     </control>
     <control type="textbox">
       <left>80</left>
@@ -35,7 +35,7 @@
       <height>120</height>
       <label>$INFO[VideoPlayer.Plot]</label>
       <font>font_body</font>
-      <textcolor>frost</textcolor>
+      <textcolor>$VAR[ColorFrost]</textcolor>
       <autoscroll>false</autoscroll>
     </control>
   </controls>

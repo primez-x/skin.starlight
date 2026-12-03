@@ -28,7 +28,7 @@
         <width>640</width>
         <height>100</height>
         <font>font_body</font>
-        <textcolor>mist</textcolor>
+        <textcolor>$VAR[ColorMist]</textcolor>
         <autoscroll>false</autoscroll>
       </control>
       <control type="progress" id="20">
@@ -36,8 +36,8 @@
         <top>204</top>
         <width>640</width>
         <height>6</height>
-        <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
-        <midtexture border="progress_border" colordiffuse="accent">progress_gold.png</midtexture>
+        <texturebg border="progress_border" colordiffuse="$VAR[ColorHighlight]">progress_track.png</texturebg>
+        <midtexture border="progress_border" colordiffuse="$VAR[ColorAccent]">progress_gold.png</midtexture>
         <lefttexture />
         <righttexture />
         <overlaytexture />

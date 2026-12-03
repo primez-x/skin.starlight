@@ -11,14 +11,14 @@
       <top>0</top>
       <width>1920</width>
       <height>3</height>
-      <texture border="progress_border" colordiffuse="highlight">progress_track.png</texture>
+      <texture border="progress_border" colordiffuse="$VAR[ColorHighlight]">progress_track.png</texture>
     </control>
     <control type="image">
       <left>-480</left>
       <top>0</top>
       <width>480</width>
       <height>8</height>
-      <texture>$VAR[ThemeTexturePrefix]sweep.png</texture>
+      <texture colordiffuse="$VAR[ColorFocusGlow]">sweep.png</texture>
       <animation effect="slide" start="0,0" end="2400,0" time="1500" condition="true" loop="true">Conditional</animation>
     </control>
     <include content="BusyPill" />

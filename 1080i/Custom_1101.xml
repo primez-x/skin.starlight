@@ -25,7 +25,7 @@
         <height>72</height>
         <label>$LOCALIZE[31449]</label>
         <font>font_heading</font>
-        <textcolor>frost</textcolor>
+        <textcolor>$VAR[ColorFrost]</textcolor>
       </control>
       <control type="list" id="600">
         <left>0</left>
@@ -118,7 +118,7 @@
             <height>40</height>
             <label>$LOCALIZE[31453]</label>
             <font>font_heading_small</font>
-            <textcolor>frost</textcolor>
+            <textcolor>$VAR[ColorFrost]</textcolor>
           </control>
           <control type="fixedlist" id="512">
             <left>-24</left>
@@ -168,7 +168,7 @@
         <visible>!System.HasAddon(plugin.video.plexkodiconnect)</visible>
         <label>$LOCALIZE[31455]</label>
         <font>font_label</font>
-        <textcolor>mist</textcolor>
+        <textcolor>$VAR[ColorMist]</textcolor>
       </control>
       <control type="scrollbar" id="6500">
         <left>0</left>

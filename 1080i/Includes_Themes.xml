@@ -1,22 +1,187 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
-  <variable name="ThemeTexturePrefix">
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Quasar)">themes/quasar/</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Red Giant)">themes/red-giant/</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Pulsar)">themes/pulsar/</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Blue Supergiant)">themes/blue-supergiant/</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,White Dwarf)">themes/white-dwarf/</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Brown Dwarf)">themes/brown-dwarf/</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Solar Flare)">themes/solar-flare/</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Andromeda)">themes/andromeda/</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Orion)">themes/orion/</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Crab Nebula)">themes/crab-nebula/</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Carina)">themes/carina/</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Horsehead)">themes/horsehead/</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Pillars of Creation)">themes/pillars-of-creation/</value>
-    <value />
+  <variable name="ColorAccent">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.accent))">$INFO[Skin.String(Theme.Custom.accent)]</value>
+    <value>accent</value>
+  </variable>
+  <variable name="ColorAccent2">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.accent_2))">$INFO[Skin.String(Theme.Custom.accent_2)]</value>
+    <value>accent_2</value>
+  </variable>
+  <variable name="ColorFocusGlow">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.focus_glow))">$INFO[Skin.String(Theme.Custom.focus_glow)]</value>
+    <value>focus_glow</value>
+  </variable>
+  <variable name="ColorSurface">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.surface))">$INFO[Skin.String(Theme.Custom.surface)]</value>
+    <value>surface</value>
+  </variable>
+  <variable name="ColorVoid">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.void))">$INFO[Skin.String(Theme.Custom.void)]</value>
+    <value>void</value>
+  </variable>
+  <variable name="ColorFrost">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.frost))">$INFO[Skin.String(Theme.Custom.frost)]</value>
+    <value>frost</value>
+  </variable>
+  <variable name="ColorMist">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.mist))">$INFO[Skin.String(Theme.Custom.mist)]</value>
+    <value>mist</value>
+  </variable>
+  <variable name="ColorGold">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.gold))">$INFO[Skin.String(Theme.Custom.gold)]</value>
+    <value>gold</value>
+  </variable>
+  <variable name="ColorHighlight">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.highlight))">$INFO[Skin.String(Theme.Custom.highlight)]</value>
+    <value>highlight</value>
+  </variable>
+  <variable name="ColorProgress">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.progress))">$INFO[Skin.String(Theme.Custom.progress)]</value>
+    <value>progress</value>
+  </variable>
+  <variable name="ColorFrostFill">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.frost_fill))">$INFO[Skin.String(Theme.Custom.frost_fill)]</value>
+    <value>frost_fill</value>
+  </variable>
+  <variable name="ColorFrostDim">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.frost_dim))">$INFO[Skin.String(Theme.Custom.frost_dim)]</value>
+    <value>frost_dim</value>
+  </variable>
+  <variable name="ColorHairline">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.hairline))">$INFO[Skin.String(Theme.Custom.hairline)]</value>
+    <value>hairline</value>
+  </variable>
+  <variable name="ColorSelectedHairline">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.selected_hairline))">$INFO[Skin.String(Theme.Custom.selected_hairline)]</value>
+    <value>selected_hairline</value>
+  </variable>
+  <variable name="ColorFocusBtn">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.focus_btn))">$INFO[Skin.String(Theme.Custom.focus_btn)]</value>
+    <value>focus_btn</value>
+  </variable>
+  <variable name="ColorGlassBtn">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.glass_btn))">$INFO[Skin.String(Theme.Custom.glass_btn)]</value>
+    <value>glass_btn</value>
+  </variable>
+  <variable name="ColorGlassBase">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.glass_base))">$INFO[Skin.String(Theme.Custom.glass_base)]</value>
+    <value>glass_base</value>
+  </variable>
+  <variable name="ColorGlassPanelBase">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.glass_panel_base))">$INFO[Skin.String(Theme.Custom.glass_panel_base)]</value>
+    <value>glass_panel_base</value>
+  </variable>
+  <variable name="ColorGlassRailBase">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.glass_rail_base))">$INFO[Skin.String(Theme.Custom.glass_rail_base)]</value>
+    <value>glass_rail_base</value>
+  </variable>
+  <variable name="ColorShadowDark">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.shadow_dark))">$INFO[Skin.String(Theme.Custom.shadow_dark)]</value>
+    <value>shadow_dark</value>
+  </variable>
+  <variable name="ColorShadowSoft">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.shadow_soft))">$INFO[Skin.String(Theme.Custom.shadow_soft)]</value>
+    <value>shadow_soft</value>
+  </variable>
+  <variable name="ColorWash1">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.theme_wash))">$INFO[Skin.String(Theme.Custom.theme_wash)]</value>
+    <value>theme_wash</value>
+  </variable>
+  <variable name="ColorWash2">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.theme_wash_2))">$INFO[Skin.String(Theme.Custom.theme_wash_2)]</value>
+    <value>theme_wash_2</value>
+  </variable>
+  <variable name="ColorWash3">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.theme_wash_3))">$INFO[Skin.String(Theme.Custom.theme_wash_3)]</value>
+    <value>theme_wash_3</value>
+  </variable>
+  <variable name="ColorStop1">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.stop_1))">$INFO[Skin.String(Theme.Custom.stop_1)]</value>
+    <value>stop_1</value>
+  </variable>
+  <variable name="ColorStop2">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.stop_2))">$INFO[Skin.String(Theme.Custom.stop_2)]</value>
+    <value>stop_2</value>
+  </variable>
+  <variable name="ColorStop3">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.stop_3))">$INFO[Skin.String(Theme.Custom.stop_3)]</value>
+    <value>stop_3</value>
+  </variable>
+  <variable name="ColorStop4">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.stop_4))">$INFO[Skin.String(Theme.Custom.stop_4)]</value>
+    <value>stop_4</value>
+  </variable>
+  <variable name="ManualPreviewStop1">
+    <value condition="!String.IsEmpty(Skin.String(Theme.Custom.stop_1))">$INFO[Skin.String(Theme.Custom.stop_1)]</value>
+    <value>FF080C14</value>
+  </variable>
+  <variable name="ManualPreviewStop2">
+    <value condition="!String.IsEmpty(Skin.String(Theme.Custom.stop_2))">$INFO[Skin.String(Theme.Custom.stop_2)]</value>
+    <value>FF111923</value>
+  </variable>
+  <variable name="ManualPreviewStop3">
+    <value condition="!String.IsEmpty(Skin.String(Theme.Custom.stop_3))">$INFO[Skin.String(Theme.Custom.stop_3)]</value>
+    <value>FFF5C27A</value>
+  </variable>
+  <variable name="ManualPreviewStop4">
+    <value condition="!String.IsEmpty(Skin.String(Theme.Custom.stop_4))">$INFO[Skin.String(Theme.Custom.stop_4)]</value>
+    <value>FFF5C27A</value>
+  </variable>
+  <variable name="ManualPreviewVoid">
+    <value condition="!String.IsEmpty(Skin.String(Theme.Custom.void))">$INFO[Skin.String(Theme.Custom.void)]</value>
+    <value>FF03050A</value>
+  </variable>
+  <variable name="ManualPreviewSurface">
+    <value condition="!String.IsEmpty(Skin.String(Theme.Custom.surface))">$INFO[Skin.String(Theme.Custom.surface)]</value>
+    <value>FF080C14</value>
+  </variable>
+  <variable name="ManualPreviewWash1">
+    <value condition="!String.IsEmpty(Skin.String(Theme.Custom.theme_wash))">$INFO[Skin.String(Theme.Custom.theme_wash)]</value>
+    <value>BA25364B</value>
+  </variable>
+  <variable name="ManualPreviewWash2">
+    <value condition="!String.IsEmpty(Skin.String(Theme.Custom.theme_wash_2))">$INFO[Skin.String(Theme.Custom.theme_wash_2)]</value>
+    <value>2E8E7653</value>
+  </variable>
+  <variable name="ManualPreviewWash3">
+    <value condition="!String.IsEmpty(Skin.String(Theme.Custom.theme_wash_3))">$INFO[Skin.String(Theme.Custom.theme_wash_3)]</value>
+    <value>28F5C27A</value>
+  </variable>
+  <variable name="ManualPreviewAccent">
+    <value condition="!String.IsEmpty(Skin.String(Theme.Custom.accent))">$INFO[Skin.String(Theme.Custom.accent)]</value>
+    <value>FFF5C27A</value>
+  </variable>
+  <variable name="ManualPreviewGlow">
+    <value condition="!String.IsEmpty(Skin.String(Theme.Custom.focus_glow))">$INFO[Skin.String(Theme.Custom.focus_glow)]</value>
+    <value>FFF5C27A</value>
+  </variable>
+  <variable name="ManualPreviewFrost">
+    <value condition="!String.IsEmpty(Skin.String(Theme.Custom.frost))">$INFO[Skin.String(Theme.Custom.frost)]</value>
+    <value>FFF4F7FB</value>
+  </variable>
+  <variable name="ManualPreviewMist">
+    <value condition="!String.IsEmpty(Skin.String(Theme.Custom.mist))">$INFO[Skin.String(Theme.Custom.mist)]</value>
+    <value>FFB7C2D2</value>
+  </variable>
+  <variable name="ManualHex1">
+    <value condition="!String.IsEmpty(Skin.String(Theme.Custom.hex_1))">#$INFO[Skin.String(Theme.Custom.hex_1)]</value>
+    <value>#080C14</value>
+  </variable>
+  <variable name="ManualHex2">
+    <value condition="!String.IsEmpty(Skin.String(Theme.Custom.hex_2))">#$INFO[Skin.String(Theme.Custom.hex_2)]</value>
+    <value>#111923</value>
+  </variable>
+  <variable name="ManualHex3">
+    <value condition="!String.IsEmpty(Skin.String(Theme.Custom.hex_3))">#$INFO[Skin.String(Theme.Custom.hex_3)]</value>
+    <value>#F5C27A</value>
+  </variable>
+  <variable name="ManualHex4">
+    <value condition="!String.IsEmpty(Skin.String(Theme.Custom.hex_4))">#$INFO[Skin.String(Theme.Custom.hex_4)]</value>
+    <value>#F5C27A</value>
   </variable>
   <variable name="ThemeName">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom)">$LOCALIZE[31907]</value>
     <value condition="String.IsEqual(Skin.CurrentColourTheme,Quasar)">Quasar</value>
     <value condition="String.IsEqual(Skin.CurrentColourTheme,Red Giant)">Red Giant</value>
     <value condition="String.IsEqual(Skin.CurrentColourTheme,Pulsar)">Pulsar</value>
@@ -30,51 +195,58 @@
     <value condition="String.IsEqual(Skin.CurrentColourTheme,Carina)">Carina</value>
     <value condition="String.IsEqual(Skin.CurrentColourTheme,Horsehead)">Horsehead</value>
     <value condition="String.IsEqual(Skin.CurrentColourTheme,Pillars of Creation)">Pillars of Creation</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Ultraviolet)">Ultraviolet</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Rose)">Rose</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Dusk)">Dusk</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Sunset)">Sunset</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Tangerine)">Tangerine</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Amber)">Amber</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Candy)">Candy</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Blush)">Blush</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Reef)">Reef</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Lagoon)">Lagoon</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Neon)">Neon</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Ember)">Ember</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Peach)">Peach</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Sky)">Sky</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Mint)">Mint</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Horizon)">Horizon</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Lime)">Lime</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Orchid)">Orchid</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Citrus)">Citrus</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Absinthe)">Absinthe</value>
     <value>Event Horizon</value>
   </variable>
   <variable name="ThemeFallback">
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Quasar)">special://skin/media/themes/quasar/fanart.jpg</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Red Giant)">special://skin/media/themes/red-giant/fanart.jpg</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Pulsar)">special://skin/media/themes/pulsar/fanart.jpg</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Blue Supergiant)">special://skin/media/themes/blue-supergiant/fanart.jpg</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,White Dwarf)">special://skin/media/themes/white-dwarf/fanart.jpg</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Brown Dwarf)">special://skin/media/themes/brown-dwarf/fanart.jpg</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Solar Flare)">special://skin/media/themes/solar-flare/fanart.jpg</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Andromeda)">special://skin/media/themes/andromeda/fanart.jpg</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Orion)">special://skin/media/themes/orion/fanart.jpg</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Crab Nebula)">special://skin/media/themes/crab-nebula/fanart.jpg</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Carina)">special://skin/media/themes/carina/fanart.jpg</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Horsehead)">special://skin/media/themes/horsehead/fanart.jpg</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Pillars of Creation)">special://skin/media/themes/pillars-of-creation/fanart.jpg</value>
     <value>special://skin/fanart.jpg</value>
   </variable>
   <variable name="ThemeFallbackBlur">
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Quasar)">image://special%3A%2F%2Fskin%2Fmedia%2Fthemes%2Fquasar%2Ffanart.jpg/?width=16&amp;height=9</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Red Giant)">image://special%3A%2F%2Fskin%2Fmedia%2Fthemes%2Fred-giant%2Ffanart.jpg/?width=16&amp;height=9</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Pulsar)">image://special%3A%2F%2Fskin%2Fmedia%2Fthemes%2Fpulsar%2Ffanart.jpg/?width=16&amp;height=9</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Blue Supergiant)">image://special%3A%2F%2Fskin%2Fmedia%2Fthemes%2Fblue-supergiant%2Ffanart.jpg/?width=16&amp;height=9</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,White Dwarf)">image://special%3A%2F%2Fskin%2Fmedia%2Fthemes%2Fwhite-dwarf%2Ffanart.jpg/?width=16&amp;height=9</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Brown Dwarf)">image://special%3A%2F%2Fskin%2Fmedia%2Fthemes%2Fbrown-dwarf%2Ffanart.jpg/?width=16&amp;height=9</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Solar Flare)">image://special%3A%2F%2Fskin%2Fmedia%2Fthemes%2Fsolar-flare%2Ffanart.jpg/?width=16&amp;height=9</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Andromeda)">image://special%3A%2F%2Fskin%2Fmedia%2Fthemes%2Fandromeda%2Ffanart.jpg/?width=16&amp;height=9</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Orion)">image://special%3A%2F%2Fskin%2Fmedia%2Fthemes%2Forion%2Ffanart.jpg/?width=16&amp;height=9</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Crab Nebula)">image://special%3A%2F%2Fskin%2Fmedia%2Fthemes%2Fcrab-nebula%2Ffanart.jpg/?width=16&amp;height=9</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Carina)">image://special%3A%2F%2Fskin%2Fmedia%2Fthemes%2Fcarina%2Ffanart.jpg/?width=16&amp;height=9</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Horsehead)">image://special%3A%2F%2Fskin%2Fmedia%2Fthemes%2Fhorsehead%2Ffanart.jpg/?width=16&amp;height=9</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Pillars of Creation)">image://special%3A%2F%2Fskin%2Fmedia%2Fthemes%2Fpillars-of-creation%2Ffanart.jpg/?width=16&amp;height=9</value>
     <value>image://special%3A%2F%2Fskin%2Ffanart.jpg/?width=16&amp;height=9</value>
   </variable>
+  <variable name="VisualiserColorModeLabel">
+    <value condition="String.IsEqual(Skin.String(Visualiser.ColorMode),mono)">$LOCALIZE[31919]</value>
+    <value condition="String.IsEqual(Skin.String(Visualiser.ColorMode),accent)">$LOCALIZE[31920]</value>
+    <value>$LOCALIZE[31918]</value>
+  </variable>
   <variable name="ThemePickerPreview">
+    <value condition="String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),palettes)">$INFO[Container(621).ListItem.Art(thumb)]</value>
     <value condition="String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),multi)">$INFO[Container(620).ListItem.Art(thumb)]</value>
     <value>$INFO[Container(619).ListItem.Art(thumb)]</value>
   </variable>
   <variable name="ThemePickerName">
+    <value condition="String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),palettes)">$INFO[Container(621).ListItem.Label]</value>
     <value condition="String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),multi)">$INFO[Container(620).ListItem.Label]</value>
     <value>$INFO[Container(619).ListItem.Label]</value>
   </variable>
   <variable name="ThemePickerSwatch">
+    <value condition="String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),palettes)">$INFO[Container(621).ListItem.Art(icon)]</value>
     <value condition="String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),multi)">$INFO[Container(620).ListItem.Art(icon)]</value>
     <value>$INFO[Container(619).ListItem.Art(icon)]</value>
+  </variable>
+  <variable name="ThemePickerStops">
+    <value condition="String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),palettes)">$INFO[Container(621).ListItem.Property(Theme.Stops)]</value>
+    <value condition="String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),multi)">$INFO[Container(620).ListItem.Property(Theme.Stops)]</value>
+    <value>$INFO[Container(619).ListItem.Property(Theme.Stops)]</value>
   </variable>
   <include name="ThemeBackdropTint">
     <definition>
@@ -83,16 +255,24 @@
         <top>0</top>
         <width>1920</width>
         <height>1080</height>
-        <texture>themes/backdrop.png</texture>
-        <colordiffuse>theme_wash</colordiffuse>
+        <texture>themes/backdrop_1.png</texture>
+        <colordiffuse>$VAR[ColorWash1]</colordiffuse>
       </control>
       <control type="image">
         <left>0</left>
         <top>0</top>
         <width>1920</width>
         <height>1080</height>
-        <texture>themes/backdrop_warm.png</texture>
-        <colordiffuse>theme_wash_2</colordiffuse>
+        <texture>themes/backdrop_2.png</texture>
+        <colordiffuse>$VAR[ColorWash2]</colordiffuse>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>1920</width>
+        <height>1080</height>
+        <texture>themes/backdrop_3.png</texture>
+        <colordiffuse>$VAR[ColorWash3]</colordiffuse>
       </control>
     </definition>
   </include>
@@ -112,23 +292,47 @@
       </control>
     </definition>
   </include>
+  <include name="VisualiserColourSetting">
+    <definition>
+      <control type="button" id="721">
+        <left>0</left>
+        <top>0</top>
+        <width>1644</width>
+        <height>76</height>
+        <label>$LOCALIZE[31916]</label>
+        <label2>$VAR[VisualiserColorModeLabel]</label2>
+        <visible>String.IsEqual(Window.Property(Starlight.Settings.Section),Music)</visible>
+        <onfocus>SetProperty(Starlight.Settings.Help,$LOCALIZE[31917])</onfocus>
+        <onclick>RunScript(script.starlight,theme.visualiser)</onclick>
+        <include>SettingsRowStyle</include>
+      </control>
+    </definition>
+  </include>
   <include name="ThemePicker">
     <definition>
       <control type="image">
         <left>196</left>
         <top>144</top>
-        <width>344</width>
+        <width>616</width>
         <height>48</height>
-        <visible>Control.HasFocus(617) | Control.HasFocus(618)</visible>
-        <texture border="tab_border">$VAR[ThemeTexturePrefix]tab_capsule.png</texture>
+        <visible>Control.HasFocus(617) | Control.HasFocus(618) | Control.HasFocus(623) | Control.HasFocus(624)</visible>
+        <texture border="tab_border" colordiffuse="$VAR[ColorSurface]">tab_capsule_base.png</texture>
+      </control>
+      <control type="image">
+        <left>196</left>
+        <top>144</top>
+        <width>616</width>
+        <height>48</height>
+        <visible>Control.HasFocus(617) | Control.HasFocus(618) | Control.HasFocus(623) | Control.HasFocus(624)</visible>
+        <texture border="tab_border">tab_capsule.png</texture>
       </control>
       <control type="image">
         <left>196</left>
         <top>144</top>
         <width>104</width>
         <height>48</height>
-        <visible>!String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),multi)</visible>
-        <texture border="tab_border">$VAR[ThemeTexturePrefix]tab_fill.png</texture>
+        <visible>!String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),multi) + !String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),palettes) + !String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),manual)</visible>
+        <texture border="tab_border" colordiffuse="$VAR[ColorHighlight]">tab_fill.png</texture>
       </control>
       <control type="image">
         <left>196</left>
@@ -136,7 +340,15 @@
         <width>104</width>
         <height>48</height>
         <visible>Control.HasFocus(617)</visible>
-        <texture border="tab_border">$VAR[ThemeTexturePrefix]tab_focus.png</texture>
+        <texture border="tab_border">tab_focus.png</texture>
+      </control>
+      <control type="image">
+        <left>196</left>
+        <top>144</top>
+        <width>104</width>
+        <height>48</height>
+        <visible>Control.HasFocus(617)</visible>
+        <texture border="tab_border" colordiffuse="$VAR[ColorAccent]">tab_focus_accent.png</texture>
       </control>
       <control type="button" id="617">
         <left>196</left>
@@ -159,7 +371,7 @@
         <width>232</width>
         <height>48</height>
         <visible>String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),multi)</visible>
-        <texture border="tab_border">$VAR[ThemeTexturePrefix]tab_fill.png</texture>
+        <texture border="tab_border" colordiffuse="$VAR[ColorHighlight]">tab_fill.png</texture>
       </control>
       <control type="image">
         <left>308</left>
@@ -167,7 +379,15 @@
         <width>232</width>
         <height>48</height>
         <visible>Control.HasFocus(618)</visible>
-        <texture border="tab_border">$VAR[ThemeTexturePrefix]tab_focus.png</texture>
+        <texture border="tab_border">tab_focus.png</texture>
+      </control>
+      <control type="image">
+        <left>308</left>
+        <top>144</top>
+        <width>232</width>
+        <height>48</height>
+        <visible>Control.HasFocus(618)</visible>
+        <texture border="tab_border" colordiffuse="$VAR[ColorAccent]">tab_focus_accent.png</texture>
       </control>
       <control type="button" id="618">
         <left>308</left>
@@ -180,311 +400,1379 @@
         <onclick>SetFocus(620)</onclick>
         <ondown>620</ondown>
         <onleft>617</onleft>
+        <onright>623</onright>
+        <texturefocus />
+        <texturenofocus />
+      </control>
+      <control type="image">
+        <left>548</left>
+        <top>144</top>
+        <width>132</width>
+        <height>48</height>
+        <visible>String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),palettes)</visible>
+        <texture border="tab_border" colordiffuse="$VAR[ColorHighlight]">tab_fill.png</texture>
+      </control>
+      <control type="image">
+        <left>548</left>
+        <top>144</top>
+        <width>132</width>
+        <height>48</height>
+        <visible>Control.HasFocus(623)</visible>
+        <texture border="tab_border">tab_focus.png</texture>
+      </control>
+      <control type="image">
+        <left>548</left>
+        <top>144</top>
+        <width>132</width>
+        <height>48</height>
+        <visible>Control.HasFocus(623)</visible>
+        <texture border="tab_border" colordiffuse="$VAR[ColorAccent]">tab_focus_accent.png</texture>
+      </control>
+      <control type="button" id="623">
+        <left>548</left>
+        <top>144</top>
+        <width>132</width>
+        <height>48</height>
+        <label>$LOCALIZE[31906]</label>
+        <font>font_label</font>
+        <onfocus>SetProperty(Starlight.Theme.Picker.Group,palettes,home)</onfocus>
+        <onclick>SetFocus(621)</onclick>
+        <ondown>621</ondown>
+        <onleft>618</onleft>
+        <onright>624</onright>
+        <texturefocus />
+        <texturenofocus />
+      </control>
+      <control type="image">
+        <left>688</left>
+        <top>144</top>
+        <width>124</width>
+        <height>48</height>
+        <visible>String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),manual)</visible>
+        <texture border="tab_border" colordiffuse="$VAR[ColorHighlight]">tab_fill.png</texture>
+      </control>
+      <control type="image">
+        <left>688</left>
+        <top>144</top>
+        <width>124</width>
+        <height>48</height>
+        <visible>Control.HasFocus(624)</visible>
+        <texture border="tab_border">tab_focus.png</texture>
+      </control>
+      <control type="image">
+        <left>688</left>
+        <top>144</top>
+        <width>124</width>
+        <height>48</height>
+        <visible>Control.HasFocus(624)</visible>
+        <texture border="tab_border" colordiffuse="$VAR[ColorAccent]">tab_focus_accent.png</texture>
+      </control>
+      <control type="button" id="624">
+        <left>688</left>
+        <top>144</top>
+        <width>124</width>
+        <height>48</height>
+        <label>$LOCALIZE[31907]</label>
+        <font>font_label</font>
+        <onfocus>SetProperty(Starlight.Theme.Picker.Group,manual,home)</onfocus>
+        <onclick>SetFocus(622)</onclick>
+        <ondown>622</ondown>
+        <onleft>623</onleft>
         <onright>617</onright>
         <texturefocus />
         <texturenofocus />
       </control>
       <control type="group" id="616">
-      <control type="list" id="619">
-        <left>196</left>
-        <top>240</top>
-        <width>660</width>
-        <height>624</height>
-        <orientation>vertical</orientation>
-        <visible>!String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),multi)</visible>
-        <onleft>9000</onleft>
-        <onright>618</onright>
-        <onup>617</onup>
-        <ondown>619</ondown>
-        <scrolltime>180</scrolltime>
-        <itemlayout width="660" height="78">
-          <control type="image">
-            <left>20</left>
-            <top>15</top>
-            <width>34</width>
-            <height>34</height>
-            <texture>$INFO[ListItem.Art(icon)]</texture>
-          </control>
-          <control type="label">
-            <left>76</left>
-            <top>0</top>
-            <width>420</width>
-            <height>64</height>
-            <label>$INFO[ListItem.Label]</label>
-            <font>font_body_large</font>
-            <textcolor>frost</textcolor>
-          </control>
-          <control type="label">
-            <left>510</left>
-            <top>0</top>
-            <width>130</width>
-            <height>64</height>
-            <label>$LOCALIZE[31903]</label>
-            <font>font_body</font>
-            <textcolor>mist</textcolor>
-            <visible>String.IsEqual(Skin.CurrentColourTheme,ListItem.Property(Theme.Setting))</visible>
-          </control>
-        </itemlayout>
-        <focusedlayout width="660" height="78">
-          <control type="image">
-            <left>-48</left>
-            <top>-48</top>
-            <width>756</width>
-            <height>160</height>
-            <texture border="focus_glow_border" colordiffuse="focus_glow">focus_glow.png</texture>
-          </control>
-          <control type="image">
+        <control type="list" id="619">
+          <left>148</left>
+          <top>240</top>
+          <width>756</width>
+          <height>624</height>
+          <orientation>vertical</orientation>
+          <visible>!String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),multi) + !String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),palettes) + !String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),manual)</visible>
+          <onleft>9000</onleft>
+          <onright>618</onright>
+          <onup>617</onup>
+          <ondown>619</ondown>
+          <scrolltime>180</scrolltime>
+          <itemlayout width="756" height="78">
+            <control type="image">
+              <left>68</left>
+              <top>19</top>
+              <width>108</width>
+              <height>26</height>
+              <texture>$INFO[ListItem.Art(icon)]</texture>
+            </control>
+            <control type="label">
+              <left>192</left>
+              <top>0</top>
+              <width>366</width>
+              <height>64</height>
+              <label>$INFO[ListItem.Label]</label>
+              <font>font_body_large</font>
+              <textcolor>$VAR[ColorFrost]</textcolor>
+            </control>
+            <control type="label">
+              <left>562</left>
+              <top>0</top>
+              <width>126</width>
+              <height>64</height>
+              <label>$LOCALIZE[31903]</label>
+              <font>font_body</font>
+              <textcolor>$VAR[ColorMist]</textcolor>
+              <align>right</align>
+              <visible>String.IsEqual(Skin.CurrentColourTheme,ListItem.Property(Theme.Setting))</visible>
+            </control>
+          </itemlayout>
+          <focusedlayout width="756" height="78">
+            <control type="image">
+              <left>0</left>
+              <top>-48</top>
+              <width>756</width>
+              <height>160</height>
+              <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
+            </control>
+            <control type="image">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <texture border="focus_border">focus_button.png</texture>
+            </control>
+            <control type="image">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
+            </control>
+            <control type="image">
+              <left>68</left>
+              <top>19</top>
+              <width>108</width>
+              <height>26</height>
+              <texture>$INFO[ListItem.Art(icon)]</texture>
+            </control>
+            <control type="label">
+              <left>192</left>
+              <top>0</top>
+              <width>366</width>
+              <height>64</height>
+              <label>$INFO[ListItem.Label]</label>
+              <font>font_body_large</font>
+              <textcolor>$VAR[ColorFrost]</textcolor>
+            </control>
+            <control type="label">
+              <left>562</left>
+              <top>0</top>
+              <width>126</width>
+              <height>64</height>
+              <label>$LOCALIZE[31903]</label>
+              <font>font_body</font>
+              <textcolor>$VAR[ColorMist]</textcolor>
+              <align>right</align>
+              <visible>String.IsEqual(Skin.CurrentColourTheme,ListItem.Property(Theme.Setting))</visible>
+            </control>
+          </focusedlayout>
+          <content>
+            <item>
+              <label>Event Horizon</label>
+              <thumb>themes/previews/event-horizon.png</thumb>
+              <icon>themes/swatches/event-horizon.png</icon>
+              <property name="Theme.Setting">SKINDEFAULT</property>
+              <property name="Theme.Stops">#080C14  ·  #111923  ·  #F5C27A  ·  #F5C27A</property>
+              <onclick>RunScript(script.starlight,theme,Event Horizon)</onclick>
+            </item>
+            <item>
+              <label>Quasar</label>
+              <thumb>themes/previews/quasar.png</thumb>
+              <icon>themes/swatches/quasar.png</icon>
+              <property name="Theme.Setting">Quasar</property>
+              <property name="Theme.Stops">#0E0B19  ·  #1B1530  ·  #C4AEFF  ·  #C4AEFF</property>
+              <onclick>RunScript(script.starlight,theme,Quasar)</onclick>
+            </item>
+            <item>
+              <label>Red Giant</label>
+              <thumb>themes/previews/red-giant.png</thumb>
+              <icon>themes/swatches/red-giant.png</icon>
+              <property name="Theme.Setting">Red Giant</property>
+              <property name="Theme.Stops">#170D11  ·  #2B1719  ·  #FFAB96  ·  #FFAB96</property>
+              <onclick>RunScript(script.starlight,theme,Red Giant)</onclick>
+            </item>
+            <item>
+              <label>Pulsar</label>
+              <thumb>themes/previews/pulsar.png</thumb>
+              <icon>themes/swatches/pulsar.png</icon>
+              <property name="Theme.Setting">Pulsar</property>
+              <property name="Theme.Stops">#07131B  ·  #0D2630  ·  #86DDF4  ·  #86DDF4</property>
+              <onclick>RunScript(script.starlight,theme,Pulsar)</onclick>
+            </item>
+            <item>
+              <label>Blue Supergiant</label>
+              <thumb>themes/previews/blue-supergiant.png</thumb>
+              <icon>themes/swatches/blue-supergiant.png</icon>
+              <property name="Theme.Setting">Blue Supergiant</property>
+              <property name="Theme.Stops">#090F1C  ·  #101E38  ·  #9CBEFF  ·  #9CBEFF</property>
+              <onclick>RunScript(script.starlight,theme,Blue Supergiant)</onclick>
+            </item>
+            <item>
+              <label>White Dwarf</label>
+              <thumb>themes/previews/white-dwarf.png</thumb>
+              <icon>themes/swatches/white-dwarf.png</icon>
+              <property name="Theme.Setting">White Dwarf</property>
+              <property name="Theme.Stops">#0C1118  ·  #17212D  ·  #DCEBFF  ·  #DCEBFF</property>
+              <onclick>RunScript(script.starlight,theme,White Dwarf)</onclick>
+            </item>
+            <item>
+              <label>Brown Dwarf</label>
+              <thumb>themes/previews/brown-dwarf.png</thumb>
+              <icon>themes/swatches/brown-dwarf.png</icon>
+              <property name="Theme.Setting">Brown Dwarf</property>
+              <property name="Theme.Stops">#160C14  ·  #291723  ·  #E6A8CA  ·  #E6A8CA</property>
+              <onclick>RunScript(script.starlight,theme,Brown Dwarf)</onclick>
+            </item>
+            <item>
+              <label>Solar Flare</label>
+              <thumb>themes/previews/solar-flare.png</thumb>
+              <icon>themes/swatches/solar-flare.png</icon>
+              <property name="Theme.Setting">Solar Flare</property>
+              <property name="Theme.Stops">#170F0A  ·  #2B1C14  ·  #FFBD86  ·  #FFBD86</property>
+              <onclick>RunScript(script.starlight,theme,Solar Flare)</onclick>
+            </item>
+          </content>
+        </control>
+        <control type="list" id="620">
+          <left>148</left>
+          <top>240</top>
+          <width>756</width>
+          <height>624</height>
+          <orientation>vertical</orientation>
+          <visible>String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),multi)</visible>
+          <onleft>9000</onleft>
+          <onright>623</onright>
+          <onup>618</onup>
+          <ondown>620</ondown>
+          <scrolltime>180</scrolltime>
+          <itemlayout width="756" height="78">
+            <control type="image">
+              <left>68</left>
+              <top>19</top>
+              <width>108</width>
+              <height>26</height>
+              <texture>$INFO[ListItem.Art(icon)]</texture>
+            </control>
+            <control type="label">
+              <left>192</left>
+              <top>0</top>
+              <width>366</width>
+              <height>64</height>
+              <label>$INFO[ListItem.Label]</label>
+              <font>font_body_large</font>
+              <textcolor>$VAR[ColorFrost]</textcolor>
+            </control>
+            <control type="label">
+              <left>562</left>
+              <top>0</top>
+              <width>126</width>
+              <height>64</height>
+              <label>$LOCALIZE[31903]</label>
+              <font>font_body</font>
+              <textcolor>$VAR[ColorMist]</textcolor>
+              <align>right</align>
+              <visible>String.IsEqual(Skin.CurrentColourTheme,ListItem.Property(Theme.Setting))</visible>
+            </control>
+          </itemlayout>
+          <focusedlayout width="756" height="78">
+            <control type="image">
+              <left>0</left>
+              <top>-48</top>
+              <width>756</width>
+              <height>160</height>
+              <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
+            </control>
+            <control type="image">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <texture border="focus_border">focus_button.png</texture>
+            </control>
+            <control type="image">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
+            </control>
+            <control type="image">
+              <left>68</left>
+              <top>19</top>
+              <width>108</width>
+              <height>26</height>
+              <texture>$INFO[ListItem.Art(icon)]</texture>
+            </control>
+            <control type="label">
+              <left>192</left>
+              <top>0</top>
+              <width>366</width>
+              <height>64</height>
+              <label>$INFO[ListItem.Label]</label>
+              <font>font_body_large</font>
+              <textcolor>$VAR[ColorFrost]</textcolor>
+            </control>
+            <control type="label">
+              <left>562</left>
+              <top>0</top>
+              <width>126</width>
+              <height>64</height>
+              <label>$LOCALIZE[31903]</label>
+              <font>font_body</font>
+              <textcolor>$VAR[ColorMist]</textcolor>
+              <align>right</align>
+              <visible>String.IsEqual(Skin.CurrentColourTheme,ListItem.Property(Theme.Setting))</visible>
+            </control>
+          </focusedlayout>
+          <content>
+            <item>
+              <label>Andromeda</label>
+              <thumb>themes/previews/andromeda.png</thumb>
+              <icon>themes/swatches/andromeda.png</icon>
+              <property name="Theme.Setting">Andromeda</property>
+              <property name="Theme.Stops">#0B101B  ·  #12223A  ·  #EFD19A  ·  #9EC9FF</property>
+              <onclick>RunScript(script.starlight,theme,Andromeda)</onclick>
+            </item>
+            <item>
+              <label>Orion</label>
+              <thumb>themes/previews/orion.png</thumb>
+              <icon>themes/swatches/orion.png</icon>
+              <property name="Theme.Setting">Orion</property>
+              <property name="Theme.Stops">#100D1B  ·  #27172F  ·  #F3ADD1  ·  #9ADCE8</property>
+              <onclick>RunScript(script.starlight,theme,Orion)</onclick>
+            </item>
+            <item>
+              <label>Crab Nebula</label>
+              <thumb>themes/previews/crab-nebula.png</thumb>
+              <icon>themes/swatches/crab-nebula.png</icon>
+              <property name="Theme.Setting">Crab Nebula</property>
+              <property name="Theme.Stops">#091319  ·  #112A32  ·  #FFBC91  ·  #8DDDEB</property>
+              <onclick>RunScript(script.starlight,theme,Crab Nebula)</onclick>
+            </item>
+            <item>
+              <label>Carina</label>
+              <thumb>themes/previews/carina.png</thumb>
+              <icon>themes/swatches/carina.png</icon>
+              <property name="Theme.Setting">Carina</property>
+              <property name="Theme.Stops">#0A101B  ·  #12263C  ·  #F4BE89  ·  #9EC9F4</property>
+              <onclick>RunScript(script.starlight,theme,Carina)</onclick>
+            </item>
+            <item>
+              <label>Horsehead</label>
+              <thumb>themes/previews/horsehead.png</thumb>
+              <icon>themes/swatches/horsehead.png</icon>
+              <property name="Theme.Setting">Horsehead</property>
+              <property name="Theme.Stops">#140D16  ·  #2C1724  ·  #F0A5AF  ·  #D9B08B</property>
+              <onclick>RunScript(script.starlight,theme,Horsehead)</onclick>
+            </item>
+            <item>
+              <label>Pillars of Creation</label>
+              <thumb>themes/previews/pillars-of-creation.png</thumb>
+              <icon>themes/swatches/pillars-of-creation.png</icon>
+              <property name="Theme.Setting">Pillars of Creation</property>
+              <property name="Theme.Stops">#0A1318  ·  #112A30  ·  #ABD8A3  ·  #D3B17F</property>
+              <onclick>RunScript(script.starlight,theme,Pillars of Creation)</onclick>
+            </item>
+          </content>
+        </control>
+        <control type="list" id="621">
+          <left>148</left>
+          <top>240</top>
+          <width>756</width>
+          <height>624</height>
+          <orientation>vertical</orientation>
+          <visible>String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),palettes)</visible>
+          <onleft>9000</onleft>
+          <onright>624</onright>
+          <onup>623</onup>
+          <ondown>621</ondown>
+          <scrolltime>180</scrolltime>
+          <itemlayout width="756" height="78">
+            <control type="image">
+              <left>68</left>
+              <top>19</top>
+              <width>108</width>
+              <height>26</height>
+              <texture>$INFO[ListItem.Art(icon)]</texture>
+            </control>
+            <control type="label">
+              <left>192</left>
+              <top>0</top>
+              <width>366</width>
+              <height>64</height>
+              <label>$INFO[ListItem.Label]</label>
+              <font>font_body_large</font>
+              <textcolor>$VAR[ColorFrost]</textcolor>
+            </control>
+            <control type="label">
+              <left>562</left>
+              <top>0</top>
+              <width>126</width>
+              <height>64</height>
+              <label>$LOCALIZE[31903]</label>
+              <font>font_body</font>
+              <textcolor>$VAR[ColorMist]</textcolor>
+              <align>right</align>
+              <visible>String.IsEqual(Skin.CurrentColourTheme,ListItem.Property(Theme.Setting))</visible>
+            </control>
+          </itemlayout>
+          <focusedlayout width="756" height="78">
+            <control type="image">
+              <left>0</left>
+              <top>-48</top>
+              <width>756</width>
+              <height>160</height>
+              <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
+            </control>
+            <control type="image">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <texture border="focus_border">focus_button.png</texture>
+            </control>
+            <control type="image">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
+            </control>
+            <control type="image">
+              <left>68</left>
+              <top>19</top>
+              <width>108</width>
+              <height>26</height>
+              <texture>$INFO[ListItem.Art(icon)]</texture>
+            </control>
+            <control type="label">
+              <left>192</left>
+              <top>0</top>
+              <width>366</width>
+              <height>64</height>
+              <label>$INFO[ListItem.Label]</label>
+              <font>font_body_large</font>
+              <textcolor>$VAR[ColorFrost]</textcolor>
+            </control>
+            <control type="label">
+              <left>562</left>
+              <top>0</top>
+              <width>126</width>
+              <height>64</height>
+              <label>$LOCALIZE[31903]</label>
+              <font>font_body</font>
+              <textcolor>$VAR[ColorMist]</textcolor>
+              <align>right</align>
+              <visible>String.IsEqual(Skin.CurrentColourTheme,ListItem.Property(Theme.Setting))</visible>
+            </control>
+          </focusedlayout>
+          <content>
+            <item>
+              <label>Ultraviolet</label>
+              <thumb>themes/previews/ultraviolet.png</thumb>
+              <icon>themes/swatches/ultraviolet.png</icon>
+              <property name="Theme.Setting">Ultraviolet</property>
+              <property name="Theme.Stops">#1C023E  ·  #6307AD  ·  #8327EA  ·  #E551C2</property>
+              <onclick>RunScript(script.starlight,theme,Ultraviolet)</onclick>
+            </item>
+            <item>
+              <label>Rose</label>
+              <thumb>themes/previews/rose.png</thumb>
+              <icon>themes/swatches/rose.png</icon>
+              <property name="Theme.Setting">Rose</property>
+              <property name="Theme.Stops">#0B0B1E  ·  #3A2A8C  ·  #E0577E  ·  #FFC58F</property>
+              <onclick>RunScript(script.starlight,theme,Rose)</onclick>
+            </item>
+            <item>
+              <label>Dusk</label>
+              <thumb>themes/previews/dusk.png</thumb>
+              <icon>themes/swatches/dusk.png</icon>
+              <property name="Theme.Setting">Dusk</property>
+              <property name="Theme.Stops">#0D1B4C  ·  #6D4CE8  ·  #FF7A59  ·  #FFD29D</property>
+              <onclick>RunScript(script.starlight,theme,Dusk)</onclick>
+            </item>
+            <item>
+              <label>Sunset</label>
+              <thumb>themes/previews/sunset.png</thumb>
+              <icon>themes/swatches/sunset.png</icon>
+              <property name="Theme.Setting">Sunset</property>
+              <property name="Theme.Stops">#14002E  ·  #5A189A  ·  #FF6D00  ·  #FFD60A</property>
+              <onclick>RunScript(script.starlight,theme,Sunset)</onclick>
+            </item>
+            <item>
+              <label>Tangerine</label>
+              <thumb>themes/previews/tangerine.png</thumb>
+              <icon>themes/swatches/tangerine.png</icon>
+              <property name="Theme.Setting">Tangerine</property>
+              <property name="Theme.Stops">#FE4801  ·  #FB6001  ·  #FDAE01  ·  #FEDB91</property>
+              <onclick>RunScript(script.starlight,theme,Tangerine)</onclick>
+            </item>
+            <item>
+              <label>Amber</label>
+              <thumb>themes/previews/amber.png</thumb>
+              <icon>themes/swatches/amber.png</icon>
+              <property name="Theme.Setting">Amber</property>
+              <property name="Theme.Stops">#691502  ·  #FEA403  ·  #FECA2B  ·  #F8FAEE</property>
+              <onclick>RunScript(script.starlight,theme,Amber)</onclick>
+            </item>
+            <item>
+              <label>Candy</label>
+              <thumb>themes/previews/candy.png</thumb>
+              <icon>themes/swatches/candy.png</icon>
+              <property name="Theme.Setting">Candy</property>
+              <property name="Theme.Stops">#A18CD1  ·  #FBC2EB  ·  #FF9A9E  ·  #FAD0C4</property>
+              <onclick>RunScript(script.starlight,theme,Candy)</onclick>
+            </item>
+            <item>
+              <label>Blush</label>
+              <thumb>themes/previews/blush.png</thumb>
+              <icon>themes/swatches/blush.png</icon>
+              <property name="Theme.Setting">Blush</property>
+              <property name="Theme.Stops">#4250D8  ·  #4096E4  ·  #CDD7E0  ·  #FDA5F0</property>
+              <onclick>RunScript(script.starlight,theme,Blush)</onclick>
+            </item>
+            <item>
+              <label>Reef</label>
+              <thumb>themes/previews/reef.png</thumb>
+              <icon>themes/swatches/reef.png</icon>
+              <property name="Theme.Setting">Reef</property>
+              <property name="Theme.Stops">#015C88  ·  #02C4A1  ·  #91E0F7  ·  #F0C0FD</property>
+              <onclick>RunScript(script.starlight,theme,Reef)</onclick>
+            </item>
+            <item>
+              <label>Lagoon</label>
+              <thumb>themes/previews/lagoon.png</thumb>
+              <icon>themes/swatches/lagoon.png</icon>
+              <property name="Theme.Setting">Lagoon</property>
+              <property name="Theme.Stops">#03045E  ·  #0077B6  ·  #00B4D8  ·  #CAF0F8</property>
+              <onclick>RunScript(script.starlight,theme,Lagoon)</onclick>
+            </item>
+            <item>
+              <label>Neon</label>
+              <thumb>themes/previews/neon.png</thumb>
+              <icon>themes/swatches/neon.png</icon>
+              <property name="Theme.Setting">Neon</property>
+              <property name="Theme.Stops">#0A0A12  ·  #7C3AED  ·  #EC4899  ·  #22D3EE</property>
+              <onclick>RunScript(script.starlight,theme,Neon)</onclick>
+            </item>
+            <item>
+              <label>Ember</label>
+              <thumb>themes/previews/ember.png</thumb>
+              <icon>themes/swatches/ember.png</icon>
+              <property name="Theme.Setting">Ember</property>
+              <property name="Theme.Stops">#5A0104  ·  #FE0102  ·  #FD9503  ·  #FDE9D6</property>
+              <onclick>RunScript(script.starlight,theme,Ember)</onclick>
+            </item>
+            <item>
+              <label>Peach</label>
+              <thumb>themes/previews/peach.png</thumb>
+              <icon>themes/swatches/peach.png</icon>
+              <property name="Theme.Setting">Peach</property>
+              <property name="Theme.Stops">#9D8189  ·  #F4ACB7  ·  #FFCAD4  ·  #FFE5D9</property>
+              <onclick>RunScript(script.starlight,theme,Peach)</onclick>
+            </item>
+            <item>
+              <label>Sky</label>
+              <thumb>themes/previews/sky.png</thumb>
+              <icon>themes/swatches/sky.png</icon>
+              <property name="Theme.Setting">Sky</property>
+              <property name="Theme.Stops">#2A5CE6  ·  #5B83EB  ·  #8EAAF0  ·  #FFFFFF</property>
+              <onclick>RunScript(script.starlight,theme,Sky)</onclick>
+            </item>
+            <item>
+              <label>Mint</label>
+              <thumb>themes/previews/mint.png</thumb>
+              <icon>themes/swatches/mint.png</icon>
+              <property name="Theme.Setting">Mint</property>
+              <property name="Theme.Stops">#04140F  ·  #0B3D2E  ·  #2DD4A3  ·  #E6FFF7</property>
+              <onclick>RunScript(script.starlight,theme,Mint)</onclick>
+            </item>
+            <item>
+              <label>Horizon</label>
+              <thumb>themes/previews/horizon.png</thumb>
+              <icon>themes/swatches/horizon.png</icon>
+              <property name="Theme.Setting">Horizon</property>
+              <property name="Theme.Stops">#0A0D14  ·  #0C3A78  ·  #2F8FD8  ·  #EFC794</property>
+              <onclick>RunScript(script.starlight,theme,Horizon)</onclick>
+            </item>
+            <item>
+              <label>Lime</label>
+              <thumb>themes/previews/lime.png</thumb>
+              <icon>themes/swatches/lime.png</icon>
+              <property name="Theme.Setting">Lime</property>
+              <property name="Theme.Stops">#0B0B0B  ·  #1C2A06  ·  #C9F31D  ·  #F6FFD9</property>
+              <onclick>RunScript(script.starlight,theme,Lime)</onclick>
+            </item>
+            <item>
+              <label>Orchid</label>
+              <thumb>themes/previews/orchid.png</thumb>
+              <icon>themes/swatches/orchid.png</icon>
+              <property name="Theme.Setting">Orchid</property>
+              <property name="Theme.Stops">#704495  ·  #FE2785  ·  #FE687D  ·  #CFD1DD</property>
+              <onclick>RunScript(script.starlight,theme,Orchid)</onclick>
+            </item>
+            <item>
+              <label>Citrus</label>
+              <thumb>themes/previews/citrus.png</thumb>
+              <icon>themes/swatches/citrus.png</icon>
+              <property name="Theme.Setting">Citrus</property>
+              <property name="Theme.Stops">#2B3378  ·  #0278C2  ·  #F0FEA6  ·  #FFED03</property>
+              <onclick>RunScript(script.starlight,theme,Citrus)</onclick>
+            </item>
+            <item>
+              <label>Absinthe</label>
+              <thumb>themes/previews/absinthe.png</thumb>
+              <icon>themes/swatches/absinthe.png</icon>
+              <property name="Theme.Setting">Absinthe</property>
+              <property name="Theme.Stops">#024516  ·  #06D4CB  ·  #D1E77D  ·  #F6CCE9</property>
+              <onclick>RunScript(script.starlight,theme,Absinthe)</onclick>
+            </item>
+          </content>
+        </control>
+        <control type="grouplist" id="622">
+          <left>148</left>
+          <top>240</top>
+          <width>756</width>
+          <height>624</height>
+          <orientation>vertical</orientation>
+          <itemgap>14</itemgap>
+          <visible>String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),manual)</visible>
+          <onleft>9000</onleft>
+          <onright>617</onright>
+          <onup>624</onup>
+          <ondown>625</ondown>
+          <control type="group">
             <left>0</left>
             <top>0</top>
-            <width>660</width>
-            <height>64</height>
-            <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
-          </control>
-          <control type="image">
-            <left>20</left>
-            <top>15</top>
-            <width>34</width>
-            <height>34</height>
-            <texture>$INFO[ListItem.Art(icon)]</texture>
-          </control>
-          <control type="label">
-            <left>76</left>
-            <top>0</top>
-            <width>420</width>
-            <height>64</height>
-            <label>$INFO[ListItem.Label]</label>
-            <font>font_body_large</font>
-            <textcolor>frost</textcolor>
-          </control>
-          <control type="label">
-            <left>510</left>
-            <top>0</top>
-            <width>130</width>
-            <height>64</height>
-            <label>$LOCALIZE[31903]</label>
-            <font>font_body</font>
-            <textcolor>mist</textcolor>
-            <visible>String.IsEqual(Skin.CurrentColourTheme,ListItem.Property(Theme.Setting))</visible>
-          </control>
-        </focusedlayout>
-        <content>
-          <item>
-            <label>Event Horizon</label>
-            <thumb>themes/previews/event-horizon.png</thumb>
-            <icon>themes/swatches/event-horizon.png</icon>
-            <property name="Theme.Setting">SKINDEFAULT</property>
-            <onclick>RunScript(script.starlight,theme,Event Horizon)</onclick>
-          </item>
-          <item>
-            <label>Quasar</label>
-            <thumb>themes/previews/quasar.png</thumb>
-            <icon>themes/swatches/quasar.png</icon>
-            <property name="Theme.Setting">Quasar</property>
-            <onclick>RunScript(script.starlight,theme,Quasar)</onclick>
-          </item>
-          <item>
-            <label>Red Giant</label>
-            <thumb>themes/previews/red-giant.png</thumb>
-            <icon>themes/swatches/red-giant.png</icon>
-            <property name="Theme.Setting">Red Giant</property>
-            <onclick>RunScript(script.starlight,theme,Red Giant)</onclick>
-          </item>
-          <item>
-            <label>Pulsar</label>
-            <thumb>themes/previews/pulsar.png</thumb>
-            <icon>themes/swatches/pulsar.png</icon>
-            <property name="Theme.Setting">Pulsar</property>
-            <onclick>RunScript(script.starlight,theme,Pulsar)</onclick>
-          </item>
-          <item>
-            <label>Blue Supergiant</label>
-            <thumb>themes/previews/blue-supergiant.png</thumb>
-            <icon>themes/swatches/blue-supergiant.png</icon>
-            <property name="Theme.Setting">Blue Supergiant</property>
-            <onclick>RunScript(script.starlight,theme,Blue Supergiant)</onclick>
-          </item>
-          <item>
-            <label>White Dwarf</label>
-            <thumb>themes/previews/white-dwarf.png</thumb>
-            <icon>themes/swatches/white-dwarf.png</icon>
-            <property name="Theme.Setting">White Dwarf</property>
-            <onclick>RunScript(script.starlight,theme,White Dwarf)</onclick>
-          </item>
-          <item>
-            <label>Brown Dwarf</label>
-            <thumb>themes/previews/brown-dwarf.png</thumb>
-            <icon>themes/swatches/brown-dwarf.png</icon>
-            <property name="Theme.Setting">Brown Dwarf</property>
-            <onclick>RunScript(script.starlight,theme,Brown Dwarf)</onclick>
-          </item>
-          <item>
-            <label>Solar Flare</label>
-            <thumb>themes/previews/solar-flare.png</thumb>
-            <icon>themes/swatches/solar-flare.png</icon>
-            <property name="Theme.Setting">Solar Flare</property>
-            <onclick>RunScript(script.starlight,theme,Solar Flare)</onclick>
-          </item>
-        </content>
-      </control>
-      <control type="list" id="620">
-        <left>196</left>
-        <top>240</top>
-        <width>660</width>
-        <height>624</height>
-        <orientation>vertical</orientation>
-        <visible>String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),multi)</visible>
-        <onleft>9000</onleft>
-        <onright>617</onright>
-        <onup>618</onup>
-        <ondown>620</ondown>
-        <scrolltime>180</scrolltime>
-        <itemlayout width="660" height="78">
-          <control type="image">
-            <left>20</left>
-            <top>15</top>
-            <width>34</width>
-            <height>34</height>
-            <texture>$INFO[ListItem.Art(icon)]</texture>
-          </control>
-          <control type="label">
-            <left>76</left>
-            <top>0</top>
-            <width>420</width>
-            <height>64</height>
-            <label>$INFO[ListItem.Label]</label>
-            <font>font_body_large</font>
-            <textcolor>frost</textcolor>
-          </control>
-          <control type="label">
-            <left>510</left>
-            <top>0</top>
-            <width>130</width>
-            <height>64</height>
-            <label>$LOCALIZE[31903]</label>
-            <font>font_body</font>
-            <textcolor>mist</textcolor>
-            <visible>String.IsEqual(Skin.CurrentColourTheme,ListItem.Property(Theme.Setting))</visible>
-          </control>
-        </itemlayout>
-        <focusedlayout width="660" height="78">
-          <control type="image">
-            <left>-48</left>
-            <top>-48</top>
             <width>756</width>
-            <height>160</height>
-            <texture border="focus_glow_border" colordiffuse="focus_glow">focus_glow.png</texture>
+            <height>64</height>
+            <control type="image">
+              <left>0</left>
+              <top>-48</top>
+              <width>756</width>
+              <height>160</height>
+              <visible>Control.HasFocus(625)</visible>
+              <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
+            </control>
+            <control type="image">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <visible>!Control.HasFocus(625)</visible>
+              <texture border="capsule_border" colordiffuse="$VAR[ColorSurface]">glass_capsule_base.png</texture>
+            </control>
+            <control type="image">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <visible>!Control.HasFocus(625)</visible>
+              <texture border="capsule_border">glass_capsule.png</texture>
+            </control>
+            <control type="image">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <visible>Control.HasFocus(625)</visible>
+              <texture border="focus_border">focus_button.png</texture>
+            </control>
+            <control type="image">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <visible>Control.HasFocus(625)</visible>
+              <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
+            </control>
+            <control type="button" id="625">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <label />
+              <onclick>RunScript(script.starlight,theme.edit,slot=1)</onclick>
+              <texturefocus />
+              <texturenofocus />
+            </control>
+            <control type="image">
+              <left>68</left>
+              <top>14</top>
+              <width>36</width>
+              <height>36</height>
+              <texture>themes/swatch_chip.png</texture>
+              <colordiffuse>$VAR[ManualPreviewStop1]</colordiffuse>
+            </control>
+            <control type="label">
+              <left>124</left>
+              <top>0</top>
+              <width>360</width>
+              <height>64</height>
+              <label>$LOCALIZE[31908]</label>
+              <font>font_body_large</font>
+              <textcolor>$VAR[ColorFrost]</textcolor>
+            </control>
+            <control type="label">
+              <left>492</left>
+              <top>0</top>
+              <width>192</width>
+              <height>64</height>
+              <label>$VAR[ManualHex1]</label>
+              <font>font_body</font>
+              <textcolor>$VAR[ColorMist]</textcolor>
+              <align>right</align>
+            </control>
           </control>
-          <control type="image">
+          <control type="group">
             <left>0</left>
             <top>0</top>
-            <width>660</width>
+            <width>756</width>
             <height>64</height>
-            <texture border="focus_border">$VAR[ThemeTexturePrefix]focus_button.png</texture>
+            <control type="image">
+              <left>0</left>
+              <top>-48</top>
+              <width>756</width>
+              <height>160</height>
+              <visible>Control.HasFocus(626)</visible>
+              <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
+            </control>
+            <control type="image">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <visible>!Control.HasFocus(626)</visible>
+              <texture border="capsule_border" colordiffuse="$VAR[ColorSurface]">glass_capsule_base.png</texture>
+            </control>
+            <control type="image">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <visible>!Control.HasFocus(626)</visible>
+              <texture border="capsule_border">glass_capsule.png</texture>
+            </control>
+            <control type="image">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <visible>Control.HasFocus(626)</visible>
+              <texture border="focus_border">focus_button.png</texture>
+            </control>
+            <control type="image">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <visible>Control.HasFocus(626)</visible>
+              <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
+            </control>
+            <control type="button" id="626">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <label />
+              <onclick>RunScript(script.starlight,theme.edit,slot=2)</onclick>
+              <texturefocus />
+              <texturenofocus />
+            </control>
+            <control type="image">
+              <left>68</left>
+              <top>14</top>
+              <width>36</width>
+              <height>36</height>
+              <texture>themes/swatch_chip.png</texture>
+              <colordiffuse>$VAR[ManualPreviewStop2]</colordiffuse>
+            </control>
+            <control type="label">
+              <left>124</left>
+              <top>0</top>
+              <width>360</width>
+              <height>64</height>
+              <label>$LOCALIZE[31909]</label>
+              <font>font_body_large</font>
+              <textcolor>$VAR[ColorFrost]</textcolor>
+            </control>
+            <control type="label">
+              <left>492</left>
+              <top>0</top>
+              <width>192</width>
+              <height>64</height>
+              <label>$VAR[ManualHex2]</label>
+              <font>font_body</font>
+              <textcolor>$VAR[ColorMist]</textcolor>
+              <align>right</align>
+            </control>
           </control>
-          <control type="image">
-            <left>20</left>
-            <top>15</top>
-            <width>34</width>
-            <height>34</height>
-            <texture>$INFO[ListItem.Art(icon)]</texture>
-          </control>
-          <control type="label">
-            <left>76</left>
+          <control type="group">
+            <left>0</left>
             <top>0</top>
-            <width>420</width>
+            <width>756</width>
             <height>64</height>
-            <label>$INFO[ListItem.Label]</label>
-            <font>font_body_large</font>
-            <textcolor>frost</textcolor>
+            <control type="image">
+              <left>0</left>
+              <top>-48</top>
+              <width>756</width>
+              <height>160</height>
+              <visible>Control.HasFocus(627)</visible>
+              <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
+            </control>
+            <control type="image">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <visible>!Control.HasFocus(627)</visible>
+              <texture border="capsule_border" colordiffuse="$VAR[ColorSurface]">glass_capsule_base.png</texture>
+            </control>
+            <control type="image">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <visible>!Control.HasFocus(627)</visible>
+              <texture border="capsule_border">glass_capsule.png</texture>
+            </control>
+            <control type="image">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <visible>Control.HasFocus(627)</visible>
+              <texture border="focus_border">focus_button.png</texture>
+            </control>
+            <control type="image">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <visible>Control.HasFocus(627)</visible>
+              <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
+            </control>
+            <control type="button" id="627">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <label />
+              <onclick>RunScript(script.starlight,theme.edit,slot=3)</onclick>
+              <texturefocus />
+              <texturenofocus />
+            </control>
+            <control type="image">
+              <left>68</left>
+              <top>14</top>
+              <width>36</width>
+              <height>36</height>
+              <texture>themes/swatch_chip.png</texture>
+              <colordiffuse>$VAR[ManualPreviewStop3]</colordiffuse>
+            </control>
+            <control type="label">
+              <left>124</left>
+              <top>0</top>
+              <width>360</width>
+              <height>64</height>
+              <label>$LOCALIZE[31910]</label>
+              <font>font_body_large</font>
+              <textcolor>$VAR[ColorFrost]</textcolor>
+            </control>
+            <control type="label">
+              <left>492</left>
+              <top>0</top>
+              <width>192</width>
+              <height>64</height>
+              <label>$VAR[ManualHex3]</label>
+              <font>font_body</font>
+              <textcolor>$VAR[ColorMist]</textcolor>
+              <align>right</align>
+            </control>
           </control>
-          <control type="label">
-            <left>510</left>
+          <control type="group">
+            <left>0</left>
             <top>0</top>
-            <width>130</width>
+            <width>756</width>
             <height>64</height>
-            <label>$LOCALIZE[31903]</label>
-            <font>font_body</font>
-            <textcolor>mist</textcolor>
-            <visible>String.IsEqual(Skin.CurrentColourTheme,ListItem.Property(Theme.Setting))</visible>
+            <control type="image">
+              <left>0</left>
+              <top>-48</top>
+              <width>756</width>
+              <height>160</height>
+              <visible>Control.HasFocus(628)</visible>
+              <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
+            </control>
+            <control type="image">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <visible>!Control.HasFocus(628)</visible>
+              <texture border="capsule_border" colordiffuse="$VAR[ColorSurface]">glass_capsule_base.png</texture>
+            </control>
+            <control type="image">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <visible>!Control.HasFocus(628)</visible>
+              <texture border="capsule_border">glass_capsule.png</texture>
+            </control>
+            <control type="image">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <visible>Control.HasFocus(628)</visible>
+              <texture border="focus_border">focus_button.png</texture>
+            </control>
+            <control type="image">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <visible>Control.HasFocus(628)</visible>
+              <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
+            </control>
+            <control type="button" id="628">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <label />
+              <onclick>RunScript(script.starlight,theme.edit,slot=4)</onclick>
+              <texturefocus />
+              <texturenofocus />
+            </control>
+            <control type="image">
+              <left>68</left>
+              <top>14</top>
+              <width>36</width>
+              <height>36</height>
+              <texture>themes/swatch_chip.png</texture>
+              <colordiffuse>$VAR[ManualPreviewStop4]</colordiffuse>
+            </control>
+            <control type="label">
+              <left>124</left>
+              <top>0</top>
+              <width>360</width>
+              <height>64</height>
+              <label>$LOCALIZE[31911]</label>
+              <font>font_body_large</font>
+              <textcolor>$VAR[ColorFrost]</textcolor>
+            </control>
+            <control type="label">
+              <left>492</left>
+              <top>0</top>
+              <width>192</width>
+              <height>64</height>
+              <label>$VAR[ManualHex4]</label>
+              <font>font_body</font>
+              <textcolor>$VAR[ColorMist]</textcolor>
+              <align>right</align>
+            </control>
           </control>
-        </focusedlayout>
-        <content>
-          <item>
-            <label>Andromeda</label>
-            <thumb>themes/previews/andromeda.png</thumb>
-            <icon>themes/swatches/andromeda.png</icon>
-            <property name="Theme.Setting">Andromeda</property>
-            <onclick>RunScript(script.starlight,theme,Andromeda)</onclick>
-          </item>
-          <item>
-            <label>Orion</label>
-            <thumb>themes/previews/orion.png</thumb>
-            <icon>themes/swatches/orion.png</icon>
-            <property name="Theme.Setting">Orion</property>
-            <onclick>RunScript(script.starlight,theme,Orion)</onclick>
-          </item>
-          <item>
-            <label>Crab Nebula</label>
-            <thumb>themes/previews/crab-nebula.png</thumb>
-            <icon>themes/swatches/crab-nebula.png</icon>
-            <property name="Theme.Setting">Crab Nebula</property>
-            <onclick>RunScript(script.starlight,theme,Crab Nebula)</onclick>
-          </item>
-          <item>
-            <label>Carina</label>
-            <thumb>themes/previews/carina.png</thumb>
-            <icon>themes/swatches/carina.png</icon>
-            <property name="Theme.Setting">Carina</property>
-            <onclick>RunScript(script.starlight,theme,Carina)</onclick>
-          </item>
-          <item>
-            <label>Horsehead</label>
-            <thumb>themes/previews/horsehead.png</thumb>
-            <icon>themes/swatches/horsehead.png</icon>
-            <property name="Theme.Setting">Horsehead</property>
-            <onclick>RunScript(script.starlight,theme,Horsehead)</onclick>
-          </item>
-          <item>
-            <label>Pillars of Creation</label>
-            <thumb>themes/previews/pillars-of-creation.png</thumb>
-            <icon>themes/swatches/pillars-of-creation.png</icon>
-            <property name="Theme.Setting">Pillars of Creation</property>
-            <onclick>RunScript(script.starlight,theme,Pillars of Creation)</onclick>
-          </item>
-        </content>
+          <control type="group">
+            <left>0</left>
+            <top>0</top>
+            <width>756</width>
+            <height>64</height>
+            <control type="image">
+              <left>0</left>
+              <top>-48</top>
+              <width>756</width>
+              <height>160</height>
+              <visible>Control.HasFocus(629)</visible>
+              <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
+            </control>
+            <control type="image">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <visible>!Control.HasFocus(629)</visible>
+              <texture border="capsule_border" colordiffuse="$VAR[ColorSurface]">glass_capsule_base.png</texture>
+            </control>
+            <control type="image">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <visible>!Control.HasFocus(629)</visible>
+              <texture border="capsule_border">glass_capsule.png</texture>
+            </control>
+            <control type="image">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <visible>Control.HasFocus(629)</visible>
+              <texture border="focus_border">focus_button.png</texture>
+            </control>
+            <control type="image">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <visible>Control.HasFocus(629)</visible>
+              <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
+            </control>
+            <control type="button" id="629">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <label />
+              <onclick>RunScript(script.starlight,theme.copy)</onclick>
+              <texturefocus />
+              <texturenofocus />
+            </control>
+            <control type="label">
+              <left>72</left>
+              <top>0</top>
+              <width>460</width>
+              <height>64</height>
+              <label>$LOCALIZE[31912]</label>
+              <font>font_body_large</font>
+              <textcolor>$VAR[ColorFrost]</textcolor>
+            </control>
+          </control>
+          <control type="group">
+            <left>0</left>
+            <top>0</top>
+            <width>756</width>
+            <height>64</height>
+            <control type="image">
+              <left>0</left>
+              <top>-48</top>
+              <width>756</width>
+              <height>160</height>
+              <visible>Control.HasFocus(630)</visible>
+              <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
+            </control>
+            <control type="image">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <visible>!Control.HasFocus(630)</visible>
+              <texture border="capsule_border" colordiffuse="$VAR[ColorSurface]">glass_capsule_base.png</texture>
+            </control>
+            <control type="image">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <visible>!Control.HasFocus(630)</visible>
+              <texture border="capsule_border">glass_capsule.png</texture>
+            </control>
+            <control type="image">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <visible>Control.HasFocus(630)</visible>
+              <texture border="focus_border">focus_button.png</texture>
+            </control>
+            <control type="image">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <visible>Control.HasFocus(630)</visible>
+              <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
+            </control>
+            <control type="button" id="630">
+              <left>48</left>
+              <top>0</top>
+              <width>660</width>
+              <height>64</height>
+              <label />
+              <onclick>RunScript(script.starlight,theme,Custom)</onclick>
+              <texturefocus />
+              <texturenofocus />
+            </control>
+            <control type="label">
+              <left>72</left>
+              <top>0</top>
+              <width>460</width>
+              <height>64</height>
+              <label>$LOCALIZE[31913]</label>
+              <font>font_body_large</font>
+              <textcolor>$VAR[ColorFrost]</textcolor>
+            </control>
+            <control type="label">
+              <left>552</left>
+              <top>0</top>
+              <width>132</width>
+              <height>64</height>
+              <label>$LOCALIZE[31903]</label>
+              <font>font_body</font>
+              <textcolor>$VAR[ColorMist]</textcolor>
+              <align>right</align>
+              <visible>String.IsEqual(Skin.CurrentColourTheme,Custom)</visible>
+            </control>
+          </control>
+        </control>
       </control>
-      </control>
-      <control type="image">
+      <control type="group">
         <left>936</left>
         <top>240</top>
         <width>880</width>
-        <height>495</height>
-        <texture>$VAR[ThemePickerPreview]</texture>
+        <height>690</height>
+        <visible>!String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),manual)</visible>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>880</width>
+          <height>495</height>
+          <texture>$VAR[ThemePickerPreview]</texture>
+        </control>
+        <control type="label">
+          <left>0</left>
+          <top>524</top>
+          <width>880</width>
+          <height>56</height>
+          <label>$VAR[ThemePickerName]</label>
+          <font>font_heading</font>
+          <textcolor>$VAR[ColorFrost]</textcolor>
+        </control>
+        <control type="label">
+          <left>0</left>
+          <top>580</top>
+          <width>880</width>
+          <height>40</height>
+          <label>$LOCALIZE[31904]</label>
+          <font>font_body</font>
+          <textcolor>$VAR[ColorMist]</textcolor>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>632</top>
+          <width>168</width>
+          <height>36</height>
+          <texture>$VAR[ThemePickerSwatch]</texture>
+        </control>
+        <control type="label">
+          <left>188</left>
+          <top>632</top>
+          <width>692</width>
+          <height>36</height>
+          <label>$VAR[ThemePickerStops]</label>
+          <font>font_body</font>
+          <textcolor>$VAR[ColorMist]</textcolor>
+        </control>
       </control>
-      <control type="label">
+      <control type="group">
         <left>936</left>
-        <top>764</top>
+        <top>240</top>
         <width>880</width>
-        <height>56</height>
-        <label>$VAR[ThemePickerName]</label>
-        <font>font_heading</font>
-        <textcolor>frost</textcolor>
-      </control>
-      <control type="label">
-        <left>936</left>
-        <top>820</top>
-        <width>880</width>
-        <height>40</height>
-        <label>$LOCALIZE[31904]</label>
-        <font>font_body</font>
-        <textcolor>mist</textcolor>
-      </control>
-      <control type="image">
-        <left>936</left>
-        <top>872</top>
-        <width>34</width>
-        <height>34</height>
-        <texture>$VAR[ThemePickerSwatch]</texture>
+        <height>690</height>
+        <visible>String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),manual)</visible>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>880</width>
+          <height>495</height>
+          <texture diffuse="feature_mask.png" colordiffuse="$VAR[ManualPreviewVoid]">background_void.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>880</width>
+          <height>495</height>
+          <texture diffuse="feature_mask.png" colordiffuse="$VAR[ManualPreviewWash1]">themes/backdrop_1.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>880</width>
+          <height>495</height>
+          <texture diffuse="feature_mask.png" colordiffuse="$VAR[ManualPreviewWash2]">themes/backdrop_2.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>880</width>
+          <height>495</height>
+          <texture diffuse="feature_mask.png" colordiffuse="$VAR[ManualPreviewWash3]">themes/backdrop_3.png</texture>
+        </control>
+        <control type="image">
+          <left>56</left>
+          <top>56</top>
+          <width>768</width>
+          <height>383</height>
+          <texture border="panel_border" colordiffuse="$VAR[ManualPreviewSurface]">glass_panel_base.png</texture>
+        </control>
+        <control type="image">
+          <left>56</left>
+          <top>56</top>
+          <width>768</width>
+          <height>383</height>
+          <texture border="panel_border">glass_panel.png</texture>
+        </control>
+        <control type="label">
+          <left>96</left>
+          <top>92</top>
+          <width>680</width>
+          <height>50</height>
+          <label>$LOCALIZE[31907]</label>
+          <font>font_heading</font>
+          <textcolor>$VAR[ManualPreviewFrost]</textcolor>
+        </control>
+        <control type="label">
+          <left>96</left>
+          <top>146</top>
+          <width>680</width>
+          <height>36</height>
+          <label>$LOCALIZE[31914]</label>
+          <font>font_body</font>
+          <textcolor>$VAR[ManualPreviewMist]</textcolor>
+        </control>
+        <control type="image">
+          <left>48</left>
+          <top>174</top>
+          <width>416</width>
+          <height>160</height>
+          <texture border="focus_glow_border" colordiffuse="$VAR[ManualPreviewGlow]">focus_glow.png</texture>
+        </control>
+        <control type="image">
+          <left>96</left>
+          <top>222</top>
+          <width>320</width>
+          <height>64</height>
+          <texture border="focus_border">focus_button.png</texture>
+        </control>
+        <control type="image">
+          <left>96</left>
+          <top>222</top>
+          <width>320</width>
+          <height>64</height>
+          <texture border="focus_border" colordiffuse="$VAR[ManualPreviewAccent]">focus_button_accent.png</texture>
+        </control>
+        <control type="label">
+          <left>96</left>
+          <top>222</top>
+          <width>320</width>
+          <height>64</height>
+          <label>$LOCALIZE[31913]</label>
+          <font>font_label_large</font>
+          <textcolor>$VAR[ManualPreviewFrost]</textcolor>
+          <align>center</align>
+        </control>
+        <control type="image">
+          <left>464</left>
+          <top>235</top>
+          <width>68</width>
+          <height>38</height>
+          <texture>settings/toggle_on.png</texture>
+          <colordiffuse>$VAR[ManualPreviewAccent]</colordiffuse>
+        </control>
+        <control type="image">
+          <left>96</left>
+          <top>336</top>
+          <width>688</width>
+          <height>8</height>
+          <texture>progress_track.png</texture>
+          <colordiffuse>$VAR[ColorHighlight]</colordiffuse>
+        </control>
+        <control type="image">
+          <left>96</left>
+          <top>336</top>
+          <width>440</width>
+          <height>8</height>
+          <texture>progress_gold.png</texture>
+          <colordiffuse>$VAR[ManualPreviewAccent]</colordiffuse>
+        </control>
+        <control type="image">
+          <left>524</left>
+          <top>328</top>
+          <width>24</width>
+          <height>24</height>
+          <texture>playhead_glow.png</texture>
+          <colordiffuse>$VAR[ManualPreviewGlow]</colordiffuse>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>536</top>
+          <width>204</width>
+          <height>68</height>
+          <texture>themes/swatch_chip.png</texture>
+          <colordiffuse>$VAR[ManualPreviewStop1]</colordiffuse>
+        </control>
+        <control type="label">
+          <left>0</left>
+          <top>616</top>
+          <width>204</width>
+          <height>36</height>
+          <label>$VAR[ManualHex1]</label>
+          <font>font_body</font>
+          <textcolor>$VAR[ColorMist]</textcolor>
+          <align>center</align>
+        </control>
+        <control type="image">
+          <left>224</left>
+          <top>536</top>
+          <width>204</width>
+          <height>68</height>
+          <texture>themes/swatch_chip.png</texture>
+          <colordiffuse>$VAR[ManualPreviewStop2]</colordiffuse>
+        </control>
+        <control type="label">
+          <left>224</left>
+          <top>616</top>
+          <width>204</width>
+          <height>36</height>
+          <label>$VAR[ManualHex2]</label>
+          <font>font_body</font>
+          <textcolor>$VAR[ColorMist]</textcolor>
+          <align>center</align>
+        </control>
+        <control type="image">
+          <left>448</left>
+          <top>536</top>
+          <width>204</width>
+          <height>68</height>
+          <texture>themes/swatch_chip.png</texture>
+          <colordiffuse>$VAR[ManualPreviewStop3]</colordiffuse>
+        </control>
+        <control type="label">
+          <left>448</left>
+          <top>616</top>
+          <width>204</width>
+          <height>36</height>
+          <label>$VAR[ManualHex3]</label>
+          <font>font_body</font>
+          <textcolor>$VAR[ColorMist]</textcolor>
+          <align>center</align>
+        </control>
+        <control type="image">
+          <left>672</left>
+          <top>536</top>
+          <width>204</width>
+          <height>68</height>
+          <texture>themes/swatch_chip.png</texture>
+          <colordiffuse>$VAR[ManualPreviewStop4]</colordiffuse>
+        </control>
+        <control type="label">
+          <left>672</left>
+          <top>616</top>
+          <width>204</width>
+          <height>36</height>
+          <label>$VAR[ManualHex4]</label>
+          <font>font_body</font>
+          <textcolor>$VAR[ColorMist]</textcolor>
+          <align>center</align>
+        </control>
       </control>
       <control type="label">
         <left>196</left>
@@ -493,7 +1781,18 @@
         <height>64</height>
         <label>$LOCALIZE[31905]</label>
         <font>font_body</font>
-        <textcolor>mist</textcolor>
+        <textcolor>$VAR[ColorMist]</textcolor>
+        <visible>!String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),manual)</visible>
+      </control>
+      <control type="label">
+        <left>196</left>
+        <top>950</top>
+        <width>1644</width>
+        <height>64</height>
+        <label>$LOCALIZE[31915]</label>
+        <font>font_body</font>
+        <textcolor>$VAR[ColorMist]</textcolor>
+        <visible>String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),manual)</visible>
       </control>
     </definition>
   </include>

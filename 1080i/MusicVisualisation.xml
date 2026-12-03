@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <window>
   <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <defaultcontrol always="true">900</defaultcontrol>
@@ -10,7 +10,7 @@
       <top>82</top>
       <width>600</width>
       <height>600</height>
-      <texture colordiffuse="focus_glow">player/halo.png</texture>
+      <texture colordiffuse="$VAR[ColorFocusGlow]">player/halo.png</texture>
     </control>
     <control type="visualisation" id="2">
       <left>600</left>
@@ -24,7 +24,7 @@
       <top>82</top>
       <width>600</width>
       <height>600</height>
-      <texture colordiffuse="focus_glow">player/dotted_ring.png</texture>
+      <texture colordiffuse="$VAR[ColorFocusGlow]">player/dotted_ring.png</texture>
       <visible>Skin.HasSetting(Player.Visualiser.Disabled) | Player.Paused | !Visualisation.Enabled</visible>
     </control>
     <include content="PlayerArt">
@@ -39,7 +39,7 @@
       <top>204</top>
       <width>356</width>
       <height>356</height>
-      <texture colordiffuse="focus_glow">player/cover_rim.png</texture>
+      <texture colordiffuse="$VAR[ColorFocusGlow]">player/cover_rim.png</texture>
     </control>
     <control type="label">
       <left>240</left>
@@ -48,7 +48,7 @@
       <height>80</height>
       <label>$INFO[MusicPlayer.Title]</label>
       <font>font_player_title</font>
-      <textcolor>frost</textcolor>
+      <textcolor>$VAR[ColorFrost]</textcolor>
       <align>center</align>
     </control>
     <control type="label">
@@ -58,7 +58,7 @@
       <height>40</height>
       <label>$VAR[PlayerMusicDetail]</label>
       <font>font_body_large</font>
-      <textcolor>mist</textcolor>
+      <textcolor>$VAR[ColorMist]</textcolor>
       <align>center</align>
     </control>
     <control type="group">
@@ -79,7 +79,7 @@
         <top>0</top>
         <width>32</width>
         <height>32</height>
-        <texture colordiffuse="highlight">player/down.png</texture>
+        <texture colordiffuse="$VAR[ColorHighlight]">player/down.png</texture>
         <colordiffuse>80FFFFFF</colordiffuse>
       </control>
       <control type="label">
@@ -89,7 +89,7 @@
         <height>28</height>
         <label>[UPPERCASE]$LOCALIZE[31209][/UPPERCASE]</label>
         <font>font_item_detail</font>
-        <textcolor>mist</textcolor>
+        <textcolor>$VAR[ColorMist]</textcolor>
         <align>center</align>
       </control>
     </control>

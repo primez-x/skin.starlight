@@ -15,7 +15,14 @@
       <top>380</top>
       <width>960</width>
       <height>300</height>
-      <texture border="panel_border">$VAR[ThemeTexturePrefix]glass_panel.png</texture>
+      <texture border="panel_border" colordiffuse="$VAR[ColorSurface]">glass_panel_base.png</texture>
+    </control>
+    <control type="image">
+      <left>480</left>
+      <top>380</top>
+      <width>960</width>
+      <height>300</height>
+      <texture border="panel_border">glass_panel.png</texture>
     </control>
     <control type="label" id="10">
       <left>528</left>
@@ -38,9 +45,9 @@
       <top>518</top>
       <width>864</width>
       <height>24</height>
-      <texturesliderbar colordiffuse="highlight">progress_track.png</texturesliderbar>
-      <textureslidernib>progress_playhead.png</textureslidernib>
-      <textureslidernibfocus>progress_playhead.png</textureslidernibfocus>
+      <texturesliderbar colordiffuse="$VAR[ColorHighlight]">progress_track.png</texturesliderbar>
+      <textureslidernib colordiffuse="$VAR[ColorFocusGlow]">progress_playhead.png</textureslidernib>
+      <textureslidernibfocus colordiffuse="$VAR[ColorFocusGlow]">progress_playhead.png</textureslidernibfocus>
       <onup>11</onup>
       <ondown>11</ondown>
     </control>
