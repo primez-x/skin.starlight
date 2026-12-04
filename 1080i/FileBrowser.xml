@@ -104,9 +104,11 @@
       <height>64</height>
       <label>$LOCALIZE[31669]</label>
       <onclick />
-      <onup>450</onup>
+      <onup condition="Control.IsVisible(451)">451</onup>
+      <onup condition="!Control.IsVisible(451)">450</onup>
+      <ondown>413</ondown>
       <onleft>414</onleft>
-      <onright>416</onright>
+      <onright>413</onright>
     </control>
     <control type="button" id="414">
       <left>1280</left>
@@ -115,7 +117,9 @@
       <height>64</height>
       <label>$LOCALIZE[31601]</label>
       <onclick />
-      <onup>450</onup>
+      <onup condition="Control.IsVisible(451)">451</onup>
+      <onup condition="!Control.IsVisible(451)">450</onup>
+      <ondown>414</ondown>
       <onleft>415</onleft>
       <onright>413</onright>
     </control>
@@ -126,7 +130,9 @@
       <height>64</height>
       <label>$LOCALIZE[31670]</label>
       <onclick />
-      <onup>450</onup>
+      <onup condition="Control.IsVisible(451)">451</onup>
+      <onup condition="!Control.IsVisible(451)">450</onup>
+      <ondown>415</ondown>
       <onleft>416</onleft>
       <onright>414</onright>
     </control>
@@ -137,8 +143,10 @@
       <height>64</height>
       <label>$LOCALIZE[31671]</label>
       <onclick />
-      <onup>450</onup>
-      <onleft>413</onleft>
+      <onup condition="Control.IsVisible(451)">451</onup>
+      <onup condition="!Control.IsVisible(451)">450</onup>
+      <ondown>416</ondown>
+      <onleft>416</onleft>
       <onright>415</onright>
     </control>
     <control type="image">

@@ -19,9 +19,11 @@
         <height>800</height>
         <orientation>vertical</orientation>
         <onup>11</onup>
-        <onleft>9000</onleft>
+        <include content="HubLeftNav">
+          <param name="fallback" value="50" />
+        </include>
         <onright>28</onright>
-        <ondown>11</ondown>
+        <ondown>50</ondown>
         <include content="LiveTVChannelLayouts">
           <param name="id" value="50" />
         </include>
@@ -85,10 +87,10 @@
         <height>64</height>
         <label>$LOCALIZE[31688]</label>
         <onclick />
-        <onup>50</onup>
-        <ondown>50</ondown>
+        <onup>11</onup>
+        <ondown>650</ondown>
         <onleft>50</onleft>
-        <onright>50</onright>
+        <onright>28</onright>
       </control>
       <control type="button" id="650">
         <left>1300</left>
@@ -98,7 +100,7 @@
         <label>$LOCALIZE[31689]</label>
         <onclick>ActivateWindow(11107)</onclick>
         <onup>28</onup>
-        <ondown>50</ondown>
+        <ondown>650</ondown>
         <onleft>50</onleft>
         <onright>651</onright>
       </control>
@@ -110,9 +112,9 @@
         <label>$LOCALIZE[31690]</label>
         <onclick>ActivateWindow(11107)</onclick>
         <onup>28</onup>
-        <ondown>50</ondown>
+        <ondown>651</ondown>
         <onleft>650</onleft>
-        <onright>50</onright>
+        <onright>651</onright>
       </control>
     </control>
   </controls>

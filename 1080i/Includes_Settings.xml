@@ -73,7 +73,8 @@
         <height>760</height>
         <orientation>vertical</orientation>
         <itemgap>6</itemgap>
-        <onleft>9000</onleft>
+        <include content="HubUpNav" />
+        <include content="HubLeftNav" />
         <onright>5</onright>
         <ondown>20</ondown>
       </control>
@@ -84,6 +85,7 @@
         <height>$PARAM[list_height]</height>
         <orientation>vertical</orientation>
         <itemgap>4</itemgap>
+        <include content="HubUpNav" />
         <ondown>28</ondown>
         <onleft>3</onleft>
         <onright>60</onright>
@@ -210,7 +212,9 @@
         <onclick>Action(SettingsLevelChange)</onclick>
         <onup>3</onup>
         <ondown>20</ondown>
-        <onleft>9000</onleft>
+        <include content="HubLeftNav">
+          <param name="fallback" value="20" />
+        </include>
         <onright>5</onright>
       </control>
       <control type="button" id="28">
@@ -284,7 +288,9 @@
           <width>1758</width>
           <height>670</height>
           <onup>601</onup>
-          <onleft>9000</onleft>
+          <include content="HubLeftNav">
+            <param name="fallback" value="510" />
+          </include>
           <onright>510</onright>
           <ondown>510</ondown>
           <itemlayout width="554" height="138">
@@ -495,9 +501,11 @@
             <font>font_label</font>
             <label>$LOCALIZE[31622]</label>
             <onclick>SetFocus(510)</onclick>
-            <onup>9000</onup>
+            <include content="HubUpNav" />
             <ondown>510</ondown>
-            <onleft>9000</onleft>
+            <include content="HubLeftNav">
+              <param name="fallback" value="601" />
+            </include>
             <onright>602</onright>
             <texturefocus border="tab_border" colordiffuse="$VAR[ColorFocusBtn]">tab_focus_mask.png</texturefocus>
             <texturenofocus />
@@ -510,7 +518,7 @@
             <font>font_label</font>
             <label>$LOCALIZE[31623]</label>
             <onclick>ActivateWindow(SkinSettings)</onclick>
-            <onup>9000</onup>
+            <include content="HubUpNav" />
             <ondown>510</ondown>
             <onleft>601</onleft>
             <onright>603</onright>
@@ -525,10 +533,10 @@
             <font>font_label</font>
             <label>$LOCALIZE[31624]</label>
             <onclick>ActivateWindow(SystemInfo)</onclick>
-            <onup>9000</onup>
+            <include content="HubUpNav" />
             <ondown>510</ondown>
             <onleft>602</onleft>
-            <onright>601</onright>
+            <onright>603</onright>
             <texturefocus border="tab_border" colordiffuse="$VAR[ColorFocusBtn]">tab_focus_mask.png</texturefocus>
             <texturenofocus />
           </control>
@@ -670,9 +678,11 @@
         <width>1120</width>
         <height>64</height>
         <orientation>horizontal</orientation>
-        <onup>9000</onup>
+        <include content="HubUpNav" />
         <ondown>50</ondown>
-        <onleft>9000</onleft>
+        <include content="HubLeftNav">
+          <param name="fallback" value="11" />
+        </include>
         <onright>11</onright>
         <itemlayout width="240" height="64">
           <control type="image">
@@ -1092,7 +1102,8 @@
     <param name="x" default="196" />
     <param name="y" default="386" />
     <param name="up" default="600" />
-    <param name="down" default="620" />
+    <param name="top_edge" default="false" />
+    <param name="down" default="621" />
     <definition>
       <control type="list" id="$PARAM[id]">
         <left>$PARAM[x]</left>
@@ -1100,9 +1111,16 @@
         <width>1644</width>
         <height>280</height>
         <orientation>horizontal</orientation>
-        <onup>$PARAM[up]</onup>
+        <include content="HubUpNav" condition="$PARAM[top_edge]">
+          <param name="fallback" value="$PARAM[id]" />
+        </include>
+        <include content="FixedUpNav" condition="!$PARAM[top_edge]">
+          <param name="target" value="$PARAM[up]" />
+        </include>
         <ondown>$PARAM[down]</ondown>
-        <onleft>9000</onleft>
+        <include content="HubLeftNav">
+          <param name="fallback" value="$PARAM[id]" />
+        </include>
         <onright>$PARAM[id]</onright>
         <include content="LiveTVTileLayouts">
           <param name="id" value="$PARAM[id]" />
@@ -1120,6 +1138,7 @@
   </include>
   <include name="LiveTVHomeWidget">
     <param name="visible" default="true" />
+    <param name="top_edge" default="false" />
     <definition>
       <control type="group" id="$PARAM[group]">
         <visible>$PARAM[visible]</visible>
@@ -1142,12 +1161,14 @@
           <param name="x" value="48" />
           <param name="y" value="96" />
           <param name="up" value="$PARAM[up]" />
+          <param name="top_edge" value="$PARAM[top_edge]" />
           <param name="down" value="$PARAM[down]" />
         </include>
         <include content="HomeEmptyState">
           <param name="container" value="$PARAM[row]" />
           <param name="empty" value="$PARAM[empty]" />
           <param name="up" value="$PARAM[up]" />
+          <param name="top_edge" value="$PARAM[top_edge]" />
           <param name="down" value="$PARAM[down]" />
           <param name="right" value="$PARAM[empty]" />
           <param name="spinner" value="busy_horizon.png" />

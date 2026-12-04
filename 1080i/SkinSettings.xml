@@ -21,10 +21,14 @@
         <height>650</height>
         <orientation>vertical</orientation>
         <itemgap>10</itemgap>
+        <onup condition="String.IsEqual(Window.Property(Starlight.Settings.Section),Widgets)">602</onup>
+        <onup condition="String.IsEqual(Window.Property(Starlight.Settings.Section),Appearance)">603</onup>
+        <onup condition="String.IsEqual(Window.Property(Starlight.Settings.Section),Music)">604</onup>
+        <onup condition="String.IsEqual(Window.Property(Starlight.Settings.Section),Screensaver)">605</onup>
         <onup>601</onup>
-        <ondown>601</ondown>
-        <onleft>9000</onleft>
-        <onright>601</onright>
+        <ondown>Action(noop)</ondown>
+        <include content="HubLeftNav" />
+        <onright>Action(noop)</onright>
         <control type="button" id="710">
           <label>$LOCALIZE[31636]</label>
           <label2>$VAR[SettingValue0]</label2>
@@ -132,8 +136,10 @@
           <onfocus>SetProperty(Starlight.Settings.Section,Hub)</onfocus>
           <onfocus>ClearProperty(Starlight.Settings.Help)</onfocus>
           <ondown>700</ondown>
-          <onup>9000</onup>
-          <onleft>9000</onleft>
+          <include content="HubUpNav" />
+          <include content="HubLeftNav">
+            <param name="fallback" value="601" />
+          </include>
           <onright>602</onright>
           <texturefocus border="tab_border" colordiffuse="$VAR[ColorFocusBtn]">tab_focus_mask.png</texturefocus>
           <texturenofocus />
@@ -157,7 +163,7 @@
           <onfocus>SetProperty(Starlight.Settings.Section,Widgets)</onfocus>
           <onfocus>ClearProperty(Starlight.Settings.Help)</onfocus>
           <ondown>700</ondown>
-          <onup>9000</onup>
+          <include content="HubUpNav" />
           <onleft>601</onleft>
           <onright>603</onright>
           <texturefocus border="tab_border" colordiffuse="$VAR[ColorFocusBtn]">tab_focus_mask.png</texturefocus>
@@ -182,7 +188,7 @@
           <onfocus>SetProperty(Starlight.Settings.Section,Appearance)</onfocus>
           <onfocus>ClearProperty(Starlight.Settings.Help)</onfocus>
           <ondown>700</ondown>
-          <onup>9000</onup>
+          <include content="HubUpNav" />
           <onleft>602</onleft>
           <onright>604</onright>
           <texturefocus border="tab_border" colordiffuse="$VAR[ColorFocusBtn]">tab_focus_mask.png</texturefocus>
@@ -207,7 +213,7 @@
           <onfocus>SetProperty(Starlight.Settings.Section,Music)</onfocus>
           <onfocus>ClearProperty(Starlight.Settings.Help)</onfocus>
           <ondown>700</ondown>
-          <onup>9000</onup>
+          <include content="HubUpNav" />
           <onleft>603</onleft>
           <onright>605</onright>
           <texturefocus border="tab_border" colordiffuse="$VAR[ColorFocusBtn]">tab_focus_mask.png</texturefocus>
@@ -232,9 +238,9 @@
           <onfocus>SetProperty(Starlight.Settings.Section,Screensaver)</onfocus>
           <onfocus>ClearProperty(Starlight.Settings.Help)</onfocus>
           <ondown>700</ondown>
-          <onup>9000</onup>
+          <include content="HubUpNav" />
           <onleft>604</onleft>
-          <onright>601</onright>
+          <onright>605</onright>
           <texturefocus border="tab_border" colordiffuse="$VAR[ColorFocusBtn]">tab_focus_mask.png</texturefocus>
           <texturenofocus />
         </control>

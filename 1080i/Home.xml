@@ -100,13 +100,13 @@
         <itemgap>0</itemgap>
         <scrolltime>260</scrolltime>
         <usecontrolcoords>true</usecontrolcoords>
-        <onleft>9000</onleft>
-        <onup>9000</onup>
+        <include content="HubLeftNav" />
+        <include content="HubUpNav" />
         <onright condition="Skin.String(Starlight.Config.Status,damaged)">6903</onright>
         <onright condition="!Skin.String(Starlight.Config.Status,damaged) + !String.IsEmpty(Skin.String(Starlight.Config.Applied)) + String.IsEmpty(Skin.String(Home.Widget.1.Id))">6901</onright>
         <ondown condition="Skin.String(Starlight.Config.Status,damaged)">6903</ondown>
         <ondown condition="!Skin.String(Starlight.Config.Status,damaged) + !String.IsEmpty(Skin.String(Starlight.Config.Applied)) + String.IsEmpty(Skin.String(Home.Widget.1.Id))">6901</ondown>
-        <ondown>9000</ondown>
+        <ondown>Action(noop)</ondown>
         <include content="HomeWidget">
           <param name="n" value="1" />
           <param name="group" value="6010" />
@@ -115,6 +115,7 @@
           <param name="row" value="6013" />
           <param name="empty" value="6014" />
           <param name="up" value="9000" />
+          <param name="top_edge" value="true" />
           <param name="down" value="6020" />
         </include>
         <include content="HomeWidget">
@@ -285,7 +286,7 @@
           <param name="row" value="6183" />
           <param name="empty" value="6184" />
           <param name="up" value="6170" />
-          <param name="down" value="9000" />
+          <param name="down" value="Action(noop)" />
         </include>
         <pagecontrol>5500</pagecontrol>
       </control>
@@ -387,9 +388,13 @@
         <height>64</height>
         <label>$LOCALIZE[31472]</label>
         <visible>Skin.String(Starlight.Config.Status,damaged)</visible>
-        <onleft>9000</onleft>
-        <onup>9000</onup>
-        <ondown>9000</ondown>
+        <include content="HubLeftNav">
+          <param name="fallback" value="6903" />
+        </include>
+        <include content="HubUpNav">
+          <param name="fallback" value="6903" />
+        </include>
+        <ondown>6903</ondown>
         <onclick>RunScript(script.starlight,config.reset)</onclick>
       </control>
       <control type="label">
@@ -409,9 +414,13 @@
         <height>64</height>
         <label>$LOCALIZE[31465]</label>
         <visible>!String.IsEmpty(Skin.String(Starlight.Config.Applied)) + !Skin.String(Starlight.Config.Status,damaged) + String.IsEmpty(Skin.String(Home.Widget.1.Id))</visible>
-        <onleft>9000</onleft>
-        <onup>9000</onup>
-        <ondown>9000</ondown>
+        <include content="HubLeftNav">
+          <param name="fallback" value="6901" />
+        </include>
+        <include content="HubUpNav">
+          <param name="fallback" value="6901" />
+        </include>
+        <ondown>6901</ondown>
         <onclick>RunScript(script.starlight,config.widgets)</onclick>
       </control>
     </control>

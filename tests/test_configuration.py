@@ -341,8 +341,11 @@ class NavigationTests(unittest.TestCase):
                 for here, there in zip(rows, rows[1:]):
                     self.assertEqual(kodi.move(here, 'down'), there)
                     self.assertEqual(kodi.move(there, 'up'), here)
-                self.assertIn(kodi.move(rows[-1], 'down'), {str(n) for n in rail_ids()})
-                self.assertIn(kodi.move(rows[0], 'up'), {str(n) for n in rail_ids()})
+                self.assertIsNone(kodi.move(rows[-1], 'down'))
+                self.assertIsNone(kodi.move(rows[0], 'up'))
+                top = Kodi(scenario('top_left', widgets=widgets))
+                self.assertIsNone(top.move(rows[-1], 'down'))
+                self.assertIn(top.move(rows[0], 'up'), {str(n) for n in top_ids()})
 
     def test_board_and_hero_moves_use_native_containers(self):
         widgets = [widget('continue', 'board', mode='adapter'), widget('b', 'hero'), widget('c', 'row', 'poster')]
@@ -379,7 +382,9 @@ class NavigationTests(unittest.TestCase):
             kodi = Kodi(scenario(navigation, widgets=[]))
             with self.subTest(navigation=navigation):
                 self.assertEqual(kodi.leaf('6900'), '6901')
-                self.assertEqual(kodi.move('6901', 'left'), kodi.leaf('9000'))
+                direction = 'left' if navigation in ('rail', 'icons') else 'up'
+                self.assertEqual(kodi.move('6901', direction), kodi.leaf('9000'))
+                self.assertIsNone(kodi.move('6901', 'down'))
                 self.assertIn('config.widgets', ET.tostring(kodi.controls['6901'], encoding='unicode'))
 
     def test_zero_widgets_stay_reachable_from_the_hub_navigation(self):
@@ -896,8 +901,9 @@ class HomeStateTests(unittest.TestCase):
                 self.assertEqual(reset.findtext('label'), '$LOCALIZE[31472]')
                 self.assertEqual([n.text for n in reset.findall('onclick')], ['RunScript(script.starlight,config.reset)'])
                 self.assertEqual(kodi.leaf('6900'), '6903')
-                for direction in ('left', 'up', 'down'):
-                    self.assertEqual(kodi.move('6903', direction), kodi.leaf('9000'))
+                self.assertEqual(kodi.move('6903', 'left'), kodi.leaf('9000'))
+                self.assertIsNone(kodi.move('6903', 'up'))
+                self.assertIsNone(kodi.move('6903', 'down'))
                 self.assertFalse(kodi.visible(kodi.controls[slot_ids(1)['group']]))
                 self.assert_fixed_navigation(kodi)
 
@@ -1314,10 +1320,10 @@ class ContractDocumentTests(unittest.TestCase):
 
     def test_candidate_versions_are_preserved_without_ambiguous_pronouns(self):
         addon = ET.parse(ROOT / 'addon.xml').getroot()
-        self.assertEqual(addon.get('version'), '2.4.2')
+        self.assertEqual(addon.get('version'), '2.4.3')
         self.assertEqual(addon.find(".//import[@addon='script.starlight']").get('version'), '2.1.1')
         news = addon.findtext('.//news')
-        self.assertEqual(news.splitlines()[0], 'v2.4.2')
+        self.assertEqual(news.splitlines()[0], 'v2.4.3')
         self.assertNotRegex(news, r'\b(?:it|its)\b')
 
 

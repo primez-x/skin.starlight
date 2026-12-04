@@ -64,7 +64,12 @@ class PlayerWindowTests(unittest.TestCase):
             row = tree.find(f".//control[@id='{identity}']")
             self.assertIsNotNone(row)
             self.assertIn('source=queueresults', row.findtext('content'))
-            self.assertEqual(row.findtext('onup'), 'ActivateWindow(visualisation)')
+            if identity == 510:
+                self.assertEqual(row.findtext('onup'), 'ActivateWindow(visualisation)')
+                self.assertEqual(row.findtext('ondown'), '520')
+            else:
+                self.assertEqual([n.text for n in row.findall('onup')], ['510', '900'])
+                self.assertEqual(row.findtext('ondown'), '520')
             self.assertEqual(row.findtext('onback'), 'ActivateWindow(visualisation)')
             self.assertIn('queue-play', row.findtext('onclick'))
             focused_xml = ET.tostring(row.find('focusedlayout')).decode()

@@ -210,7 +210,7 @@
         <orientation>horizontal</orientation>
         <itemgap>16</itemgap>
         <usecontrolcoords>true</usecontrolcoords>
-        <onup>9000</onup>
+        <include content="HubUpNav" />
         <ondown>250</ondown>
         <animation effect="slide" start="0,0" end="0,-130" time="0" condition="!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + [String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)]">Conditional</animation>
         <control type="group">
@@ -251,9 +251,11 @@
             <label>$VAR[InfoPlayLabel]</label>
             <textcolor>transparent</textcolor>
             <focusedcolor>transparent</focusedcolor>
-            <onleft>9000</onleft>
+            <include content="HubLeftNav">
+              <param name="fallback" value="9" />
+            </include>
             <onright>408</onright>
-            <onup>9000</onup>
+            <include content="HubUpNav" />
             <ondown>250</ondown>
           </control>
           <control type="image">
@@ -340,9 +342,11 @@
             <label>$VAR[InfoPlayLabel]</label>
             <textcolor>transparent</textcolor>
             <focusedcolor>transparent</focusedcolor>
-            <onleft>9000</onleft>
+            <include content="HubLeftNav">
+              <param name="fallback" value="8" />
+            </include>
             <onright>401</onright>
-            <onup>9000</onup>
+            <include content="HubUpNav" />
             <ondown>250</ondown>
           </control>
           <control type="image">
@@ -403,9 +407,11 @@
           <visible>String.IsEqual(Window.Property(Starlight.Info.Provider),true) + !String.IsEmpty(Window.Property(Starlight.Info.ProviderKey))</visible>
           <enable>!String.IsEqual(Window(home).Property(PKC.Watchlist.Detail.Identity),Window.Property(Starlight.Info.ProviderIdentity)) | String.IsEmpty(Window(home).Property(PKC.Watchlist.Detail.Pending))</enable>
           <onclick>RunPlugin(plugin://plugin.video.plexkodiconnect/starlight/watchlist?rating_key=$INFO[Window.Property(Starlight.Info.ProviderKey)]&amp;action=$VAR[InfoProviderAction]&amp;type=$INFO[Window.Property(Starlight.Info.ProviderType)])</onclick>
-          <onleft>9000</onleft>
+          <include content="HubLeftNav">
+            <param name="fallback" value="418" />
+          </include>
           <onright>419</onright>
-          <onup>9000</onup>
+          <include content="HubUpNav" />
           <ondown>250</ondown>
         </control>
         <control type="button" id="419">
@@ -420,7 +426,7 @@
           <onclick>RunPlugin(plugin://plugin.video.plexkodiconnect/starlight/trailer?rating_key=$INFO[Window(12003).Property(Starlight.Info.ProviderKey)])</onclick>
           <onleft>418</onleft>
           <onright>419</onright>
-          <onup>9000</onup>
+          <include content="HubUpNav" />
           <ondown>250</ondown>
         </control>
         <include content="InfoAction">
@@ -442,6 +448,7 @@
           <param name="label" value="$LOCALIZE[31054]" />
           <param name="visible" value="!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + [String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)]" />
           <param name="onclick" value="RunScript(special://skin/resources/info.py,shuffle)" />
+          <param name="left_edge" value="true" />
           <param name="right" value="401" />
           <param name="down" value="550" />
         </include>
@@ -453,7 +460,7 @@
           <param name="onclick" value="RunScript(special://skin/resources/info.py,watched)" />
           <param name="left" value="SetFocus($VAR[InfoWatchedLeft])" />
           <param name="right" value="403" />
-          <param name="down" value="SetFocus($VAR[InfoCastOrEpisodes])" />
+          <param name="down_auto" value="true" />
           <param name="shift" value="Control.HasFocus(402)" />
           <param name="expanded" value="280" />
           <param name="expanded_text" value="214" />
@@ -468,7 +475,7 @@
           <param name="onclick" value="RunScript(special://skin/resources/info.py,more)" />
           <param name="left" value="401" />
           <param name="right" value="403" />
-          <param name="down" value="SetFocus($VAR[InfoCastOrEpisodes])" />
+          <param name="down_auto" value="true" />
           <param name="shift" value="Control.HasFocus(402)" />
           <param name="onclick2" value="" />
           <param name="shift_medium" value="Control.HasFocus(401)" />
@@ -509,8 +516,10 @@
         <orientation>horizontal</orientation>
         <focusposition>0</focusposition>
         <onup>400</onup>
-        <ondown>400</ondown>
-        <onleft>9000</onleft>
+        <ondown>250</ondown>
+        <include content="HubLeftNav">
+          <param name="fallback" value="250" />
+        </include>
         <onright>250</onright>
         <visible>[String.IsEqual(Window.Property(Starlight.Info.Provider),true) | ![String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)] | String.IsEqual(Window.Property(Starlight.Info.Cast),true)] + !String.IsEmpty(Window.Property(Starlight.Info.Ready))</visible>
         <content target="videos" browse="never">$INFO[Window.Property(Starlight.Info.CastPath)]</content>
@@ -537,7 +546,9 @@
         <focusposition>0</focusposition>
         <onup>400</onup>
         <ondown>560</ondown>
-        <onleft>9000</onleft>
+        <include content="HubLeftNav">
+          <param name="fallback" value="550" />
+        </include>
         <onright>550</onright>
         <visible>!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + [String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)] + !String.IsEmpty(Window.Property(Starlight.Info.Ready)) + !String.IsEqual(Window.Property(Starlight.Info.Cast),true)</visible>
         <content target="videos" browse="never">plugin://skin.starlight/?source=infoepisodes&amp;showid=$INFO[Window.Property(Starlight.Info.ShowID)]&amp;season=$INFO[Window.Property(Starlight.Info.Season)]&amp;revision=$INFO[Window.Property(Starlight.Info.Revision)]</content>
@@ -595,7 +606,9 @@
           <orientation>horizontal</orientation>
           <onup>550</onup>
           <ondown>560</ondown>
-          <onleft>9000</onleft>
+          <include content="HubLeftNav">
+            <param name="fallback" value="560" />
+          </include>
           <onright>560</onright>
           <content browse="never">plugin://skin.starlight/?source=seasons&amp;record=$INFO[Window.Property(Starlight.Info.DBID)]&amp;ready=$INFO[Window.Property(Starlight.Info.Ready)]</content>
           <itemlayout width="126" height="48">

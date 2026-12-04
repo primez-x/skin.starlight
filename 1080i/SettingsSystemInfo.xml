@@ -20,10 +20,12 @@
         <height>64</height>
         <label>$LOCALIZE[31660]</label>
         <onclick />
-        <onleft>94</onleft>
+        <include content="HubLeftNav">
+          <param name="fallback" value="95" />
+        </include>
         <onright>94</onright>
-        <ondown>9000</ondown>
-        <onup>9000</onup>
+        <ondown>95</ondown>
+        <include content="HubUpNav" />
       </control>
       <control type="button" id="94">
         <left>428</left>
@@ -34,8 +36,8 @@
         <onclick />
         <onleft>95</onleft>
         <onright>96</onright>
-        <ondown>9000</ondown>
-        <onup>9000</onup>
+        <ondown>94</ondown>
+        <include content="HubUpNav" />
       </control>
       <control type="button" id="96">
         <left>660</left>
@@ -46,8 +48,8 @@
         <onclick />
         <onleft>94</onleft>
         <onright>97</onright>
-        <ondown>9000</ondown>
-        <onup>9000</onup>
+        <ondown>96</ondown>
+        <include content="HubUpNav" />
       </control>
       <control type="button" id="97">
         <left>892</left>
@@ -58,8 +60,8 @@
         <onclick />
         <onleft>96</onleft>
         <onright>98</onright>
-        <ondown>9000</ondown>
-        <onup>9000</onup>
+        <ondown>97</ondown>
+        <include content="HubUpNav" />
       </control>
       <control type="button" id="98">
         <left>1124</left>
@@ -70,8 +72,8 @@
         <onclick />
         <onleft>97</onleft>
         <onright>99</onright>
-        <ondown>9000</ondown>
-        <onup>9000</onup>
+        <ondown>98</ondown>
+        <include content="HubUpNav" />
       </control>
       <control type="button" id="99">
         <left>1356</left>
@@ -82,8 +84,8 @@
         <onclick />
         <onleft>98</onleft>
         <onright>100</onright>
-        <ondown>9000</ondown>
-        <onup>9000</onup>
+        <ondown>99</ondown>
+        <include content="HubUpNav" />
       </control>
       <control type="button" id="100">
         <left>1588</left>
@@ -93,9 +95,9 @@
         <label>$LOCALIZE[31666]</label>
         <onclick />
         <onleft>99</onleft>
-        <onright>95</onright>
-        <ondown>9000</ondown>
-        <onup>9000</onup>
+        <onright>100</onright>
+        <ondown>100</ondown>
+        <include content="HubUpNav" />
       </control>
       <control type="label" id="2">
         <left>220</left>

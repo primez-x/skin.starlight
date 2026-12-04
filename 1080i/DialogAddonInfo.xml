@@ -39,9 +39,9 @@
       <height>70</height>
       <label>$LOCALIZE[31672]</label>
       <onclick />
-      <onleft>14</onleft>
+      <onleft>6</onleft>
       <onright>7</onright>
-      <onup>10</onup>
+      <onup>6</onup>
       <ondown>10</ondown>
       <texturenofocus border="capsule_border" colordiffuse="$VAR[ColorGlassBtn]">glass_capsule_mask.png</texturenofocus>
     </control>
@@ -54,7 +54,7 @@
       <onclick />
       <onleft>6</onleft>
       <onright>8</onright>
-      <onup>12</onup>
+      <onup>7</onup>
       <ondown>12</ondown>
       <texturenofocus border="capsule_border" colordiffuse="$VAR[ColorGlassBtn]">glass_capsule_mask.png</texturenofocus>
     </control>
@@ -67,7 +67,7 @@
       <onclick />
       <onleft>7</onleft>
       <onright>9</onright>
-      <onup>13</onup>
+      <onup>8</onup>
       <ondown>13</ondown>
       <texturenofocus border="capsule_border" colordiffuse="$VAR[ColorGlassBtn]">glass_capsule_mask.png</texturenofocus>
     </control>
@@ -79,8 +79,8 @@
       <label>$LOCALIZE[31625]</label>
       <onclick />
       <onleft>8</onleft>
-      <onright>10</onright>
-      <onup>14</onup>
+      <onright>9</onright>
+      <onup>9</onup>
       <ondown>14</ondown>
       <texturenofocus border="capsule_border" colordiffuse="$VAR[ColorGlassBtn]">glass_capsule_mask.png</texturenofocus>
     </control>
@@ -91,10 +91,10 @@
       <height>70</height>
       <label>$LOCALIZE[31675]</label>
       <onclick />
-      <onleft>9</onleft>
+      <onleft>10</onleft>
       <onright>12</onright>
       <onup>6</onup>
-      <ondown>6</ondown>
+      <ondown>50</ondown>
       <texturenofocus border="capsule_border" colordiffuse="$VAR[ColorGlassBtn]">glass_capsule_mask.png</texturenofocus>
     </control>
     <control type="button" id="12">
@@ -107,7 +107,7 @@
       <onleft>10</onleft>
       <onright>13</onright>
       <onup>7</onup>
-      <ondown>7</ondown>
+      <ondown>50</ondown>
       <texturenofocus border="capsule_border" colordiffuse="$VAR[ColorGlassBtn]">glass_capsule_mask.png</texturenofocus>
     </control>
     <control type="radiobutton" id="13">
@@ -128,7 +128,7 @@
       <onleft>12</onleft>
       <onright>14</onright>
       <onup>8</onup>
-      <ondown>8</ondown>
+      <ondown>50</ondown>
     </control>
     <control type="button" id="14">
       <left>1426</left>
@@ -138,9 +138,9 @@
       <label>$LOCALIZE[31678]</label>
       <onclick />
       <onleft>13</onleft>
-      <onright>6</onright>
+      <onright>14</onright>
       <onup>9</onup>
-      <ondown>9</ondown>
+      <ondown>50</ondown>
       <texturenofocus border="capsule_border" colordiffuse="$VAR[ColorGlassBtn]">glass_capsule_mask.png</texturenofocus>
     </control>
     <control type="list" id="50">
@@ -149,8 +149,8 @@
       <width>1644</width>
       <height>230</height>
       <orientation>horizontal</orientation>
-      <onup>6</onup>
-      <ondown>6</ondown>
+      <onup>10</onup>
+      <ondown>50</ondown>
       <itemlayout width="340" height="210">
         <control type="image">
           <left>0</left>

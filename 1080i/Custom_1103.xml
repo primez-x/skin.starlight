@@ -82,14 +82,14 @@
         <height>64</height>
         <orientation>horizontal</orientation>
         <itemgap>12</itemgap>
-        <onup>9000</onup>
+        <include content="HubUpNav" />
         <ondown>SetFocus($VAR[PersonRow])</ondown>
         <include content="PersonTab">
           <param name="id" value="701" />
           <param name="key" value="library" />
           <param name="label" value="$LOCALIZE[31043] [COLOR mist]$INFO[Container(700).NumItems][/COLOR]" />
           <param name="width" value="320" />
-          <param name="left" value="703" />
+          <param name="left_edge" value="true" />
           <param name="right" value="702" />
         </include>
         <include content="PersonTab">
@@ -106,7 +106,7 @@
           <param name="label" value="$LOCALIZE[31045]" />
           <param name="width" value="200" />
           <param name="left" value="702" />
-          <param name="right" value="701" />
+          <param name="right" value="703" />
         </include>
       </control>
       <control type="fixedlist" id="700">
@@ -116,9 +116,11 @@
         <height>410</height>
         <orientation>horizontal</orientation>
         <focusposition>0</focusposition>
-        <onup>705</onup>
-        <ondown>705</ondown>
-        <onleft>9000</onleft>
+        <onup>701</onup>
+        <ondown>700</ondown>
+        <include content="HubLeftNav">
+          <param name="fallback" value="700" />
+        </include>
         <onright>700</onright>
         <visible>String.IsEqual(Window.Property(Starlight.Person.Tab),library)</visible>
         <content target="videos" browse="never">plugin://skin.starlight/?source=person&amp;request=$INFO[Window.Property(Starlight.Person.Request)]</content>
@@ -151,9 +153,11 @@
         <height>410</height>
         <orientation>horizontal</orientation>
         <focusposition>0</focusposition>
-        <onup>705</onup>
-        <ondown>705</ondown>
-        <onleft>9000</onleft>
+        <onup>702</onup>
+        <ondown>710</ondown>
+        <include content="HubLeftNav">
+          <param name="fallback" value="710" />
+        </include>
         <onright>710</onright>
         <visible>String.IsEqual(Window.Property(Starlight.Person.Tab),credits)</visible>
         <content target="videos" browse="never">$INFO[Window.Property(Starlight.Person.CreditsPath)]</content>
@@ -185,9 +189,11 @@
         <height>410</height>
         <orientation>horizontal</orientation>
         <focusposition>0</focusposition>
-        <onup>705</onup>
-        <ondown>705</ondown>
-        <onleft>9000</onleft>
+        <onup>703</onup>
+        <ondown>720</ondown>
+        <include content="HubLeftNav">
+          <param name="fallback" value="720" />
+        </include>
         <onright>720</onright>
         <visible>String.IsEqual(Window.Property(Starlight.Person.Tab),images)</visible>
         <content target="pictures" browse="never">$INFO[Window.Property(Starlight.Person.ImagesPath)]</content>

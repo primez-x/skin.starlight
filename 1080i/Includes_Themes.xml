@@ -359,8 +359,11 @@
         <font>font_label</font>
         <onfocus>SetProperty(Starlight.Theme.Picker.Group,single,home)</onfocus>
         <onclick>SetFocus(619)</onclick>
+        <include content="HubUpNav" />
         <ondown>619</ondown>
-        <onleft>9000</onleft>
+        <include content="HubLeftNav">
+          <param name="fallback" value="617" />
+        </include>
         <onright>618</onright>
         <texturefocus />
         <texturenofocus />
@@ -398,6 +401,7 @@
         <font>font_label</font>
         <onfocus>SetProperty(Starlight.Theme.Picker.Group,multi,home)</onfocus>
         <onclick>SetFocus(620)</onclick>
+        <include content="HubUpNav" />
         <ondown>620</ondown>
         <onleft>617</onleft>
         <onright>623</onright>
@@ -437,6 +441,7 @@
         <font>font_label</font>
         <onfocus>SetProperty(Starlight.Theme.Picker.Group,palettes,home)</onfocus>
         <onclick>SetFocus(621)</onclick>
+        <include content="HubUpNav" />
         <ondown>621</ondown>
         <onleft>618</onleft>
         <onright>624</onright>
@@ -476,9 +481,10 @@
         <font>font_label</font>
         <onfocus>SetProperty(Starlight.Theme.Picker.Group,manual,home)</onfocus>
         <onclick>SetFocus(622)</onclick>
+        <include content="HubUpNav" />
         <ondown>622</ondown>
         <onleft>623</onleft>
-        <onright>617</onright>
+        <onright>624</onright>
         <texturefocus />
         <texturenofocus />
       </control>
@@ -490,8 +496,10 @@
           <height>624</height>
           <orientation>vertical</orientation>
           <visible>!String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),multi) + !String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),palettes) + !String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),manual)</visible>
-          <onleft>9000</onleft>
-          <onright>618</onright>
+          <include content="HubLeftNav">
+            <param name="fallback" value="619" />
+          </include>
+          <onright>619</onright>
           <onup>617</onup>
           <ondown>619</ondown>
           <scrolltime>180</scrolltime>
@@ -648,8 +656,10 @@
           <height>624</height>
           <orientation>vertical</orientation>
           <visible>String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),multi)</visible>
-          <onleft>9000</onleft>
-          <onright>623</onright>
+          <include content="HubLeftNav">
+            <param name="fallback" value="620" />
+          </include>
+          <onright>620</onright>
           <onup>618</onup>
           <ondown>620</ondown>
           <scrolltime>180</scrolltime>
@@ -790,8 +800,10 @@
           <height>624</height>
           <orientation>vertical</orientation>
           <visible>String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),palettes)</visible>
-          <onleft>9000</onleft>
-          <onright>624</onright>
+          <include content="HubLeftNav">
+            <param name="fallback" value="621" />
+          </include>
+          <onright>621</onright>
           <onup>623</onup>
           <ondown>621</ondown>
           <scrolltime>180</scrolltime>
@@ -1045,10 +1057,10 @@
           <orientation>vertical</orientation>
           <itemgap>14</itemgap>
           <visible>String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),manual)</visible>
-          <onleft>9000</onleft>
-          <onright>617</onright>
+          <include content="HubLeftNav" />
+          <onright>Action(noop)</onright>
           <onup>624</onup>
-          <ondown>625</ondown>
+          <ondown>Action(noop)</ondown>
           <control type="group">
             <left>0</left>
             <top>0</top>
@@ -1100,6 +1112,12 @@
               <width>660</width>
               <height>64</height>
               <label />
+              <onup>624</onup>
+              <ondown>626</ondown>
+              <include content="HubLeftNav">
+                <param name="fallback" value="625" />
+              </include>
+              <onright>625</onright>
               <onclick>RunScript(script.starlight,theme.edit,slot=1)</onclick>
               <texturefocus />
               <texturenofocus />
@@ -1183,6 +1201,12 @@
               <width>660</width>
               <height>64</height>
               <label />
+              <onup>625</onup>
+              <ondown>627</ondown>
+              <include content="HubLeftNav">
+                <param name="fallback" value="626" />
+              </include>
+              <onright>626</onright>
               <onclick>RunScript(script.starlight,theme.edit,slot=2)</onclick>
               <texturefocus />
               <texturenofocus />
@@ -1266,6 +1290,12 @@
               <width>660</width>
               <height>64</height>
               <label />
+              <onup>626</onup>
+              <ondown>628</ondown>
+              <include content="HubLeftNav">
+                <param name="fallback" value="627" />
+              </include>
+              <onright>627</onright>
               <onclick>RunScript(script.starlight,theme.edit,slot=3)</onclick>
               <texturefocus />
               <texturenofocus />
@@ -1349,6 +1379,12 @@
               <width>660</width>
               <height>64</height>
               <label />
+              <onup>627</onup>
+              <ondown>629</ondown>
+              <include content="HubLeftNav">
+                <param name="fallback" value="628" />
+              </include>
+              <onright>628</onright>
               <onclick>RunScript(script.starlight,theme.edit,slot=4)</onclick>
               <texturefocus />
               <texturenofocus />
@@ -1432,6 +1468,12 @@
               <width>660</width>
               <height>64</height>
               <label />
+              <onup>628</onup>
+              <ondown>630</ondown>
+              <include content="HubLeftNav">
+                <param name="fallback" value="629" />
+              </include>
+              <onright>629</onright>
               <onclick>RunScript(script.starlight,theme.copy)</onclick>
               <texturefocus />
               <texturenofocus />
@@ -1497,6 +1539,12 @@
               <width>660</width>
               <height>64</height>
               <label />
+              <onup>629</onup>
+              <ondown>630</ondown>
+              <include content="HubLeftNav">
+                <param name="fallback" value="630" />
+              </include>
+              <onright>630</onright>
               <onclick>RunScript(script.starlight,theme,Custom)</onclick>
               <texturefocus />
               <texturenofocus />

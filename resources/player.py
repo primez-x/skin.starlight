@@ -122,8 +122,19 @@ def monitor_queue():
                 window.clearProperty('Starlight.Queue.Error')
                 populate_queue(window, snapshot)
                 previous = current
-                if first or not snapshot or not snapshot['next']:
-                    window.setFocusId(510 if snapshot and snapshot['next'] else 900)
+                if first or (not snapshot or (not snapshot['next'] and not (snapshot['played'] and xbmc.getCondVisibility('Control.HasFocus(520)')))):
+                    if snapshot and snapshot['next']:
+                        for _ in range(40):
+                            if xbmc.getCondVisibility('Integer.IsGreater(Container(510).NumItems,0)'):
+                                if not xbmc.getCondVisibility('Control.HasFocus(510) | Control.HasFocus(520)'):
+                                    window.setFocusId(510)
+                                break
+                            if (not xbmc.getCondVisibility(f'Window.IsActive({QUEUE})')
+                                    or window.getProperty('Starlight.Queue.Request') != token
+                                    or monitor.waitForAbort(0.05)):
+                                break
+                    elif not xbmc.getCondVisibility('Control.HasFocus(900)'):
+                        window.setFocusId(900)
                 first = False
         except (RuntimeError, ValueError, KeyError):
             if not xbmc.getCondVisibility(f'Window.IsActive({QUEUE})') or window.getProperty('Starlight.Queue.Request') != token:
