@@ -4,18 +4,20 @@ from pathlib import Path
 import re
 import sys
 import time
-import xml.etree.ElementTree as ET
 from urllib.parse import parse_qs, urlencode, urlsplit
 
 import xbmc
 import xbmcgui
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-sys.path.insert(0, str(Path(__file__).resolve().parent / 'lib'))
-from home import rpc, play, clear_home_cache, cached_blurred_art
-from home_content import duration_label, home_context_ids, playback
+_RES = str(Path(__file__).resolve().parent)
+_LIB = str(Path(__file__).resolve().parent / 'lib')
+for _entry in (_LIB, _RES):
+    if _entry not in sys.path:
+        sys.path.insert(0, _entry)
+from card_geometry import home_card_rect, live_card_rect, person_card_rect
+from home import BLUR_FALLBACK, blurred_paths, rpc, rpc_batch, play, clear_home_cache, cached_blurred_art
+from home_content import capacity, duration_label, home_context_ids, playback
 from info_content import landing_episode, library_id
-from skin_xml import expand, card_rect
 
 INFO = 12003
 PERSON = 11103
@@ -28,11 +30,28 @@ def initialize():
     # Read the native dialog record before focus enters a secondary container.
     media = xbmc.getInfoLabel('ListItem.DBTYPE')
     rawid = xbmc.getInfoLabel('ListItem.DBID')
+    fanart = xbmc.getInfoLabel('ListItem.Art(fanart)')
     for key in ('Ready', 'Error', 'More', 'cast', 'CastPath', 'seasons', 'ShowID', 'Season', 'NextID',
                 'Resume', 'Time', 'Duration', 'Genre', 'Progress', 'Media', 'DBID', 'Watched', 'SeasonCount',
                 'Provider', 'ProviderKey', 'ProviderType', 'ProviderIdentity'):
         window.clearProperty('Starlight.Info.' + key)
-    window.setProperty('Starlight.Info.Blurred', cached_blurred_art(xbmc.getInfoLabel('ListItem.Art(fanart)')))
+    # Replace the previous record's backdrop at once. A cold backdrop shows the placeholder
+    # until ready() warms the resized texture, so a slow decode never delays the dialog.
+    blurred = blurred_paths([fanart], warm=False)[fanart]
+    window.setProperty('Starlight.Info.Blurred', blurred or BLUR_FALLBACK)
+
+    def warm_blur():
+        nonlocal blurred
+        if blurred or window.getProperty('Starlight.Info.Request') != request:
+            return
+        blurred = cached_blurred_art(fanart)
+        if window.getProperty('Starlight.Info.Request') == request:
+            window.setProperty('Starlight.Info.Blurred', blurred)
+
+    def ready():
+        window.setProperty('Starlight.Info.Ready', 'true')
+        warm_blur()
+
     raw_genre = xbmc.getInfoLabel('ListItem.Genre')
     if raw_genre:
         parts = [part.strip() for part in re.split(r'\s*(?:/|,|·)\s*', raw_genre) if part.strip()]
@@ -48,11 +67,13 @@ def initialize():
             window.setProperty('Starlight.Info.ProviderType', 'show' if media == 'tvshow' else 'movie')
             window.setProperty('Starlight.Info.CastPath',
                                'plugin://plugin.video.plexkodiconnect/starlight/cast?rating_key=' + key)
-            window.setProperty('Starlight.Info.Ready', 'true')
+            ready()
             land(window, 418, request=request)
+        else:
+            warm_blur()
         return
     if media not in ('movie', 'episode', 'tvshow', 'season'):
-        window.setProperty('Starlight.Info.Ready', 'true')
+        ready()
         return
     try:
         dbid = library_id(rawid)
@@ -104,13 +125,14 @@ def initialize():
                                      [row for row in episodes if row['season'] == season])
             season = target['season'] if target else season if media == 'season' else 1
             seasons = sorted({row['season'] for row in episodes})
+            season_fmt = xbmc.getLocalizedString(31040)
             window.setProperty('Starlight.Info.SeasonCount', str(sum(number > 0 for number in seasons)))
             window.setProperty('Starlight.Info.seasons', json.dumps([
-                {'label': xbmc.getLocalizedString(31040) % number, 'season': number} for number in seasons]))
+                {'label': season_fmt % number, 'season': number} for number in seasons]))
             window.setProperty('Starlight.Info.ShowID', str(showid))
             window.setProperty('Starlight.Info.Season', str(season))
             window.setProperty('Starlight.Info.NextID', str(target['episodeid']) if target else '')
-        window.setProperty('Starlight.Info.Ready', 'true')
+        ready()
         if media in ('tvshow', 'season'):
             land(window, 550, target['episodeid'] if target else None, request)
         else:
@@ -120,7 +142,7 @@ def initialize():
             return
         xbmc.log('Starlight info: ' + str(error), xbmc.LOGERROR)
         window.setProperty('Starlight.Info.Error', 'true')
-        window.setProperty('Starlight.Info.Ready', 'true')
+        ready()
         land(window, 8, request=request)
 
 
@@ -217,9 +239,14 @@ def watched():
         rows = rpc('VideoLibrary.GetEpisodes', {
             'tvshowid': library_id(window.getProperty('Starlight.Info.ShowID')),
             'properties': ['season']}).get('episodes', [])
-        for row in rows:
-            if media == 'tvshow' or str(row['season']) == window.getProperty('Starlight.Info.Season'):
-                rpc('VideoLibrary.SetEpisodeDetails', {'episodeid': row['episodeid'], 'playcount': value})
+        selected_season = window.getProperty('Starlight.Info.Season')
+        calls = [
+            ('VideoLibrary.SetEpisodeDetails', {'episodeid': row['episodeid'], 'playcount': value})
+            for row in rows
+            if media == 'tvshow' or str(row['season']) == selected_season
+        ]
+        for start in range(0, len(calls), 100):
+            rpc_batch(calls[start:start + 100])
     elif media in ('movie', 'episode'):
         rpc('VideoLibrary.Set' + ('Movie' if media == 'movie' else 'Episode') + 'Details',
             {media + 'id': dbid, 'playcount': value})
@@ -263,12 +290,23 @@ def show_cast():
     window.setProperty('Starlight.Info.Cast', 'true')
     monitor = xbmc.Monitor()
     deadline = time.monotonic() + 3
+    settle = None
     while xbmc.getCondVisibility('Window.IsVisible(movieinformation)') and time.monotonic() < deadline:
         if xbmc.getCondVisibility('Control.IsVisible(250)'):
-            window.setFocusId(250 if int(xbmc.getInfoLabel('Container(250).NumItems') or 0) else 400)
-            return
+            if int(xbmc.getInfoLabel('Container(250).NumItems') or 0):
+                window.setFocusId(250)
+                return
+            # A show loads cast only after the Cast tab opens. Give the listing time to start
+            # and finish before the focus falls back to the tab row.
+            settle = settle or time.monotonic() + .5
+            if time.monotonic() >= settle and not xbmc.getCondVisibility('Container(250).IsUpdating'):
+                window.setFocusId(400)
+                return
         if monitor.waitForAbort(.05):
             return
+    # A cast listing still loading at the deadline must not leave the focus on a hidden control.
+    if xbmc.getCondVisibility('Window.IsVisible(movieinformation) + Control.IsVisible(250)'):
+        window.setFocusId(400)
 
 
 def context():
@@ -328,33 +366,26 @@ def context_anchor(window):
     if not (home or person or live):
         from library import library_context_anchor
         return library_context_anchor(window, window_id, focused)
-    directory = Path(__file__).resolve().parents[1] / '1080i'
-    includes, constants = {}, {}
-    for path in directory.glob('Includes*.xml'):
-        tree = ET.parse(path)
-        includes.update({node.get('name'): node for node in tree.iter('include') if node.get('name')})
-        constants.update({node.get('name'): node.text for node in tree.iter('constant')})
-
-    cond_cache = {}
-
-    def condition(expression):
-        cached = cond_cache.get(expression)
-        if cached is not None:
-            return cached
-        # The native context dialog holds focus now. Evaluate Home's card focus
-        # against the retained Home control, while skin settings stay global.
-        evaluated = re.sub(r'Control.HasFocus\((\d+)\)',
-                           lambda match: 'true' if int(match[1]) == focused else 'false', expression)
-        evaluated = evaluated.replace('Window.Property(', f'Window({window_id}).Property(')
-        result = xbmc.getCondVisibility(evaluated)
-        cond_cache[expression] = result
-        return result
-
-    tree = expand(ET.parse(directory / ('Home.xml' if home else 'Custom_1107.xml' if live else 'Custom_1103.xml')).getroot(),
-                  includes, condition, prune_hidden=True)
-    scroll = int(window.getControl(5501).getLabel().split('/')[0] or 0) if home else 0
-    cursor = int(window.getControl(5502).getLabel() or 0) if home or live else 0
-    return card_rect(tree, focused, cursor, scroll, constants, condition)
+    top_nav = xbmc.getCondVisibility('Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)')
+    if person:
+        return person_card_rect(focused, 0, top_nav)
+    cursor = int(window.getControl(5502).getLabel() or 0)
+    if live:
+        return live_card_rect(focused, cursor, top_nav)
+    scroll = int(window.getControl(5501).getLabel().split('/')[0] or 0)
+    slot_count = capacity()[1]
+    slots = [
+        {
+            'id': xbmc.getInfoLabel(f'Skin.String(Home.Widget.{slot}.Id)'),
+            'state': xbmc.getInfoLabel(f'Skin.String(Home.Widget.{slot}.State)'),
+            'layout': xbmc.getInfoLabel(f'Skin.String(Home.Widget.{slot}.Layout)'),
+            'shape': xbmc.getInfoLabel(f'Skin.String(Home.Widget.{slot}.Shape)'),
+            'target': xbmc.getInfoLabel(f'Skin.String(Home.Widget.{slot}.Target)'),
+            'mode': xbmc.getInfoLabel(f'Skin.String(Home.Widget.{slot}.BoardMode)'),
+        }
+        for slot in range(1, slot_count + 1)
+    ]
+    return home_card_rect(focused, cursor, scroll, top_nav, slots)
 
 
 if __name__ == '__main__':

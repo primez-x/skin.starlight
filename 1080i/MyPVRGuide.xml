@@ -3,7 +3,7 @@
   <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <defaultcontrol always="true">50</defaultcontrol>
   <views>50</views>
-  <onload condition="!String.IsEmpty(Skin.String(Starlight.Config.Applied))">RunScript(script.starlight,config.focus)</onload>
+  <onload condition="!String.IsEmpty(Skin.String(Starlight.Config.Applied))">NotifyAll(script.starlight,config.focus)</onload>
   <controls>
     <include content="SettingsBackdrop" />
     <include content="LiveTVGroups" />
@@ -17,7 +17,7 @@
         <top>118</top>
         <width>96</width>
         <height>54</height>
-        <texture>$INFO[Container(50).ListItem.Icon]</texture>
+        <texture background="true">$INFO[Container(50).ListItem.Icon]</texture>
         <aspectratio align="center" aligny="center">keep</aspectratio>
       </control>
       <control type="label">
@@ -35,7 +35,7 @@
         <width>1110</width>
         <height>82</height>
         <font>font_pvr_title</font>
-        <textcolor>$VAR[ColorFrost]</textcolor>
+        <textcolor>frost</textcolor>
         <label>$INFO[Container(50).ListItem.Label]</label>
       </control>
       <control type="label">
@@ -62,7 +62,7 @@
         <width>420</width>
         <height>5</height>
         <info>ListItem.Progress</info>
-        <texturebg border="progress_border" colordiffuse="$VAR[ColorHighlight]">progress_track.png</texturebg>
+        <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
         <lefttexture />
         <midtexture border="progress_border" colordiffuse="$VAR[ColorAccent]">progress_gold.png</midtexture>
         <righttexture />
@@ -156,7 +156,7 @@
             <top>4</top>
             <width>168</width>
             <height>68</height>
-            <texture>$INFO[ListItem.Icon]</texture>
+            <texture background="true">$INFO[ListItem.Icon]</texture>
             <aspectratio>keep</aspectratio>
             <aspectratio>keep</aspectratio>
           </control>
@@ -176,7 +176,7 @@
             <top>4</top>
             <width>168</width>
             <height>68</height>
-            <texture>$INFO[ListItem.Icon]</texture>
+            <texture background="true">$INFO[ListItem.Icon]</texture>
             <aspectratio>keep</aspectratio>
             <aspectratio>keep</aspectratio>
           </control>
@@ -187,7 +187,7 @@
             <top>0</top>
             <width>76</width>
             <height>76</height>
-            <texture border="guide_cell_border" colordiffuse="$VAR[ColorHighlight]">settings/guide_cell.png</texture>
+            <texture border="guide_cell_border" colordiffuse="highlight">settings/guide_cell.png</texture>
           </control>
           <control type="image">
             <left>0</left>
@@ -203,7 +203,7 @@
             <width>48</width>
             <height>34</height>
             <font>font_label_semibold</font>
-            <textcolor>$VAR[ColorFrost]</textcolor>
+            <textcolor>frost</textcolor>
             <label>$INFO[ListItem.Label]</label>
           </control>
           <control type="label">
@@ -244,7 +244,7 @@
             <width>48</width>
             <height>34</height>
             <font>font_label_semibold</font>
-            <textcolor>$VAR[ColorFrost]</textcolor>
+            <textcolor>frost</textcolor>
             <label>$INFO[ListItem.Label]</label>
           </control>
           <control type="label">
@@ -264,8 +264,8 @@
         <width>4</width>
         <height>500</height>
         <orientation>vertical</orientation>
-        <texturesliderbackground colordiffuse="$VAR[ColorHighlight]">progress_track.png</texturesliderbackground>
-        <texturesliderbar colordiffuse="$VAR[ColorHighlight]">progress_frost.png</texturesliderbar>
+        <texturesliderbackground colordiffuse="highlight">progress_track.png</texturesliderbackground>
+        <texturesliderbar colordiffuse="highlight">progress_frost.png</texturesliderbar>
         <texturesliderbarfocus colordiffuse="$VAR[ColorAccent]">progress_gold.png</texturesliderbarfocus>
         <textureslidernib />
         <textureslidernibfocus />

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window id="1105" type="dialog">
-  <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <defaultcontrol always="true">503</defaultcontrol>
   <controls>
     <control type="image">
@@ -85,7 +84,7 @@
         <top>19</top>
         <width>26</width>
         <height>26</height>
-        <texture colordiffuse="$VAR[ColorHighlight]">player/playlist.png</texture>
+        <texture colordiffuse="highlight">player/playlist.png</texture>
       </control>
       <control type="label">
         <left>60</left>
@@ -94,7 +93,7 @@
         <height>64</height>
         <label>$LOCALIZE[31211]</label>
         <font>font_label_large</font>
-        <textcolor>$VAR[ColorFrost]</textcolor>
+        <textcolor>frost</textcolor>
       </control>
     </control>
     <control type="group">
@@ -130,7 +129,7 @@
         <top>19</top>
         <width>26</width>
         <height>26</height>
-        <texture colordiffuse="$VAR[ColorHighlight]">player/radio.png</texture>
+        <texture colordiffuse="highlight">player/radio.png</texture>
       </control>
       <control type="label">
         <left>60</left>
@@ -139,7 +138,7 @@
         <height>64</height>
         <label>$LOCALIZE[31212]</label>
         <font>font_label_large</font>
-        <textcolor>$VAR[ColorFrost]</textcolor>
+        <textcolor>frost</textcolor>
       </control>
     </control>
     <control type="group">
@@ -176,7 +175,7 @@
         <top>19</top>
         <width>26</width>
         <height>26</height>
-        <texture colordiffuse="$VAR[ColorHighlight]">player/artist.png</texture>
+        <texture colordiffuse="highlight">player/artist.png</texture>
       </control>
       <control type="label">
         <left>60</left>
@@ -185,7 +184,7 @@
         <height>64</height>
         <label>$LOCALIZE[31213]</label>
         <font>font_label_large</font>
-        <textcolor>$VAR[ColorFrost]</textcolor>
+        <textcolor>frost</textcolor>
       </control>
     </control>
     <control type="group">
@@ -222,7 +221,7 @@
         <top>19</top>
         <width>26</width>
         <height>26</height>
-        <texture colordiffuse="$VAR[ColorHighlight]">player/album.png</texture>
+        <texture colordiffuse="highlight">player/album.png</texture>
       </control>
       <control type="label">
         <left>60</left>
@@ -231,7 +230,7 @@
         <height>64</height>
         <label>$LOCALIZE[31225]</label>
         <font>font_label_large</font>
-        <textcolor>$VAR[ColorFrost]</textcolor>
+        <textcolor>frost</textcolor>
       </control>
     </control>
     <control type="group">
@@ -267,7 +266,7 @@
         <top>19</top>
         <width>26</width>
         <height>26</height>
-        <texture colordiffuse="$VAR[ColorHighlight]">player/follow.png</texture>
+        <texture colordiffuse="highlight">player/follow.png</texture>
       </control>
       <control type="label">
         <left>60</left>
@@ -276,7 +275,7 @@
         <height>64</height>
         <label>$LOCALIZE[31226] $INFO[MusicPlayer.Artist]</label>
         <font>font_label_large</font>
-        <textcolor>$VAR[ColorFrost]</textcolor>
+        <textcolor>frost</textcolor>
       </control>
     </control>
   </controls>

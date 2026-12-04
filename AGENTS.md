@@ -45,6 +45,7 @@
 - Widget lists contain at most 20 videos. Next up examines the 50 most recently played unfinished series.
 - Playback uses a validated database ID and `Player.Open` with resume enabled.
 - Background blur uses Kodi's native image cache at 16×9 pixels, then linear enlargement.
+- Bind the resized cache file (`special://masterprofile/Thumbnails/...`), never the `image://...?width=16&height=9` URL. Kodi draws the full-size source on the first load of that URL. `resolve_blurred` stores the paths in `starlight-board-cache.db`, so a warm load sends no RPC.
 - Library art stays outside the repository. Native episode cards prefer the episode thumbnail.
 - The static renderer expands the actual XML with sample records. The renderer does not emulate Kodi timing or navigation.
 
@@ -84,7 +85,7 @@
 - `Skin.HasSetting(AmbientEffects.Disabled)`: false by default. Present the inverse as “Ambient effects”.
 - Disable “Ambient effects” to stop the arrival glint and the three faint background twinkles.
 - Progress feedback remains visible when ambient effects are disabled.
-- Every Home entry runs `config.repair` and clears `Starlight.Board.Token`. A repair with no change writes nothing and reloads nothing.
+- Home runs `config.repair` on every load. When `Starlight.Config.Applied` is empty or `Starlight.Config.Status` is `damaged`, Home uses `RunScript(script.starlight,config.repair)`. Every other Home load sends `NotifyAll(script.starlight,config.repair)` to the running service. The repair signature covers the enabled state of each adapter add-on, so a mid-session add-on change reaches Home. Home keeps `Starlight.Board.Token` across returns so the 15-second board snapshot cache stays warm. Skin playback and watched-state actions clear the token and cache. The `script.starlight` service clears the token on Kodi library updates, removals, finished scans, and playback stop. A repair with no change writes nothing and reloads nothing.
 - Startup starts no script. No permanent configuration service runs.
 
 ## Info and dialog contracts

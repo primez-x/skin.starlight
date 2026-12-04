@@ -299,7 +299,7 @@ def feature_focus():
 
 
 def feature_shade():
-    size = (880, 495)
+    size = (220, 124)
     canvas = Image.new('RGBA', size)
     pixels = canvas.load()
     for y in range(size[1]):
@@ -308,8 +308,6 @@ def feature_shade():
         for x in range(size[0]):
             left = .5 * max(0, 1 - x / ((size[0] - 1) * .55))
             pixels[x, size[1] - 1 - y] = (255, 255, 255, round((1 - (1 - left) * (1 - bottom)) * 255))
-    shape = mask(size, 26).resize(size, Image.Resampling.LANCZOS)
-    canvas.putalpha(ImageChops.multiply(canvas.getchannel('A'), shape))
     return canvas
 
 
@@ -388,7 +386,7 @@ def build(output):
         'progress_playhead.png': point_sprite().crop((16, 16, 48, 48)).resize((8, 8), Image.Resampling.LANCZOS),
         'star_soft.png': point_sprite(),
         'star_twinkle.png': point_sprite(twinkle=True),
-        'background_void.png': Image.new('RGBA', (1, 1), (255, 255, 255, 255)),
+        'background_void.png': Image.new('RGB', (1, 1), (255, 255, 255)),
         'dim_soft.png': Image.new('RGBA', (1, 1), (0, 0, 0, 89)),
         'dim_modal.png': Image.new('RGBA', (1, 1), (0, 0, 0, 153)),
         'home_shade.png': backdrop_shade(),

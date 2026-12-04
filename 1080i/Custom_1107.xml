@@ -3,7 +3,7 @@
   <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <defaultcontrol always="true">610</defaultcontrol>
   <onload condition="Integer.IsEqual(Container(610).NumItems,0)">SetFocus(600)</onload>
-  <onload condition="!String.IsEmpty(Skin.String(Starlight.Config.Applied))">RunScript(script.starlight,config.focus)</onload>
+  <onload condition="!String.IsEmpty(Skin.String(Starlight.Config.Applied))">NotifyAll(script.starlight,config.focus)</onload>
   <controls>
     <include content="SettingsBackdrop" />
     <include content="HubRail">
@@ -100,7 +100,7 @@
         <width>1200</width>
         <height>50</height>
         <font>font_heading</font>
-        <textcolor>$VAR[ColorFrost]</textcolor>
+        <textcolor>frost</textcolor>
         <label>$LOCALIZE[31689]</label>
       </control>
       <include content="LiveTVRecentRow" />
@@ -110,7 +110,7 @@
         <width>1200</width>
         <height>50</height>
         <font>font_heading</font>
-        <textcolor>$VAR[ColorFrost]</textcolor>
+        <textcolor>frost</textcolor>
         <label>$LOCALIZE[31704]</label>
       </control>
       <control type="list" id="620">
@@ -130,7 +130,7 @@
           <param name="id" value="620" />
           <param name="native" value="false" />
         </include>
-        <content limit="10">plugin://plugin.video.smarttube/live_now</content>
+        <content limit="10">$VAR[LiveTVSmartTubePath]</content>
         <onfocus>SetProperty(Starlight.Container,620,home)</onfocus>
       </control>
       <control type="image">

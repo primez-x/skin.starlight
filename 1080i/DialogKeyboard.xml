@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
-  <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <zorder>20</zorder>
   <onload condition="[Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))]">SetProperty(Starlight.Search.Keyboard.Opened.$INFO[Window(home).Property(Starlight.Search.Keyboard)],true,home)</onload>
   <onload>RunScript(special://skin/resources/library.py,keyboard-ready)</onload>
@@ -27,15 +26,15 @@
       <width>1644</width>
       <height>76</height>
       <font>font_heading</font>
-      <textcolor>$VAR[ColorFrost]</textcolor>
-      <focusedcolor>$VAR[ColorFrost]</focusedcolor>
+      <textcolor>frost</textcolor>
+      <focusedcolor>frost</focusedcolor>
       <label />
       <onup>100</onup>
       <ondown>100</ondown>
       <textoffsetx>28</textoffsetx>
       <textoffsety>0</textoffsety>
-      <texturefocus border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texturefocus>
-      <texturenofocus border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texturenofocus>
+      <texturefocus border="capsule_border" colordiffuse="highlight">frost_fill.png</texturefocus>
+      <texturenofocus border="capsule_border" colordiffuse="highlight">frost_fill.png</texturenofocus>
     </control>
     <control type="label" id="313">
       <left>196</left>

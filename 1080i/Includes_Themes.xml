@@ -1,182 +1,192 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
   <variable name="ColorAccent">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.accent))">$INFO[Window(home).Property(Starlight.Theme.Custom.accent)]</value>
     <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.accent))">$INFO[Skin.String(Theme.Custom.accent)]</value>
     <value>accent</value>
   </variable>
   <variable name="ColorAccent2">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.accent_2))">$INFO[Window(home).Property(Starlight.Theme.Custom.accent_2)]</value>
     <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.accent_2))">$INFO[Skin.String(Theme.Custom.accent_2)]</value>
     <value>accent_2</value>
   </variable>
   <variable name="ColorFocusGlow">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.focus_glow))">$INFO[Window(home).Property(Starlight.Theme.Custom.focus_glow)]</value>
     <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.focus_glow))">$INFO[Skin.String(Theme.Custom.focus_glow)]</value>
     <value>focus_glow</value>
   </variable>
   <variable name="ColorSurface">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.surface))">$INFO[Window(home).Property(Starlight.Theme.Custom.surface)]</value>
     <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.surface))">$INFO[Skin.String(Theme.Custom.surface)]</value>
     <value>surface</value>
   </variable>
   <variable name="ColorVoid">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.void))">$INFO[Window(home).Property(Starlight.Theme.Custom.void)]</value>
     <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.void))">$INFO[Skin.String(Theme.Custom.void)]</value>
     <value>void</value>
   </variable>
-  <variable name="ColorFrost">
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.frost))">$INFO[Skin.String(Theme.Custom.frost)]</value>
-    <value>frost</value>
-  </variable>
   <variable name="ColorMist">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.mist))">$INFO[Window(home).Property(Starlight.Theme.Custom.mist)]</value>
     <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.mist))">$INFO[Skin.String(Theme.Custom.mist)]</value>
     <value>mist</value>
   </variable>
   <variable name="ColorGold">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.gold))">$INFO[Window(home).Property(Starlight.Theme.Custom.gold)]</value>
     <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.gold))">$INFO[Skin.String(Theme.Custom.gold)]</value>
     <value>gold</value>
   </variable>
-  <variable name="ColorHighlight">
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.highlight))">$INFO[Skin.String(Theme.Custom.highlight)]</value>
-    <value>highlight</value>
-  </variable>
   <variable name="ColorProgress">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.progress))">$INFO[Window(home).Property(Starlight.Theme.Custom.progress)]</value>
     <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.progress))">$INFO[Skin.String(Theme.Custom.progress)]</value>
     <value>progress</value>
   </variable>
-  <variable name="ColorFrostFill">
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.frost_fill))">$INFO[Skin.String(Theme.Custom.frost_fill)]</value>
-    <value>frost_fill</value>
-  </variable>
-  <variable name="ColorFrostDim">
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.frost_dim))">$INFO[Skin.String(Theme.Custom.frost_dim)]</value>
-    <value>frost_dim</value>
-  </variable>
-  <variable name="ColorHairline">
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.hairline))">$INFO[Skin.String(Theme.Custom.hairline)]</value>
-    <value>hairline</value>
-  </variable>
-  <variable name="ColorSelectedHairline">
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.selected_hairline))">$INFO[Skin.String(Theme.Custom.selected_hairline)]</value>
-    <value>selected_hairline</value>
-  </variable>
   <variable name="ColorFocusBtn">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.focus_btn))">$INFO[Window(home).Property(Starlight.Theme.Custom.focus_btn)]</value>
     <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.focus_btn))">$INFO[Skin.String(Theme.Custom.focus_btn)]</value>
     <value>focus_btn</value>
   </variable>
   <variable name="ColorGlassBtn">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.glass_btn))">$INFO[Window(home).Property(Starlight.Theme.Custom.glass_btn)]</value>
     <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.glass_btn))">$INFO[Skin.String(Theme.Custom.glass_btn)]</value>
     <value>glass_btn</value>
   </variable>
   <variable name="ColorGlassBase">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.glass_base))">$INFO[Window(home).Property(Starlight.Theme.Custom.glass_base)]</value>
     <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.glass_base))">$INFO[Skin.String(Theme.Custom.glass_base)]</value>
     <value>glass_base</value>
   </variable>
   <variable name="ColorGlassPanelBase">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.glass_panel_base))">$INFO[Window(home).Property(Starlight.Theme.Custom.glass_panel_base)]</value>
     <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.glass_panel_base))">$INFO[Skin.String(Theme.Custom.glass_panel_base)]</value>
     <value>glass_panel_base</value>
   </variable>
   <variable name="ColorGlassRailBase">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.glass_rail_base))">$INFO[Window(home).Property(Starlight.Theme.Custom.glass_rail_base)]</value>
     <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.glass_rail_base))">$INFO[Skin.String(Theme.Custom.glass_rail_base)]</value>
     <value>glass_rail_base</value>
   </variable>
   <variable name="ColorShadowDark">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.shadow_dark))">$INFO[Window(home).Property(Starlight.Theme.Custom.shadow_dark)]</value>
     <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.shadow_dark))">$INFO[Skin.String(Theme.Custom.shadow_dark)]</value>
     <value>shadow_dark</value>
   </variable>
   <variable name="ColorShadowSoft">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.shadow_soft))">$INFO[Window(home).Property(Starlight.Theme.Custom.shadow_soft)]</value>
     <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.shadow_soft))">$INFO[Skin.String(Theme.Custom.shadow_soft)]</value>
     <value>shadow_soft</value>
   </variable>
   <variable name="ColorWash1">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.theme_wash))">$INFO[Window(home).Property(Starlight.Theme.Custom.theme_wash)]</value>
     <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.theme_wash))">$INFO[Skin.String(Theme.Custom.theme_wash)]</value>
     <value>theme_wash</value>
   </variable>
   <variable name="ColorWash2">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.theme_wash_2))">$INFO[Window(home).Property(Starlight.Theme.Custom.theme_wash_2)]</value>
     <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.theme_wash_2))">$INFO[Skin.String(Theme.Custom.theme_wash_2)]</value>
     <value>theme_wash_2</value>
   </variable>
   <variable name="ColorWash3">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.theme_wash_3))">$INFO[Window(home).Property(Starlight.Theme.Custom.theme_wash_3)]</value>
     <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.theme_wash_3))">$INFO[Skin.String(Theme.Custom.theme_wash_3)]</value>
     <value>theme_wash_3</value>
   </variable>
   <variable name="ColorStop1">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.stop_1))">$INFO[Window(home).Property(Starlight.Theme.Custom.stop_1)]</value>
     <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.stop_1))">$INFO[Skin.String(Theme.Custom.stop_1)]</value>
     <value>stop_1</value>
   </variable>
   <variable name="ColorStop2">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.stop_2))">$INFO[Window(home).Property(Starlight.Theme.Custom.stop_2)]</value>
     <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.stop_2))">$INFO[Skin.String(Theme.Custom.stop_2)]</value>
     <value>stop_2</value>
   </variable>
   <variable name="ColorStop3">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.stop_3))">$INFO[Window(home).Property(Starlight.Theme.Custom.stop_3)]</value>
     <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.stop_3))">$INFO[Skin.String(Theme.Custom.stop_3)]</value>
     <value>stop_3</value>
   </variable>
   <variable name="ColorStop4">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.stop_4))">$INFO[Window(home).Property(Starlight.Theme.Custom.stop_4)]</value>
     <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.stop_4))">$INFO[Skin.String(Theme.Custom.stop_4)]</value>
     <value>stop_4</value>
   </variable>
   <variable name="ManualPreviewStop1">
+    <value condition="!String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.stop_1))">$INFO[Window(home).Property(Starlight.Theme.Custom.stop_1)]</value>
     <value condition="!String.IsEmpty(Skin.String(Theme.Custom.stop_1))">$INFO[Skin.String(Theme.Custom.stop_1)]</value>
     <value>FF080C14</value>
   </variable>
   <variable name="ManualPreviewStop2">
+    <value condition="!String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.stop_2))">$INFO[Window(home).Property(Starlight.Theme.Custom.stop_2)]</value>
     <value condition="!String.IsEmpty(Skin.String(Theme.Custom.stop_2))">$INFO[Skin.String(Theme.Custom.stop_2)]</value>
     <value>FF111923</value>
   </variable>
   <variable name="ManualPreviewStop3">
+    <value condition="!String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.stop_3))">$INFO[Window(home).Property(Starlight.Theme.Custom.stop_3)]</value>
     <value condition="!String.IsEmpty(Skin.String(Theme.Custom.stop_3))">$INFO[Skin.String(Theme.Custom.stop_3)]</value>
     <value>FFF5C27A</value>
   </variable>
   <variable name="ManualPreviewStop4">
+    <value condition="!String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.stop_4))">$INFO[Window(home).Property(Starlight.Theme.Custom.stop_4)]</value>
     <value condition="!String.IsEmpty(Skin.String(Theme.Custom.stop_4))">$INFO[Skin.String(Theme.Custom.stop_4)]</value>
     <value>FFF5C27A</value>
   </variable>
   <variable name="ManualPreviewVoid">
+    <value condition="!String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.void))">$INFO[Window(home).Property(Starlight.Theme.Custom.void)]</value>
     <value condition="!String.IsEmpty(Skin.String(Theme.Custom.void))">$INFO[Skin.String(Theme.Custom.void)]</value>
     <value>FF04060A</value>
   </variable>
   <variable name="ManualPreviewSurface">
+    <value condition="!String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.surface))">$INFO[Window(home).Property(Starlight.Theme.Custom.surface)]</value>
     <value condition="!String.IsEmpty(Skin.String(Theme.Custom.surface))">$INFO[Skin.String(Theme.Custom.surface)]</value>
     <value>FF0B0D13</value>
   </variable>
   <variable name="ManualPreviewWash1">
+    <value condition="!String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.theme_wash))">$INFO[Window(home).Property(Starlight.Theme.Custom.theme_wash)]</value>
     <value condition="!String.IsEmpty(Skin.String(Theme.Custom.theme_wash))">$INFO[Skin.String(Theme.Custom.theme_wash)]</value>
     <value>40202B3C</value>
   </variable>
   <variable name="ManualPreviewWash2">
+    <value condition="!String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.theme_wash_2))">$INFO[Window(home).Property(Starlight.Theme.Custom.theme_wash_2)]</value>
     <value condition="!String.IsEmpty(Skin.String(Theme.Custom.theme_wash_2))">$INFO[Skin.String(Theme.Custom.theme_wash_2)]</value>
     <value>1C8F7552</value>
   </variable>
   <variable name="ManualPreviewWash3">
+    <value condition="!String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.theme_wash_3))">$INFO[Window(home).Property(Starlight.Theme.Custom.theme_wash_3)]</value>
     <value condition="!String.IsEmpty(Skin.String(Theme.Custom.theme_wash_3))">$INFO[Skin.String(Theme.Custom.theme_wash_3)]</value>
     <value>16F5C27A</value>
   </variable>
   <variable name="ManualPreviewAccent">
+    <value condition="!String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.accent))">$INFO[Window(home).Property(Starlight.Theme.Custom.accent)]</value>
     <value condition="!String.IsEmpty(Skin.String(Theme.Custom.accent))">$INFO[Skin.String(Theme.Custom.accent)]</value>
     <value>FFF5C27A</value>
   </variable>
   <variable name="ManualPreviewGlow">
+    <value condition="!String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.focus_glow))">$INFO[Window(home).Property(Starlight.Theme.Custom.focus_glow)]</value>
     <value condition="!String.IsEmpty(Skin.String(Theme.Custom.focus_glow))">$INFO[Skin.String(Theme.Custom.focus_glow)]</value>
     <value>FFF5C27A</value>
   </variable>
-  <variable name="ManualPreviewFrost">
-    <value condition="!String.IsEmpty(Skin.String(Theme.Custom.frost))">$INFO[Skin.String(Theme.Custom.frost)]</value>
-    <value>FFF4F7FB</value>
-  </variable>
   <variable name="ManualPreviewMist">
+    <value condition="!String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.mist))">$INFO[Window(home).Property(Starlight.Theme.Custom.mist)]</value>
     <value condition="!String.IsEmpty(Skin.String(Theme.Custom.mist))">$INFO[Skin.String(Theme.Custom.mist)]</value>
     <value>FFB4BECC</value>
   </variable>
   <variable name="ManualHex1">
+    <value condition="!String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.hex_1))">#$INFO[Window(home).Property(Starlight.Theme.Custom.hex_1)]</value>
     <value condition="!String.IsEmpty(Skin.String(Theme.Custom.hex_1))">#$INFO[Skin.String(Theme.Custom.hex_1)]</value>
     <value>#080C14</value>
   </variable>
   <variable name="ManualHex2">
+    <value condition="!String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.hex_2))">#$INFO[Window(home).Property(Starlight.Theme.Custom.hex_2)]</value>
     <value condition="!String.IsEmpty(Skin.String(Theme.Custom.hex_2))">#$INFO[Skin.String(Theme.Custom.hex_2)]</value>
     <value>#111923</value>
   </variable>
   <variable name="ManualHex3">
+    <value condition="!String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.hex_3))">#$INFO[Window(home).Property(Starlight.Theme.Custom.hex_3)]</value>
     <value condition="!String.IsEmpty(Skin.String(Theme.Custom.hex_3))">#$INFO[Skin.String(Theme.Custom.hex_3)]</value>
     <value>#F5C27A</value>
   </variable>
   <variable name="ManualHex4">
+    <value condition="!String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.hex_4))">#$INFO[Window(home).Property(Starlight.Theme.Custom.hex_4)]</value>
     <value condition="!String.IsEmpty(Skin.String(Theme.Custom.hex_4))">#$INFO[Skin.String(Theme.Custom.hex_4)]</value>
     <value>#F5C27A</value>
   </variable>
@@ -217,6 +227,78 @@
     <value condition="String.IsEqual(Skin.CurrentColourTheme,Absinthe)">Absinthe</value>
     <value>Event Horizon</value>
   </variable>
+  <variable name="ThemeBackdropWash">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Quasar)">themes/washes/quasar.png</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Red Giant)">themes/washes/red-giant.png</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Pulsar)">themes/washes/pulsar.png</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Blue Supergiant)">themes/washes/blue-supergiant.png</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,White Dwarf)">themes/washes/white-dwarf.png</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Brown Dwarf)">themes/washes/brown-dwarf.png</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Solar Flare)">themes/washes/solar-flare.png</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Andromeda)">themes/washes/andromeda.png</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Orion)">themes/washes/orion.png</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Crab Nebula)">themes/washes/crab-nebula.png</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Carina)">themes/washes/carina.png</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Horsehead)">themes/washes/horsehead.png</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Pillars of Creation)">themes/washes/pillars-of-creation.png</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Ultraviolet)">themes/washes/ultraviolet.png</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Rose)">themes/washes/rose.png</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Dusk)">themes/washes/dusk.png</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Sunset)">themes/washes/sunset.png</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Tangerine)">themes/washes/tangerine.png</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Amber)">themes/washes/amber.png</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Candy)">themes/washes/candy.png</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Blush)">themes/washes/blush.png</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Reef)">themes/washes/reef.png</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Lagoon)">themes/washes/lagoon.png</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Neon)">themes/washes/neon.png</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Ember)">themes/washes/ember.png</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Peach)">themes/washes/peach.png</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Sky)">themes/washes/sky.png</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Mint)">themes/washes/mint.png</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Horizon)">themes/washes/horizon.png</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Lime)">themes/washes/lime.png</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Orchid)">themes/washes/orchid.png</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Citrus)">themes/washes/citrus.png</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Absinthe)">themes/washes/absinthe.png</value>
+    <value>themes/washes/event-horizon.png</value>
+  </variable>
+  <variable name="ThemeSettingsBackdrop">
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Quasar)">themes/backdrops/quasar.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Red Giant)">themes/backdrops/red-giant.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Pulsar)">themes/backdrops/pulsar.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Blue Supergiant)">themes/backdrops/blue-supergiant.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,White Dwarf)">themes/backdrops/white-dwarf.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Brown Dwarf)">themes/backdrops/brown-dwarf.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Solar Flare)">themes/backdrops/solar-flare.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Andromeda)">themes/backdrops/andromeda.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Orion)">themes/backdrops/orion.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Crab Nebula)">themes/backdrops/crab-nebula.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Carina)">themes/backdrops/carina.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Horsehead)">themes/backdrops/horsehead.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Pillars of Creation)">themes/backdrops/pillars-of-creation.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Ultraviolet)">themes/backdrops/ultraviolet.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Rose)">themes/backdrops/rose.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Dusk)">themes/backdrops/dusk.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Sunset)">themes/backdrops/sunset.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Tangerine)">themes/backdrops/tangerine.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Amber)">themes/backdrops/amber.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Candy)">themes/backdrops/candy.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Blush)">themes/backdrops/blush.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Reef)">themes/backdrops/reef.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Lagoon)">themes/backdrops/lagoon.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Neon)">themes/backdrops/neon.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Ember)">themes/backdrops/ember.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Peach)">themes/backdrops/peach.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Sky)">themes/backdrops/sky.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Mint)">themes/backdrops/mint.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Horizon)">themes/backdrops/horizon.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Lime)">themes/backdrops/lime.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Orchid)">themes/backdrops/orchid.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Citrus)">themes/backdrops/citrus.jpg</value>
+    <value condition="String.IsEqual(Skin.CurrentColourTheme,Absinthe)">themes/backdrops/absinthe.jpg</value>
+    <value>themes/backdrops/event-horizon.jpg</value>
+  </variable>
   <variable name="ThemeFallback">
     <value>special://skin/fanart.jpg</value>
   </variable>
@@ -255,24 +337,32 @@
         <top>0</top>
         <width>1920</width>
         <height>1080</height>
-        <texture>themes/backdrop_1.png</texture>
-        <colordiffuse>$VAR[ColorWash1]</colordiffuse>
+        <visible>!String.IsEqual(Skin.CurrentColourTheme,Custom)</visible>
+        <texture>$VAR[ThemeBackdropWash]</texture>
       </control>
       <control type="image">
         <left>0</left>
         <top>0</top>
         <width>1920</width>
         <height>1080</height>
-        <texture>themes/backdrop_2.png</texture>
-        <colordiffuse>$VAR[ColorWash2]</colordiffuse>
+        <visible>String.IsEqual(Skin.CurrentColourTheme,Custom)</visible>
+        <texture colordiffuse="$VAR[ColorWash1]">themes/backdrop_1.png</texture>
       </control>
       <control type="image">
         <left>0</left>
         <top>0</top>
         <width>1920</width>
         <height>1080</height>
-        <texture>themes/backdrop_3.png</texture>
-        <colordiffuse>$VAR[ColorWash3]</colordiffuse>
+        <visible>String.IsEqual(Skin.CurrentColourTheme,Custom)</visible>
+        <texture colordiffuse="$VAR[ColorWash2]">themes/backdrop_2.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>1920</width>
+        <height>1080</height>
+        <visible>String.IsEqual(Skin.CurrentColourTheme,Custom)</visible>
+        <texture colordiffuse="$VAR[ColorWash3]">themes/backdrop_3.png</texture>
       </control>
     </definition>
   </include>
@@ -332,7 +422,7 @@
         <width>104</width>
         <height>48</height>
         <visible>![Control.HasFocus(617) | Control.HasFocus(618) | Control.HasFocus(623) | Control.HasFocus(624)] + [!String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),multi) + !String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),palettes) + !String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),manual)]</visible>
-        <texture border="tab_border" colordiffuse="$VAR[ColorHighlight]">tab_fill.png</texture>
+        <texture border="tab_border" colordiffuse="highlight">tab_fill.png</texture>
       </control>
       <control type="image">
         <left>196</left>
@@ -374,7 +464,7 @@
         <width>232</width>
         <height>48</height>
         <visible>![Control.HasFocus(617) | Control.HasFocus(618) | Control.HasFocus(623) | Control.HasFocus(624)] + [String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),multi)]</visible>
-        <texture border="tab_border" colordiffuse="$VAR[ColorHighlight]">tab_fill.png</texture>
+        <texture border="tab_border" colordiffuse="highlight">tab_fill.png</texture>
       </control>
       <control type="image">
         <left>308</left>
@@ -414,7 +504,7 @@
         <width>132</width>
         <height>48</height>
         <visible>![Control.HasFocus(617) | Control.HasFocus(618) | Control.HasFocus(623) | Control.HasFocus(624)] + [String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),palettes)]</visible>
-        <texture border="tab_border" colordiffuse="$VAR[ColorHighlight]">tab_fill.png</texture>
+        <texture border="tab_border" colordiffuse="highlight">tab_fill.png</texture>
       </control>
       <control type="image">
         <left>548</left>
@@ -454,7 +544,7 @@
         <width>124</width>
         <height>48</height>
         <visible>![Control.HasFocus(617) | Control.HasFocus(618) | Control.HasFocus(623) | Control.HasFocus(624)] + [String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),manual)]</visible>
-        <texture border="tab_border" colordiffuse="$VAR[ColorHighlight]">tab_fill.png</texture>
+        <texture border="tab_border" colordiffuse="highlight">tab_fill.png</texture>
       </control>
       <control type="image">
         <left>688</left>
@@ -518,7 +608,7 @@
               <height>64</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_body_large</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
             <control type="label">
               <left>562</left>
@@ -539,7 +629,7 @@
               <width>660</width>
               <height>64</height>
               <visible>!Control.HasFocus(619)</visible>
-              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -579,7 +669,7 @@
               <height>64</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_body_large</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
             <control type="label">
               <left>562</left>
@@ -596,7 +686,7 @@
           <content>
             <item>
               <label>Event Horizon</label>
-              <thumb>themes/previews/event-horizon.png</thumb>
+              <thumb>themes/previews/event-horizon.jpg</thumb>
               <icon>themes/swatches/event-horizon.png</icon>
               <property name="Theme.Setting">SKINDEFAULT</property>
               <property name="Theme.Stops">#080C14  ·  #111923  ·  #F5C27A  ·  #F5C27A</property>
@@ -604,7 +694,7 @@
             </item>
             <item>
               <label>Quasar</label>
-              <thumb>themes/previews/quasar.png</thumb>
+              <thumb>themes/previews/quasar.jpg</thumb>
               <icon>themes/swatches/quasar.png</icon>
               <property name="Theme.Setting">Quasar</property>
               <property name="Theme.Stops">#0E0B19  ·  #1B1530  ·  #C4AEFF  ·  #C4AEFF</property>
@@ -612,7 +702,7 @@
             </item>
             <item>
               <label>Red Giant</label>
-              <thumb>themes/previews/red-giant.png</thumb>
+              <thumb>themes/previews/red-giant.jpg</thumb>
               <icon>themes/swatches/red-giant.png</icon>
               <property name="Theme.Setting">Red Giant</property>
               <property name="Theme.Stops">#170D11  ·  #2B1719  ·  #FFAB96  ·  #FFAB96</property>
@@ -620,7 +710,7 @@
             </item>
             <item>
               <label>Pulsar</label>
-              <thumb>themes/previews/pulsar.png</thumb>
+              <thumb>themes/previews/pulsar.jpg</thumb>
               <icon>themes/swatches/pulsar.png</icon>
               <property name="Theme.Setting">Pulsar</property>
               <property name="Theme.Stops">#07131B  ·  #0D2630  ·  #86DDF4  ·  #86DDF4</property>
@@ -628,7 +718,7 @@
             </item>
             <item>
               <label>Blue Supergiant</label>
-              <thumb>themes/previews/blue-supergiant.png</thumb>
+              <thumb>themes/previews/blue-supergiant.jpg</thumb>
               <icon>themes/swatches/blue-supergiant.png</icon>
               <property name="Theme.Setting">Blue Supergiant</property>
               <property name="Theme.Stops">#090F1C  ·  #101E38  ·  #9CBEFF  ·  #9CBEFF</property>
@@ -636,7 +726,7 @@
             </item>
             <item>
               <label>White Dwarf</label>
-              <thumb>themes/previews/white-dwarf.png</thumb>
+              <thumb>themes/previews/white-dwarf.jpg</thumb>
               <icon>themes/swatches/white-dwarf.png</icon>
               <property name="Theme.Setting">White Dwarf</property>
               <property name="Theme.Stops">#0C1118  ·  #17212D  ·  #DCEBFF  ·  #DCEBFF</property>
@@ -644,7 +734,7 @@
             </item>
             <item>
               <label>Brown Dwarf</label>
-              <thumb>themes/previews/brown-dwarf.png</thumb>
+              <thumb>themes/previews/brown-dwarf.jpg</thumb>
               <icon>themes/swatches/brown-dwarf.png</icon>
               <property name="Theme.Setting">Brown Dwarf</property>
               <property name="Theme.Stops">#160C14  ·  #291723  ·  #E6A8CA  ·  #E6A8CA</property>
@@ -652,7 +742,7 @@
             </item>
             <item>
               <label>Solar Flare</label>
-              <thumb>themes/previews/solar-flare.png</thumb>
+              <thumb>themes/previews/solar-flare.jpg</thumb>
               <icon>themes/swatches/solar-flare.png</icon>
               <property name="Theme.Setting">Solar Flare</property>
               <property name="Theme.Stops">#170F0A  ·  #2B1C14  ·  #FFBD86  ·  #FFBD86</property>
@@ -689,7 +779,7 @@
               <height>64</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_body_large</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
             <control type="label">
               <left>562</left>
@@ -710,7 +800,7 @@
               <width>660</width>
               <height>64</height>
               <visible>!Control.HasFocus(620)</visible>
-              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -750,7 +840,7 @@
               <height>64</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_body_large</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
             <control type="label">
               <left>562</left>
@@ -767,7 +857,7 @@
           <content>
             <item>
               <label>Andromeda</label>
-              <thumb>themes/previews/andromeda.png</thumb>
+              <thumb>themes/previews/andromeda.jpg</thumb>
               <icon>themes/swatches/andromeda.png</icon>
               <property name="Theme.Setting">Andromeda</property>
               <property name="Theme.Stops">#0B101B  ·  #12223A  ·  #EFD19A  ·  #9EC9FF</property>
@@ -775,7 +865,7 @@
             </item>
             <item>
               <label>Orion</label>
-              <thumb>themes/previews/orion.png</thumb>
+              <thumb>themes/previews/orion.jpg</thumb>
               <icon>themes/swatches/orion.png</icon>
               <property name="Theme.Setting">Orion</property>
               <property name="Theme.Stops">#100D1B  ·  #27172F  ·  #F3ADD1  ·  #9ADCE8</property>
@@ -783,7 +873,7 @@
             </item>
             <item>
               <label>Crab Nebula</label>
-              <thumb>themes/previews/crab-nebula.png</thumb>
+              <thumb>themes/previews/crab-nebula.jpg</thumb>
               <icon>themes/swatches/crab-nebula.png</icon>
               <property name="Theme.Setting">Crab Nebula</property>
               <property name="Theme.Stops">#091319  ·  #112A32  ·  #FFBC91  ·  #8DDDEB</property>
@@ -791,7 +881,7 @@
             </item>
             <item>
               <label>Carina</label>
-              <thumb>themes/previews/carina.png</thumb>
+              <thumb>themes/previews/carina.jpg</thumb>
               <icon>themes/swatches/carina.png</icon>
               <property name="Theme.Setting">Carina</property>
               <property name="Theme.Stops">#0A101B  ·  #12263C  ·  #F4BE89  ·  #9EC9F4</property>
@@ -799,7 +889,7 @@
             </item>
             <item>
               <label>Horsehead</label>
-              <thumb>themes/previews/horsehead.png</thumb>
+              <thumb>themes/previews/horsehead.jpg</thumb>
               <icon>themes/swatches/horsehead.png</icon>
               <property name="Theme.Setting">Horsehead</property>
               <property name="Theme.Stops">#140D16  ·  #2C1724  ·  #F0A5AF  ·  #D9B08B</property>
@@ -807,7 +897,7 @@
             </item>
             <item>
               <label>Pillars of Creation</label>
-              <thumb>themes/previews/pillars-of-creation.png</thumb>
+              <thumb>themes/previews/pillars-of-creation.jpg</thumb>
               <icon>themes/swatches/pillars-of-creation.png</icon>
               <property name="Theme.Setting">Pillars of Creation</property>
               <property name="Theme.Stops">#0A1318  ·  #112A30  ·  #ABD8A3  ·  #D3B17F</property>
@@ -844,7 +934,7 @@
               <height>64</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_body_large</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
             <control type="label">
               <left>562</left>
@@ -865,7 +955,7 @@
               <width>660</width>
               <height>64</height>
               <visible>!Control.HasFocus(621)</visible>
-              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -905,7 +995,7 @@
               <height>64</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_body_large</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
             <control type="label">
               <left>562</left>
@@ -922,7 +1012,7 @@
           <content>
             <item>
               <label>Ultraviolet</label>
-              <thumb>themes/previews/ultraviolet.png</thumb>
+              <thumb>themes/previews/ultraviolet.jpg</thumb>
               <icon>themes/swatches/ultraviolet.png</icon>
               <property name="Theme.Setting">Ultraviolet</property>
               <property name="Theme.Stops">#1C023E  ·  #6307AD  ·  #8327EA  ·  #E551C2</property>
@@ -930,7 +1020,7 @@
             </item>
             <item>
               <label>Rose</label>
-              <thumb>themes/previews/rose.png</thumb>
+              <thumb>themes/previews/rose.jpg</thumb>
               <icon>themes/swatches/rose.png</icon>
               <property name="Theme.Setting">Rose</property>
               <property name="Theme.Stops">#0B0B1E  ·  #3A2A8C  ·  #E0577E  ·  #FFC58F</property>
@@ -938,7 +1028,7 @@
             </item>
             <item>
               <label>Dusk</label>
-              <thumb>themes/previews/dusk.png</thumb>
+              <thumb>themes/previews/dusk.jpg</thumb>
               <icon>themes/swatches/dusk.png</icon>
               <property name="Theme.Setting">Dusk</property>
               <property name="Theme.Stops">#0D1B4C  ·  #6D4CE8  ·  #FF7A59  ·  #FFD29D</property>
@@ -946,7 +1036,7 @@
             </item>
             <item>
               <label>Sunset</label>
-              <thumb>themes/previews/sunset.png</thumb>
+              <thumb>themes/previews/sunset.jpg</thumb>
               <icon>themes/swatches/sunset.png</icon>
               <property name="Theme.Setting">Sunset</property>
               <property name="Theme.Stops">#14002E  ·  #5A189A  ·  #FF6D00  ·  #FFD60A</property>
@@ -954,7 +1044,7 @@
             </item>
             <item>
               <label>Tangerine</label>
-              <thumb>themes/previews/tangerine.png</thumb>
+              <thumb>themes/previews/tangerine.jpg</thumb>
               <icon>themes/swatches/tangerine.png</icon>
               <property name="Theme.Setting">Tangerine</property>
               <property name="Theme.Stops">#FE4801  ·  #FB6001  ·  #FDAE01  ·  #FEDB91</property>
@@ -962,7 +1052,7 @@
             </item>
             <item>
               <label>Amber</label>
-              <thumb>themes/previews/amber.png</thumb>
+              <thumb>themes/previews/amber.jpg</thumb>
               <icon>themes/swatches/amber.png</icon>
               <property name="Theme.Setting">Amber</property>
               <property name="Theme.Stops">#691502  ·  #FEA403  ·  #FECA2B  ·  #F8FAEE</property>
@@ -970,7 +1060,7 @@
             </item>
             <item>
               <label>Candy</label>
-              <thumb>themes/previews/candy.png</thumb>
+              <thumb>themes/previews/candy.jpg</thumb>
               <icon>themes/swatches/candy.png</icon>
               <property name="Theme.Setting">Candy</property>
               <property name="Theme.Stops">#A18CD1  ·  #FBC2EB  ·  #FF9A9E  ·  #FAD0C4</property>
@@ -978,7 +1068,7 @@
             </item>
             <item>
               <label>Blush</label>
-              <thumb>themes/previews/blush.png</thumb>
+              <thumb>themes/previews/blush.jpg</thumb>
               <icon>themes/swatches/blush.png</icon>
               <property name="Theme.Setting">Blush</property>
               <property name="Theme.Stops">#4250D8  ·  #4096E4  ·  #CDD7E0  ·  #FDA5F0</property>
@@ -986,7 +1076,7 @@
             </item>
             <item>
               <label>Reef</label>
-              <thumb>themes/previews/reef.png</thumb>
+              <thumb>themes/previews/reef.jpg</thumb>
               <icon>themes/swatches/reef.png</icon>
               <property name="Theme.Setting">Reef</property>
               <property name="Theme.Stops">#015C88  ·  #02C4A1  ·  #91E0F7  ·  #F0C0FD</property>
@@ -994,7 +1084,7 @@
             </item>
             <item>
               <label>Lagoon</label>
-              <thumb>themes/previews/lagoon.png</thumb>
+              <thumb>themes/previews/lagoon.jpg</thumb>
               <icon>themes/swatches/lagoon.png</icon>
               <property name="Theme.Setting">Lagoon</property>
               <property name="Theme.Stops">#03045E  ·  #0077B6  ·  #00B4D8  ·  #CAF0F8</property>
@@ -1002,7 +1092,7 @@
             </item>
             <item>
               <label>Neon</label>
-              <thumb>themes/previews/neon.png</thumb>
+              <thumb>themes/previews/neon.jpg</thumb>
               <icon>themes/swatches/neon.png</icon>
               <property name="Theme.Setting">Neon</property>
               <property name="Theme.Stops">#0A0A12  ·  #7C3AED  ·  #EC4899  ·  #22D3EE</property>
@@ -1010,7 +1100,7 @@
             </item>
             <item>
               <label>Ember</label>
-              <thumb>themes/previews/ember.png</thumb>
+              <thumb>themes/previews/ember.jpg</thumb>
               <icon>themes/swatches/ember.png</icon>
               <property name="Theme.Setting">Ember</property>
               <property name="Theme.Stops">#5A0104  ·  #FE0102  ·  #FD9503  ·  #FDE9D6</property>
@@ -1018,7 +1108,7 @@
             </item>
             <item>
               <label>Peach</label>
-              <thumb>themes/previews/peach.png</thumb>
+              <thumb>themes/previews/peach.jpg</thumb>
               <icon>themes/swatches/peach.png</icon>
               <property name="Theme.Setting">Peach</property>
               <property name="Theme.Stops">#9D8189  ·  #F4ACB7  ·  #FFCAD4  ·  #FFE5D9</property>
@@ -1026,7 +1116,7 @@
             </item>
             <item>
               <label>Sky</label>
-              <thumb>themes/previews/sky.png</thumb>
+              <thumb>themes/previews/sky.jpg</thumb>
               <icon>themes/swatches/sky.png</icon>
               <property name="Theme.Setting">Sky</property>
               <property name="Theme.Stops">#2A5CE6  ·  #5B83EB  ·  #8EAAF0  ·  #FFFFFF</property>
@@ -1034,7 +1124,7 @@
             </item>
             <item>
               <label>Mint</label>
-              <thumb>themes/previews/mint.png</thumb>
+              <thumb>themes/previews/mint.jpg</thumb>
               <icon>themes/swatches/mint.png</icon>
               <property name="Theme.Setting">Mint</property>
               <property name="Theme.Stops">#04140F  ·  #0B3D2E  ·  #2DD4A3  ·  #E6FFF7</property>
@@ -1042,7 +1132,7 @@
             </item>
             <item>
               <label>Horizon</label>
-              <thumb>themes/previews/horizon.png</thumb>
+              <thumb>themes/previews/horizon.jpg</thumb>
               <icon>themes/swatches/horizon.png</icon>
               <property name="Theme.Setting">Horizon</property>
               <property name="Theme.Stops">#0A0D14  ·  #0C3A78  ·  #2F8FD8  ·  #EFC794</property>
@@ -1050,7 +1140,7 @@
             </item>
             <item>
               <label>Lime</label>
-              <thumb>themes/previews/lime.png</thumb>
+              <thumb>themes/previews/lime.jpg</thumb>
               <icon>themes/swatches/lime.png</icon>
               <property name="Theme.Setting">Lime</property>
               <property name="Theme.Stops">#0B0B0B  ·  #1C2A06  ·  #C9F31D  ·  #F6FFD9</property>
@@ -1058,7 +1148,7 @@
             </item>
             <item>
               <label>Orchid</label>
-              <thumb>themes/previews/orchid.png</thumb>
+              <thumb>themes/previews/orchid.jpg</thumb>
               <icon>themes/swatches/orchid.png</icon>
               <property name="Theme.Setting">Orchid</property>
               <property name="Theme.Stops">#704495  ·  #FE2785  ·  #FE687D  ·  #CFD1DD</property>
@@ -1066,7 +1156,7 @@
             </item>
             <item>
               <label>Citrus</label>
-              <thumb>themes/previews/citrus.png</thumb>
+              <thumb>themes/previews/citrus.jpg</thumb>
               <icon>themes/swatches/citrus.png</icon>
               <property name="Theme.Setting">Citrus</property>
               <property name="Theme.Stops">#2B3378  ·  #0278C2  ·  #F0FEA6  ·  #FFED03</property>
@@ -1074,7 +1164,7 @@
             </item>
             <item>
               <label>Absinthe</label>
-              <thumb>themes/previews/absinthe.png</thumb>
+              <thumb>themes/previews/absinthe.jpg</thumb>
               <icon>themes/swatches/absinthe.png</icon>
               <property name="Theme.Setting">Absinthe</property>
               <property name="Theme.Stops">#024516  ·  #06D4CB  ·  #D1E77D  ·  #F6CCE9</property>
@@ -1176,7 +1266,7 @@
               <height>64</height>
               <label>$LOCALIZE[31908]</label>
               <font>font_body_large</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
             <control type="label">
               <left>492</left>
@@ -1265,7 +1355,7 @@
               <height>64</height>
               <label>$LOCALIZE[31909]</label>
               <font>font_body_large</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
             <control type="label">
               <left>492</left>
@@ -1354,7 +1444,7 @@
               <height>64</height>
               <label>$LOCALIZE[31910]</label>
               <font>font_body_large</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
             <control type="label">
               <left>492</left>
@@ -1443,7 +1533,7 @@
               <height>64</height>
               <label>$LOCALIZE[31911]</label>
               <font>font_body_large</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
             <control type="label">
               <left>492</left>
@@ -1524,7 +1614,7 @@
               <height>64</height>
               <label>$LOCALIZE[31912]</label>
               <font>font_body_large</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
           </control>
           <control type="group">
@@ -1595,7 +1685,7 @@
               <height>64</height>
               <label>$LOCALIZE[31913]</label>
               <font>font_body_large</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
             <control type="label">
               <left>552</left>
@@ -1622,7 +1712,7 @@
           <top>0</top>
           <width>880</width>
           <height>495</height>
-          <texture>$VAR[ThemePickerPreview]</texture>
+          <texture background="true">$VAR[ThemePickerPreview]</texture>
         </control>
         <control type="label">
           <left>0</left>
@@ -1631,7 +1721,7 @@
           <height>56</height>
           <label>$VAR[ThemePickerName]</label>
           <font>font_heading</font>
-          <textcolor>$VAR[ColorFrost]</textcolor>
+          <textcolor>frost</textcolor>
         </control>
         <control type="label">
           <left>0</left>
@@ -1714,7 +1804,7 @@
           <height>50</height>
           <label>$LOCALIZE[31907]</label>
           <font>font_heading</font>
-          <textcolor>$VAR[ManualPreviewFrost]</textcolor>
+          <textcolor>frost</textcolor>
         </control>
         <control type="label">
           <left>96</left>
@@ -1753,7 +1843,7 @@
           <height>64</height>
           <label>$LOCALIZE[31913]</label>
           <font>font_label_large</font>
-          <textcolor>$VAR[ManualPreviewFrost]</textcolor>
+          <textcolor>frost</textcolor>
           <align>center</align>
         </control>
         <control type="image">
@@ -1770,7 +1860,7 @@
           <width>688</width>
           <height>8</height>
           <texture>progress_track.png</texture>
-          <colordiffuse>$VAR[ColorHighlight]</colordiffuse>
+          <colordiffuse>highlight</colordiffuse>
         </control>
         <control type="image">
           <left>96</left>

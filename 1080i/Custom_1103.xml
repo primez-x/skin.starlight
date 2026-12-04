@@ -23,7 +23,7 @@
         <width>300</width>
         <height>300</height>
         <aspectratio scalediffuse="false">scale</aspectratio>
-        <texture diffuse="circle_mask.png">$VAR[PersonPortrait]</texture>
+        <texture background="true" diffuse="circle_mask.png">$VAR[PersonPortrait]</texture>
       </control>
       <control type="image">
         <left>-48</left>
@@ -56,7 +56,7 @@
         <height>120</height>
         <font>font_body_large</font>
         <label>$VAR[PersonBiography]</label>
-        <textcolor>$VAR[ColorFrost]</textcolor>
+        <textcolor>frost</textcolor>
         <autoscroll>false</autoscroll>
       </control>
       <control type="image">

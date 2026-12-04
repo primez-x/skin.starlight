@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
-  <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <defaultcontrol always="true">8</defaultcontrol>
   <onload>RunScript(special://skin/resources/info.py,initialize)</onload>
   <onunload>ClearProperty(Starlight.Info.More)</onunload>
@@ -20,7 +19,7 @@
         <height>160</height>
         <aspectratio align="left" aligny="center">keep</aspectratio>
         <visible>!String.IsEmpty(ListItem.Art(clearlogo)) | !String.IsEmpty(ListItem.Art(tvshow.clearlogo))</visible>
-        <texture>$VAR[InfoLogo]</texture>
+        <texture background="true">$VAR[InfoLogo]</texture>
       </control>
       <control type="label">
         <left>0</left>
@@ -45,7 +44,7 @@
           <height>40</height>
           <label>$VAR[InfoYear]</label>
           <font>font_body</font>
-          <textcolor>$VAR[ColorFrost]</textcolor>
+          <textcolor>frost</textcolor>
           <visible>Integer.IsGreater(ListItem.Year,0)</visible>
         </control>
         <control type="label">
@@ -134,7 +133,7 @@
         <width>780</width>
         <height>114</height>
         <font>font_body_large</font>
-        <textcolor>$VAR[ColorFrost]</textcolor>
+        <textcolor>frost</textcolor>
         <label>$INFO[ListItem.Plot]</label>
         <autoscroll>false</autoscroll>
         <animation effect="slide" start="0,0" end="0,-42" time="0" condition="!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + [String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)]">Conditional</animation>
@@ -162,7 +161,7 @@
           <height>34</height>
           <label>$INFO[ListItem.Director]</label>
           <font>font_body</font>
-          <textcolor>$VAR[ColorFrost]</textcolor>
+          <textcolor>frost</textcolor>
           <visible>!String.IsEmpty(ListItem.Director)</visible>
         </control>
         <control type="label">
@@ -182,7 +181,7 @@
           <height>34</height>
           <label>$INFO[Container(250).ListItem(0).Label]$INFO[Container(250).ListItem(1).Label, · ,]$INFO[Container(250).ListItem(2).Label, · ,]</label>
           <font>font_body</font>
-          <textcolor>$VAR[ColorFrost]</textcolor>
+          <textcolor>frost</textcolor>
           <visible>Integer.IsGreater(Container(250).NumItems,0)</visible>
         </control>
       </control>
@@ -247,7 +246,7 @@
             <width>390</width>
             <height>64</height>
             <visible>!ControlGroup(400).HasFocus</visible>
-            <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
+            <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
           </control>
           <control type="button" id="9">
             <left>0</left>
@@ -269,7 +268,7 @@
             <top>20</top>
             <width>24</width>
             <height>24</height>
-            <texture colordiffuse="$VAR[ColorHighlight]">icons/play.png</texture>
+            <texture colordiffuse="highlight">icons/play.png</texture>
           </control>
           <control type="label">
             <left>56</left>
@@ -285,7 +284,7 @@
             <width>90</width>
             <height>5</height>
             <visible>!String.IsEmpty(Window.Property(Starlight.Info.Resume))</visible>
-            <texturebg border="progress_border" colordiffuse="$VAR[ColorHighlight]">progress_track.png</texturebg>
+            <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
             <midtexture border="progress_border" colordiffuse="$VAR[ColorAccent]">progress_gold.png</midtexture>
             <lefttexture />
             <righttexture colordiffuse="$VAR[ColorFocusGlow]">progress_playhead.png</righttexture>
@@ -338,7 +337,7 @@
             <width>390</width>
             <height>64</height>
             <visible>!ControlGroup(400).HasFocus</visible>
-            <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
+            <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
           </control>
           <control type="button" id="8">
             <left>0</left>
@@ -360,7 +359,7 @@
             <top>20</top>
             <width>24</width>
             <height>24</height>
-            <texture colordiffuse="$VAR[ColorHighlight]">icons/play.png</texture>
+            <texture colordiffuse="highlight">icons/play.png</texture>
           </control>
           <control type="label">
             <left>56</left>
@@ -376,7 +375,7 @@
             <width>90</width>
             <height>5</height>
             <visible>!String.IsEmpty(Window.Property(Starlight.Info.Resume))</visible>
-            <texturebg border="progress_border" colordiffuse="$VAR[ColorHighlight]">progress_track.png</texturebg>
+            <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
             <midtexture border="progress_border" colordiffuse="$VAR[ColorAccent]">progress_gold.png</midtexture>
             <lefttexture />
             <righttexture colordiffuse="$VAR[ColorFocusGlow]">progress_playhead.png</righttexture>
@@ -407,10 +406,10 @@
           <height>64</height>
           <font>font_label_large</font>
           <label>$VAR[InfoProviderLabel]</label>
-          <textcolor>$VAR[ColorFrost]</textcolor>
-          <focusedcolor>$VAR[ColorFrost]</focusedcolor>
+          <textcolor>frost</textcolor>
+          <focusedcolor>frost</focusedcolor>
           <texturefocus border="focus_border" colordiffuse="$VAR[ColorFocusBtn]">focus_button_mask.png</texturefocus>
-          <texturenofocus border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texturenofocus>
+          <texturenofocus border="capsule_border" colordiffuse="highlight">frost_fill.png</texturenofocus>
           <visible>String.IsEqual(Window.Property(Starlight.Info.Provider),true) + !String.IsEmpty(Window.Property(Starlight.Info.ProviderKey))</visible>
           <enable>!String.IsEqual(Window(home).Property(PKC.Watchlist.Detail.Identity),Window.Property(Starlight.Info.ProviderIdentity)) | String.IsEmpty(Window(home).Property(PKC.Watchlist.Detail.Pending))</enable>
           <onclick>RunPlugin(plugin://plugin.video.plexkodiconnect/starlight/watchlist?rating_key=$INFO[Window.Property(Starlight.Info.ProviderKey)]&amp;action=$VAR[InfoProviderAction]&amp;type=$INFO[Window.Property(Starlight.Info.ProviderType)])</onclick>
@@ -530,7 +529,7 @@
         </include>
         <onright>250</onright>
         <visible>[String.IsEqual(Window.Property(Starlight.Info.Provider),true) | ![String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)] | String.IsEqual(Window.Property(Starlight.Info.Cast),true)] + !String.IsEmpty(Window.Property(Starlight.Info.Ready))</visible>
-        <content target="videos" browse="never">$INFO[Window.Property(Starlight.Info.CastPath)]</content>
+        <content target="videos" browse="never">$VAR[InfoCastContent]</content>
         <itemlayout width="180" height="250">
           <include content="InfoCastLayout">
             <param name="selected" value="false" />
@@ -559,7 +558,7 @@
         </include>
         <onright>550</onright>
         <visible>!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + [String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)] + !String.IsEmpty(Window.Property(Starlight.Info.Ready)) + !String.IsEqual(Window.Property(Starlight.Info.Cast),true)</visible>
-        <content target="videos" browse="never">plugin://skin.starlight/?source=infoepisodes&amp;showid=$INFO[Window.Property(Starlight.Info.ShowID)]&amp;season=$INFO[Window.Property(Starlight.Info.Season)]&amp;revision=$INFO[Window.Property(Starlight.Info.Revision)]</content>
+        <content target="videos" browse="never">$VAR[InfoEpisodesContent]</content>
         <itemlayout width="420" height="376">
           <include content="InfoEpisodeLayout">
             <param name="selected" value="false" />
@@ -618,7 +617,7 @@
             <param name="fallback" value="560" />
           </include>
           <onright>560</onright>
-          <content browse="never">plugin://skin.starlight/?source=seasons&amp;record=$INFO[Window.Property(Starlight.Info.DBID)]&amp;ready=$INFO[Window.Property(Starlight.Info.Ready)]</content>
+          <content browse="never">$VAR[InfoSeasonsContent]</content>
           <itemlayout width="126" height="48">
             <control type="image">
               <left>0</left>
@@ -626,7 +625,7 @@
               <width>118</width>
               <height>48</height>
               <visible>!Control.HasFocus(560) + String.IsEqual(ListItem.Property(Starlight.Season),Window.Property(Starlight.Info.Season))</visible>
-              <texture border="tab_border" colordiffuse="$VAR[ColorHighlight]">tab_fill.png</texture>
+              <texture border="tab_border" colordiffuse="highlight">tab_fill.png</texture>
             </control>
             <control type="label">
               <left>0</left>
@@ -645,7 +644,7 @@
               <width>118</width>
               <height>48</height>
               <visible>!Control.HasFocus(560) + String.IsEqual(ListItem.Property(Starlight.Season),Window.Property(Starlight.Info.Season))</visible>
-              <texture border="tab_border" colordiffuse="$VAR[ColorHighlight]">tab_fill.png</texture>
+              <texture border="tab_border" colordiffuse="highlight">tab_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>

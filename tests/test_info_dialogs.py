@@ -114,7 +114,9 @@ class WindowTests(unittest.TestCase):
         gui, xbmc, plugin = Mock(), Mock(), Mock()
         namespace = {'xbmcgui':gui, 'xbmc':xbmc, 'xbmcplugin':plugin,
                      'playback':lambda row:{'progress':0, 'resume':0, 'minutes':0},
-                     'duration_label':lambda *args:'0 m', 'cached_blurred_art':lambda path:path}
+                     'duration_label':lambda *args:'0 m', 'BLUR_FALLBACK':'',
+                     'blurred_paths':lambda arts:{art:art for art in arts},
+                     'video_backdrop':lambda row:''}
         exec(compile(ast.Module(body=[function], type_ignores=[]), '<cards>', 'exec'), namespace)
         namespace['add_videos'](1, [{'media':'movie', 'movieid':1, 'title':'Orbit',
                                     'role':'Executive Producer', 'year':2026}], 'person')
@@ -146,7 +148,8 @@ class WindowTests(unittest.TestCase):
         land = Mock()
         namespace = {'xbmc':xbmc, 'xbmcgui':gui, 'INFO':12003,
                      'time':Mock(monotonic_ns=lambda:42), 're':re,
-                     'cached_blurred_art':lambda path:path, 'rpc':native,
+                     'cached_blurred_art':lambda path:path, 'BLUR_FALLBACK':'',
+                     'blurred_paths':lambda arts, warm=True:{art:art for art in arts}, 'rpc':native,
                      'library_id':native, 'land':land}
         exec(compile(ast.Module(body=[function], type_ignores=[]), '<info>', 'exec'), namespace)
         namespace['initialize']()

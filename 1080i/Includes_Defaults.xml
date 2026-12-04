@@ -2,8 +2,8 @@
 <includes>
   <default type="label">
     <font>font_body</font>
-    <textcolor>$VAR[ColorFrost]</textcolor>
-    <selectedcolor>$VAR[ColorFrost]</selectedcolor>
+    <textcolor>frost</textcolor>
+    <selectedcolor>frost</selectedcolor>
     <aligny>center</aligny>
     <height>40</height>
     <scroll>false</scroll>
@@ -15,8 +15,8 @@
   <default type="button">
     <height>control_height</height>
     <font>font_label_large</font>
-    <textcolor>$VAR[ColorFrost]</textcolor>
-    <focusedcolor>$VAR[ColorFrost]</focusedcolor>
+    <textcolor>frost</textcolor>
+    <focusedcolor>frost</focusedcolor>
     <disabledcolor>$VAR[ColorMist]</disabledcolor>
     <align>center</align>
     <aligny>center</aligny>

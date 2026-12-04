@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
-  <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <zorder>61</zorder>
   <controls>
     <control type="group">
@@ -38,7 +37,7 @@
         <top>31</top>
         <width>26</width>
         <height>26</height>
-        <texture colordiffuse="$VAR[ColorHighlight]">icons/notification.png</texture>
+        <texture colordiffuse="highlight">icons/notification.png</texture>
       </control>
       <control type="label" id="401">
         <left>88</left>

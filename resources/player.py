@@ -7,8 +7,11 @@ import time
 import xbmc
 import xbmcgui
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-sys.path.insert(0, str(Path(__file__).resolve().parent / 'lib'))
+_RES = str(Path(__file__).resolve().parent)
+_LIB = str(Path(__file__).resolve().parent / 'lib')
+for _entry in (_LIB, _RES):
+    if _entry not in sys.path:
+        sys.path.insert(0, _entry)
 from home import cached_blurred_art, rpc
 from player_content import (
     audio_state, pill_geometry, play_queue_item, queue_snapshot,
@@ -17,6 +20,7 @@ from player_content import (
 
 VISUALISATION = 12006
 QUEUE = 11104
+QUEUE_RETRY = 2.0
 
 
 def monitor_stage():
@@ -36,7 +40,9 @@ def monitor_stage():
         if art != previous_art:
             home.setProperty('Starlight.Player.Blurred', cached_blurred_art(art))
             previous_art = art
-        if xbmc.getCondVisibility('Window.IsActive(visualisation)'):
+        pill_active = (home.getProperty('Starlight.NextTrack.Active') == 'true'
+                       or bool(home.getProperty('Starlight.NextTrack.Progress')))
+        if pill_active and xbmc.getCondVisibility('Window.IsActive(visualisation)'):
             # Fresh wrappers read the native auto-width label after GUI text layout.
             window = xbmcgui.Window(VISUALISATION)
             title_width = min(1000, window.getControl(601).getWidth())
@@ -79,13 +85,14 @@ def queue_listing(handle, args):
         xbmcplugin.endOfDirectory(handle, succeeded=False)
         return
     snapshot = json.loads(xbmcgui.Window(QUEUE).getProperty('Starlight.Queue.Items') or '{}')
+    action_label = xbmc.getLocalizedString(31201)
     for row in snapshot.get(key, [])[:100]:
         title = row.get('title') or row.get('label') or Path(row.get('file', '')).stem
         item = xbmcgui.ListItem(label=title, label2=track_artist(row), path=row.get('file', ''))
         # JSON-RPC fills art only for library items. The player label also finds folder art.
         thumb = track_thumb(row) or xbmc.getInfoLabel('MusicPlayer.Position(%d).Cover' % row['position'])
         item.setArt({'thumb': '' if thumb == 'DefaultAlbumCover.png' else thumb})
-        item.setProperty('Starlight.Action', xbmc.getLocalizedString(31201))
+        item.setProperty('Starlight.Action', action_label)
         formatted = track_duration(row.get('duration'))
         if formatted:
             item.setProperty('Starlight.Time', formatted)
@@ -96,11 +103,30 @@ def queue_listing(handle, args):
 
 
 class QueueMonitor(xbmc.Monitor):
-    revision = 0
+    def __init__(self):
+        super().__init__()
+        self.revision = 0
+        self.dirty = True
 
     def onNotification(self, sender, method, data):
-        if method.startswith(('Playlist.', 'Player.OnPlay', 'Player.OnAVStart', 'Player.OnStop', 'Player.OnPropertyChanged')):
+        if method.startswith(('Playlist.', 'Player.OnPlay', 'Player.OnAVStart', 'Player.OnStop',
+                              'Player.OnPropertyChanged', 'Player.OnQueueNextItem', 'Player.OnResume')):
             self.revision += 1
+            self.dirty = True
+
+
+def _queue_signal():
+    get_label = getattr(xbmc, 'getInfoLabel', None)
+    if get_label is None:
+        return None
+    return (
+        xbmc.getCondVisibility('Player.HasAudio'),
+        get_label('MusicPlayer.PlaylistPosition'),
+        get_label('MusicPlayer.PlaylistLength'),
+        xbmc.getCondVisibility('Playlist.IsRandom'),
+        xbmc.getCondVisibility('Playlist.IsRepeat'),
+        xbmc.getCondVisibility('Playlist.IsRepeatOne'),
+    )
 
 
 def monitor_queue():
@@ -110,40 +136,52 @@ def monitor_queue():
     window.clearProperty('Starlight.Queue.Ready')
     monitor = QueueMonitor()
     previous = None
+    previous_signal = None
     first = True
+    # A failed read tries again after QUEUE_RETRY seconds, so a transient RPC error recovers.
+    retry_at = None
     while xbmc.getCondVisibility(f'Window.IsActive({QUEUE})') and window.getProperty('Starlight.Queue.Request') == token:
-        try:
-            state = audio_state(rpc)
-            current = state, monitor.revision
-            if current != previous:
-                snapshot = queue_snapshot(rpc) if state else None
+        signal = _queue_signal()
+        retry = retry_at is not None and time.monotonic() >= retry_at
+        if (first and retry_at is None) or monitor.dirty or signal != previous_signal or retry:
+            monitor.dirty = False
+            previous_signal = signal
+            try:
+                state = audio_state(rpc)
+                current = state, monitor.revision
+                if current != previous:
+                    snapshot = queue_snapshot(rpc) if state else None
+                    if not xbmc.getCondVisibility(f'Window.IsActive({QUEUE})') or window.getProperty('Starlight.Queue.Request') != token:
+                        break
+                    window.clearProperty('Starlight.Queue.Error')
+                    populate_queue(window, snapshot)
+                    previous = current
+                    if first or (not snapshot or (not snapshot['next'] and not (snapshot['played'] and xbmc.getCondVisibility('Control.HasFocus(520)')))):
+                        if snapshot and snapshot['next']:
+                            for _ in range(40):
+                                if xbmc.getCondVisibility('Integer.IsGreater(Container(510).NumItems,0)'):
+                                    if not xbmc.getCondVisibility('Control.HasFocus(510) | Control.HasFocus(520)'):
+                                        window.setFocusId(510)
+                                    break
+                                if (not xbmc.getCondVisibility(f'Window.IsActive({QUEUE})')
+                                        or window.getProperty('Starlight.Queue.Request') != token
+                                        or monitor.waitForAbort(0.05)):
+                                    break
+                        elif not xbmc.getCondVisibility('Control.HasFocus(900)'):
+                            window.setFocusId(900)
+                    first = False
+                retry_at = None
+            except (RuntimeError, ValueError, KeyError):
                 if not xbmc.getCondVisibility(f'Window.IsActive({QUEUE})') or window.getProperty('Starlight.Queue.Request') != token:
                     break
-                window.clearProperty('Starlight.Queue.Error')
-                populate_queue(window, snapshot)
-                previous = current
-                if first or (not snapshot or (not snapshot['next'] and not (snapshot['played'] and xbmc.getCondVisibility('Control.HasFocus(520)')))):
-                    if snapshot and snapshot['next']:
-                        for _ in range(40):
-                            if xbmc.getCondVisibility('Integer.IsGreater(Container(510).NumItems,0)'):
-                                if not xbmc.getCondVisibility('Control.HasFocus(510) | Control.HasFocus(520)'):
-                                    window.setFocusId(510)
-                                break
-                            if (not xbmc.getCondVisibility(f'Window.IsActive({QUEUE})')
-                                    or window.getProperty('Starlight.Queue.Request') != token
-                                    or monitor.waitForAbort(0.05)):
-                                break
-                    elif not xbmc.getCondVisibility('Control.HasFocus(900)'):
-                        window.setFocusId(900)
-                first = False
-        except (RuntimeError, ValueError, KeyError):
-            if not xbmc.getCondVisibility(f'Window.IsActive({QUEUE})') or window.getProperty('Starlight.Queue.Request') != token:
-                break
-            populate_queue(window, None)
-            window.setProperty('Starlight.Queue.Error', 'true')
-            window.setFocusId(900)
-            previous = None
-        if monitor.waitForAbort(1):
+                if retry_at is None:
+                    # Show the error once. A repeated failure keeps the focus where the user put the focus.
+                    populate_queue(window, None)
+                    window.setProperty('Starlight.Queue.Error', 'true')
+                    window.setFocusId(900)
+                previous = None
+                retry_at = time.monotonic() + QUEUE_RETRY
+        if monitor.waitForAbort(.5):
             break
 
 

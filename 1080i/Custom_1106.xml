@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window type="dialog" id="1106">
-  <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <defaultcontrol always="true">600</defaultcontrol>
   <onload condition="String.IsEqual(Window(home).Property(Starlight.Settings.Key),Hub.Navigation)">SetFocus(610)</onload>
   <onload condition="String.IsEqual(Window(home).Property(Starlight.Settings.Key),Home.Art.Mode)">SetFocus(615)</onload>
@@ -32,7 +31,7 @@
       <width>692</width>
       <height>60</height>
       <font>font_heading</font>
-      <textcolor>$VAR[ColorFrost]</textcolor>
+      <textcolor>frost</textcolor>
       <label>$INFO[Window(home).Property(Starlight.Settings.Title)]</label>
     </control>
     <control type="group" id="600">
@@ -50,7 +49,7 @@
             <width>644</width>
             <height>70</height>
             <font>font_body_large</font>
-            <textcolor>$VAR[ColorFrost]</textcolor>
+            <textcolor>frost</textcolor>
             <label>$INFO[ListItem.Label]</label>
           </control>
         </itemlayout>
@@ -75,7 +74,7 @@
             <width>644</width>
             <height>70</height>
             <font>font_body_large</font>
-            <textcolor>$VAR[ColorFrost]</textcolor>
+            <textcolor>frost</textcolor>
             <label>$INFO[ListItem.Label]</label>
           </control>
         </focusedlayout>
@@ -120,7 +119,7 @@
             <width>644</width>
             <height>70</height>
             <font>font_body_large</font>
-            <textcolor>$VAR[ColorFrost]</textcolor>
+            <textcolor>frost</textcolor>
             <label>$INFO[ListItem.Label]</label>
           </control>
         </itemlayout>
@@ -145,7 +144,7 @@
             <width>644</width>
             <height>70</height>
             <font>font_body_large</font>
-            <textcolor>$VAR[ColorFrost]</textcolor>
+            <textcolor>frost</textcolor>
             <label>$INFO[ListItem.Label]</label>
           </control>
         </focusedlayout>

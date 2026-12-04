@@ -32,7 +32,7 @@
         <label>$VAR[SearchField]</label>
         <font>font_heading_small</font>
         <texturefocus border="focus_border" colordiffuse="$VAR[ColorFocusBtn]">focus_button_mask.png</texturefocus>
-        <texturenofocus border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texturenofocus>
+        <texturenofocus border="capsule_border" colordiffuse="highlight">frost_fill.png</texturenofocus>
         <onclick>NotifyAll(skin.starlight,search.keyboard)</onclick>
         <include content="HubUpNav" />
         <ondown>40</ondown>
@@ -246,7 +246,7 @@
         <include content="HubLeftNav" />
         <onright>50</onright>
         <onclick>NotifyAll(skin.starlight,search.recent.$INFO[Container(50).CurrentItem])</onclick>
-        <content target="videos" browse="never">plugin://skin.starlight/?source=searchresults&amp;row=recent&amp;revision=$INFO[Window.Property(Starlight.Search.RecentRevision)]</content>
+        <content target="videos" browse="never">$VAR[SearchContentRecent]</content>
         <itemlayout width="220" height="52">
           <include content="LibraryTab">
             <param name="id" value="50" />
@@ -370,7 +370,7 @@
             <height>36</height>
             <label>$LOCALIZE[31444]</label>
             <font>font_heading_small</font>
-            <textcolor>$VAR[ColorFrost]</textcolor>
+            <textcolor>frost</textcolor>
           </control>
           <control type="fixedlist" id="610">
             <visible allowhiddenfocus="true">true</visible>
@@ -388,7 +388,7 @@
             <onclick>RunScript(script.starlight,search.select,window=11100,control=610)</onclick>
             <onfocus>SetProperty(Starlight.Search.Container,610)</onfocus>
             <onback>SetFocus(9000)</onback>
-            <content target="videos" browse="never">plugin://skin.starlight/?source=searchresults&amp;row=top&amp;revision=$INFO[Window.Property(Starlight.Search.Revision)]</content>
+            <content target="videos" browse="never">$VAR[SearchContentTop]</content>
             <itemlayout width="173" height="310" condition="[Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))]">
               <include content="SearchCompactCard">
                 <param name="id" value="610" />
@@ -428,7 +428,7 @@
             <height>36</height>
             <label>$LOCALIZE[31436]</label>
             <font>font_heading_small</font>
-            <textcolor>$VAR[ColorFrost]</textcolor>
+            <textcolor>frost</textcolor>
           </control>
           <control type="fixedlist" id="611">
             <visible allowhiddenfocus="true">true</visible>
@@ -446,7 +446,7 @@
             <onclick>RunScript(script.starlight,search.select,window=11100,control=611)</onclick>
             <onfocus>SetProperty(Starlight.Search.Container,611)</onfocus>
             <onback>SetFocus(9000)</onback>
-            <content target="videos" browse="never">plugin://skin.starlight/?source=searchresults&amp;row=movies&amp;revision=$INFO[Window.Property(Starlight.Search.Revision)]</content>
+            <content target="videos" browse="never">$VAR[SearchContentMovies]</content>
             <itemlayout width="229" height="392">
               <include content="SearchResultCard">
                 <param name="id" value="611" />
@@ -474,7 +474,7 @@
             <height>36</height>
             <label>$LOCALIZE[31437]</label>
             <font>font_heading_small</font>
-            <textcolor>$VAR[ColorFrost]</textcolor>
+            <textcolor>frost</textcolor>
           </control>
           <control type="fixedlist" id="612">
             <visible allowhiddenfocus="true">true</visible>
@@ -492,7 +492,7 @@
             <onclick>RunScript(script.starlight,search.select,window=11100,control=612)</onclick>
             <onfocus>SetProperty(Starlight.Search.Container,612)</onfocus>
             <onback>SetFocus(9000)</onback>
-            <content target="videos" browse="never">plugin://skin.starlight/?source=searchresults&amp;row=tvshows&amp;revision=$INFO[Window.Property(Starlight.Search.Revision)]</content>
+            <content target="videos" browse="never">$VAR[SearchContentTVShows]</content>
             <itemlayout width="229" height="392">
               <include content="SearchResultCard">
                 <param name="id" value="612" />
@@ -520,7 +520,7 @@
             <height>36</height>
             <label>$LOCALIZE[31438]</label>
             <font>font_heading_small</font>
-            <textcolor>$VAR[ColorFrost]</textcolor>
+            <textcolor>frost</textcolor>
           </control>
           <control type="fixedlist" id="613">
             <visible allowhiddenfocus="true">true</visible>
@@ -538,7 +538,7 @@
             <onclick>RunScript(script.starlight,search.select,window=11100,control=613)</onclick>
             <onfocus>SetProperty(Starlight.Search.Container,613)</onfocus>
             <onback>SetFocus(9000)</onback>
-            <content target="videos" browse="never">plugin://skin.starlight/?source=searchresults&amp;row=episodes&amp;revision=$INFO[Window.Property(Starlight.Search.Revision)]</content>
+            <content target="videos" browse="never">$VAR[SearchContentEpisodes]</content>
             <itemlayout width="229" height="220">
               <include content="SearchResultCard">
                 <param name="id" value="613" />
@@ -566,7 +566,7 @@
             <height>36</height>
             <label>$LOCALIZE[31400]</label>
             <font>font_heading_small</font>
-            <textcolor>$VAR[ColorFrost]</textcolor>
+            <textcolor>frost</textcolor>
           </control>
           <control type="fixedlist" id="614">
             <visible allowhiddenfocus="true">true</visible>
@@ -584,7 +584,7 @@
             <onclick>RunScript(script.starlight,search.select,window=11100,control=614)</onclick>
             <onfocus>SetProperty(Starlight.Search.Container,614)</onfocus>
             <onback>SetFocus(9000)</onback>
-            <content target="videos" browse="never">plugin://skin.starlight/?source=searchresults&amp;row=music&amp;revision=$INFO[Window.Property(Starlight.Search.Revision)]</content>
+            <content target="videos" browse="never">$VAR[SearchContentMusic]</content>
             <itemlayout width="229" height="304">
               <include content="SearchResultCard">
                 <param name="id" value="614" />
@@ -612,7 +612,7 @@
             <height>36</height>
             <label>$LOCALIZE[31439]</label>
             <font>font_heading_small</font>
-            <textcolor>$VAR[ColorFrost]</textcolor>
+            <textcolor>frost</textcolor>
           </control>
           <control type="fixedlist" id="615">
             <visible allowhiddenfocus="true">true</visible>
@@ -630,7 +630,7 @@
             <onclick>RunScript(script.starlight,search.select,window=11100,control=615)</onclick>
             <onfocus>SetProperty(Starlight.Search.Container,615)</onfocus>
             <onback>SetFocus(9000)</onback>
-            <content target="videos" browse="never">plugin://skin.starlight/?source=searchresults&amp;row=spotify&amp;revision=$INFO[Window.Property(Starlight.Search.Revision)]</content>
+            <content target="videos" browse="never">$VAR[SearchContentSpotify]</content>
             <itemlayout width="229" height="304">
               <include content="SearchResultCard">
                 <param name="id" value="615" />
@@ -658,7 +658,7 @@
             <height>36</height>
             <label>$LOCALIZE[31440]</label>
             <font>font_heading_small</font>
-            <textcolor>$VAR[ColorFrost]</textcolor>
+            <textcolor>frost</textcolor>
           </control>
           <control type="fixedlist" id="616">
             <visible allowhiddenfocus="true">true</visible>
@@ -676,7 +676,7 @@
             <onclick>RunScript(script.starlight,search.select,window=11100,control=616)</onclick>
             <onfocus>SetProperty(Starlight.Search.Container,616)</onfocus>
             <onback>SetFocus(9000)</onback>
-            <content target="videos" browse="never">plugin://skin.starlight/?source=searchresults&amp;row=people&amp;revision=$INFO[Window.Property(Starlight.Search.Revision)]</content>
+            <content target="videos" browse="never">$VAR[SearchContentPeople]</content>
             <itemlayout width="229" height="304">
               <include content="SearchResultCard">
                 <param name="id" value="616" />
@@ -704,7 +704,7 @@
             <height>36</height>
             <label>$LOCALIZE[31441]</label>
             <font>font_heading_small</font>
-            <textcolor>$VAR[ColorFrost]</textcolor>
+            <textcolor>frost</textcolor>
           </control>
           <control type="fixedlist" id="617">
             <visible allowhiddenfocus="true">true</visible>
@@ -722,7 +722,7 @@
             <onclick>RunScript(script.starlight,search.select,window=11100,control=617)</onclick>
             <onfocus>SetProperty(Starlight.Search.Container,617)</onfocus>
             <onback>SetFocus(9000)</onback>
-            <content target="videos" browse="never">plugin://skin.starlight/?source=searchresults&amp;row=collections&amp;revision=$INFO[Window.Property(Starlight.Search.Revision)]</content>
+            <content target="videos" browse="never">$VAR[SearchContentCollections]</content>
             <itemlayout width="229" height="392">
               <include content="SearchResultCard">
                 <param name="id" value="617" />
@@ -750,7 +750,7 @@
             <height>36</height>
             <label>$LOCALIZE[31442]</label>
             <font>font_heading_small</font>
-            <textcolor>$VAR[ColorFrost]</textcolor>
+            <textcolor>frost</textcolor>
           </control>
           <control type="fixedlist" id="618">
             <visible allowhiddenfocus="true">true</visible>
@@ -768,7 +768,7 @@
             <onclick>RunScript(script.starlight,search.select,window=11100,control=618)</onclick>
             <onfocus>SetProperty(Starlight.Search.Container,618)</onfocus>
             <onback>SetFocus(9000)</onback>
-            <content target="videos" browse="never">plugin://skin.starlight/?source=searchresults&amp;row=genres&amp;revision=$INFO[Window.Property(Starlight.Search.Revision)]</content>
+            <content target="videos" browse="never">$VAR[SearchContentGenres]</content>
             <itemlayout width="229" height="304">
               <include content="SearchResultCard">
                 <param name="id" value="618" />
@@ -796,7 +796,7 @@
             <height>36</height>
             <label>$LOCALIZE[31443]</label>
             <font>font_heading_small</font>
-            <textcolor>$VAR[ColorFrost]</textcolor>
+            <textcolor>frost</textcolor>
           </control>
           <control type="fixedlist" id="619">
             <visible allowhiddenfocus="true">true</visible>
@@ -814,7 +814,7 @@
             <onclick>RunScript(script.starlight,search.select,window=11100,control=619)</onclick>
             <onfocus>SetProperty(Starlight.Search.Container,619)</onfocus>
             <onback>SetFocus(9000)</onback>
-            <content target="videos" browse="never">plugin://skin.starlight/?source=searchresults&amp;row=plex&amp;revision=$INFO[Window.Property(Starlight.Search.Revision)]</content>
+            <content target="videos" browse="never">$VAR[SearchContentPlex]</content>
             <itemlayout width="229" height="392">
               <include content="SearchResultCard">
                 <param name="id" value="619" />
@@ -845,7 +845,7 @@
         <onclick>RunScript(script.starlight,search.select,window=11100,control=620)</onclick>
         <onfocus>SetProperty(Starlight.Search.Container,620)</onfocus>
         <onback>SetFocus(600)</onback>
-        <content target="videos" browse="never">plugin://skin.starlight/?source=searchresults&amp;row=$INFO[Window.Property(Starlight.Search.Source)]&amp;revision=$INFO[Window.Property(Starlight.Search.Revision)]</content>
+        <content target="videos" browse="never">$VAR[SearchContentFiltered]</content>
         <itemlayout width="229" height="392">
           <include content="SearchResultCard">
             <param name="id" value="620" />

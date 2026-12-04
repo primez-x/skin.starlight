@@ -195,6 +195,11 @@ class HomePreview:
             rows = self.containers.get(int(match[1]), [])
             if match[2] == 'NumItems': return str(len(rows))
             item = rows[0] if rows else {}; text = match[2]
+        elif text.startswith('Container.'):
+            rows = self.containers.get(self.focus, [])
+            rest = text[10:]
+            if rest == 'NumItems': return str(len(rows))
+            item = rows[0] if rows else {}; text = rest
         if text.startswith('ListItem.'):
             text = text[9:]
             for kind, key in [('Art', 'art'), ('Property', 'properties')]:

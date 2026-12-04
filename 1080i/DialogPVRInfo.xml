@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
-  <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <defaultcontrol always="true">800</defaultcontrol>
   <controls>
     <include content="SettingsBackdrop" />
@@ -20,7 +19,7 @@
       <top>484</top>
       <width>140</width>
       <height>58</height>
-      <texture>$INFO[ListItem.Icon]</texture>
+      <texture background="true">$INFO[ListItem.Icon]</texture>
       <aspectratio>keep</aspectratio>
     </control>
     <control type="label">
@@ -29,7 +28,7 @@
       <width>1000</width>
       <height>50</height>
       <font>font_heading_small</font>
-      <textcolor>$VAR[ColorFrost]</textcolor>
+      <textcolor>frost</textcolor>
       <label>$INFO[ListItem.ChannelNumberLabel]  $INFO[ListItem.ChannelName]</label>
     </control>
     <control type="label">

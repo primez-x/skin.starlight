@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
-  <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <zorder>10</zorder>
   <defaultcontrol>9000</defaultcontrol>
   <controls>
@@ -36,7 +35,7 @@
         <top>204</top>
         <width>640</width>
         <height>6</height>
-        <texturebg border="progress_border" colordiffuse="$VAR[ColorHighlight]">progress_track.png</texturebg>
+        <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
         <midtexture border="progress_border" colordiffuse="$VAR[ColorAccent]">progress_gold.png</midtexture>
         <lefttexture />
         <righttexture />

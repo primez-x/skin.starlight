@@ -10,7 +10,7 @@
         <height>36</height>
         <label />
         <font>font_body</font>
-        <textcolor>$VAR[ColorFrost]</textcolor>
+        <textcolor>frost</textcolor>
         <shadowcolor>$VAR[ColorShadowDark]</shadowcolor>
       </control>
       <control type="label" id="11">
@@ -20,7 +20,7 @@
         <height>36</height>
         <label />
         <font>font_body</font>
-        <textcolor>$VAR[ColorFrost]</textcolor>
+        <textcolor>frost</textcolor>
         <shadowcolor>$VAR[ColorShadowDark]</shadowcolor>
       </control>
       <control type="label" id="12">
@@ -30,7 +30,7 @@
         <height>36</height>
         <label />
         <font>font_body</font>
-        <textcolor>$VAR[ColorFrost]</textcolor>
+        <textcolor>frost</textcolor>
         <shadowcolor>$VAR[ColorShadowDark]</shadowcolor>
       </control>
     </control>

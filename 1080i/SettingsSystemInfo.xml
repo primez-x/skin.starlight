@@ -105,7 +105,7 @@
         <width>1560</width>
         <height>44</height>
         <font>font_body</font>
-        <textcolor>$VAR[ColorFrost]</textcolor>
+        <textcolor>frost</textcolor>
         <label />
       </control>
       <control type="label" id="3">
@@ -114,7 +114,7 @@
         <width>1560</width>
         <height>44</height>
         <font>font_body</font>
-        <textcolor>$VAR[ColorFrost]</textcolor>
+        <textcolor>frost</textcolor>
         <label />
       </control>
       <control type="label" id="4">
@@ -123,7 +123,7 @@
         <width>1560</width>
         <height>44</height>
         <font>font_body</font>
-        <textcolor>$VAR[ColorFrost]</textcolor>
+        <textcolor>frost</textcolor>
         <label />
       </control>
       <control type="label" id="5">
@@ -132,7 +132,7 @@
         <width>1560</width>
         <height>44</height>
         <font>font_body</font>
-        <textcolor>$VAR[ColorFrost]</textcolor>
+        <textcolor>frost</textcolor>
         <label />
       </control>
       <control type="label" id="6">
@@ -141,7 +141,7 @@
         <width>1560</width>
         <height>44</height>
         <font>font_body</font>
-        <textcolor>$VAR[ColorFrost]</textcolor>
+        <textcolor>frost</textcolor>
         <label />
       </control>
       <control type="label" id="7">
@@ -150,7 +150,7 @@
         <width>1560</width>
         <height>44</height>
         <font>font_body</font>
-        <textcolor>$VAR[ColorFrost]</textcolor>
+        <textcolor>frost</textcolor>
         <label />
       </control>
       <control type="label" id="8">
@@ -159,7 +159,7 @@
         <width>1560</width>
         <height>44</height>
         <font>font_body</font>
-        <textcolor>$VAR[ColorFrost]</textcolor>
+        <textcolor>frost</textcolor>
         <label />
       </control>
       <control type="label" id="9">
@@ -168,7 +168,7 @@
         <width>1560</width>
         <height>44</height>
         <font>font_body</font>
-        <textcolor>$VAR[ColorFrost]</textcolor>
+        <textcolor>frost</textcolor>
         <label />
       </control>
       <control type="label" id="10">
@@ -177,7 +177,7 @@
         <width>1560</width>
         <height>44</height>
         <font>font_body</font>
-        <textcolor>$VAR[ColorFrost]</textcolor>
+        <textcolor>frost</textcolor>
         <label />
       </control>
       <control type="label" id="11">
@@ -186,7 +186,7 @@
         <width>1560</width>
         <height>44</height>
         <font>font_body</font>
-        <textcolor>$VAR[ColorFrost]</textcolor>
+        <textcolor>frost</textcolor>
         <label />
       </control>
       <control type="label" id="12">
@@ -195,7 +195,7 @@
         <width>1560</width>
         <height>44</height>
         <font>font_body</font>
-        <textcolor>$VAR[ColorFrost]</textcolor>
+        <textcolor>frost</textcolor>
         <label />
       </control>
       <control type="label" id="13">
@@ -204,7 +204,7 @@
         <width>1560</width>
         <height>44</height>
         <font>font_body</font>
-        <textcolor>$VAR[ColorFrost]</textcolor>
+        <textcolor>frost</textcolor>
         <label />
       </control>
       <control type="textbox" id="30">

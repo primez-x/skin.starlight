@@ -17,7 +17,7 @@ def player_textures():
     textures['player/dotted_ring.png'] = ring.resize((size, size), Image.Resampling.LANCZOS)
     halo = Image.new('RGBA', (600, 600))
     ImageDraw.Draw(halo).ellipse((125, 125, 475, 475), outline=(255, 255, 255, 60), width=12)
-    textures['player/halo.png'] = halo.filter(ImageFilter.GaussianBlur(22))
+    textures['player/halo.png'] = halo.filter(ImageFilter.GaussianBlur(22)).resize((150, 150), Image.Resampling.LANCZOS)
     rim = Image.new('RGBA', (972, 972))
     ImageDraw.Draw(rim).ellipse((3, 3, 968, 968), outline=(255, 255, 255, 155), width=5)
     textures['player/cover_rim.png'] = rim.resize((324, 324), Image.Resampling.LANCZOS)
@@ -49,9 +49,11 @@ def player_textures():
     for name, path in paths.items():
         svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + path + '</svg>'
         textures['player/' + name + '.png'] = rasterize(svg, 96, 96).resize((48, 48), Image.Resampling.LANCZOS)
-    album_icon = Image.new('RGBA', (320, 320), (0, 0, 0, 0))
+    album_icon = Image.new('RGBA', (320, 320), (12, 14, 19, 255))
     icon = textures['player/album.png'].resize((160, 160), Image.Resampling.LANCZOS)
-    album_icon.alpha_composite(icon, (80, 80))
+    mist_icon = Image.new('RGBA', icon.size, (180, 190, 204, 255))
+    mist_icon.putalpha(icon.getchannel('A'))
+    album_icon.alpha_composite(mist_icon, (80, 80))
     textures['player/album_placeholder.png'] = album_icon
     default_album = Image.new('RGBA', (320, 320), (16, 16, 18, 255))
     default_album.alpha_composite(icon, (80, 80))

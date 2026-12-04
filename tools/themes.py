@@ -347,23 +347,27 @@ def colors(theme_entry):
     return result
 
 
-# Semantic color variables exposed in Includes_Themes.xml so Manual (Custom) mode
-# overrides every color live via Skin.String(Theme.Custom.<key>) without reloading.
+# Colours identical across every preset and Manual palette; XML references these by literal name.
+INVARIANT_COLORS = frozenset({
+    'frost',
+    'highlight',
+    'frost_fill',
+    'frost_dim',
+    'hairline',
+    'selected_hairline',
+})
+
+# Semantic colour variables exposed in Includes_Themes.xml so Manual (Custom) mode
+# overrides theme-dependent colours live via Window(home).Property(Starlight.Theme.Custom.<key>).
 DYNAMIC_COLOR_VARS = (
     ('ColorAccent', 'accent'),
     ('ColorAccent2', 'accent_2'),
     ('ColorFocusGlow', 'focus_glow'),
     ('ColorSurface', 'surface'),
     ('ColorVoid', 'void'),
-    ('ColorFrost', 'frost'),
     ('ColorMist', 'mist'),
     ('ColorGold', 'gold'),
-    ('ColorHighlight', 'highlight'),
     ('ColorProgress', 'progress'),
-    ('ColorFrostFill', 'frost_fill'),
-    ('ColorFrostDim', 'frost_dim'),
-    ('ColorHairline', 'hairline'),
-    ('ColorSelectedHairline', 'selected_hairline'),
     ('ColorFocusBtn', 'focus_btn'),
     ('ColorGlassBtn', 'glass_btn'),
     ('ColorGlassBase', 'glass_base'),

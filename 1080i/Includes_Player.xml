@@ -9,15 +9,15 @@
     <value>$LOCALIZE[31202]</value>
   </variable>
   <variable name="PlayerShuffleColor">
+    <value condition="Playlist.IsRandom + String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.gold))">$INFO[Window(home).Property(Starlight.Theme.Custom.gold)]</value>
     <value condition="Playlist.IsRandom + String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.gold))">$INFO[Skin.String(Theme.Custom.gold)]</value>
     <value condition="Playlist.IsRandom">gold</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.frost))">$INFO[Skin.String(Theme.Custom.frost)]</value>
     <value>frost</value>
   </variable>
   <variable name="PlayerRepeatColor">
+    <value condition="[Playlist.IsRepeat | Playlist.IsRepeatOne] + String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.gold))">$INFO[Window(home).Property(Starlight.Theme.Custom.gold)]</value>
     <value condition="[Playlist.IsRepeat | Playlist.IsRepeatOne] + String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.gold))">$INFO[Skin.String(Theme.Custom.gold)]</value>
     <value condition="Playlist.IsRepeat | Playlist.IsRepeatOne">gold</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.frost))">$INFO[Skin.String(Theme.Custom.frost)]</value>
     <value>frost</value>
   </variable>
   <variable name="PlayerRepeatIcon">
@@ -31,11 +31,10 @@
     <value>player/heart.png</value>
   </variable>
   <variable name="PlayerHeartColor">
+    <value condition="$EXP[PlayerTrackLiked] + String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.gold))">$INFO[Window(home).Property(Starlight.Theme.Custom.gold)]</value>
     <value condition="$EXP[PlayerTrackLiked] + String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.gold))">$INFO[Skin.String(Theme.Custom.gold)]</value>
     <value condition="$EXP[PlayerTrackLiked]">gold</value>
-    <value condition="$EXP[PlayerLikeAvailable] + String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.frost))">$INFO[Skin.String(Theme.Custom.frost)]</value>
     <value condition="$EXP[PlayerLikeAvailable]">frost</value>
-    <value condition="String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.frost_dim))">$INFO[Skin.String(Theme.Custom.frost_dim)]</value>
     <value>frost_dim</value>
   </variable>
   <variable name="PlayerCountdown">
@@ -89,14 +88,7 @@
         <top>$PARAM[top]</top>
         <width>$PARAM[size]</width>
         <height>$PARAM[size]</height>
-        <texture diffuse="$PARAM[mask]" colordiffuse="$VAR[ColorMist]">player/album_placeholder.png</texture>
-      </control>
-      <control type="image">
-        <left>$PARAM[left]</left>
-        <top>$PARAM[top]</top>
-        <width>$PARAM[size]</width>
-        <height>$PARAM[size]</height>
-        <texture diffuse="$PARAM[mask]">$PARAM[art]</texture>
+        <texture background="true" diffuse="$PARAM[mask]" fallback="player/album_placeholder.png">$PARAM[art]</texture>
         <aspectratio align="center" aligny="center" scalediffuse="false">scale</aspectratio>
       </control>
     </definition>
@@ -115,7 +107,7 @@
         <top>-108</top>
         <width>2304</width>
         <height>1296</height>
-        <texture>$INFO[Window(home).Property(Starlight.Player.Blurred)]</texture>
+        <texture background="true">$INFO[Window(home).Property(Starlight.Player.Blurred)]</texture>
         <colordiffuse>player_art_dim</colordiffuse>
       </control>
       <include content="ThemeBackdropTint" />
@@ -249,7 +241,7 @@
           <height>6</height>
           <info>Player.Progress</info>
           <right>$PARAM[barright]</right>
-          <texturebg border="progress_border" colordiffuse="$VAR[ColorHighlight]">progress_track.png</texturebg>
+          <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
           <midtexture border="progress_border" colordiffuse="$VAR[ColorAccent]">progress_gold.png</midtexture>
           <lefttexture />
           <righttexture />
@@ -320,7 +312,7 @@
             <param name="right" value="411" />
             <param name="up" value="401" />
             <param name="down" value="RunScript(special://skin/resources/player.py,open-queue)" />
-            <param name="action" value="RunScript(script.starlight,music.like)" />
+            <param name="action" value="NotifyAll(script.starlight,music.like)" />
             <param name="top" value="48" />
             <param name="color" value="$VAR[PlayerHeartColor]" />
             <param name="enable" value="$EXP[PlayerLikeAvailable]" />
@@ -335,7 +327,7 @@
               <top>12</top>
               <width>1</width>
               <height>52</height>
-              <texture colordiffuse="$VAR[ColorHighlight]">progress_frost.png</texture>
+              <texture colordiffuse="highlight">progress_frost.png</texture>
               <colordiffuse>29FFFFFF</colordiffuse>
             </control>
           </control>
@@ -409,7 +401,7 @@
               <top>12</top>
               <width>1</width>
               <height>52</height>
-              <texture colordiffuse="$VAR[ColorHighlight]">progress_frost.png</texture>
+              <texture colordiffuse="highlight">progress_frost.png</texture>
               <colordiffuse>29FFFFFF</colordiffuse>
             </control>
           </control>
@@ -480,7 +472,7 @@
             <height>31</height>
             <label>$INFO[Window(home).Property(Starlight.NextTrack.Title)]</label>
             <font>font_label_large</font>
-            <textcolor>$VAR[ColorFrost]</textcolor>
+            <textcolor>frost</textcolor>
           </control>
           <control type="label" id="604">
             <left>0</left>
@@ -497,7 +489,7 @@
           <top>61</top>
           <width>300</width>
           <height>4</height>
-          <texturebg border="progress_border" colordiffuse="$VAR[ColorHighlight]">progress_track.png</texturebg>
+          <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
           <midtexture border="progress_border" colordiffuse="$VAR[ColorAccent]">progress_gold.png</midtexture>
           <lefttexture />
           <righttexture />
@@ -539,7 +531,7 @@
         <top>56</top>
         <width>320</width>
         <height>70</height>
-        <texture>$VAR[PlayerVideoLogo]</texture>
+        <texture background="true">$VAR[PlayerVideoLogo]</texture>
         <aspectratio align="left" aligny="center">keep</aspectratio>
         <visible>!String.IsEmpty(Player.Art(clearlogo)) | !String.IsEmpty(Player.Art(tvshow.clearlogo))</visible>
       </control>
@@ -550,7 +542,7 @@
         <height>70</height>
         <label>$VAR[PlayerVideoTitle]</label>
         <font>font_heading_large</font>
-        <textcolor>$VAR[ColorFrost]</textcolor>
+        <textcolor>frost</textcolor>
         <visible>String.IsEmpty(Player.Art(clearlogo)) + String.IsEmpty(Player.Art(tvshow.clearlogo))</visible>
       </control>
       <control type="label">
@@ -580,7 +572,7 @@
         <height>60</height>
         <label>$INFO[System.Time]</label>
         <font>font_clock</font>
-        <textcolor>$VAR[ColorFrost]</textcolor>
+        <textcolor>frost</textcolor>
         <align>right</align>
       </control>
       <control type="label">
@@ -607,6 +599,48 @@
       </control>
     </definition>
   </include>
+  <include name="QueueCardFocusGlow">
+    <definition>
+      <control type="image">
+        <left>-48</left>
+        <top>-48</top>
+        <width>326</width>
+        <height>326</height>
+        <texture border="card_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_card_glow.png</texture>
+        <visible>Control.HasFocus($PARAM[row])</visible>
+      </control>
+    </definition>
+  </include>
+  <include name="QueueCardFocusOverlay">
+    <definition>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>$PARAM[size]</width>
+        <height>$PARAM[size]</height>
+        <texture border="card_border">focus_card.png</texture>
+        <visible>Control.HasFocus($PARAM[row])</visible>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>$PARAM[size]</width>
+        <height>$PARAM[size]</height>
+        <texture border="card_border" colordiffuse="$VAR[ColorAccent]">focus_card_accent.png</texture>
+        <visible>Control.HasFocus($PARAM[row])</visible>
+      </control>
+      <control type="image">
+        <left>-16</left>
+        <top>222</top>
+        <width>96</width>
+        <height>16</height>
+        <texture colordiffuse="$VAR[ColorFocusGlow]">landing_glint.png</texture>
+        <visible>Control.HasFocus($PARAM[row]) + !Skin.HasSetting(AmbientEffects.Disabled)</visible>
+        <animation effect="slide" start="-28,0" end="28,0" time="400">WindowOpen</animation>
+        <animation effect="fade" start="80" end="0" time="400">WindowOpen</animation>
+      </control>
+    </definition>
+  </include>
   <include name="QueueCard">
     <param name="size" default="230" />
     <param name="focus" default="false" />
@@ -620,44 +654,17 @@
         <animation effect="zoom" start="100" end="110" center="115,230" time="180" condition="$PARAM[focus] + Control.HasFocus($PARAM[row])">Conditional</animation>
         <animation effect="fade" start="100" end="40" time="180" condition="!Control.HasFocus($PARAM[row]) + !$PARAM[focus]">Conditional</animation>
         <animation effect="fade" start="100" end="80" time="180" condition="!Control.HasFocus($PARAM[row]) + $PARAM[focus]">Conditional</animation>
-        <control type="image">
-          <left>-48</left>
-          <top>-48</top>
-          <width>326</width>
-          <height>326</height>
-          <texture border="card_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_card_glow.png</texture>
-          <visible>$PARAM[focus] + Control.HasFocus($PARAM[row])</visible>
-        </control>
+        <include content="QueueCardFocusGlow" condition="$PARAM[focus]">
+          <param name="row" value="$PARAM[row]" />
+        </include>
         <include content="PlayerArt">
           <param name="size" value="$PARAM[size]" />
           <param name="art" value="$INFO[ListItem.Art(thumb)]" />
         </include>
-        <control type="image">
-          <left>0</left>
-          <top>0</top>
-          <width>$PARAM[size]</width>
-          <height>$PARAM[size]</height>
-          <texture border="card_border">focus_card.png</texture>
-          <visible>$PARAM[focus] + Control.HasFocus($PARAM[row])</visible>
-        </control>
-        <control type="image">
-          <left>0</left>
-          <top>0</top>
-          <width>$PARAM[size]</width>
-          <height>$PARAM[size]</height>
-          <texture border="card_border" colordiffuse="$VAR[ColorAccent]">focus_card_accent.png</texture>
-          <visible>$PARAM[focus] + Control.HasFocus($PARAM[row])</visible>
-        </control>
-        <control type="image">
-          <left>-16</left>
-          <top>222</top>
-          <width>96</width>
-          <height>16</height>
-          <texture colordiffuse="$VAR[ColorFocusGlow]">landing_glint.png</texture>
-          <visible>$PARAM[focus] + Control.HasFocus($PARAM[row]) + !Skin.HasSetting(AmbientEffects.Disabled)</visible>
-          <animation effect="slide" start="-28,0" end="28,0" time="400">WindowOpen</animation>
-          <animation effect="fade" start="80" end="0" time="400">WindowOpen</animation>
-        </control>
+        <include content="QueueCardFocusOverlay" condition="$PARAM[focus]">
+          <param name="size" value="$PARAM[size]" />
+          <param name="row" value="$PARAM[row]" />
+        </include>
       </control>
       <control type="label">
         <left>60</left>
@@ -666,7 +673,7 @@
         <height>31</height>
         <label>$INFO[ListItem.Label]</label>
         <font>font_label_semibold</font>
-        <textcolor>$VAR[ColorFrost]</textcolor>
+        <textcolor>frost</textcolor>
         <animation effect="fade" start="100" end="70" time="180" condition="!Control.HasFocus($PARAM[row])">Conditional</animation>
       </control>
       <control type="label">

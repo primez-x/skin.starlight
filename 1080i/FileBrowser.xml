@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
-  <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <defaultcontrol always="true">450</defaultcontrol>
   <controls>
     <include content="SettingsBackdrop" />
@@ -10,7 +9,7 @@
       <width>1550</width>
       <height>76</height>
       <font>font_title</font>
-      <textcolor>$VAR[ColorFrost]</textcolor>
+      <textcolor>frost</textcolor>
       <label />
     </control>
     <control type="label" id="412">

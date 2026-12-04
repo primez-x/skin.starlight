@@ -66,7 +66,7 @@
         <width>2304</width>
         <height>1296</height>
         <colordiffuse>art_dim</colordiffuse>
-        <texture>$PARAM[blur]</texture>
+        <texture background="true">$PARAM[blur]</texture>
       </control>
       <include content="ThemeBackdropTint" />
       <control type="image">
@@ -76,7 +76,7 @@
         <height>900</height>
         <visible>$PARAM[bound]</visible>
         <aspectratio scalediffuse="false">scale</aspectratio>
-        <texture diffuse="art_falloff.png">$PARAM[art]</texture>
+        <texture background="true" diffuse="art_falloff.png">$PARAM[art]</texture>
       </control>
       <control type="image">
         <left>0</left>
@@ -210,7 +210,7 @@
           <width>26</width>
           <height>26</height>
           <visible>Integer.IsGreater(ListItem.PlayCount,0)</visible>
-          <texture colordiffuse="$VAR[ColorHighlight]">icons/check.png</texture>
+          <texture colordiffuse="highlight">icons/check.png</texture>
         </control>
         <control type="label">
           <left>14</left>
@@ -307,7 +307,7 @@
           <width>64</width>
           <height>64</height>
           <visible>!ControlGroup(400).HasFocus + $PARAM[primary]</visible>
-          <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
+          <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
         </control>
         <control type="button" id="$PARAM[id]">
           <left>0</left>
@@ -503,7 +503,7 @@
           <width>$PARAM[width]</width>
           <height>48</height>
           <visible>!ControlGroup(705).HasFocus + String.IsEqual(Window.Property(Starlight.Person.Tab),$PARAM[key])</visible>
-          <texture border="tab_border" colordiffuse="$VAR[ColorHighlight]">tab_fill.png</texture>
+          <texture border="tab_border" colordiffuse="highlight">tab_fill.png</texture>
         </control>
         <control type="image">
           <left>0</left>
@@ -614,5 +614,17 @@
     <value condition="String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)">402</value>
     <value condition="ListItem.IsResumable">408</value>
     <value>8</value>
+  </variable>
+  <variable name="InfoCastContent">
+    <value condition="[String.IsEqual(Window.Property(Starlight.Info.Provider),true) | ![String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)] | String.IsEqual(Window.Property(Starlight.Info.Cast),true)] + !String.IsEmpty(Window.Property(Starlight.Info.CastPath))">$INFO[Window.Property(Starlight.Info.CastPath)]</value>
+    <value />
+  </variable>
+  <variable name="InfoEpisodesContent">
+    <value condition="!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + [String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)] + !String.IsEmpty(Window.Property(Starlight.Info.ShowID)) + !String.IsEmpty(Window.Property(Starlight.Info.Season))">plugin://skin.starlight/?source=infoepisodes&amp;showid=$INFO[Window.Property(Starlight.Info.ShowID)]&amp;season=$INFO[Window.Property(Starlight.Info.Season)]&amp;revision=$INFO[Window.Property(Starlight.Info.Revision)]</value>
+    <value />
+  </variable>
+  <variable name="InfoSeasonsContent">
+    <value condition="!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + [String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)] + !String.IsEmpty(Window.Property(Starlight.Info.Ready))">plugin://skin.starlight/?source=seasons&amp;record=$INFO[Window.Property(Starlight.Info.DBID)]&amp;ready=$INFO[Window.Property(Starlight.Info.Ready)]</value>
+    <value />
   </variable>
 </includes>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.starlight" name="Starlight" version="2.4.5" provider-name="primez-x">
+<addon id="skin.starlight" name="Starlight" version="2.5.0" provider-name="primez-x">
   <requires>
     <import addon="xbmc.gui" version="5.17.0"/>
     <import addon="xbmc.python" version="3.0.0"/>
-    <import addon="script.starlight" version="2.1.1"/>
+    <import addon="script.starlight" version="2.2.0"/>
   </requires>
   <extension point="xbmc.gui.skin" effectslowdown="1.0" debugging="false">
     <res width="1920" height="1080" aspect="16:9" default="true" folder="1080i"/>
@@ -12,11 +12,19 @@
     <provides>video</provides>
   </extension>
   <extension point="xbmc.addon.metadata">
+    <reuselanguageinvoker>true</reuselanguageinvoker>
     <summary lang="en_GB">Starlight: calm cinema, clear focus.</summary>
     <description lang="en_GB">Starlight brings smoked glass, warm gold focus, and Manrope type to Kodi. Home presents a library board and a shared hub rail.</description>
     <platform>all</platform>
     <license>GPL-2.0-or-later</license>
-    <news>v2.4.5
+    <news>v2.5.0
+Read Manual custom theme colours from Home window properties with skin-string fallback and replace six theme-invariant colour variables with direct colour names across all windows.
+Enable Python language invoker reuse, resolve blurred artwork with one batched texture lookup and a stored path cache so warm loads send no RPC and first views stay blurred, batch Next Up and series watched-state JSON-RPC calls, switch board and search SQLite stores to WAL mode with lock-free read hits (existing board caches convert too), and debounce library detail lookups.
+Pre-bake single-layer preset atmospheric washes and opaque Settings backdrops, keep one dark surface under asynchronously loaded PlayerArt with a fallback cover, convert theme previews to JPEG, and downscale feature_shade.png and player/halo.png.
+Gate hidden Search, Video Info, Library genre, and Live TV content paths, gate unfocused card controls, short-circuit Home fanart variables, preserve the 15-second Home board cache across returns until a library change or playback stop expires the cache, precompute Context Menu card geometry and Library view labels, and remove redundant polling and transient theme-refresh triggers.
+Home asks the running helper service to check the Home configuration on every return, so an add-on enabled or disabled mid-session updates Home at once. Video Info replaces the previous title's backdrop at once, the Cast tab waits for a show's cast to load before the focus moves, and the music queue reads a failed queue again after two seconds.
+
+v2.4.5
 Aligned on-screen keyboard key radii across focused and unfocused states, switched keyboard keys to translucent smoked glass, and expanded keyboard rows so the selected-key glow fades cleanly without clipping against the row below.
 Fixed border-radius mismatches and nine-slice corner pinching across Person tabs, compact 48 px and 56 px buttons, tab capsule borders, and circular player buttons (added circular focus_circle_glow.png).
 Removed focus-glow container clipping across Search character strip, Video Info actions, Home hero cards, Music Queue Played row, Library headers and list views, Live TV tiles, Theme Picker manual controls, Select and Bookmarks dialogs, and directory lists.

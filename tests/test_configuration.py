@@ -534,7 +534,7 @@ class NavigationTests(unittest.TestCase):
             window = ET.parse(ROOT / f'1080i/{name}.xml').getroot()
             calls = [n for n in window.findall('onload') if 'config.focus' in (n.text or '')]
             with self.subTest(window=name):
-                self.assertEqual([n.text for n in calls], ['RunScript(script.starlight,config.focus)'])
+                self.assertEqual([n.text for n in calls], ['NotifyAll(script.starlight,config.focus)'])
         for name in ('Home', 'Custom_1100', 'Settings', 'SkinSettings', 'Startup'):
             window = ET.parse(ROOT / f'1080i/{name}.xml').getroot()
             with self.subTest(window=name):
@@ -542,14 +542,20 @@ class NavigationTests(unittest.TestCase):
 
 
 class FirstUseTests(unittest.TestCase):
-    def test_every_home_entry_repairs_and_invalidates_board_snapshot_unconditionally(self):
+    def test_home_entry_gates_repair_and_preserves_board_snapshot_token(self):
         window = ET.parse(ROOT / '1080i/Home.xml').getroot()
-        calls = [n for n in window.findall('onload') if 'config.repair' in (n.text or '')]
-        self.assertEqual(len(calls), 1)
-        self.assertIsNone(calls[0].get('condition'))
-        self.assertEqual(calls[0].text, 'RunScript(script.starlight,config.repair)')
+        calls = {n.text: n.get('condition') or '' for n in window.findall('onload')
+                 if 'config.repair' in (n.text or '')}
+        # First use and a damaged file repair before Home draws. Every later Home load asks
+        # the warm service, whose signature check also covers add-ons enabled mid-session.
+        self.assertEqual(calls, {
+            'RunScript(script.starlight,config.repair)':
+                'String.IsEmpty(Skin.String(Starlight.Config.Applied)) | Skin.String(Starlight.Config.Status,damaged)',
+            'NotifyAll(script.starlight,config.repair)':
+                '!String.IsEmpty(Skin.String(Starlight.Config.Applied)) + !Skin.String(Starlight.Config.Status,damaged)',
+        })
         clears = [n.text for n in window.findall('onload') if n.text]
-        self.assertIn('ClearProperty(Starlight.Board.Token,home)', clears)
+        self.assertNotIn('ClearProperty(Starlight.Board.Token,home)', clears)
 
     def test_startup_never_repairs(self):
         text = (ROOT / '1080i/Startup.xml').read_text()
@@ -839,7 +845,7 @@ class SettingsTests(unittest.TestCase):
     def test_skin_actions_use_only_the_public_config_commands_and_stable_ids(self):
         commands = set()
         for path in (ROOT / '1080i').glob('*.xml'):
-            for match in re.finditer(r'RunScript\(script\.starlight,(config\.[a-z]+)((?:[^()]|\([^()]*\))*)\)', path.read_text()):
+            for match in re.finditer(r'(?:RunScript|NotifyAll)\(script\.starlight,(config\.[a-z]+)((?:[^()]|\([^()]*\))*)\)', path.read_text()):
                 commands.add(match[1])
                 self.assertIn(match[1], CONFIG_COMMANDS)
                 self.assertRegex(match[2], r'^(,id=\$INFO\[Skin\.String\((Hub\.\d{1,2}|Home\.Widget\.(?:\d{1,2}|\$PARAM\[n\]))\.Id\)\])?$')
@@ -1314,16 +1320,16 @@ class ContractDocumentTests(unittest.TestCase):
         text = (ROOT / 'AGENTS.md').read_text()
         self.assertNotIn('and an empty Applied value', text)
         self.assertNotIn('Hub, and Request', text)
-        for needle in ('Every Home entry runs `config.repair`', 'Container(id).IsUpdating', '"v":2',
+        for needle in ('Home runs `config.repair`', 'Container(id).IsUpdating', '"v":2',
                        'source=native', 'Discover Board'):
             self.assertIn(needle, text)
 
     def test_candidate_versions_are_preserved_without_ambiguous_pronouns(self):
         addon = ET.parse(ROOT / 'addon.xml').getroot()
-        self.assertEqual(addon.get('version'), '2.4.5')
-        self.assertEqual(addon.find(".//import[@addon='script.starlight']").get('version'), '2.1.1')
+        self.assertEqual(addon.get('version'), '2.5.0')
+        self.assertEqual(addon.find(".//import[@addon='script.starlight']").get('version'), '2.2.0')
         news = addon.findtext('.//news')
-        self.assertEqual(news.splitlines()[0], 'v2.4.5')
+        self.assertEqual(news.splitlines()[0], 'v2.5.0')
         self.assertNotRegex(news, r'\b(?:it|its)\b')
 
 
@@ -1485,9 +1491,11 @@ class NativeBoardSnapshotTests(unittest.TestCase):
 
             def fake_rpc(payload):
                 req = json.loads(payload)
+                if isinstance(req, list):
+                    rpc_calls.append([entry['method'] for entry in req])
+                    return json.dumps([{'id': entry['id'], 'result': {'textures': [{'cachedurl': 'a/a.jpg'}]}}
+                                       for entry in req])
                 rpc_calls.append(req['method'])
-                if req['method'] == 'Textures.GetTextures':
-                    return json.dumps({'result': {'textures': [{'cachedurl': 'a/a.jpg'}]}})
                 return json.dumps({'result': {'files': [
                     {'label': 'The Expanse', 'file': 'videodb://tvshows/titles/5/', 'filetype': 'directory',
                      'type': 'tvshow', 'id': 5, 'year': 2015, 'art': {'fanart': 'f1.jpg'}},
@@ -1506,6 +1514,7 @@ class NativeBoardSnapshotTests(unittest.TestCase):
             fake_plugin.endOfDirectory = lambda h, succeeded=True, cacheToDisc=True: ended.append(succeeded)
             fake_vfs = ModuleType('xbmcvfs')
             fake_vfs.translatePath = lambda p: folder + '/'
+            fake_vfs.exists = lambda p: True
 
             url = '?source=native&part=feature&media=video&path=' + url_quote('videodb://movies/titles/', safe='')
             with patch.dict(sys.modules, {'xbmc': fake_xbmc, 'xbmcgui': fake_gui, 'xbmcplugin': fake_plugin, 'xbmcvfs': fake_vfs}), \
@@ -1517,10 +1526,17 @@ class NativeBoardSnapshotTests(unittest.TestCase):
                 # Now fetch tiles with the same token: must reuse the single Files.GetDirectory fetch!
                 sys.argv = ['home.py', '2', url.replace('part=feature', 'part=tiles')]
                 home_mod.listing()
+                # A second view of the feature reads the stored blur path and sends no RPC.
+                sys.argv = ['home.py', '3', url]
+                home_mod.listing()
 
-            self.assertEqual(ended, [True, True])
+            self.assertEqual(ended, [True, True, True])
             self.assertEqual(rpc_calls.count('Files.GetDirectory'), 1)
-            self.assertEqual(len(added), 2)
+            # Each listing with a new backdrop sends one batched lookup. The repeat sends none.
+            self.assertEqual(rpc_calls.count(['Textures.GetTextures']), 2)
+            self.assertEqual(added[0][1].props['Starlight.Blurred'], 'special://masterprofile/Thumbnails/a/a.jpg')
+            self.assertEqual(added[2][1].props['Starlight.Blurred'], 'special://masterprofile/Thumbnails/a/a.jpg')
+            self.assertEqual(len(added), 3)
             # Item 0 (feature) is a folder: isFolder=True, NOT IsPlayable=true.
             self.assertTrue(added[0][2])
             self.assertNotEqual(added[0][1].props.get('IsPlayable'), 'true')
@@ -1574,8 +1590,9 @@ class NativeBoardSnapshotTests(unittest.TestCase):
 
             def fake_rpc(payload):
                 req = json.loads(payload)
-                if req['method'] == 'Textures.GetTextures':
-                    return json.dumps({'result': {'textures': [{'cachedurl': 'a/a.jpg'}]}})
+                if isinstance(req, list):
+                    return json.dumps([{'id': entry['id'], 'result': {'textures': [{'cachedurl': 'a/a.jpg'}]}}
+                                       for entry in req])
                 return json.dumps({'result': {'files': [
                     {'label': 'Time', 'title': 'Time', 'file': 'musicdb://songs/42.flac',
                      'filetype': 'file', 'type': 'song', 'id': 42, 'artist': ['Pink Floyd'],
@@ -1594,6 +1611,7 @@ class NativeBoardSnapshotTests(unittest.TestCase):
             fake_plugin.endOfDirectory = lambda h, succeeded=True, cacheToDisc=True: ended.append(succeeded)
             fake_vfs = ModuleType('xbmcvfs')
             fake_vfs.translatePath = lambda p: folder + '/'
+            fake_vfs.exists = lambda p: True
 
             url = '?source=native&part=row&media=music&path=' + url_quote('musicdb://songs/', safe='')
             with patch.dict(sys.modules, {'xbmc': fake_xbmc, 'xbmcgui': fake_gui, 'xbmcplugin': fake_plugin, 'xbmcvfs': fake_vfs}), \
@@ -1715,6 +1733,123 @@ class NativeBoardSnapshotTests(unittest.TestCase):
         token_index = next(i for i, e in enumerate(events) if e == ('clear_prop', home_mod.BOARD_TOKEN))
         self.assertLess(token_index, rpc_index)
         self.assertLess(rpc_index, clear_db_index)
+
+
+class BlurCacheTests(unittest.TestCase):
+    """Blurred backdrops bind Kodi's resized 16x9 cache file, never the full-size source."""
+
+    THUMBS = 'special://masterprofile/Thumbnails/'
+
+    def setUp(self):
+        import tempfile
+        self.module = load('home_content')
+        self.folder = tempfile.TemporaryDirectory()
+        self.db_path = Path(self.folder.name) / 'board-cache.db'
+        # Kodi's texture database: url -> cachedurl. Warming adds the row.
+        self.textures = {}
+        self.cold = {}
+        self.batches = []
+        self.warmed = []
+        self.files = set()
+
+    def tearDown(self):
+        self.folder.cleanup()
+
+    def rpc_batch(self, calls):
+        self.batches.append(calls)
+        results = []
+        for method, params in calls:
+            self.assertEqual(method, 'Textures.GetTextures')
+            self.assertEqual(params['properties'], ['cachedurl'])
+            self.assertEqual(params['filter']['field'], 'url')
+            self.assertEqual(params['filter']['operator'], 'is')
+            url = params['filter']['value']
+            rows = [{'cachedurl': self.textures[url]}] if url in self.textures else []
+            results.append({'textures': rows})
+        return results
+
+    def warm(self, url):
+        self.warmed.append(url)
+        if url in self.cold:
+            self.textures[url] = self.cold.pop(url)
+            self.files.add(self.THUMBS + self.textures[url])
+
+    def resolve(self, arts, warm=True):
+        return self.module.resolve_blurred(arts, self.db_path, self.rpc_batch,
+                                           warm=self.warm if warm else None, exists=self.files.__contains__)
+
+    def known(self, art, cached):
+        self.textures[self.module.blurred_art(art)] = cached
+        self.files.add(self.THUMBS + cached)
+
+    def test_one_batch_resolves_every_cached_texture_then_warm_loads_use_no_rpc(self):
+        for n in range(60):
+            self.known(f'/art/{n}.jpg', f'{n % 16:x}/{n}.jpg')
+        arts = [f'/art/{n}.jpg' for n in range(60)] + ['/art/0.jpg']
+        first = self.resolve(arts)
+        self.assertEqual(len(self.batches), 1)
+        self.assertEqual(len(self.batches[0]), 60)
+        self.assertEqual(first['/art/7.jpg'], self.THUMBS + '7/7.jpg')
+        self.assertEqual(self.warmed, [])
+        second = self.resolve(arts)
+        self.assertEqual(second, first)
+        self.assertEqual(len(self.batches), 1)
+
+    def test_cold_backdrops_are_warmed_once_then_resolved_in_one_batch(self):
+        self.known('/art/hot.jpg', 'a/hot.jpg')
+        for name in ('one', 'two'):
+            self.cold[self.module.blurred_art(f'/art/{name}.jpg')] = f'b/{name}.jpg'
+        result = self.resolve(['/art/hot.jpg', '/art/one.jpg', '/art/two.jpg', '/art/one.jpg'])
+        self.assertEqual(result['/art/one.jpg'], self.THUMBS + 'b/one.jpg')
+        self.assertEqual(result['/art/two.jpg'], self.THUMBS + 'b/two.jpg')
+        self.assertEqual(sorted(self.warmed), sorted(self.module.blurred_art(f'/art/{n}.jpg') for n in ('one', 'two')))
+        self.assertEqual([len(batch) for batch in self.batches], [3, 2])
+        self.resolve(['/art/one.jpg', '/art/two.jpg'])
+        self.assertEqual(len(self.batches), 2)
+
+    def test_without_warming_a_cold_backdrop_stays_unresolved(self):
+        self.cold[self.module.blurred_art('/art/cold.jpg')] = 'c/cold.jpg'
+        self.assertEqual(self.resolve(['/art/cold.jpg'], warm=False), {'/art/cold.jpg': None})
+        self.assertEqual(self.warmed, [])
+
+    def test_a_purged_cache_file_is_looked_up_again(self):
+        self.known('/art/a.jpg', 'a/a.jpg')
+        self.resolve(['/art/a.jpg'])
+        self.files.clear()
+        self.textures.clear()
+        self.cold[self.module.blurred_art('/art/a.jpg')] = 'a/a2.jpg'
+        self.assertEqual(self.resolve(['/art/a.jpg']), {'/art/a.jpg': self.THUMBS + 'a/a2.jpg'})
+        self.assertEqual(len(self.warmed), 1)
+
+    def test_a_texture_kodi_never_caches_is_not_stored(self):
+        self.assertEqual(self.resolve(['/art/missing.jpg']), {'/art/missing.jpg': None})
+        self.assertEqual(self.resolve(['/art/missing.jpg']), {'/art/missing.jpg': None})
+        self.assertEqual(len(self.warmed), 2)
+
+    def test_rpc_errors_and_a_corrupt_database_never_raise(self):
+        def broken(calls):
+            raise RuntimeError('Kodi library query failed')
+        result = self.module.resolve_blurred(['/art/a.jpg'], self.db_path, broken, warm=self.warm,
+                                             exists=self.files.__contains__)
+        self.assertEqual(result, {'/art/a.jpg': None})
+        self.db_path.write_bytes(b'not a valid sqlite database file at all')
+        self.known('/art/b.jpg', 'b/b.jpg')
+        self.assertEqual(self.resolve(['/art/b.jpg']), {'/art/b.jpg': self.THUMBS + 'b/b.jpg'})
+        self.assertEqual(self.resolve(['/art/b.jpg']), {'/art/b.jpg': self.THUMBS + 'b/b.jpg'})
+        self.assertEqual(len(self.batches), 1)
+
+    def test_an_existing_rollback_journal_database_switches_to_wal(self):
+        import sqlite3
+        database = sqlite3.connect(str(self.db_path))
+        database.execute(self.module.SNAPSHOT_SCHEMA_SQL)
+        database.commit()
+        self.assertEqual(database.execute('PRAGMA journal_mode').fetchone()[0], 'delete')
+        database.close()
+        self.module.shared_snapshot('native:a', 'tok', 15, lambda: [{'label': 'A'}], self.db_path)
+        database = sqlite3.connect(str(self.db_path))
+        self.assertEqual(database.execute('PRAGMA journal_mode').fetchone()[0], 'wal')
+        database.close()
+        self.assertIn(str(self.db_path), self.module._WAL_VERIFIED)
 
 
 def load(name):

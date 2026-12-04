@@ -27,16 +27,31 @@ SNAPSHOT_DB_TIMEOUT = 1.0
 SNAPSHOT_PENDING_TTL = 10.0
 SNAPSHOT_POLL_INTERVAL = 0.05
 SNAPSHOT_WAIT_LIMIT = 5.0
+BLUR_THUMBNAILS = 'special://masterprofile/Thumbnails/'
+BLUR_SCHEMA_SQL = 'CREATE TABLE IF NOT EXISTS blur_v1 (url TEXT PRIMARY KEY, cached TEXT NOT NULL)'
+TEXTURE_BATCH = 100
+SQL_BATCH = 500
+# Database paths that run in WAL mode. Older files start in rollback-journal mode.
+_WAL_VERIFIED = set()
+
+
+_CAPACITY_CACHE = {}
 
 
 def capacity():
     """Hub and widget slots that the XML declares. The helper counts enabled entries against these.
 
     The same manifest lists the adapter sources. The helper reads the adapters from the file."""
-    value = json.loads(CONFIGURATION.read_text())
+    path = CONFIGURATION
+    cached = _CAPACITY_CACHE.get(path)
+    if cached is not None:
+        return cached
+    value = json.loads(path.read_text())
     if value.get('v') != 2:
         raise ValueError('Unsupported configuration capacity')
-    return value['hub_slots'], value['widget_slots']
+    result = value['hub_slots'], value['widget_slots']
+    _CAPACITY_CACHE[path] = result
+    return result
 
 
 def widget_controls(slot):
@@ -108,7 +123,7 @@ PROPERTIES = ['title', 'file', 'art', 'resume', 'runtime', 'year', 'mpaa', 'last
 EPISODE_PROPERTIES = [p for p in PROPERTIES if p not in ('year', 'mpaa')] + ['showtitle', 'season', 'episode', 'tvshowid']
 
 
-def library_items(source, rpc):
+def library_items(source, rpc, rpc_batch=None):
     """Read the synced library. No Plex server request or section ID is required."""
     if source == 'continue':
         params = {'filter': {'field': 'inprogress', 'operator': 'true', 'value': ''},
@@ -128,8 +143,32 @@ def library_items(source, rpc):
         'properties': ['lastplayed', 'watchedepisodes', 'episode'],
         'filter': {'field': 'inprogress', 'operator': 'true', 'value': ''},
         'sort': {'method': 'lastplayed', 'order': 'descending'}, 'limits': {'end': 50}}).get('tvshows', [])
+    candidates = [
+        show for show in shows
+        if not (show.get('episode', 0) > 0 and show.get('watchedepisodes', 0) >= show.get('episode', 0))
+    ]
     rows = []
-    for show in shows:
+    if rpc_batch is not None:
+        index = 0
+        while index < len(candidates) and len(rows) < 20:
+            batch_shows = candidates[index:index + 20]
+            index += len(batch_shows)
+            calls = [
+                ('VideoLibrary.GetEpisodes', {
+                    'tvshowid': show['tvshowid'], 'properties': EPISODE_PROPERTIES,
+                    'filter': {'and': [{'field': 'playcount', 'operator': 'is', 'value': '0'},
+                                       {'field': 'season', 'operator': 'greaterthan', 'value': '0'}]},
+                    'sort': {'method': 'episode', 'order': 'ascending'}, 'limits': {'end': 1}})
+                for show in batch_shows
+            ]
+            for result in rpc_batch(calls):
+                row = next_episode(result.get('episodes', []))
+                if row:
+                    rows.append(dict(row, media='episode', next=True))
+                if len(rows) == 20:
+                    break
+        return rows
+    for show in candidates:
         result = rpc('VideoLibrary.GetEpisodes', {
             'tvshowid': show['tvshowid'], 'properties': EPISODE_PROPERTIES,
             'filter': {'and': [{'field': 'playcount', 'operator': 'is', 'value': '0'},
@@ -194,6 +233,7 @@ def _is_corrupt_db_error(error):
 
 
 def _unlink_corrupt_db(db_file):
+    _WAL_VERIFIED.discard(str(db_file))
     for suffix in ('', '-journal', '-wal', '-shm'):
         target = Path(str(db_file) + suffix)
         try:
@@ -202,15 +242,32 @@ def _unlink_corrupt_db(db_file):
             pass
 
 
+SNAPSHOT_SCHEMA_SQL = (
+    'CREATE TABLE IF NOT EXISTS snapshots_v2 '
+    '(key TEXT PRIMARY KEY, token TEXT NOT NULL, created REAL NOT NULL, '
+    'status TEXT NOT NULL, payload TEXT NOT NULL)'
+)
+
+
+def _enable_wal(database):
+    """Return True when the database runs in WAL mode. A busy database tries again on the next open."""
+    try:
+        return str(database.execute('PRAGMA journal_mode=WAL').fetchone()[0]).lower() == 'wal'
+    except sqlite3.OperationalError as error:
+        message = str(error).lower()
+        if 'locked' not in message and 'busy' not in message:
+            raise
+        return False
+
+
 def _open_snapshot_db(db_file, timeout=SNAPSHOT_DB_TIMEOUT):
     db_file.parent.mkdir(parents=True, exist_ok=True)
     database = sqlite3.connect(str(db_file), timeout=timeout, isolation_level=None)
     try:
-        database.execute(
-            'CREATE TABLE IF NOT EXISTS snapshots_v2 '
-            '(key TEXT PRIMARY KEY, token TEXT NOT NULL, created REAL NOT NULL, '
-            'status TEXT NOT NULL, payload TEXT NOT NULL)'
-        )
+        if str(db_file) not in _WAL_VERIFIED and _enable_wal(database):
+            _WAL_VERIFIED.add(str(db_file))
+        database.execute('PRAGMA synchronous=OFF')
+        database.execute('PRAGMA temp_store=MEMORY')
         return database
     except BaseException:
         database.close()
@@ -220,8 +277,29 @@ def _open_snapshot_db(db_file, timeout=SNAPSHOT_DB_TIMEOUT):
 def _claim_or_read(db_file, key, token, ttl, now, deadline):
     database = _open_snapshot_db(db_file, timeout=SNAPSHOT_DB_TIMEOUT)
     try:
+        active_token = token() if callable(token) else token
+        current = now()
+        schema_ready = True
+        try:
+            row = database.execute(
+                'SELECT token, created, status, payload FROM snapshots_v2 WHERE key = ?', (key,)
+            ).fetchone()
+        except sqlite3.OperationalError as error:
+            if 'no such table' not in str(error).lower():
+                raise
+            schema_ready = False
+            row = None
+        if row and row[0] == active_token and row[2] == 'ready' and 0 <= current - row[1] < ttl:
+            try:
+                decoded = json.loads(row[3])
+            except ValueError:
+                decoded = None
+            if isinstance(decoded, list):
+                return 'hit', decoded, active_token
         database.execute('BEGIN IMMEDIATE')
         try:
+            if not schema_ready:
+                database.execute(SNAPSHOT_SCHEMA_SQL)
             active_token = token() if callable(token) else token
             current = now()
             row = database.execute(
@@ -255,53 +333,47 @@ def _claim_or_read(db_file, key, token, ttl, now, deadline):
         database.close()
 
 
-def _release_pending(db_file, key, active_token):
-    try:
-        database = _open_snapshot_db(db_file, timeout=SNAPSHOT_DB_TIMEOUT)
-    except (sqlite3.Error, OSError):
-        return
-    try:
-        database.execute('BEGIN IMMEDIATE')
-        database.execute(
-            "DELETE FROM snapshots_v2 WHERE key = ? AND token = ? AND status = 'pending'",
-            (key, active_token),
-        )
-        database.execute('COMMIT')
-    except sqlite3.Error as error:
-        if database.in_transaction:
-            database.execute('ROLLBACK')
-        if _is_corrupt_db_error(error):
-            database.close()
-            _unlink_corrupt_db(db_file)
-            return
-    finally:
-        database.close()
-
-
-def _store_ready(db_file, key, active_token, rows, now):
+def _with_snapshot_db(db_file, work, default=None):
+    """Run work(database) on the snapshot database. Any database error returns default."""
     try:
         database = _open_snapshot_db(db_file, timeout=SNAPSHOT_DB_TIMEOUT)
     except (sqlite3.Error, OSError) as error:
         if _is_corrupt_db_error(error):
             _unlink_corrupt_db(db_file)
-        return
+        return default
     try:
-        database.execute('BEGIN IMMEDIATE')
-        database.execute(
-            'INSERT OR REPLACE INTO snapshots_v2 (key, token, created, status, payload) '
-            "VALUES (?, ?, ?, 'ready', ?)",
-            (key, active_token, now(), json.dumps(rows)),
-        )
-        database.execute('COMMIT')
+        return work(database)
     except sqlite3.Error as error:
         if database.in_transaction:
             database.execute('ROLLBACK')
         if _is_corrupt_db_error(error):
             database.close()
             _unlink_corrupt_db(db_file)
-            return
+        return default
     finally:
         database.close()
+
+
+def _write(database, schema, statement, rows):
+    database.execute('BEGIN IMMEDIATE')
+    database.execute(schema)
+    database.executemany(statement, rows)
+    database.execute('COMMIT')
+
+
+def _release_pending(db_file, key, active_token):
+    _with_snapshot_db(db_file, lambda database: _write(
+        database, SNAPSHOT_SCHEMA_SQL,
+        "DELETE FROM snapshots_v2 WHERE key = ? AND token = ? AND status = 'pending'",
+        [(key, active_token)]))
+
+
+def _store_ready(db_file, key, active_token, rows, now):
+    _with_snapshot_db(db_file, lambda database: _write(
+        database, SNAPSHOT_SCHEMA_SQL,
+        'INSERT OR REPLACE INTO snapshots_v2 (key, token, created, status, payload) '
+        "VALUES (?, ?, ?, 'ready', ?)",
+        [(key, active_token, now(), json.dumps(rows))]))
 
 
 def shared_snapshot(key, token, ttl, fetcher, db_path, now=time.time, sleep=time.sleep):
@@ -357,3 +429,64 @@ def clear_snapshots(db_path):
             return
     finally:
         database.close()
+
+
+def _read_blur(database, urls):
+    stored = {}
+    for start in range(0, len(urls), SQL_BATCH):
+        chunk = urls[start:start + SQL_BATCH]
+        try:
+            stored.update(database.execute(
+                'SELECT url, cached FROM blur_v1 WHERE url IN (%s)' % ','.join('?' * len(chunk)), chunk))
+        except sqlite3.OperationalError as error:
+            if 'no such table' not in str(error).lower():
+                raise
+            return {}
+    return stored
+
+
+def _texture_lookup(urls, rpc_batch, exists):
+    """Find the Kodi cache file of each blur URL with batched Textures.GetTextures calls."""
+    found = {}
+    try:
+        for start in range(0, len(urls), TEXTURE_BATCH):
+            chunk = urls[start:start + TEXTURE_BATCH]
+            results = rpc_batch([('Textures.GetTextures', {
+                'properties': ['cachedurl'],
+                'filter': {'field': 'url', 'operator': 'is', 'value': url}}) for url in chunk])
+            for url, result in zip(chunk, results):
+                rows = result.get('textures') or []
+                path = BLUR_THUMBNAILS + rows[0]['cachedurl'] if rows and rows[0].get('cachedurl') else ''
+                if path and exists(path):
+                    found[url] = path
+    except (RuntimeError, KeyError, ValueError, TypeError, AttributeError):
+        pass
+    return found
+
+
+def resolve_blurred(arts, db_path, rpc_batch, exists, warm=None):
+    """Map each backdrop to the resized 16x9 file in Kodi's texture cache, or None.
+
+    The first load of an image:// URL draws the full-size source before the resize lands,
+    so the skin binds the cache file instead. The snapshot database keeps known paths, so a
+    warm load sends no RPC. One batch resolves the other paths. warm(url) makes Kodi create a
+    missing file; without warm, a backdrop that Kodi has not resized maps to None.
+    """
+    db_file = Path(db_path)
+    urls = {art: blurred_art(art) for art in arts}
+    pending = list(dict.fromkeys(urls.values()))
+    stored = _with_snapshot_db(db_file, lambda database: _read_blur(database, pending), {})
+    resolved = {url: path for url, path in stored.items() if exists(path)}
+    missing = [url for url in pending if url not in resolved]
+    found = _texture_lookup(missing, rpc_batch, exists) if missing else {}
+    cold = [url for url in missing if url not in found]
+    if warm and cold:
+        for url in cold:
+            warm(url)
+        found.update(_texture_lookup(cold, rpc_batch, exists))
+    if found:
+        _with_snapshot_db(db_file, lambda database: _write(
+            database, BLUR_SCHEMA_SQL, 'INSERT OR REPLACE INTO blur_v1 (url, cached) VALUES (?, ?)',
+            list(found.items())))
+    resolved.update(found)
+    return {art: resolved.get(url) for art, url in urls.items()}
