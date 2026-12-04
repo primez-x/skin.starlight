@@ -63,13 +63,18 @@
         <param name="height" value="426" />
       </include>
       <control type="grouplist" id="800">
-        <left>30</left>
-        <top>28</top>
-        <width>1584</width>
-        <height>66</height>
+        <left>-18</left>
+        <top>-20</top>
+        <width>1680</width>
+        <height>162</height>
         <orientation>horizontal</orientation>
         <itemgap>10</itemgap>
         <scrolltime>180</scrolltime>
+        <usecontrolcoords>true</usecontrolcoords>
+        <control type="group">
+          <width>38</width>
+          <height>1</height>
+        </control>
         <include content="KeyboardKey">
           <param name="id" value="100" />
           <param name="label" value="1" />
@@ -290,15 +295,24 @@
           <param name="searchreturn" value="true" />
           <param name="down" value="139" />
         </include>
+        <control type="group">
+          <width>38</width>
+          <height>1</height>
+        </control>
       </control>
       <control type="grouplist" id="801">
-        <left>30</left>
-        <top>104</top>
-        <width>1584</width>
-        <height>66</height>
+        <left>-18</left>
+        <top>56</top>
+        <width>1680</width>
+        <height>162</height>
         <orientation>horizontal</orientation>
         <itemgap>10</itemgap>
         <scrolltime>180</scrolltime>
+        <usecontrolcoords>true</usecontrolcoords>
+        <control type="group">
+          <width>38</width>
+          <height>1</height>
+        </control>
         <include content="KeyboardKey">
           <param name="id" value="120" />
           <param name="label" value="q" />
@@ -519,15 +533,24 @@
           <param name="up" value="119" />
           <param name="down" value="159" />
         </include>
+        <control type="group">
+          <width>38</width>
+          <height>1</height>
+        </control>
       </control>
       <control type="grouplist" id="802">
-        <left>30</left>
-        <top>180</top>
-        <width>1584</width>
-        <height>66</height>
+        <left>-18</left>
+        <top>132</top>
+        <width>1680</width>
+        <height>162</height>
         <orientation>horizontal</orientation>
         <itemgap>10</itemgap>
         <scrolltime>180</scrolltime>
+        <usecontrolcoords>true</usecontrolcoords>
+        <control type="group">
+          <width>38</width>
+          <height>1</height>
+        </control>
         <include content="KeyboardKey">
           <param name="id" value="140" />
           <param name="label" value="a" />
@@ -748,15 +771,24 @@
           <param name="up" value="139" />
           <param name="down" value="179" />
         </include>
+        <control type="group">
+          <width>38</width>
+          <height>1</height>
+        </control>
       </control>
       <control type="grouplist" id="803">
-        <left>30</left>
-        <top>256</top>
-        <width>1584</width>
-        <height>66</height>
+        <left>-18</left>
+        <top>208</top>
+        <width>1680</width>
+        <height>162</height>
         <orientation>horizontal</orientation>
         <itemgap>10</itemgap>
         <scrolltime>180</scrolltime>
+        <usecontrolcoords>true</usecontrolcoords>
+        <control type="group">
+          <width>38</width>
+          <height>1</height>
+        </control>
         <include content="KeyboardKey">
           <param name="id" value="160" />
           <param name="label" value="z" />
@@ -977,14 +1009,23 @@
           <param name="up" value="159" />
           <param name="down" value="32" />
         </include>
+        <control type="group">
+          <width>38</width>
+          <height>1</height>
+        </control>
       </control>
       <control type="grouplist">
-        <left>30</left>
-        <top>332</top>
-        <width>1584</width>
-        <height>66</height>
+        <left>-18</left>
+        <top>284</top>
+        <width>1680</width>
+        <height>162</height>
         <orientation>horizontal</orientation>
         <itemgap>10</itemgap>
+        <usecontrolcoords>true</usecontrolcoords>
+        <control type="group">
+          <width>38</width>
+          <height>1</height>
+        </control>
         <include content="KeyboardKey">
           <param name="id" value="304" />
           <param name="label" value="#+=" />
@@ -1036,6 +1077,10 @@
           <param name="left" value="8" />
           <param name="right" value="304" />
         </include>
+        <control type="group">
+          <width>38</width>
+          <height>1</height>
+        </control>
       </control>
     </control>
     <control type="grouplist">
@@ -1055,6 +1100,7 @@
         <onup>312</onup>
         <ondown>100</ondown>
         <textcolor>$VAR[ColorMist]</textcolor>
+        <texturefocus border="tab_border" colordiffuse="$VAR[ColorFocusBtn]">tab_focus_mask.png</texturefocus>
       </control>
       <control type="button" id="305">
         <left>0</left>
@@ -1066,6 +1112,7 @@
         <onup>312</onup>
         <ondown>100</ondown>
         <textcolor>$VAR[ColorMist]</textcolor>
+        <texturefocus border="tab_border" colordiffuse="$VAR[ColorFocusBtn]">tab_focus_mask.png</texturefocus>
       </control>
       <control type="button" id="306">
         <left>0</left>
@@ -1077,6 +1124,7 @@
         <onup>312</onup>
         <ondown>100</ondown>
         <textcolor>$VAR[ColorMist]</textcolor>
+        <texturefocus border="tab_border" colordiffuse="$VAR[ColorFocusBtn]">tab_focus_mask.png</texturefocus>
       </control>
       <control type="button" id="308">
         <left>0</left>
@@ -1088,6 +1136,7 @@
         <onup>312</onup>
         <ondown>100</ondown>
         <textcolor>$VAR[ColorMist]</textcolor>
+        <texturefocus border="tab_border" colordiffuse="$VAR[ColorFocusBtn]">tab_focus_mask.png</texturefocus>
       </control>
       <control type="button" id="309">
         <left>0</left>
@@ -1099,6 +1148,7 @@
         <onup>312</onup>
         <ondown>100</ondown>
         <textcolor>$VAR[ColorMist]</textcolor>
+        <texturefocus border="tab_border" colordiffuse="$VAR[ColorFocusBtn]">tab_focus_mask.png</texturefocus>
       </control>
       <control type="button" id="310">
         <left>0</left>
@@ -1110,6 +1160,7 @@
         <onup>312</onup>
         <ondown>100</ondown>
         <textcolor>$VAR[ColorMist]</textcolor>
+        <texturefocus border="tab_border" colordiffuse="$VAR[ColorFocusBtn]">tab_focus_mask.png</texturefocus>
       </control>
       <control type="button" id="301">
         <left>0</left>
@@ -1121,6 +1172,7 @@
         <onup>312</onup>
         <ondown>100</ondown>
         <textcolor>$VAR[ColorMist]</textcolor>
+        <texturefocus border="tab_border" colordiffuse="$VAR[ColorFocusBtn]">tab_focus_mask.png</texturefocus>
       </control>
       <visible>Control.HasFocus(312)</visible>
     </control>

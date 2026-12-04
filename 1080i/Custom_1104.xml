@@ -105,10 +105,10 @@
       </focusedlayout>
     </control>
     <control type="fixedlist" id="520">
-      <left>120</left>
-      <top>819</top>
-      <width>1800</width>
-      <height>261</height>
+      <left>60</left>
+      <top>759</top>
+      <width>1860</width>
+      <height>321</height>
       <orientation>horizontal</orientation>
       <focusposition>0</focusposition>
       <scrolltime>220</scrolltime>
@@ -118,10 +118,10 @@
       <ondown>520</ondown>
       <onclick>RunScript(special://skin/resources/player.py,queue-play,520)</onclick>
       <content target="music" browse="never">plugin://skin.starlight/?source=queueresults&amp;row=played&amp;revision=$INFO[Window.Property(Starlight.Queue.Revision)]</content>
-      <itemlayout width="204" height="246">
+      <itemlayout width="204" height="306">
         <control type="group">
-          <left>0</left>
-          <top>0</top>
+          <left>60</left>
+          <top>60</top>
           <width>170</width>
           <height>246</height>
           <animation effect="fade" start="100" end="40" time="180" condition="!Control.HasFocus(520)">Conditional</animation>
@@ -174,10 +174,10 @@
           </control>
         </control>
       </itemlayout>
-      <focusedlayout width="204" height="246">
+      <focusedlayout width="204" height="306">
         <control type="group">
-          <left>0</left>
-          <top>0</top>
+          <left>60</left>
+          <top>60</top>
           <width>170</width>
           <height>246</height>
           <animation effect="fade" start="100" end="40" time="180" condition="!Control.HasFocus(520)">Conditional</animation>

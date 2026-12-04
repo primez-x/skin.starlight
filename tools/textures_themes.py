@@ -154,17 +154,17 @@ def includes(root):
                          'tab_border', '$VAR[ColorSurface]', visible=tabs_focused)
 
     tabs = (
-        ('single', 196, 104, 617, '9000', '618', 619, '$LOCALIZE[31901]',
+        ('single', 196, 104, 617, None, '618', 619, '$LOCALIZE[31901]',
          '!String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),multi) + !String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),palettes) + !String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),manual)'),
         ('multi', 308, 232, 618, '617', '623', 620, '$LOCALIZE[31902]',
          'String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),multi)'),
         ('palettes', 548, 132, 623, '618', '624', 621, '$LOCALIZE[31906]',
          'String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),palettes)'),
-        ('manual', 688, 124, 624, '623', '617', 622, '$LOCALIZE[31907]',
+        ('manual', 688, 124, 624, '623', '624', 622, '$LOCALIZE[31907]',
          'String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),manual)'),
     )
     for key, x, width, ident, left_id, right_id, down_id, label_text, active_cond in tabs:
-        fill = control(body, 'image', x, 144, width, 48, visible=active_cond)
+        fill = control(body, 'image', x, 144, width, 48, visible=f'![{tabs_focused}] + [{active_cond}]')
         ET.SubElement(fill, 'texture', border='tab_border', colordiffuse='$VAR[ColorHighlight]').text = 'tab_fill.png'
         _add_focus_layers(body, x, 144, width, 48, 'tab_focus.png', 'tab_focus_accent.png',
                           'tab_border', visible=f'Control.HasFocus({ident})')
@@ -172,8 +172,14 @@ def includes(root):
                        label=label_text, font='font_label',
                        onfocus=f'SetProperty(Starlight.Theme.Picker.Group,{key},home)',
                        onclick=f'SetFocus({down_id})',
-                       ondown=str(down_id), onleft=left_id, onright=right_id)
+                       ondown=str(down_id), onright=right_id)
         node.set('id', str(ident))
+        ET.SubElement(node, 'include', content='HubUpNav')
+        if left_id is None:
+            inc = ET.SubElement(node, 'include', content='HubLeftNav')
+            ET.SubElement(inc, 'param', name='fallback', value=str(ident))
+        else:
+            ET.SubElement(node, 'onleft').text = left_id
         ET.SubElement(node, 'texturefocus').text = ''
         ET.SubElement(node, 'texturenofocus').text = ''
 
@@ -181,24 +187,29 @@ def includes(root):
     container_group = ET.SubElement(body, 'control', type='group', id='616')
 
     preset_groups = (
-        ('single', 619, 617, 618,
+        ('single', 619, 617,
          '!String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),multi) + !String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),palettes) + !String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),manual)'),
-        ('multi', 620, 618, 623,
+        ('multi', 620, 618,
          'String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),multi)'),
-        ('palettes', 621, 623, 624,
+        ('palettes', 621, 623,
          'String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),palettes)'),
     )
-    for group_key, ident, tab_id, next_tab, visible_cond in preset_groups:
+    for group_key, ident, tab_id, visible_cond in preset_groups:
         node = control(container_group, 'list', 148, 240, 756, 624, orientation='vertical',
                        visible=visible_cond,
-                       onleft='9000', onright=str(next_tab), onup=str(tab_id), ondown=str(ident), scrolltime=180)
+                       onright=str(ident), onup=str(tab_id), ondown=str(ident), scrolltime=180)
         node.set('id', str(ident))
+        inc = ET.SubElement(node, 'include', content='HubLeftNav')
+        ET.SubElement(inc, 'param', name='fallback', value=str(ident))
         for layout in ('itemlayout', 'focusedlayout'):
             row = ET.SubElement(node, layout, width='756', height='78')
             if layout == 'focusedlayout':
-                glow = control(row, 'image', 0, -48, 756, 160)
+                frost = control(row, 'image', 48, 0, 660, 64, visible=f'!Control.HasFocus({ident})')
+                ET.SubElement(frost, 'texture', border='capsule_border', colordiffuse='$VAR[ColorHighlight]').text = 'frost_fill.png'
+                glow = control(row, 'image', 0, -48, 756, 160, visible=f'Control.HasFocus({ident})')
                 ET.SubElement(glow, 'texture', border='focus_glow_border', colordiffuse='$VAR[ColorFocusGlow]').text = 'focus_glow.png'
-                _add_focus_layers(row, 48, 0, 660, 64, 'focus_button.png', 'focus_button_accent.png', 'focus_border')
+                _add_focus_layers(row, 48, 0, 660, 64, 'focus_button.png', 'focus_button_accent.png',
+                                  'focus_border', visible=f'Control.HasFocus({ident})')
             control(row, 'image', 68, 19, 108, 26, texture='$INFO[ListItem.Art(icon)]')
             label(row, 192, 0, 366, 64, '$INFO[ListItem.Label]')
             current_lbl = label(row, 562, 0, 126, 64, '$LOCALIZE[31903]', 'font_body', '$VAR[ColorMist]')
@@ -218,25 +229,30 @@ def includes(root):
 
     # Manual 4-stop palette editor (grouplist 622 inside group 616)
     manual_vis = 'String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),manual)'
-    manual_list = control(container_group, 'grouplist', 148, 240, 756, 624, orientation='vertical',
-                          itemgap=14, visible=manual_vis, onleft='9000', onright='617', onup='624', ondown='625')
+    manual_list = control(container_group, 'grouplist', 148, 192, 756, 672, orientation='vertical',
+                          itemgap=14, visible=manual_vis, onright='Action(noop)', onup='624', ondown='Action(noop)')
     manual_list.set('id', '622')
+    ET.SubElement(manual_list, 'include', content='HubLeftNav')
+    control(manual_list, 'group', 0, 0, 1, 34)
     manual_slots = (
-        (625, '$LOCALIZE[31908]', '$VAR[ManualHex1]', '$VAR[ManualPreviewStop1]', 'RunScript(script.starlight,theme.edit,slot=1)'),
-        (626, '$LOCALIZE[31909]', '$VAR[ManualHex2]', '$VAR[ManualPreviewStop2]', 'RunScript(script.starlight,theme.edit,slot=2)'),
-        (627, '$LOCALIZE[31910]', '$VAR[ManualHex3]', '$VAR[ManualPreviewStop3]', 'RunScript(script.starlight,theme.edit,slot=3)'),
-        (628, '$LOCALIZE[31911]', '$VAR[ManualHex4]', '$VAR[ManualPreviewStop4]', 'RunScript(script.starlight,theme.edit,slot=4)'),
+        (625, 624, 626, '$LOCALIZE[31908]', '$VAR[ManualHex1]', '$VAR[ManualPreviewStop1]', 'RunScript(script.starlight,theme.edit,slot=1)'),
+        (626, 625, 627, '$LOCALIZE[31909]', '$VAR[ManualHex2]', '$VAR[ManualPreviewStop2]', 'RunScript(script.starlight,theme.edit,slot=2)'),
+        (627, 626, 628, '$LOCALIZE[31910]', '$VAR[ManualHex3]', '$VAR[ManualPreviewStop3]', 'RunScript(script.starlight,theme.edit,slot=3)'),
+        (628, 627, 629, '$LOCALIZE[31911]', '$VAR[ManualHex4]', '$VAR[ManualPreviewStop4]', 'RunScript(script.starlight,theme.edit,slot=4)'),
     )
-    for ident, title_lbl, hex_var, chip_var, action in manual_slots:
+    for ident, up_id, down_id, title_lbl, hex_var, chip_var, action in manual_slots:
         row_group = control(manual_list, 'group', 0, 0, 756, 64)
         glow = control(row_group, 'image', 0, -48, 756, 160, visible=f'Control.HasFocus({ident})')
         ET.SubElement(glow, 'texture', border='focus_glow_border', colordiffuse='$VAR[ColorFocusGlow]').text = 'focus_glow.png'
         _add_layered_surface(row_group, 48, 0, 660, 64, 'glass_capsule_base.png', 'glass_capsule.png',
-                             'capsule_border', '$VAR[ColorSurface]', visible=f'!Control.HasFocus({ident})')
+                             'capsule_border', '$VAR[ColorSurface]', visible=f'ControlGroup(622).HasFocus + !Control.HasFocus({ident})')
         _add_focus_layers(row_group, 48, 0, 660, 64, 'focus_button.png', 'focus_button_accent.png',
                           'focus_border', visible=f'Control.HasFocus({ident})')
-        btn = control(row_group, 'button', 48, 0, 660, 64, label='', onclick=action)
+        btn = control(row_group, 'button', 48, 0, 660, 64, label='', onclick=action,
+                      onup=str(up_id), ondown=str(down_id), onright=str(ident))
         btn.set('id', str(ident))
+        inc = ET.SubElement(btn, 'include', content='HubLeftNav')
+        ET.SubElement(inc, 'param', name='fallback', value=str(ident))
         ET.SubElement(btn, 'texturefocus').text = ''
         ET.SubElement(btn, 'texturenofocus').text = ''
         control(row_group, 'image', 68, 14, 36, 36, texture='themes/swatch_chip.png', colordiffuse=chip_var)
@@ -244,19 +260,22 @@ def includes(root):
         hex_lbl = label(row_group, 492, 0, 192, 64, hex_var, 'font_body', '$VAR[ColorMist]')
         ET.SubElement(hex_lbl, 'align').text = 'right'
 
-    for ident, title_lbl, action, is_apply in (
-        (629, '$LOCALIZE[31912]', 'RunScript(script.starlight,theme.copy)', False),
-        (630, '$LOCALIZE[31913]', 'RunScript(script.starlight,theme,Custom)', True),
+    for ident, up_id, down_id, title_lbl, action, is_apply in (
+        (629, 628, 630, '$LOCALIZE[31912]', 'RunScript(script.starlight,theme.copy)', False),
+        (630, 629, 630, '$LOCALIZE[31913]', 'RunScript(script.starlight,theme,Custom)', True),
     ):
         row_group = control(manual_list, 'group', 0, 0, 756, 64)
         glow = control(row_group, 'image', 0, -48, 756, 160, visible=f'Control.HasFocus({ident})')
         ET.SubElement(glow, 'texture', border='focus_glow_border', colordiffuse='$VAR[ColorFocusGlow]').text = 'focus_glow.png'
         _add_layered_surface(row_group, 48, 0, 660, 64, 'glass_capsule_base.png', 'glass_capsule.png',
-                             'capsule_border', '$VAR[ColorSurface]', visible=f'!Control.HasFocus({ident})')
+                             'capsule_border', '$VAR[ColorSurface]', visible=f'ControlGroup(622).HasFocus + !Control.HasFocus({ident})')
         _add_focus_layers(row_group, 48, 0, 660, 64, 'focus_button.png', 'focus_button_accent.png',
                           'focus_border', visible=f'Control.HasFocus({ident})')
-        btn = control(row_group, 'button', 48, 0, 660, 64, label='', onclick=action)
+        btn = control(row_group, 'button', 48, 0, 660, 64, label='', onclick=action,
+                      onup=str(up_id), ondown=str(down_id), onright=str(ident))
         btn.set('id', str(ident))
+        inc = ET.SubElement(btn, 'include', content='HubLeftNav')
+        ET.SubElement(inc, 'param', name='fallback', value=str(ident))
         ET.SubElement(btn, 'texturefocus').text = ''
         ET.SubElement(btn, 'texturenofocus').text = ''
         label(row_group, 72, 0, 460, 64, title_lbl)

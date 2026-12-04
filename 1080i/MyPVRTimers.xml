@@ -16,9 +16,9 @@
         <param name="title" value="$LOCALIZE[31692]" />
       </include>
       <control type="list" id="50">
-        <left>196</left>
+        <left>148</left>
         <top>310</top>
-        <width>1644</width>
+        <width>1740</width>
         <height>650</height>
         <orientation>vertical</orientation>
         <onup>11</onup>

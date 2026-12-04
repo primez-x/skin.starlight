@@ -34,15 +34,16 @@
       <label>$LOCALIZE[31702]</label>
     </control>
     <control type="list" id="11">
-      <left>408</left>
+      <left>360</left>
       <top>240</top>
-      <width>1104</width>
+      <width>1200</width>
       <height>680</height>
       <orientation>vertical</orientation>
       <onup>11</onup>
       <ondown>11</ondown>
       <include content="SettingsDirectoryLayouts">
         <param name="width" value="1104" />
+        <param name="list_width" value="1200" />
         <param name="id" value="11" />
       </include>
     </control>

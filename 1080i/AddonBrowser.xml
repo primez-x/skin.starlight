@@ -24,9 +24,9 @@
         <label>$INFO[Container.FolderName]</label>
       </control>
       <control type="list" id="50">
-        <left>196</left>
+        <left>148</left>
         <top>188</top>
-        <width>1644</width>
+        <width>1740</width>
         <height>760</height>
         <orientation>vertical</orientation>
         <include content="HubLeftNav">
@@ -39,6 +39,7 @@
         <onright>50</onright>
         <include content="SettingsDirectoryLayouts">
           <param name="width" value="1644" />
+          <param name="list_width" value="1740" />
           <param name="id" value="50" />
         </include>
       </control>

@@ -32,7 +32,7 @@
         <label>$VAR[SearchField]</label>
         <font>font_heading_small</font>
         <texturefocus border="focus_border" colordiffuse="$VAR[ColorFocusBtn]">focus_button_mask.png</texturefocus>
-        <texturenofocus border="capsule_border" colordiffuse="$VAR[ColorGlassBtn]">glass_capsule_mask.png</texturenofocus>
+        <texturenofocus border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texturenofocus>
         <onclick>NotifyAll(skin.starlight,search.keyboard)</onclick>
         <include content="HubUpNav" />
         <ondown>40</ondown>
@@ -54,7 +54,7 @@
         <top>138</top>
         <width>1644</width>
         <height>64</height>
-        <visible>![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))]</visible>
+        <visible>[Control.HasFocus(40) | Control.HasFocus(41) | Control.HasFocus(42)] + ![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))]</visible>
         <texture border="capsule_border" colordiffuse="$VAR[ColorSurface]">glass_capsule_base.png</texture>
       </control>
       <control type="image">
@@ -62,26 +62,26 @@
         <top>138</top>
         <width>1644</width>
         <height>64</height>
-        <visible>![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))]</visible>
+        <visible>[Control.HasFocus(40) | Control.HasFocus(41) | Control.HasFocus(42)] + ![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))]</visible>
         <texture border="capsule_border">glass_capsule.png</texture>
       </control>
       <control type="list" id="40">
-        <left>16</left>
-        <top>138</top>
-        <width>1440</width>
-        <height>64</height>
+        <left>-32</left>
+        <top>90</top>
+        <width>1536</width>
+        <height>160</height>
         <orientation>horizontal</orientation>
         <onup>30</onup>
         <ondown>NotifyAll(skin.starlight,search.results)</ondown>
         <include content="HubLeftNav" />
         <onright>41</onright>
         <onclick>NotifyAll(skin.starlight,search.key.$INFO[Container(40).ListItem.Property(Key)])</onclick>
-        <itemlayout width="40" height="64">
+        <itemlayout width="40" height="160">
           <include content="SearchStripKey">
             <param name="selected" value="false" />
           </include>
         </itemlayout>
-        <focusedlayout width="40" height="64">
+        <focusedlayout width="40" height="160">
           <include content="SearchStripKey">
             <param name="selected" value="true" />
           </include>

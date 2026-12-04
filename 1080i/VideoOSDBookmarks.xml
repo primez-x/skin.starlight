@@ -24,20 +24,21 @@
         <label>$LOCALIZE[31224]</label>
       </control>
       <control type="list" id="11">
-        <left>28</left>
+        <left>-20</left>
         <top>102</top>
-        <width>824</width>
+        <width>920</width>
         <height>384</height>
         <orientation>vertical</orientation>
         <onup>11</onup>
         <ondown>2</ondown>
-        <itemlayout width="824" height="64">
+        <itemlayout width="920" height="64">
           <include content="DialogListLayout">
             <param name="width" value="824" />
             <param name="selected" value="false" />
+            <param name="active" value="Control.HasFocus(11)" />
           </include>
           <control type="label">
-            <left>632</left>
+            <left>680</left>
             <top>0</top>
             <width>160</width>
             <height>64</height>
@@ -47,13 +48,14 @@
             <align>right</align>
           </control>
         </itemlayout>
-        <focusedlayout width="824" height="64">
+        <focusedlayout width="920" height="64">
           <include content="DialogListLayout">
             <param name="width" value="824" />
             <param name="selected" value="true" />
+            <param name="active" value="Control.HasFocus(11)" />
           </include>
           <control type="label">
-            <left>632</left>
+            <left>680</left>
             <top>0</top>
             <width>160</width>
             <height>64</height>

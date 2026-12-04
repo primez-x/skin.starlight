@@ -250,6 +250,7 @@ MASKS = {
     'player/dotted_ring.png': 'focus_glow',
     'player/down.png': 'highlight',
     'player/focus_circle_accent.png': 'accent',
+    'player/focus_circle_glow.png': 'focus_glow',
     'player/follow.png': 'highlight',
     'player/forward.png': 'highlight',
     'player/halo.png': 'focus_glow',

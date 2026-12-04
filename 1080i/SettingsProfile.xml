@@ -14,9 +14,9 @@
         <param name="title" value="$LOCALIZE[31618]" />
       </include>
       <control type="list" id="2">
-        <left>196</left>
+        <left>148</left>
         <top>320</top>
-        <width>1644</width>
+        <width>1740</width>
         <height>550</height>
         <orientation>vertical</orientation>
         <include content="HubLeftNav">
@@ -27,6 +27,7 @@
         <onright>2</onright>
         <include content="SettingsDirectoryLayouts">
           <param name="width" value="1644" />
+          <param name="list_width" value="1740" />
           <param name="id" value="2" />
         </include>
       </control>

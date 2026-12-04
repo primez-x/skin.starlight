@@ -254,6 +254,59 @@ class FoundationTests(unittest.TestCase):
         for thumb in thumbs:
             self.assertEqual(thumb.get('diffuse'), 'home_landscape_mask.png')
 
+    def test_keyboard_and_composite_radii_and_glows(self):
+        constants = {n.get('name'): int(n.text) for n in ET.parse(ROOT / '1080i/Includes_Constants.xml').iter('constant')}
+        self.assertEqual(constants['tab_border'], 22)
+        dialogs = ET.parse(ROOT / '1080i/Includes_Dialogs.xml').getroot()
+        key = next(n for n in dialogs.iter('include') if n.get('name') == 'KeyboardKey')
+        key_xml = ET.tostring(key, encoding='unicode')
+        self.assertNotIn('focus_card_mask.png', key_xml)
+        self.assertNotIn('glass_panel_base.png', key_xml)
+        self.assertIn('focus_button.png', key_xml)
+        self.assertIn('glass_capsule_base.png', key_xml)
+        keyboard = ET.parse(ROOT / '1080i/DialogKeyboard.xml').getroot()
+        for gid in ('800', '801', '802', '803'):
+            row = keyboard.find(f".//control[@type='grouplist'][@id='{gid}']")
+            self.assertGreaterEqual(int(row.findtext('height')), 162, gid)
+            self.assertEqual(row.findtext('usecontrolcoords'), 'true', gid)
+        person = ET.parse(ROOT / '1080i/Custom_1103.xml').getroot()
+        person_xml = ET.tostring(person, encoding='unicode')
+        self.assertNotIn('glass_capsule_base.png', person_xml)
+        self.assertIn('tab_capsule_base.png', person_xml)
+        player = ET.parse(ROOT / '1080i/Includes_Player.xml').getroot()
+        pbtn = next(n for n in player.iter('include') if n.get('name') == 'PlayerButton')
+        self.assertIn('player/focus_circle_glow.png', ET.tostring(pbtn, encoding='unicode'))
+        search = ET.parse(ROOT / '1080i/Custom_1100.xml').getroot()
+        strip = search.find(".//control[@type='list'][@id='40']")
+        self.assertGreaterEqual(int(strip.findtext('height')), 160)
+        field = search.find(".//control[@type='button'][@id='30']")
+        self.assertEqual(field.findtext('texturenofocus').strip(), 'frost_fill.png')
+        video_info = ET.parse(ROOT / '1080i/DialogVideoInfo.xml').getroot()
+        actions = video_info.find(".//control[@type='grouplist'][@id='400']")
+        self.assertGreaterEqual(int(actions.findtext('height')), 160)
+        queue = ET.parse(ROOT / '1080i/Custom_1104.xml').getroot()
+        played = queue.find(".//control[@type='fixedlist'][@id='520']")
+        self.assertGreaterEqual(int(played.findtext('height')), 306)
+        settings = ET.parse(ROOT / '1080i/Includes_Settings.xml').getroot()
+        home_panel = settings.find(".//control[@type='panel'][@id='510']")
+        item_imgs = [n.findtext('visible') or '' for n in home_panel.findall('itemlayout/control[@type="image"]')
+                     if 'glass_tile' in (n.findtext('texture') or '')]
+        self.assertEqual(len(item_imgs), 2)
+        for vis in item_imgs:
+            self.assertIn('Control.HasFocus(510)', vis)
+        themes = ET.parse(ROOT / '1080i/Includes_Themes.xml').getroot()
+        for lid in ('619', '620', '621'):
+            lst = themes.find(f".//control[@type='list'][@id='{lid}']")
+            foc_xml = ET.tostring(lst.find('focusedlayout'), encoding='unicode')
+            self.assertIn(f'Control.HasFocus({lid})', foc_xml)
+            self.assertIn('frost_fill.png', foc_xml)
+        dir_layout = next(n for n in settings.iter('include') if n.get('name') == 'SettingsDirectoryLayouts')
+        self.assertEqual(dir_layout.find('.//focusedlayout/control[@type="group"]/left').text, '48')
+        library = ET.parse(ROOT / '1080i/Includes_Library.xml').getroot()
+        for lid in ('4212', '4213', '4214', '4215', '4216', '4222', '4224', '4225'):
+            lst = library.find(f".//control[@type='list'][@id='{lid}']")
+            self.assertEqual(lst.find('focusedlayout/control[@type="group"]/left').text, '48', lid)
+
     def test_addon_contract(self):
         addon = ET.parse(ROOT / 'addon.xml').getroot()
         self.assertEqual(addon.get('id'), 'skin.starlight')

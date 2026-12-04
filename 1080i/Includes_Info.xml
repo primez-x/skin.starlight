@@ -257,6 +257,18 @@
     <definition>
       <control type="group">
         <left>0</left>
+        <top>48</top>
+        <width>$PARAM[width]</width>
+        <height>64</height>
+        <visible>$PARAM[visible]</visible>
+        <control type="image">
+          <left>-48</left>
+          <top>-48</top>
+          <width>$PARAM[expanded_glow]</width>
+          <height>160</height>
+          <visible>Control.HasFocus($PARAM[id])</visible>
+          <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
+        </control>
         <control type="image">
           <left>0</left>
           <top>0</top>
@@ -272,18 +284,6 @@
           <height>64</height>
           <visible>Control.HasFocus($PARAM[id])</visible>
           <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
-        </control>
-        <top>0</top>
-        <width>$PARAM[width]</width>
-        <height>64</height>
-        <visible>$PARAM[visible]</visible>
-        <control type="image">
-          <left>-48</left>
-          <top>-48</top>
-          <width>$PARAM[expanded_glow]</width>
-          <height>160</height>
-          <visible>Control.HasFocus($PARAM[id])</visible>
-          <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
         </control>
         <control type="image">
           <left>0</left>
@@ -375,6 +375,7 @@
         <height>56</height>
         <label>$PARAM[label]</label>
         <visible>$PARAM[visible]</visible>
+        <texturefocus border="tab_border" colordiffuse="$VAR[ColorFocusBtn]">tab_focus_mask.png</texturefocus>
         <onleft>410</onleft>
         <onright>410</onright>
       </control>

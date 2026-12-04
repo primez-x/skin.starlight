@@ -1706,7 +1706,7 @@
           <left>-44</left>
           <top>12</top>
           <width>968</width>
-          <height>575</height>
+          <height>600</height>
           <orientation>horizontal</orientation>
           <include content="HubLeftNav">
             <param name="fallback" value="$PARAM[feature]" />
@@ -1723,7 +1723,7 @@
           <onfocus>SetProperty(Starlight.Container,$PARAM[feature],home)</onfocus>
           <onback>SetFocus(9000)</onback>
           <content target="$PARAM[target]" browse="never">$PARAM[feature_url]$PARAM[source]$PARAM[feature_part]</content>
-          <itemlayout width="968" height="575">
+          <itemlayout width="968" height="600">
             <include content="HomeLibraryCard">
               <param name="id" value="$PARAM[feature]" />
               <param name="active" value="ControlGroup($PARAM[group]).HasFocus" />
@@ -1747,7 +1747,7 @@
               <param name="progress_y" value="477" />
             </include>
           </itemlayout>
-          <focusedlayout width="968" height="575">
+          <focusedlayout width="968" height="600">
             <include content="HomeLibraryCard">
               <param name="id" value="$PARAM[feature]" />
               <param name="active" value="ControlGroup($PARAM[group]).HasFocus" />

@@ -14,55 +14,85 @@
       <include content="SettingsHeading">
         <param name="title" value="$LOCALIZE[31665]" />
       </include>
-      <control type="button" id="600">
-        <left>196</left>
-        <top>210</top>
-        <width>280</width>
-        <height>64</height>
-        <label>$LOCALIZE[31703]</label>
-        <onclick>ActivateWindow(TVGuide)</onclick>
-        <include content="HubUpNav" />
-        <ondown>610</ondown>
-        <include content="HubLeftNav">
-          <param name="fallback" value="600" />
-        </include>
-        <onright>601</onright>
-      </control>
-      <control type="button" id="601">
-        <left>496</left>
-        <top>210</top>
-        <width>280</width>
-        <height>64</height>
-        <label>$LOCALIZE[31701]</label>
-        <onclick>ActivateWindow(TVChannels)</onclick>
-        <include content="HubUpNav" />
-        <ondown>610</ondown>
-        <onleft>600</onleft>
-        <onright>602</onright>
-      </control>
-      <control type="button" id="602">
-        <left>796</left>
-        <top>210</top>
-        <width>280</width>
-        <height>64</height>
-        <label>$LOCALIZE[31691]</label>
-        <onclick>ActivateWindow(TVRecordings)</onclick>
-        <include content="HubUpNav" />
-        <ondown>610</ondown>
-        <onleft>601</onleft>
-        <onright>603</onright>
-      </control>
-      <control type="button" id="603">
-        <left>1096</left>
-        <top>210</top>
-        <width>280</width>
-        <height>64</height>
-        <label>$LOCALIZE[31692]</label>
-        <onclick>ActivateWindow(TVTimers)</onclick>
-        <include content="HubUpNav" />
-        <ondown>610</ondown>
-        <onleft>602</onleft>
-        <onright>603</onright>
+      <control type="group" id="605">
+        <control type="image">
+          <left>196</left>
+          <top>210</top>
+          <width>1180</width>
+          <height>48</height>
+          <texture border="tab_border" colordiffuse="$VAR[ColorSurface]">tab_capsule_base.png</texture>
+          <visible>ControlGroup(605).HasFocus</visible>
+        </control>
+        <control type="image">
+          <left>196</left>
+          <top>210</top>
+          <width>1180</width>
+          <height>48</height>
+          <texture border="tab_border">tab_capsule.png</texture>
+          <visible>ControlGroup(605).HasFocus</visible>
+        </control>
+        <control type="button" id="600">
+          <left>196</left>
+          <top>210</top>
+          <width>280</width>
+          <height>48</height>
+          <font>font_label</font>
+          <label>$LOCALIZE[31703]</label>
+          <onclick>ActivateWindow(TVGuide)</onclick>
+          <include content="HubUpNav" />
+          <ondown>610</ondown>
+          <include content="HubLeftNav">
+            <param name="fallback" value="600" />
+          </include>
+          <onright>601</onright>
+          <texturefocus border="tab_border" colordiffuse="$VAR[ColorFocusBtn]">tab_focus_mask.png</texturefocus>
+          <texturenofocus />
+        </control>
+        <control type="button" id="601">
+          <left>496</left>
+          <top>210</top>
+          <width>280</width>
+          <height>48</height>
+          <font>font_label</font>
+          <label>$LOCALIZE[31701]</label>
+          <onclick>ActivateWindow(TVChannels)</onclick>
+          <include content="HubUpNav" />
+          <ondown>610</ondown>
+          <onleft>600</onleft>
+          <onright>602</onright>
+          <texturefocus border="tab_border" colordiffuse="$VAR[ColorFocusBtn]">tab_focus_mask.png</texturefocus>
+          <texturenofocus />
+        </control>
+        <control type="button" id="602">
+          <left>796</left>
+          <top>210</top>
+          <width>280</width>
+          <height>48</height>
+          <font>font_label</font>
+          <label>$LOCALIZE[31691]</label>
+          <onclick>ActivateWindow(TVRecordings)</onclick>
+          <include content="HubUpNav" />
+          <ondown>610</ondown>
+          <onleft>601</onleft>
+          <onright>603</onright>
+          <texturefocus border="tab_border" colordiffuse="$VAR[ColorFocusBtn]">tab_focus_mask.png</texturefocus>
+          <texturenofocus />
+        </control>
+        <control type="button" id="603">
+          <left>1096</left>
+          <top>210</top>
+          <width>280</width>
+          <height>48</height>
+          <font>font_label</font>
+          <label>$LOCALIZE[31692]</label>
+          <onclick>ActivateWindow(TVTimers)</onclick>
+          <include content="HubUpNav" />
+          <ondown>610</ondown>
+          <onleft>602</onleft>
+          <onright>603</onright>
+          <texturefocus border="tab_border" colordiffuse="$VAR[ColorFocusBtn]">tab_focus_mask.png</texturefocus>
+          <texturenofocus />
+        </control>
       </control>
       <control type="label">
         <left>196</left>
@@ -84,10 +114,10 @@
         <label>$LOCALIZE[31704]</label>
       </control>
       <control type="list" id="620">
-        <left>196</left>
-        <top>756</top>
-        <width>1644</width>
-        <height>280</height>
+        <left>148</left>
+        <top>708</top>
+        <width>1692</width>
+        <height>328</height>
         <orientation>horizontal</orientation>
         <onup>621</onup>
         <ondown>620</ondown>
