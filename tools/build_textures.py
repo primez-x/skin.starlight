@@ -332,11 +332,16 @@ def person_art(rim=False):
 
 
 def corner_shade():
-    canvas = Image.new('RGBA', (200, 100))
-    for y in range(canvas.height):
-        for x in range(canvas.width):
-            alpha = max(0, 1 - math.hypot(x / 200, y / 100)) * .8
+    size = (200, 70)
+    canvas = Image.new('RGBA', size)
+    for y in range(size[1]):
+        for x in range(size[0]):
+            alpha = max(0, 1 - math.hypot(x / size[0], y / size[1])) * .8
             canvas.putpixel((x, y), (255, 255, 255, round(255 * alpha)))
+    pad = CONSTANTS['card_border'] * 2
+    corner = mask((size[0] + pad, size[1] + pad), CONSTANTS['card_border']).crop(
+        (0, 0, size[0] * SCALE, size[1] * SCALE)).resize(size, Image.Resampling.LANCZOS)
+    canvas.putalpha(ImageChops.multiply(canvas.getchannel('A'), corner))
     return canvas
 
 

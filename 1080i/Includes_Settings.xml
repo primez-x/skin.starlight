@@ -922,7 +922,7 @@
             <top>0</top>
             <width>300</width>
             <height>169</height>
-            <texture colordiffuse="$VAR[ColorVoid]">card_shade.png</texture>
+            <texture diffuse="home_landscape_mask.png" colordiffuse="$VAR[ColorVoid]">card_shade.png</texture>
           </control>
           <control type="image">
             <left>14</left>
@@ -1002,7 +1002,7 @@
             <top>0</top>
             <width>300</width>
             <height>169</height>
-            <texture colordiffuse="$VAR[ColorVoid]">card_shade.png</texture>
+            <texture diffuse="home_landscape_mask.png" colordiffuse="$VAR[ColorVoid]">card_shade.png</texture>
           </control>
           <control type="image">
             <left>14</left>

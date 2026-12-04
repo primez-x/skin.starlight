@@ -228,6 +228,32 @@ class FoundationTests(unittest.TestCase):
             matches = pattern.findall(path.read_text())
             self.assertEqual(matches, [], f'{path.name} uses $VAR in static control textures: {matches}')
 
+    def test_card_overlays_match_rounded_corners(self):
+        from PIL import Image
+        corner = Image.open(ROOT / 'media/status_corner.png')
+        self.assertEqual(corner.size, (200, 70))
+        card_mask = Image.open(ROOT / 'media/home_landscape_mask.png')
+        for y in range(16):
+            for x in range(16):
+                if card_mask.getpixel((x, y))[3] == 0:
+                    self.assertEqual(corner.getpixel((x, y))[3], 0, (x, y))
+        for path in sorted((ROOT / '1080i').glob('*.xml')):
+            for node in ET.parse(path).iter('texture'):
+                if (node.text or '').strip() == 'card_shade.png':
+                    with self.subTest(path=path.name):
+                        self.assertTrue(node.get('diffuse'), f'{path.name} uses card_shade.png without diffuse mask')
+        home_includes = ET.parse(ROOT / '1080i/Includes_Home.xml').getroot()
+        card = next(n for n in home_includes.iter('include') if n.get('name') == 'HomeLibraryCard')
+        elements = list(card.iter())
+        corner_idx = next(i for i, n in enumerate(elements) if n.tag == 'include' and n.get('content') == 'EpisodeStatusCorner')
+        focus_idx = next(i for i, n in enumerate(elements) if n.tag == 'texture' and (n.text or '').strip() == 'focus_card.png')
+        self.assertLess(corner_idx, focus_idx)
+        addon_info = ET.parse(ROOT / '1080i/DialogAddonInfo.xml').getroot()
+        thumbs = [n for n in addon_info.iter('texture') if (n.text or '').strip() == '$INFO[ListItem.Thumb]']
+        self.assertEqual(len(thumbs), 2)
+        for thumb in thumbs:
+            self.assertEqual(thumb.get('diffuse'), 'home_landscape_mask.png')
+
     def test_addon_contract(self):
         addon = ET.parse(ROOT / 'addon.xml').getroot()
         self.assertEqual(addon.get('id'), 'skin.starlight')
