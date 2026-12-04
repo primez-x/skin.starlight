@@ -157,8 +157,8 @@
           <top>0</top>
           <width>320</width>
           <height>180</height>
-          <texture>$INFO[ListItem.Thumb]</texture>
-          <aspectratio align="center" aligny="center">scale</aspectratio>
+          <texture diffuse="home_landscape_mask.png">$INFO[ListItem.Thumb]</texture>
+          <aspectratio align="center" aligny="center" scalediffuse="false">scale</aspectratio>
         </control>
       </itemlayout>
       <focusedlayout width="340" height="210">
@@ -167,8 +167,8 @@
           <top>0</top>
           <width>320</width>
           <height>180</height>
-          <texture>$INFO[ListItem.Thumb]</texture>
-          <aspectratio align="center" aligny="center">scale</aspectratio>
+          <texture diffuse="home_landscape_mask.png">$INFO[ListItem.Thumb]</texture>
+          <aspectratio align="center" aligny="center" scalediffuse="false">scale</aspectratio>
         </control>
         <control type="image">
           <left>0</left>

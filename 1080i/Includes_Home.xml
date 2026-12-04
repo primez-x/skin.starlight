@@ -937,6 +937,9 @@
           <texture colordiffuse="$VAR[ColorVoid]">feature_shade.png</texture>
           <visible>$PARAM[feature]</visible>
         </control>
+        <include content="EpisodeStatusCorner">
+          <param name="feature" value="$PARAM[feature]" />
+        </include>
         <control type="image">
           <left>0</left>
           <top>0</top>
@@ -1065,9 +1068,6 @@
           <righttexture />
           <overlaytexture />
         </control>
-        <include content="EpisodeStatusCorner">
-          <param name="feature" value="$PARAM[feature]" />
-        </include>
       </control>
       <control type="label">
         <left>$PARAM[x]</left>
