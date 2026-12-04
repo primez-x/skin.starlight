@@ -60,26 +60,26 @@
         <autoscroll>false</autoscroll>
       </control>
       <control type="image">
-        <left>-8</left>
-        <top>486</top>
-        <width>836</width>
-        <height>76</height>
+        <left>-4</left>
+        <top>488</top>
+        <width>796</width>
+        <height>56</height>
         <visible>ControlGroup(705).HasFocus</visible>
-        <texture border="capsule_border" colordiffuse="$VAR[ColorSurface]">glass_capsule_base.png</texture>
+        <texture border="tab_border" colordiffuse="$VAR[ColorSurface]">tab_capsule_base.png</texture>
       </control>
       <control type="image">
-        <left>-8</left>
-        <top>486</top>
-        <width>836</width>
-        <height>76</height>
+        <left>-4</left>
+        <top>488</top>
+        <width>796</width>
+        <height>56</height>
         <visible>ControlGroup(705).HasFocus</visible>
-        <texture border="capsule_border">glass_capsule.png</texture>
+        <texture border="tab_border">tab_capsule.png</texture>
       </control>
       <control type="grouplist" id="705">
         <left>0</left>
         <top>492</top>
         <width>1000</width>
-        <height>64</height>
+        <height>48</height>
         <orientation>horizontal</orientation>
         <itemgap>12</itemgap>
         <include content="HubUpNav" />

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.starlight" name="Starlight" version="2.4.4" provider-name="primez-x">
+<addon id="skin.starlight" name="Starlight" version="2.4.5" provider-name="primez-x">
   <requires>
     <import addon="xbmc.gui" version="5.17.0"/>
     <import addon="xbmc.python" version="3.0.0"/>
@@ -16,7 +16,13 @@
     <description lang="en_GB">Starlight brings smoked glass, warm gold focus, and Manrope type to Kodi. Home presents a library board and a shared hub rail.</description>
     <platform>all</platform>
     <license>GPL-2.0-or-later</license>
-    <news>v2.4.4
+    <news>v2.4.5
+Aligned on-screen keyboard key radii across focused and unfocused states, switched keyboard keys to translucent smoked glass, and expanded keyboard rows so the selected-key glow fades cleanly without clipping against the row below.
+Fixed border-radius mismatches and nine-slice corner pinching across Person tabs, compact 48 px and 56 px buttons, tab capsule borders, and circular player buttons (added circular focus_circle_glow.png).
+Removed focus-glow container clipping across Search character strip, Video Info actions, Home hero cards, Music Queue Played row, Library headers and list views, Live TV tiles, Theme Picker manual controls, Select and Bookmarks dialogs, and directory lists.
+Enforced dual-depth focus rules so inactive rows and controls drop 3D glass to flat frost fills across Settings Home, Search, Library headers and sidebars, Live TV tabs, Theme Picker lists and manual rows, and Select and Bookmarks dialogs.
+
+v2.4.4
 Fixed the top-left square corner overflow on Next Up and watched episode cards by rounding status_corner.png to the 16 px card border and drawing the corner badge under the focus rim.
 Masked card_shade.png on Live TV channel tiles and screenshot thumbnails in Add-on Info so all four corners stay inside the rounded card border.
 

@@ -153,7 +153,7 @@
           <top>-44</top>
           <width>164</width>
           <height>164</height>
-          <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
+          <texture colordiffuse="$VAR[ColorFocusGlow]">player/focus_circle_glow.png</texture>
           <visible>Control.HasFocus($PARAM[id])</visible>
         </control>
         <control type="image">

@@ -33,25 +33,27 @@
         <align>right</align>
       </control>
       <control type="list" id="3">
-        <left>32</left>
+        <left>-16</left>
         <top>116</top>
-        <width>696</width>
+        <width>792</width>
         <height>440</height>
         <orientation>vertical</orientation>
         <onup>3</onup>
         <ondown>5</ondown>
         <pagecontrol>60</pagecontrol>
-        <itemlayout width="696" height="68">
+        <itemlayout width="792" height="68">
           <include content="DialogListLayout">
             <param name="selected" value="false" />
+            <param name="active" value="Control.HasFocus(3)" />
             <param name="width" value="696" />
             <param name="detailed" value="false" />
             <param name="check_x" value="650" />
           </include>
         </itemlayout>
-        <focusedlayout width="696" height="68">
+        <focusedlayout width="792" height="68">
           <include content="DialogListLayout">
             <param name="selected" value="true" />
+            <param name="active" value="Control.HasFocus(3)" />
             <param name="width" value="696" />
             <param name="detailed" value="false" />
             <param name="check_x" value="650" />
@@ -59,25 +61,27 @@
         </focusedlayout>
       </control>
       <control type="list" id="6">
-        <left>32</left>
+        <left>-16</left>
         <top>116</top>
-        <width>696</width>
+        <width>792</width>
         <height>440</height>
         <orientation>vertical</orientation>
         <onup>6</onup>
         <ondown>5</ondown>
         <pagecontrol>60</pagecontrol>
-        <itemlayout width="696" height="68">
+        <itemlayout width="792" height="68">
           <include content="DialogListLayout">
             <param name="selected" value="false" />
+            <param name="active" value="Control.HasFocus(6)" />
             <param name="width" value="696" />
             <param name="detailed" value="true" />
             <param name="check_x" value="650" />
           </include>
         </itemlayout>
-        <focusedlayout width="696" height="68">
+        <focusedlayout width="792" height="68">
           <include content="DialogListLayout">
             <param name="selected" value="true" />
+            <param name="active" value="Control.HasFocus(6)" />
             <param name="width" value="696" />
             <param name="detailed" value="true" />
             <param name="check_x" value="650" />

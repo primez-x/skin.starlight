@@ -203,10 +203,10 @@
         <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
       </control>
       <control type="grouplist" id="400">
-        <left>0</left>
-        <top>628</top>
-        <width>1500</width>
-        <height>64</height>
+        <left>-48</left>
+        <top>580</top>
+        <width>1596</width>
+        <height>160</height>
         <orientation>horizontal</orientation>
         <itemgap>16</itemgap>
         <usecontrolcoords>true</usecontrolcoords>
@@ -216,6 +216,12 @@
         <control type="group">
           <left>0</left>
           <top>0</top>
+          <width>32</width>
+          <height>1</height>
+        </control>
+        <control type="group">
+          <left>0</left>
+          <top>48</top>
           <width>390</width>
           <height>64</height>
           <visible>![String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)] + ListItem.IsResumable + !String.IsEqual(Window.Property(Starlight.Info.Provider),true)</visible>
@@ -306,7 +312,7 @@
         </control>
         <control type="group">
           <left>0</left>
-          <top>0</top>
+          <top>48</top>
           <width>390</width>
           <height>64</height>
           <visible>![String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)] + !ListItem.IsResumable + !String.IsEqual(Window.Property(Starlight.Info.Provider),true)</visible>
@@ -396,6 +402,7 @@
           </control>
         </control>
         <control type="button" id="418">
+          <top>48</top>
           <width>390</width>
           <height>64</height>
           <font>font_label_large</font>
@@ -415,6 +422,7 @@
           <ondown>250</ondown>
         </control>
         <control type="button" id="419">
+          <top>48</top>
           <width>220</width>
           <height>64</height>
           <font>font_label_large</font>
@@ -744,6 +752,7 @@
           <width>620</width>
           <height>56</height>
           <label>$LOCALIZE[31057]</label>
+          <texturefocus border="tab_border" colordiffuse="$VAR[ColorFocusBtn]">tab_focus_mask.png</texturefocus>
           <onclick>ClearProperty(Starlight.Info.More)</onclick>
           <onclick>SetFocus(403)</onclick>
         </control>
@@ -751,6 +760,7 @@
           <width>620</width>
           <height>56</height>
           <label>$LOCALIZE[31041]</label>
+          <texturefocus border="tab_border" colordiffuse="$VAR[ColorFocusBtn]">tab_focus_mask.png</texturefocus>
           <onclick>RunScript(special://skin/resources/info.py,cast)</onclick>
         </control>
         <onback>SetFocus(403)</onback>

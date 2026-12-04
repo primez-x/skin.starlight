@@ -1320,10 +1320,10 @@ class ContractDocumentTests(unittest.TestCase):
 
     def test_candidate_versions_are_preserved_without_ambiguous_pronouns(self):
         addon = ET.parse(ROOT / 'addon.xml').getroot()
-        self.assertEqual(addon.get('version'), '2.4.4')
+        self.assertEqual(addon.get('version'), '2.4.5')
         self.assertEqual(addon.find(".//import[@addon='script.starlight']").get('version'), '2.1.1')
         news = addon.findtext('.//news')
-        self.assertEqual(news.splitlines()[0], 'v2.4.4')
+        self.assertEqual(news.splitlines()[0], 'v2.4.5')
         self.assertNotRegex(news, r'\b(?:it|its)\b')
 
 

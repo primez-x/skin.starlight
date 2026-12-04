@@ -22,9 +22,9 @@
         <label />
       </control>
       <control type="list" id="20">
-        <left>196</left>
+        <left>148</left>
         <top>300</top>
-        <width>800</width>
+        <width>896</width>
         <height>650</height>
         <orientation>vertical</orientation>
         <include content="HubUpNav">
@@ -37,6 +37,7 @@
         <onright>21</onright>
         <include content="SettingsDirectoryLayouts">
           <param name="width" value="800" />
+          <param name="list_width" value="896" />
           <param name="id" value="20" />
         </include>
       </control>
@@ -57,9 +58,9 @@
         <label />
       </control>
       <control type="list" id="21">
-        <left>1040</left>
+        <left>992</left>
         <top>300</top>
-        <width>800</width>
+        <width>896</width>
         <height>650</height>
         <orientation>vertical</orientation>
         <include content="HubUpNav">
@@ -70,6 +71,7 @@
         <onright>21</onright>
         <include content="SettingsDirectoryLayouts">
           <param name="width" value="800" />
+          <param name="list_width" value="896" />
           <param name="id" value="21" />
         </include>
       </control>

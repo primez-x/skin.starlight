@@ -23,9 +23,9 @@
       <label />
     </control>
     <control type="list" id="450">
-      <left>196</left>
+      <left>148</left>
       <top>300</top>
-      <width>760</width>
+      <width>856</width>
       <height>600</height>
       <orientation>vertical</orientation>
       <onleft>414</onleft>
@@ -34,6 +34,7 @@
       <onright>413</onright>
       <include content="SettingsDirectoryLayouts">
         <param name="width" value="760" />
+        <param name="list_width" value="856" />
         <param name="id" value="450" />
       </include>
     </control>

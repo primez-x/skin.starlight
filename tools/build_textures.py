@@ -371,6 +371,7 @@ def build(output):
         'tab_focus_mask.png': focus_btn_mask((96, 48), 22),
         'player/focus_circle.png': focus_glass((68, 68), 34),
         'player/focus_circle_accent.png': focus_accent((68, 68), 34),
+        'player/focus_circle_glow.png': glow((68, 68), 34),
         'play_capsule.png': focus_glass((132, 50), 25),
         'play_capsule_accent.png': focus_accent((132, 50), 25),
         'tab_fill.png': surface((96, 48), 22, selected=True),
