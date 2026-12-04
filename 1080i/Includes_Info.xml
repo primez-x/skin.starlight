@@ -11,7 +11,8 @@
   </variable>
   <variable name="InfoReturn">
     <value condition="String.IsEqual(Window.Property(Starlight.Info.Provider),true)">418</value>
-    <value condition="String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)">550</value>
+    <value condition="[String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)] + Integer.IsGreater(Container(550).NumItems,0)">550</value>
+    <value condition="String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)">400</value>
     <value>$VAR[InfoPrimary]</value>
   </variable>
   <variable name="InfoLogo">
@@ -40,9 +41,12 @@
     <value>$VAR[HomeCardArt]</value>
   </variable>
   <variable name="PersonRow">
-    <value condition="String.IsEqual(Window.Property(Starlight.Person.Tab),credits)">710</value>
-    <value condition="String.IsEqual(Window.Property(Starlight.Person.Tab),images)">720</value>
-    <value>700</value>
+    <value condition="String.IsEqual(Window.Property(Starlight.Person.Tab),credits) + Integer.IsGreater(Container(710).NumItems,0)">710</value>
+    <value condition="String.IsEqual(Window.Property(Starlight.Person.Tab),credits)">702</value>
+    <value condition="String.IsEqual(Window.Property(Starlight.Person.Tab),images) + Integer.IsGreater(Container(720).NumItems,0)">720</value>
+    <value condition="String.IsEqual(Window.Property(Starlight.Person.Tab),images)">703</value>
+    <value condition="Integer.IsGreater(Container(700).NumItems,0)">700</value>
+    <value>701</value>
   </variable>
   <include name="InfoBackground">
     <param name="art" default="$VAR[InfoFanart]" />
@@ -221,6 +225,22 @@
       </control>
     </definition>
   </include>
+  <include name="FixedLeftNav">
+    <definition>
+      <onleft>$PARAM[target]</onleft>
+    </definition>
+  </include>
+  <include name="FixedDownNav">
+    <definition>
+      <ondown>$PARAM[target]</ondown>
+    </definition>
+  </include>
+  <include name="InfoActionDownNav">
+    <definition>
+      <ondown condition="!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + [String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)] + !String.IsEqual(Window.Property(Starlight.Info.Cast),true)">550</ondown>
+      <ondown condition="String.IsEqual(Window.Property(Starlight.Info.Provider),true) | ![String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)] | String.IsEqual(Window.Property(Starlight.Info.Cast),true)">250</ondown>
+    </definition>
+  </include>
   <include name="InfoAction">
     <param name="id" default="0" />
     <param name="icon" default="more" />
@@ -229,8 +249,10 @@
     <param name="visible" default="true" />
     <param name="onclick" default="" />
     <param name="left" default="9000" />
+    <param name="left_edge" default="false" />
     <param name="right" default="50" />
     <param name="down" default="250" />
+    <param name="down_auto" default="false" />
     <param name="primary" default="false" />
     <definition>
       <control type="group">
@@ -296,10 +318,18 @@
           <textcolor>transparent</textcolor>
           <focusedcolor>transparent</focusedcolor>
           <onclick>$PARAM[onclick]</onclick>
-          <onleft>$PARAM[left]</onleft>
+          <include content="HubLeftNav" condition="$PARAM[left_edge]">
+            <param name="fallback" value="$PARAM[id]" />
+          </include>
+          <include content="FixedLeftNav" condition="!$PARAM[left_edge]">
+            <param name="target" value="$PARAM[left]" />
+          </include>
           <onright>$PARAM[right]</onright>
-          <onup>9000</onup>
-          <ondown>$PARAM[down]</ondown>
+          <include content="HubUpNav" />
+          <include content="InfoActionDownNav" condition="$PARAM[down_auto]" />
+          <include content="FixedDownNav" condition="!$PARAM[down_auto]">
+            <param name="target" value="$PARAM[down]" />
+          </include>
           <texturefocus border="focus_border" />
           <texturenofocus />
           <onclick>$PARAM[onclick2]</onclick>
@@ -459,6 +489,7 @@
     <param name="key" default="library" />
     <param name="label" default="" />
     <param name="width" default="240" />
+    <param name="left_edge" default="false" />
     <definition>
       <control type="group">
         <left>0</left>
@@ -498,11 +529,16 @@
           <font>font_label</font>
           <texturefocus />
           <texturenofocus />
-          <onup>9000</onup>
+          <include content="HubUpNav" />
           <ondown>SetFocus($VAR[PersonRow])</ondown>
           <onfocus>SetProperty(Starlight.Person.Tab,$PARAM[key])</onfocus>
           <onclick>SetFocus($VAR[PersonRow])</onclick>
-          <onleft>$PARAM[left]</onleft>
+          <include content="HubLeftNav" condition="$PARAM[left_edge]">
+            <param name="fallback" value="$PARAM[id]" />
+          </include>
+          <include content="FixedLeftNav" condition="!$PARAM[left_edge]">
+            <param name="target" value="$PARAM[left]" />
+          </include>
           <onright>$PARAM[right]</onright>
         </control>
       </control>

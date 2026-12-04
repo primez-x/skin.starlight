@@ -33,9 +33,9 @@
         <width>1644</width>
         <height>48</height>
         <orientation>horizontal</orientation>
-        <onup>9000</onup>
+        <include content="HubUpNav" />
         <ondown>510</ondown>
-        <onleft>9000</onleft>
+        <include content="HubLeftNav" />
         <onright>600</onright>
         <onclick>RunScript(special://skin/resources/library.py,discover-tab)</onclick>
         <itemlayout width="176" height="48">
@@ -88,6 +88,8 @@
         <scrolltime>220</scrolltime>
         <usecontrolcoords>true</usecontrolcoords>
         <pagecontrol>6500</pagecontrol>
+        <onup>600</onup>
+        <ondown>Action(noop)</ondown>
         <include content="HomeBoardWidget">
           <param name="feature_top" value="52" />
           <param name="feature_text_top" value="286" />
@@ -128,8 +130,8 @@
             <orientation>horizontal</orientation>
             <focusposition>0</focusposition>
             <onup>1510</onup>
-            <ondown>600</ondown>
-            <onleft>9000</onleft>
+            <ondown>512</ondown>
+            <include content="HubLeftNav" />
             <onright>512</onright>
             <content target="videos" browse="never">plugin://skin.starlight/?source=discover&amp;hub=$INFO[Window.Property(Starlight.Discover.Hub)]&amp;part=row</content>
             <onclick>RunScript(special://skin/resources/library.py,discover-open)</onclick>
@@ -180,7 +182,7 @@
       </control>
     </control>
     <include content="HubRail">
-      <param name="return" value="510" />
+      <param name="return" value="5000" />
     </include>
     <control type="button" id="6501">
       <left>0</left>

@@ -27,9 +27,13 @@
         <width>800</width>
         <height>650</height>
         <orientation>vertical</orientation>
-        <onup>21</onup>
-        <ondown>21</ondown>
-        <onleft>21</onleft>
+        <include content="HubUpNav">
+          <param name="fallback" value="20" />
+        </include>
+        <ondown>20</ondown>
+        <include content="HubLeftNav">
+          <param name="fallback" value="20" />
+        </include>
         <onright>21</onright>
         <include content="SettingsDirectoryLayouts">
           <param name="width" value="800" />
@@ -58,10 +62,12 @@
         <width>800</width>
         <height>650</height>
         <orientation>vertical</orientation>
-        <onup>20</onup>
-        <ondown>20</ondown>
+        <include content="HubUpNav">
+          <param name="fallback" value="21" />
+        </include>
+        <ondown>21</ondown>
         <onleft>20</onleft>
-        <onright>20</onright>
+        <onright>21</onright>
         <include content="SettingsDirectoryLayouts">
           <param name="width" value="800" />
           <param name="id" value="21" />

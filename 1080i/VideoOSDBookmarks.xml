@@ -29,7 +29,7 @@
         <width>824</width>
         <height>384</height>
         <orientation>vertical</orientation>
-        <onup>2</onup>
+        <onup>11</onup>
         <ondown>2</ondown>
         <itemlayout width="824" height="64">
           <include content="DialogListLayout">
@@ -71,7 +71,7 @@
         <height>64</height>
         <label>$LOCALIZE[31232]</label>
         <onup>11</onup>
-        <ondown>11</ondown>
+        <ondown>2</ondown>
         <texturenofocus border="capsule_border" colordiffuse="$VAR[ColorGlassBtn]">glass_capsule_mask.png</texturenofocus>
       </control>
       <control type="label">

@@ -6,7 +6,7 @@
   <controls>
     <include content="SettingsBackdrop" />
     <include content="HubRail">
-      <param name="return" value="3" />
+      <param name="return" value="5" />
     </include>
     <control type="group" id="8050">
       <include content="InfoContentMotion" />

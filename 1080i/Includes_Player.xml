@@ -214,8 +214,8 @@
     <param name="y" default="764" />
     <param name="width" default="1160" />
     <param name="id" default="401" />
-    <param name="up" default="900" />
-    <param name="down" default="900" />
+    <param name="up" default="401" />
+    <param name="down" default="401" />
     <param name="interactive" default="false" />
     <definition>
       <control type="group">

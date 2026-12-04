@@ -112,9 +112,10 @@
       <orientation>horizontal</orientation>
       <focusposition>0</focusposition>
       <scrolltime>220</scrolltime>
-      <onup>ActivateWindow(visualisation)</onup>
+      <onup condition="Integer.IsGreater(Container(510).NumItems,0)">510</onup>
+      <onup condition="Integer.IsEqual(Container(510).NumItems,0)">900</onup>
       <onback>ActivateWindow(visualisation)</onback>
-      <ondown>510</ondown>
+      <ondown>520</ondown>
       <onclick>RunScript(special://skin/resources/player.py,queue-play,520)</onclick>
       <content target="music" browse="never">plugin://skin.starlight/?source=queueresults&amp;row=played&amp;revision=$INFO[Window.Property(Starlight.Queue.Revision)]</content>
       <itemlayout width="204" height="246">
@@ -264,7 +265,7 @@
       <onclick>ActivateWindow(visualisation)</onclick>
       <onup>ActivateWindow(visualisation)</onup>
       <onback>ActivateWindow(visualisation)</onback>
-      <ondown>SetFocus(520)</ondown>
+      <ondown>520</ondown>
       <texturefocus />
       <texturenofocus />
     </control>

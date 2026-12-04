@@ -26,8 +26,9 @@
         <top>120</top>
         <width>740</width>
         <height>160</height>
+        <onleft>10</onleft>
         <onright>11</onright>
-        <onup>19</onup>
+        <onup>10</onup>
         <ondown>12</ondown>
         <include content="SettingsDirectoryLayouts">
           <param name="width" value="740" />
@@ -42,7 +43,8 @@
         <font>font_label_large</font>
         <label>$LOCALIZE[1024]</label>
         <onleft>10</onleft>
-        <onup>19</onup>
+        <onright>11</onright>
+        <onup>11</onup>
         <ondown>13</ondown>
       </control>
       <control type="button" id="13">
@@ -85,9 +87,7 @@
         <textoffsetx>24</textoffsetx>
         <label />
         <onup>10</onup>
-        <ondown>19</ondown>
-        <onleft>10</onleft>
-        <onright>19</onright>
+        <ondown>18</ondown>
         <texturefocus border="focus_border" colordiffuse="$VAR[ColorFocusBtn]">focus_button_mask.png</texturefocus>
         <texturenofocus border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texturenofocus>
       </control>
@@ -98,10 +98,10 @@
         <height>64</height>
         <font>font_label_large</font>
         <label>$LOCALIZE[186]</label>
-        <onleft>19</onleft>
+        <onleft>18</onleft>
         <onright>19</onright>
         <onup>12</onup>
-        <ondown>10</ondown>
+        <ondown>18</ondown>
       </control>
       <control type="button" id="19">
         <left>820</left>
@@ -111,9 +111,9 @@
         <font>font_label_large</font>
         <label>$LOCALIZE[222]</label>
         <onleft>18</onleft>
-        <onright>18</onright>
+        <onright>19</onright>
         <onup>12</onup>
-        <ondown>10</ondown>
+        <ondown>19</ondown>
       </control>
     </control>
   </controls>

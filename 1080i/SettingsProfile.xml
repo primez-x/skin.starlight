@@ -19,10 +19,12 @@
         <width>1644</width>
         <height>550</height>
         <orientation>vertical</orientation>
-        <onleft>9000</onleft>
-        <onup>9000</onup>
-        <ondown>9000</ondown>
-        <onright>9000</onright>
+        <include content="HubLeftNav">
+          <param name="fallback" value="2" />
+        </include>
+        <onup>4</onup>
+        <ondown>5</ondown>
+        <onright>2</onright>
         <include content="SettingsDirectoryLayouts">
           <param name="width" value="1644" />
           <param name="id" value="2" />
@@ -34,6 +36,11 @@
         <label>$LOCALIZE[31667]</label>
         <include>SettingsRowStyle</include>
         <include>SettingsToggleStyle</include>
+        <include content="HubUpNav" />
+        <include content="HubLeftNav">
+          <param name="fallback" value="4" />
+        </include>
+        <onright>4</onright>
         <ondown>2</ondown>
       </control>
       <control type="button" id="5">
@@ -44,7 +51,11 @@
         <label>$LOCALIZE[31668]</label>
         <onclick />
         <onup>2</onup>
-        <ondown>4</ondown>
+        <ondown>5</ondown>
+        <include content="HubLeftNav">
+          <param name="fallback" value="5" />
+        </include>
+        <onright>5</onright>
       </control>
     </control>
   </controls>

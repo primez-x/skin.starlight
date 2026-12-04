@@ -48,7 +48,7 @@
         <width>340</width>
         <height>592</height>
         <orientation>vertical</orientation>
-        <onleft>160</onleft>
+        <onleft>150</onleft>
         <onright>120</onright>
         <onup>150</onup>
         <ondown>160</ondown>
@@ -233,7 +233,7 @@
         <textureslidernib />
         <textureslidernibfocus />
         <onleft>120</onleft>
-        <onright>160</onright>
+        <onright>73</onright>
       </control>
       <control type="button" id="160">
         <left>36</left>
@@ -245,8 +245,8 @@
         <align>center</align>
         <onup>150</onup>
         <onright>120</onright>
-        <onleft>150</onleft>
-        <ondown>120</ondown>
+        <onleft>160</onleft>
+        <ondown>160</ondown>
         <texturefocus border="focus_border" colordiffuse="$VAR[ColorFocusBtn]">focus_button_mask.png</texturefocus>
         <texturenofocus border="capsule_border" colordiffuse="$VAR[ColorGlassBtn]">glass_capsule_mask.png</texturenofocus>
       </control>

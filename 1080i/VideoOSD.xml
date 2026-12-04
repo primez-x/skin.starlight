@@ -17,7 +17,7 @@
       <param name="width" value="1760" />
       <param name="id" value="401" />
       <param name="interactive" value="Player.SeekEnabled" />
-      <param name="up" value="413" />
+      <param name="up" value="401" />
       <param name="down" value="413" />
       <param name="barleft" value="0" />
       <param name="barright" value="0" />

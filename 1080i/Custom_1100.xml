@@ -34,10 +34,10 @@
         <texturefocus border="focus_border" colordiffuse="$VAR[ColorFocusBtn]">focus_button_mask.png</texturefocus>
         <texturenofocus border="capsule_border" colordiffuse="$VAR[ColorGlassBtn]">glass_capsule_mask.png</texturenofocus>
         <onclick>NotifyAll(skin.starlight,search.keyboard)</onclick>
-        <onup>9000</onup>
+        <include content="HubUpNav" />
         <ondown>40</ondown>
-        <onleft>9000</onleft>
-        <onright>40</onright>
+        <include content="HubLeftNav" />
+        <onright>30</onright>
         <align>left</align>
         <textoffsetx>64</textoffsetx>
       </control>
@@ -73,7 +73,7 @@
         <orientation>horizontal</orientation>
         <onup>30</onup>
         <ondown>NotifyAll(skin.starlight,search.results)</ondown>
-        <onleft>9000</onleft>
+        <include content="HubLeftNav" />
         <onright>41</onright>
         <onclick>NotifyAll(skin.starlight,search.key.$INFO[Container(40).ListItem.Property(Key)])</onclick>
         <itemlayout width="40" height="64">
@@ -242,8 +242,8 @@
         <orientation>horizontal</orientation>
         <focusposition>0</focusposition>
         <onup>40</onup>
-        <ondown>30</ondown>
-        <onleft>9000</onleft>
+        <ondown>50</ondown>
+        <include content="HubLeftNav" />
         <onright>50</onright>
         <onclick>NotifyAll(skin.starlight,search.recent.$INFO[Container(50).CurrentItem])</onclick>
         <content target="videos" browse="never">plugin://skin.starlight/?source=searchresults&amp;row=recent&amp;revision=$INFO[Window.Property(Starlight.Search.RecentRevision)]</content>
@@ -273,7 +273,7 @@
         <orientation>horizontal</orientation>
         <onup>40</onup>
         <ondown>NotifyAll(skin.starlight,search.results)</ondown>
-        <onleft>9000</onleft>
+        <include content="HubLeftNav" />
         <onright>600</onright>
         <onclick>RunScript(special://skin/resources/library.py,search-source)</onclick>
         <itemlayout width="172" height="48">
@@ -354,6 +354,8 @@
         <scrolltime>220</scrolltime>
         <usecontrolcoords>true</usecontrolcoords>
         <pagecontrol>6500</pagecontrol>
+        <onup>600</onup>
+        <ondown>Action(noop)</ondown>
         <animation effect="slide" start="0,0" end="0,-96" time="180" condition="[Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))]">Conditional</animation>
         <control type="group" id="1510">
           <left>0</left>
@@ -381,7 +383,7 @@
             <scrolltime>220</scrolltime>
             <onup>600</onup>
             <ondown>1511</ondown>
-            <onleft>9000</onleft>
+            <include content="HubLeftNav" />
             <onright>610</onright>
             <onclick>RunScript(script.starlight,search.select,window=11100,control=610)</onclick>
             <onfocus>SetProperty(Starlight.Search.Container,610)</onfocus>
@@ -439,7 +441,7 @@
             <scrolltime>220</scrolltime>
             <onup>1510</onup>
             <ondown>1512</ondown>
-            <onleft>9000</onleft>
+            <include content="HubLeftNav" />
             <onright>611</onright>
             <onclick>RunScript(script.starlight,search.select,window=11100,control=611)</onclick>
             <onfocus>SetProperty(Starlight.Search.Container,611)</onfocus>
@@ -485,7 +487,7 @@
             <scrolltime>220</scrolltime>
             <onup>1511</onup>
             <ondown>1513</ondown>
-            <onleft>9000</onleft>
+            <include content="HubLeftNav" />
             <onright>612</onright>
             <onclick>RunScript(script.starlight,search.select,window=11100,control=612)</onclick>
             <onfocus>SetProperty(Starlight.Search.Container,612)</onfocus>
@@ -531,7 +533,7 @@
             <scrolltime>220</scrolltime>
             <onup>1512</onup>
             <ondown>1514</ondown>
-            <onleft>9000</onleft>
+            <include content="HubLeftNav" />
             <onright>613</onright>
             <onclick>RunScript(script.starlight,search.select,window=11100,control=613)</onclick>
             <onfocus>SetProperty(Starlight.Search.Container,613)</onfocus>
@@ -577,7 +579,7 @@
             <scrolltime>220</scrolltime>
             <onup>1513</onup>
             <ondown>1515</ondown>
-            <onleft>9000</onleft>
+            <include content="HubLeftNav" />
             <onright>614</onright>
             <onclick>RunScript(script.starlight,search.select,window=11100,control=614)</onclick>
             <onfocus>SetProperty(Starlight.Search.Container,614)</onfocus>
@@ -623,7 +625,7 @@
             <scrolltime>220</scrolltime>
             <onup>1514</onup>
             <ondown>1516</ondown>
-            <onleft>9000</onleft>
+            <include content="HubLeftNav" />
             <onright>615</onright>
             <onclick>RunScript(script.starlight,search.select,window=11100,control=615)</onclick>
             <onfocus>SetProperty(Starlight.Search.Container,615)</onfocus>
@@ -669,7 +671,7 @@
             <scrolltime>220</scrolltime>
             <onup>1515</onup>
             <ondown>1517</ondown>
-            <onleft>9000</onleft>
+            <include content="HubLeftNav" />
             <onright>616</onright>
             <onclick>RunScript(script.starlight,search.select,window=11100,control=616)</onclick>
             <onfocus>SetProperty(Starlight.Search.Container,616)</onfocus>
@@ -715,7 +717,7 @@
             <scrolltime>220</scrolltime>
             <onup>1516</onup>
             <ondown>1518</ondown>
-            <onleft>9000</onleft>
+            <include content="HubLeftNav" />
             <onright>617</onright>
             <onclick>RunScript(script.starlight,search.select,window=11100,control=617)</onclick>
             <onfocus>SetProperty(Starlight.Search.Container,617)</onfocus>
@@ -761,7 +763,7 @@
             <scrolltime>220</scrolltime>
             <onup>1517</onup>
             <ondown>1519</ondown>
-            <onleft>9000</onleft>
+            <include content="HubLeftNav" />
             <onright>618</onright>
             <onclick>RunScript(script.starlight,search.select,window=11100,control=618)</onclick>
             <onfocus>SetProperty(Starlight.Search.Container,618)</onfocus>
@@ -806,8 +808,8 @@
             <focusposition>0</focusposition>
             <scrolltime>220</scrolltime>
             <onup>1518</onup>
-            <ondown>600</ondown>
-            <onleft>9000</onleft>
+            <ondown>619</ondown>
+            <include content="HubLeftNav" />
             <onright>619</onright>
             <onclick>RunScript(script.starlight,search.select,window=11100,control=619)</onclick>
             <onfocus>SetProperty(Starlight.Search.Container,619)</onfocus>
@@ -838,7 +840,7 @@
         <scrolltime>220</scrolltime>
         <onup>600</onup>
         <ondown>620</ondown>
-        <onleft>9000</onleft>
+        <include content="HubLeftNav" />
         <onright>620</onright>
         <onclick>RunScript(script.starlight,search.select,window=11100,control=620)</onclick>
         <onfocus>SetProperty(Starlight.Search.Container,620)</onfocus>
@@ -917,7 +919,7 @@
         <font>font_label</font>
         <texturenofocus />
         <onleft>41</onleft>
-        <onright>40</onright>
+        <onright>42</onright>
         <onup>30</onup>
         <ondown>NotifyAll(skin.starlight,search.results)</ondown>
         <onclick>NotifyAll(skin.starlight,search.key.delete)</onclick>

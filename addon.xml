@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.starlight" name="Starlight" version="2.4.2" provider-name="primez-x">
+<addon id="skin.starlight" name="Starlight" version="2.4.3" provider-name="primez-x">
   <requires>
     <import addon="xbmc.gui" version="5.17.0"/>
     <import addon="xbmc.python" version="3.0.0"/>
@@ -16,7 +16,13 @@
     <description lang="en_GB">Starlight brings smoked glass, warm gold focus, and Manrope type to Kodi. Home presents a library board and a shared hub rail.</description>
     <platform>all</platform>
     <license>GPL-2.0-or-later</license>
-    <news>v2.4.2
+    <news>v2.4.3
+Pressing Up on the Played row in the Music Queue now returns focus to the Up next row instead of closing the queue.
+Home hub widgets and shared hub pages now stay on the vertical plane at the top and bottom edges instead of jumping into the left hub rail, and honor top-bar mode without sideways hijacks.
+Fixed directional navigation, edge clamping, and unreachable controls across Music OSD, Video OSD, Search, Discover, Video Info, Person, Library genre sidebars, Skin Settings, Theme Picker Manual editor, Settings, Add-on Browser, File Manager, PVR, Add-on Info, Numeric keypad, Media Source, Subtitles, and File Browser windows.
+Music Queue now waits for the Up next list to populate before focusing the list, eliminating focus log errors on open.
+
+v2.4.2
 Music Now Playing, the Up next pill, and the Music Queue now scale and centre-crop widescreen album artwork (such as 16:9 YouTube Music thumbnails) instead of stretching the image into a square.
 Video OSD clearlogos, Add-on Info icons and screenshots, and the EPG header channel icon now keep natural aspect ratios without distortion.
 

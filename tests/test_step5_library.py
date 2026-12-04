@@ -39,7 +39,8 @@ class LibraryTests(unittest.TestCase):
                 for identity in VIEWS:
                     self.assertIsNotNone(controls[identity].find('viewtype'))
                     self.assertIsNone(controls[identity].find('content'))
-                    self.assertEqual(controls[identity].findtext('onleft'), '9000')
+                    expected_left = '701' if identity in (4222, 4223) else '9000'
+                    self.assertEqual(controls[identity].findtext('onleft'), expected_left)
                 self.assertIn('resources/library.py,views', ET.tostring(tree, encoding='unicode'))
 
     def test_hub_library_routes_open_the_requested_directory(self):
