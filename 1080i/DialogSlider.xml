@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
-  <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <defaultcontrol>11</defaultcontrol>
   <controls>
     <control type="image">
@@ -45,7 +44,7 @@
       <top>518</top>
       <width>864</width>
       <height>24</height>
-      <texturesliderbar colordiffuse="$VAR[ColorHighlight]">progress_track.png</texturesliderbar>
+      <texturesliderbar colordiffuse="highlight">progress_track.png</texturesliderbar>
       <textureslidernib colordiffuse="$VAR[ColorFocusGlow]">progress_playhead.png</textureslidernib>
       <textureslidernibfocus colordiffuse="$VAR[ColorFocusGlow]">progress_playhead.png</textureslidernibfocus>
       <onup>11</onup>

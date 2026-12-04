@@ -234,6 +234,41 @@ class QueueTests(unittest.TestCase):
             adapter.monitor_queue()
         self.assertNotIn('Starlight.Queue.Ready', properties)
 
+    def test_a_transient_queue_error_retries_without_stealing_focus(self):
+        properties = {}
+        focus = []
+        window = SimpleNamespace(setProperty=lambda key, value: properties.__setitem__(key, value),
+                                 getProperty=lambda key: properties.get(key, ''),
+                                 clearProperty=lambda key: properties.pop(key, None),
+                                 setFocusId=focus.append)
+        clock = [100.0]
+        reads = []
+        def rpc(method, params):
+            if method == 'Player.GetActivePlayers':
+                reads.append(clock[0])
+                if len(reads) <= 2:
+                    raise RuntimeError('Kodi library query failed: busy')
+            return self.snapshot_rpc(method, params)
+        class Monitor:
+            def waitForAbort(self, seconds):
+                clock[0] += seconds
+                return clock[0] > 106
+        xbmc = SimpleNamespace(Monitor=Monitor, getCondVisibility=lambda expression: True,
+                               getLocalizedString=lambda identity: 'Play')
+        fake_home = SimpleNamespace(rpc=rpc, cached_blurred_art=lambda art: art)
+        spec = importlib.util.spec_from_file_location('step4_retry', ROOT / 'resources/player.py')
+        adapter = importlib.util.module_from_spec(spec)
+        with patch.dict(sys.modules, {'xbmc': xbmc, 'xbmcgui': SimpleNamespace(Window=lambda identity: window),
+                                      'home': fake_home}), \
+             patch('time.monotonic', lambda: clock[0]):
+            spec.loader.exec_module(adapter)
+            adapter.monitor_queue()
+        # Two failures two seconds apart, then one success. No 0.5-second polling of a broken queue.
+        self.assertEqual(sorted(set(reads)), [100.0, 102.0, 104.0])
+        self.assertEqual(focus.count(900), 1)
+        self.assertNotIn('Starlight.Queue.Error', properties)
+        self.assertEqual(properties['Starlight.Queue.NextCount'], '2')
+
     def test_old_play_action_cannot_close_a_reopened_queue(self):
         properties = {'Starlight.Queue.Request': 'old'}
         calls = []

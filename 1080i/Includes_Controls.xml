@@ -43,7 +43,7 @@
         <control type="image">
           <width>$PARAM[width]</width>
           <height>64</height>
-          <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
+          <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
         </control>
         <control type="label">
           <width>$PARAM[width]</width>
@@ -89,7 +89,7 @@
         <control type="image">
           <width>$PARAM[width]</width>
           <height>64</height>
-          <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
+          <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
           <visible>!ControlGroup($PARAM[row]).HasFocus + String.IsEqual(Window(home).Property(Foundation.Selected),$PARAM[id])</visible>
         </control>
         <control type="button" id="$PARAM[id]">

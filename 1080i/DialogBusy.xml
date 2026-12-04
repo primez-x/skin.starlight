@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
-  <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <zorder>65</zorder>
   <controls>
     <include content="DialogDim">
@@ -11,7 +10,7 @@
       <top>0</top>
       <width>1920</width>
       <height>3</height>
-      <texture border="progress_border" colordiffuse="$VAR[ColorHighlight]">progress_track.png</texture>
+      <texture border="progress_border" colordiffuse="highlight">progress_track.png</texture>
     </control>
     <control type="image">
       <left>-480</left>

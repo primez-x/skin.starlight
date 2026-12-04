@@ -38,12 +38,18 @@ class ThemeTests(unittest.TestCase):
         actions = [node.text for node in tree.iter('onclick')]
         for theme in THEMES:
             self.assertIn('RunScript(script.starlight,theme,' + theme['name'] + ')', actions)
-            preview = ROOT / 'media/themes/previews' / (theme['id'] + '.png')
+            preview = ROOT / 'media/themes/previews' / (theme['id'] + '.jpg')
             with Image.open(preview) as image:
                 self.assertEqual(image.size, (800, 450))
             swatch = ROOT / 'media/themes/swatches' / (theme['id'] + '.png')
             with Image.open(swatch) as image:
                 self.assertEqual(image.size, (120, 32))
+            wash = ROOT / 'media/themes/washes' / (theme['id'] + '.png')
+            with Image.open(wash) as image:
+                self.assertEqual(image.size, (192, 108))
+            backdrop = ROOT / 'media/themes/backdrops' / (theme['id'] + '.jpg')
+            with Image.open(backdrop) as image:
+                self.assertEqual(image.size, (480, 270))
         for slot in (1, 2, 3, 4):
             self.assertIn(f'RunScript(script.starlight,theme.edit,slot={slot})', actions)
         self.assertIn('RunScript(script.starlight,theme.copy)', actions)
@@ -60,9 +66,17 @@ class ThemeTests(unittest.TestCase):
                 self.assertEqual(r.tobytes(), g.tobytes(), name)
                 self.assertEqual(g.tobytes(), b.tobytes(), name)
         theme_dirs = {p.name for p in (ROOT / 'media/themes').iterdir() if p.is_dir()}
-        self.assertEqual(theme_dirs, {'previews', 'swatches'})
+        self.assertEqual(theme_dirs, {'previews', 'swatches', 'washes', 'backdrops'})
 
     def test_every_static_control_texture_uses_dynamic_colordiffuse(self):
+        from themes import INVARIANT_COLORS
+        color_values = {name: set() for name in INVARIANT_COLORS}
+        for color_file in sorted((ROOT / 'colors').glob('*.xml')):
+            entries = {node.get('name'): node.text for node in ET.parse(color_file).iter('color')}
+            for name in INVARIANT_COLORS:
+                color_values[name].add(entries.get(name))
+        for name, values in color_values.items():
+            self.assertEqual(len(values), 1, f'Invariant color {name} varies across themes: {values}')
         static_tags = {
             'texturefocus', 'texturenofocus', 'alttexturefocus', 'alttexturenofocus',
             'textureradioon', 'textureradiooff',
@@ -75,19 +89,34 @@ class ThemeTests(unittest.TestCase):
             self.assertNotIn('ThemeTexturePrefix', text, path.name)
             for node in ET.parse(path).iter():
                 if node.tag in static_tags and node.text and node.text.strip():
+                    diffuse = node.get('colordiffuse') or ''
                     self.assertTrue(
-                        (node.get('colordiffuse') or '').startswith('$VAR[Color'),
-                        f'{path.name} <{node.tag}>{node.text}</{node.tag}> missing dynamic colordiffuse',
+                        diffuse.startswith('$VAR[Color') or diffuse in INVARIANT_COLORS,
+                        f'{path.name} <{node.tag}>{node.text}</{node.tag}> missing dynamic or invariant colordiffuse',
                     )
 
     def test_every_window_signals_the_service_after_load(self):
+        transient = {
+            'Custom_1105.xml', 'Custom_1106.xml', 'DialogAddonInfo.xml', 'DialogAddonSettings.xml',
+            'DialogBusy.xml', 'DialogButtonMenu.xml', 'DialogConfirm.xml', 'DialogContextMenu.xml',
+            'DialogExtendedProgressBar.xml', 'DialogFullScreenInfo.xml', 'DialogKeyboard.xml',
+            'DialogMediaSource.xml', 'DialogNotification.xml', 'DialogNumeric.xml',
+            'DialogPVRChannelGuide.xml', 'DialogPVRChannelsOSD.xml', 'DialogPVRInfo.xml',
+            'DialogPlayerProcessInfo.xml', 'DialogSeekBar.xml', 'DialogSelect.xml',
+            'DialogSettings.xml', 'DialogSlider.xml', 'DialogSubtitles.xml', 'DialogTextViewer.xml',
+            'DialogVideoInfo.xml', 'DialogVolumeBar.xml', 'FileBrowser.xml',
+            'MusicOSD.xml', 'MyPlaylist.xml', 'Pointer.xml', 'VideoOSD.xml', 'VideoOSDBookmarks.xml',
+        }
         for path in (ROOT / '1080i').glob('*.xml'):
             tree = ET.parse(path).getroot()
             if tree.tag == 'window':
-                self.assertIn('SetProperty(Starlight.Theme.Refresh,true,home)',
-                              [node.text for node in tree.findall('onload')], path.name)
+                onloads = [node.text for node in tree.findall('onload')]
+                if path.name in transient:
+                    self.assertNotIn('SetProperty(Starlight.Theme.Refresh,true,home)', onloads, path.name)
+                else:
+                    self.assertIn('SetProperty(Starlight.Theme.Refresh,true,home)', onloads, path.name)
         tree = ET.parse(ROOT / '1080i/Custom_1108.xml')
-        self.assertIn('RunScript(script.starlight,theme.restore)',
+        self.assertIn('NotifyAll(script.starlight,theme.restore)',
                       [node.text for node in tree.findall('onload')])
 
     def test_backdrop_and_settings_entries_are_bound(self):

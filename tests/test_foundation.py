@@ -27,7 +27,7 @@ def project_files():
 
 def digest_tree(path):
     return {str(p.relative_to(path)): hashlib.sha256(p.read_bytes()).hexdigest()
-            for p in sorted(path.rglob('*.png'))}
+            for p in sorted(path.rglob('*')) if p.is_file() and p.suffix in ('.png', '.jpg')}
 
 
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -246,8 +246,10 @@ class FoundationTests(unittest.TestCase):
         card = next(n for n in home_includes.iter('include') if n.get('name') == 'HomeLibraryCard')
         elements = list(card.iter())
         corner_idx = next(i for i, n in enumerate(elements) if n.tag == 'include' and n.get('content') == 'EpisodeStatusCorner')
-        focus_idx = next(i for i, n in enumerate(elements) if n.tag == 'texture' and (n.text or '').strip() == 'focus_card.png')
+        focus_idx = next(i for i, n in enumerate(elements) if n.tag == 'include' and n.get('content') == 'HomeCardFocusRim')
         self.assertLess(corner_idx, focus_idx)
+        focus_rim = next(n for n in home_includes.iter('include') if n.get('name') == 'HomeCardFocusRim')
+        self.assertTrue(any(n.tag == 'texture' and (n.text or '').strip() == 'focus_card.png' for n in focus_rim.iter()))
         addon_info = ET.parse(ROOT / '1080i/DialogAddonInfo.xml').getroot()
         thumbs = [n for n in addon_info.iter('texture') if (n.text or '').strip() == '$INFO[ListItem.Thumb]']
         self.assertEqual(len(thumbs), 2)
@@ -311,10 +313,11 @@ class FoundationTests(unittest.TestCase):
         addon = ET.parse(ROOT / 'addon.xml').getroot()
         self.assertEqual(addon.get('id'), 'skin.starlight')
         self.assertEqual({n.get('addon'): n.get('version') for n in addon.findall('requires/import')},
-                         {'xbmc.gui': '5.17.0', 'xbmc.python': '3.0.0', 'script.starlight': '2.1.1'})
+                         {'xbmc.gui': '5.17.0', 'xbmc.python': '3.0.0', 'script.starlight': '2.2.0'})
         resolution = addon.find("extension[@point='xbmc.gui.skin']/res")
         self.assertEqual((resolution.get('width'), resolution.get('height')), ('1920', '1080'))
         metadata = addon.find("extension[@point='xbmc.addon.metadata']")
+        self.assertEqual(metadata.findtext('reuselanguageinvoker'), 'true')
         self.assertTrue(metadata.findtext('news').splitlines()[0].startswith('v' + addon.get('version')))
         for asset in metadata.findall('assets/*'):
             self.assertTrue((ROOT / asset.text).is_file())

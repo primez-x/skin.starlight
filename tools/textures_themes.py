@@ -16,6 +16,16 @@ def save(image, path):
     image.save(path, format='PNG', optimize=False, compress_level=9)
 
 
+def save_jpeg(image, path, quality=90):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    image.convert('RGB').save(path, format='JPEG', quality=quality, optimize=True)
+
+
+def _argb_to_rgba(value):
+    alpha, red, green, blue = (int(value[n:n + 2], 16) for n in (0, 2, 4, 6))
+    return red, green, blue, alpha
+
+
 def write_xml(root, path):
     path.parent.mkdir(parents=True, exist_ok=True)
     ET.indent(root, space='  ')
@@ -30,7 +40,7 @@ def control(parent, kind, x, y, width, height, **fields):
     return node
 
 
-def label(parent, x, y, width, height, text, font='font_body_large', color='$VAR[ColorFrost]'):
+def label(parent, x, y, width, height, text, font='font_body_large', color='frost'):
     return control(parent, 'label', x, y, width, height, label=text, font=font, textcolor=color)
 
 
@@ -59,17 +69,21 @@ def _add_focus_layers(parent, x, y, width, height, glass_tex, accent_tex, border
 def includes(root):
     tree = ET.Element('includes')
 
-    # Dynamic colour variables: in Custom (Manual) mode read live Skin.String(Theme.Custom.<key>),
-    # otherwise resolve the active native colour theme's named colour.
+    # Dynamic colour variables: in Custom (Manual) mode read live Window(home).Property(Starlight.Theme.Custom.<key>)
+    # with Skin.String(Theme.Custom.<key>) fallback for upgrade safety; otherwise resolve the native named colour.
     for var_name, color_key in DYNAMIC_COLOR_VARS:
         var = ET.SubElement(tree, 'variable', name=var_name)
+        ET.SubElement(
+            var, 'value',
+            condition=f'String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.{color_key}))',
+        ).text = f'$INFO[Window(home).Property(Starlight.Theme.Custom.{color_key})]'
         ET.SubElement(
             var, 'value',
             condition=f'String.IsEqual(Skin.CurrentColourTheme,Custom) + !String.IsEmpty(Skin.String(Theme.Custom.{color_key}))',
         ).text = f'$INFO[Skin.String(Theme.Custom.{color_key})]'
         ET.SubElement(var, 'value').text = color_key
 
-    # Manual live-preview variables always read Skin.String(Theme.Custom.<key>) with safe Event Horizon defaults.
+    # Manual live-preview variables read Window(home).Property(Starlight.Theme.Custom.<key>) with safe defaults.
     default_colors = colors(THEMES[0])
     for preview_var, color_key in (
         ('ManualPreviewStop1', 'stop_1'),
@@ -83,10 +97,13 @@ def includes(root):
         ('ManualPreviewWash3', 'theme_wash_3'),
         ('ManualPreviewAccent', 'accent'),
         ('ManualPreviewGlow', 'focus_glow'),
-        ('ManualPreviewFrost', 'frost'),
         ('ManualPreviewMist', 'mist'),
     ):
         var = ET.SubElement(tree, 'variable', name=preview_var)
+        ET.SubElement(
+            var, 'value',
+            condition=f'!String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.{color_key}))',
+        ).text = f'$INFO[Window(home).Property(Starlight.Theme.Custom.{color_key})]'
         ET.SubElement(
             var, 'value',
             condition=f'!String.IsEmpty(Skin.String(Theme.Custom.{color_key}))',
@@ -95,6 +112,10 @@ def includes(root):
 
     for index, default_stop in enumerate(THEMES[0]['stops'], 1):
         var = ET.SubElement(tree, 'variable', name=f'ManualHex{index}')
+        ET.SubElement(
+            var, 'value',
+            condition=f'!String.IsEmpty(Window(home).Property(Starlight.Theme.Custom.hex_{index}))',
+        ).text = f'#$INFO[Window(home).Property(Starlight.Theme.Custom.hex_{index})]'
         ET.SubElement(
             var, 'value',
             condition=f'!String.IsEmpty(Skin.String(Theme.Custom.hex_{index}))',
@@ -107,6 +128,18 @@ def includes(root):
         condition = 'String.IsEqual(Skin.CurrentColourTheme,' + theme['setting'] + ')'
         ET.SubElement(title, 'value', condition=condition).text = theme['name']
     ET.SubElement(title, 'value').text = THEMES[0]['name']
+
+    wash_var = ET.SubElement(tree, 'variable', name='ThemeBackdropWash')
+    for theme in THEMES[1:]:
+        condition = 'String.IsEqual(Skin.CurrentColourTheme,' + theme['setting'] + ')'
+        ET.SubElement(wash_var, 'value', condition=condition).text = 'themes/washes/' + theme['id'] + '.png'
+    ET.SubElement(wash_var, 'value').text = 'themes/washes/' + THEMES[0]['id'] + '.png'
+
+    backdrop_var = ET.SubElement(tree, 'variable', name='ThemeSettingsBackdrop')
+    for theme in THEMES[1:]:
+        condition = 'String.IsEqual(Skin.CurrentColourTheme,' + theme['setting'] + ')'
+        ET.SubElement(backdrop_var, 'value', condition=condition).text = 'themes/backdrops/' + theme['id'] + '.jpg'
+    ET.SubElement(backdrop_var, 'value').text = 'themes/backdrops/' + THEMES[0]['id'] + '.jpg'
 
     fallback = ET.SubElement(tree, 'variable', name='ThemeFallback')
     ET.SubElement(fallback, 'value').text = 'special://skin/fanart.jpg'
@@ -124,11 +157,17 @@ def includes(root):
         ET.SubElement(variable, 'value', condition='String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),multi)').text = '$INFO[Container(620).ListItem.' + label_name + ']'
         ET.SubElement(variable, 'value').text = '$INFO[Container(619).ListItem.' + label_name + ']'
 
-    # 3-lobe 4-stop atmospheric backdrop wash
+    # Pre-baked 1-layer atmospheric wash for presets; live 3-lobe wash stack for Custom (Manual) mode.
     body = ET.SubElement(ET.SubElement(tree, 'include', name='ThemeBackdropTint'), 'definition')
-    control(body, 'image', 0, 0, 1920, 1080, texture='themes/backdrop_1.png', colordiffuse='$VAR[ColorWash1]')
-    control(body, 'image', 0, 0, 1920, 1080, texture='themes/backdrop_2.png', colordiffuse='$VAR[ColorWash2]')
-    control(body, 'image', 0, 0, 1920, 1080, texture='themes/backdrop_3.png', colordiffuse='$VAR[ColorWash3]')
+    preset_wash = control(body, 'image', 0, 0, 1920, 1080, visible='!String.IsEqual(Skin.CurrentColourTheme,Custom)')
+    ET.SubElement(preset_wash, 'texture').text = '$VAR[ThemeBackdropWash]'
+    for lobe_tex, wash_color in (
+        ('themes/backdrop_1.png', '$VAR[ColorWash1]'),
+        ('themes/backdrop_2.png', '$VAR[ColorWash2]'),
+        ('themes/backdrop_3.png', '$VAR[ColorWash3]'),
+    ):
+        lobe = control(body, 'image', 0, 0, 1920, 1080, visible='String.IsEqual(Skin.CurrentColourTheme,Custom)')
+        ET.SubElement(lobe, 'texture', colordiffuse=wash_color).text = lobe_tex
 
     # Skin Settings Appearance entry
     body = ET.SubElement(ET.SubElement(tree, 'include', name='ThemeSetting'), 'definition')
@@ -165,7 +204,7 @@ def includes(root):
     )
     for key, x, width, ident, left_id, right_id, down_id, label_text, active_cond in tabs:
         fill = control(body, 'image', x, 144, width, 48, visible=f'![{tabs_focused}] + [{active_cond}]')
-        ET.SubElement(fill, 'texture', border='tab_border', colordiffuse='$VAR[ColorHighlight]').text = 'tab_fill.png'
+        ET.SubElement(fill, 'texture', border='tab_border', colordiffuse='highlight').text = 'tab_fill.png'
         _add_focus_layers(body, x, 144, width, 48, 'tab_focus.png', 'tab_focus_accent.png',
                           'tab_border', visible=f'Control.HasFocus({ident})')
         node = control(body, 'button', x, 144, width, 48,
@@ -205,7 +244,7 @@ def includes(root):
             row = ET.SubElement(node, layout, width='756', height='78')
             if layout == 'focusedlayout':
                 frost = control(row, 'image', 48, 0, 660, 64, visible=f'!Control.HasFocus({ident})')
-                ET.SubElement(frost, 'texture', border='capsule_border', colordiffuse='$VAR[ColorHighlight]').text = 'frost_fill.png'
+                ET.SubElement(frost, 'texture', border='capsule_border', colordiffuse='highlight').text = 'frost_fill.png'
                 glow = control(row, 'image', 0, -48, 756, 160, visible=f'Control.HasFocus({ident})')
                 ET.SubElement(glow, 'texture', border='focus_glow_border', colordiffuse='$VAR[ColorFocusGlow]').text = 'focus_glow.png'
                 _add_focus_layers(row, 48, 0, 660, 64, 'focus_button.png', 'focus_button_accent.png',
@@ -221,7 +260,7 @@ def includes(root):
                 continue
             item = ET.SubElement(content, 'item')
             ET.SubElement(item, 'label').text = theme['name']
-            ET.SubElement(item, 'thumb').text = 'themes/previews/' + theme['id'] + '.png'
+            ET.SubElement(item, 'thumb').text = 'themes/previews/' + theme['id'] + '.jpg'
             ET.SubElement(item, 'icon').text = 'themes/swatches/' + theme['id'] + '.png'
             ET.SubElement(item, 'property', name='Theme.Setting').text = theme['setting']
             ET.SubElement(item, 'property', name='Theme.Stops').text = '  ·  '.join('#' + s for s in theme['stops'])
@@ -287,7 +326,8 @@ def includes(root):
     # Right preview column for preset tabs
     preset_preview_vis = '!String.IsEqual(Window(home).Property(Starlight.Theme.Picker.Group),manual)'
     preset_preview = control(body, 'group', 936, 240, 880, 690, visible=preset_preview_vis)
-    control(preset_preview, 'image', 0, 0, 880, 495, texture='$VAR[ThemePickerPreview]')
+    preview_img = control(preset_preview, 'image', 0, 0, 880, 495)
+    ET.SubElement(preview_img, 'texture', background='true').text = '$VAR[ThemePickerPreview]'
     label(preset_preview, 0, 524, 880, 56, '$VAR[ThemePickerName]', 'font_heading')
     label(preset_preview, 0, 580, 880, 40, '$LOCALIZE[31904]', 'font_body', '$VAR[ColorMist]')
     control(preset_preview, 'image', 0, 632, 168, 36, texture='$VAR[ThemePickerSwatch]')
@@ -308,7 +348,7 @@ def includes(root):
     # Sample smoked glass panel inside preview
     _add_layered_surface(manual_stage, 56, 56, 768, 383, 'glass_panel_base.png', 'glass_panel.png',
                          'panel_border', '$VAR[ManualPreviewSurface]')
-    label(manual_stage, 96, 92, 680, 50, '$LOCALIZE[31907]', 'font_heading', '$VAR[ManualPreviewFrost]')
+    label(manual_stage, 96, 92, 680, 50, '$LOCALIZE[31907]', 'font_heading', 'frost')
     label(manual_stage, 96, 146, 680, 36, '$LOCALIZE[31914]', 'font_body', '$VAR[ManualPreviewMist]')
     # Sample focused Focus G button + outer glow
     mglow = control(manual_stage, 'image', 48, 174, 416, 160)
@@ -317,11 +357,11 @@ def includes(root):
     ET.SubElement(mglass, 'texture', border='focus_border').text = 'focus_button.png'
     macc = control(manual_stage, 'image', 96, 222, 320, 64)
     ET.SubElement(macc, 'texture', border='focus_border', colordiffuse='$VAR[ManualPreviewAccent]').text = 'focus_button_accent.png'
-    mbtn_lbl = label(manual_stage, 96, 222, 320, 64, '$LOCALIZE[31913]', 'font_label_large', '$VAR[ManualPreviewFrost]')
+    mbtn_lbl = label(manual_stage, 96, 222, 320, 64, '$LOCALIZE[31913]', 'font_label_large', 'frost')
     ET.SubElement(mbtn_lbl, 'align').text = 'center'
     # Sample toggle ON + progress bar with glowing playhead
     control(manual_stage, 'image', 464, 235, 68, 38, texture='settings/toggle_on.png', colordiffuse='$VAR[ManualPreviewAccent]')
-    control(manual_stage, 'image', 96, 336, 688, 8, texture='progress_track.png', colordiffuse='$VAR[ColorHighlight]')
+    control(manual_stage, 'image', 96, 336, 688, 8, texture='progress_track.png', colordiffuse='highlight')
     control(manual_stage, 'image', 96, 336, 440, 8, texture='progress_gold.png', colordiffuse='$VAR[ManualPreviewAccent]')
     control(manual_stage, 'image', 524, 328, 24, 24, texture='playhead_glow.png', colordiffuse='$VAR[ManualPreviewGlow]')
     # 4 large colour stop chips below the preview card
@@ -357,7 +397,7 @@ def metadata(root):
         expected_color_files.add(filename + '.xml')
         write_xml(tree, colors_dir / (filename + '.xml'))
     # Custom.xml provides a valid Kodi colour theme entry for Manual mode;
-    # live overrides travel through Skin.String(Theme.Custom.*) via $VAR[Color*].
+    # live overrides travel through Window(home).Property(Starlight.Theme.Custom.*) via $VAR[Color*].
     custom_tree = ET.Element('colors')
     for name, value in colors(THEMES[0]).items():
         ET.SubElement(custom_tree, 'color', name=name).text = value
@@ -390,12 +430,16 @@ def render_swatch(stops):
 
 def build(output):
     metadata(output.parent)
-    # Remove any legacy per-theme baked texture folders; every UI texture is now neutral + GPU-tinted.
+    # Remove any legacy per-theme baked texture folders; keep previews, swatches, washes, and backdrops.
     themes_dir = output / 'themes'
     if themes_dir.exists():
         for entry in list(themes_dir.iterdir()):
-            if entry.is_dir() and entry.name not in ('previews', 'swatches'):
+            if entry.is_dir() and entry.name not in ('previews', 'swatches', 'washes', 'backdrops'):
                 shutil.rmtree(entry)
+    previews_dir = themes_dir / 'previews'
+    if previews_dir.exists():
+        for stale_png in previews_dir.glob('*.png'):
+            stale_png.unlink()
     for stale in ('backdrop.png', 'backdrop_warm.png'):
         stale_path = themes_dir / stale
         if stale_path.is_file():
@@ -425,6 +469,7 @@ def build(output):
         ('themes/backdrop_2.png', ((35, -15, 185, 115), (-10, 25, 135, 130)), (215, 150), 36),
         ('themes/backdrop_3.png', ((85, 30, 230, 150),), (235,), 36),
     )
+    lobe_images = []
     for rel, boxes, fills, blur_radius in lobes:
         canvas = Image.new('RGBA', (192, 108), 'white')
         mask_img = Image.new('L', canvas.size)
@@ -433,6 +478,29 @@ def build(output):
             draw.ellipse(box, fill=fill)
         canvas.putalpha(mask_img.filter(ImageFilter.GaussianBlur(blur_radius)))
         save(canvas, output / rel)
+        lobe_images.append(canvas)
+
+    # Pre-bake 1-layer composite washes and 1-layer opaque Settings backdrops per preset.
+    fallback_blur = Image.open(ROOT / 'fanart.jpg').convert('RGBA').resize(
+        (16, 9), Image.Resampling.LANCZOS).resize((480, 270), Image.Resampling.BILINEAR)
+    home_shade_img = Image.open(output / 'home_shade.png').convert('RGBA')
+    for theme in THEMES:
+        palette = colors(theme)
+        composite = Image.new('RGBA', (192, 108), (0, 0, 0, 0))
+        for lobe_img, key in zip(lobe_images, ('theme_wash', 'theme_wash_2', 'theme_wash_3')):
+            tinted = ImageChops.multiply(lobe_img, Image.new('RGBA', lobe_img.size, _argb_to_rgba(palette[key])))
+            composite = Image.alpha_composite(composite, tinted)
+        save(composite, output / 'themes/washes' / (theme['id'] + '.png'))
+
+        void_rgba = _argb_to_rgba(palette['void'])
+        dim_rgba = _argb_to_rgba(palette['art_dim'])
+        settings_bg = Image.new('RGBA', (480, 270), void_rgba)
+        dimmed_blur = ImageChops.multiply(fallback_blur, Image.new('RGBA', (480, 270), dim_rgba))
+        settings_bg = Image.alpha_composite(settings_bg, dimmed_blur)
+        settings_bg = Image.alpha_composite(settings_bg, composite.resize((480, 270), Image.Resampling.BILINEAR))
+        tinted_shade = ImageChops.multiply(home_shade_img, Image.new('RGBA', (480, 270), void_rgba))
+        settings_bg = Image.alpha_composite(settings_bg, tinted_shade)
+        save_jpeg(settings_bg, output / 'themes/backdrops' / (theme['id'] + '.jpg'), quality=92)
 
     # Neutral rounded chip mask for Manual customizer colour tiles
     chip = Image.new('RGBA', (256, 256))
@@ -491,7 +559,7 @@ def build(output):
         preview.texture = texture
         for node in preview.home.findall('controls/control'):
             preview.draw(node)
-        save(preview.canvas.resize((800, 450), Image.Resampling.LANCZOS),
-             output / 'themes/previews' / (theme['id'] + '.png'))
+        save_jpeg(preview.canvas.resize((800, 450), Image.Resampling.LANCZOS),
+                  output / 'themes/previews' / (theme['id'] + '.jpg'), quality=90)
     added = sum(path.stat().st_size for path in (output / 'themes').rglob('*') if path.is_file())
-    print(f'Themes: {len(THEMES)} presets + Custom, {len(MASKS)} masks, {added} theme preview/swatch bytes')
+    print(f'Themes: {len(THEMES)} presets + Custom, {len(MASKS)} masks, {added} theme asset bytes')

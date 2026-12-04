@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
-  <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <controls>
     <control type="image">
       <left>0</left>
@@ -16,7 +15,7 @@
       <height>64</height>
       <label>$LOCALIZE[31227]</label>
       <font>font_heading</font>
-      <textcolor>$VAR[ColorFrost]</textcolor>
+      <textcolor>frost</textcolor>
     </control>
     <control type="label">
       <left>112</left>
@@ -34,7 +33,7 @@
       <height>64</height>
       <label>$INFO[Player.Process(videodecoder)] · $INFO[Player.Process(videowidth)] × $INFO[Player.Process(videoheight)] · $INFO[Player.Process(videofps)] fps</label>
       <font>font_body</font>
-      <textcolor>$VAR[ColorFrost]</textcolor>
+      <textcolor>frost</textcolor>
     </control>
     <control type="label">
       <left>112</left>
@@ -52,7 +51,7 @@
       <height>64</height>
       <label>$INFO[Player.Process(audiodecoder)] · $INFO[Player.Process(audiochannels)] · $INFO[Player.Process(audiosamplerate)] Hz</label>
       <font>font_body</font>
-      <textcolor>$VAR[ColorFrost]</textcolor>
+      <textcolor>frost</textcolor>
     </control>
     <control type="label">
       <left>112</left>
@@ -70,7 +69,7 @@
       <height>64</height>
       <label>$INFO[Player.Time] / $INFO[Player.Duration]</label>
       <font>font_body</font>
-      <textcolor>$VAR[ColorFrost]</textcolor>
+      <textcolor>frost</textcolor>
     </control>
   </controls>
 </window>

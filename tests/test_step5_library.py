@@ -87,6 +87,17 @@ class LibraryTests(unittest.TestCase):
                                 for target in node.targets))
         self.assertEqual(eval(compile(ast.Expression(registry.value), '<registry>', 'eval')),
                          tuple(sorted(VIEWS)))
+        labels_node = next(node for node in tree.body if isinstance(node, ast.Assign)
+                           and any(isinstance(target, ast.Name) and target.id == 'VIEW_LABELS'
+                                   for target in node.targets))
+        static_labels = dict(eval(compile(ast.Expression(labels_node.value), '<labels>', 'eval')))
+        views_xml = ET.parse(ROOT / '1080i/Includes_Library.xml').find("include[@name='LibraryViews']/definition")
+        xml_labels = {}
+        for node in views_xml.findall('control'):
+            view = node.find('viewtype')
+            if view is not None:
+                xml_labels[int(node.get('id'))] = int(re.fullmatch(r'\$LOCALIZE\[(\d+)\]', view.get('label')).group(1))
+        self.assertEqual(static_labels, xml_labels)
 
     def test_grid_masks_match_card_geometry(self):
         from PIL import Image
@@ -112,8 +123,18 @@ class LibraryTests(unittest.TestCase):
     def test_native_search_lists_and_explicit_window(self):
         tree = self.expanded('Custom_1100.xml')
         controls = {int(n.get('id')): n for n in tree.iter('control') if n.get('id')}
+        variables = {
+            node.get('name'): [(v.get('condition'), v.text or '') for v in node.findall('value')]
+            for node in ET.parse(ROOT / '1080i/Includes_Library.xml').iter('variable')
+        }
         for identity in range(610, 621):
-            self.assertIn('source=searchresults', controls[identity].findtext('content'))
+            content = controls[identity].findtext('content') or ''
+            if content.startswith('$VAR[') and content.endswith(']'):
+                entries = variables[content[5:-1]]
+                self.assertTrue(any('source=searchresults' in val and cond for cond, val in entries), identity)
+                self.assertEqual(entries[-1], (None, ''), identity)
+            else:
+                self.assertIn('source=searchresults', content)
             self.assertIn('window=11100', controls[identity].findtext('onclick'))
         source = (ROOT / 'resources/library.py').read_text()
         self.assertIn('getText()', source)

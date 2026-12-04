@@ -122,7 +122,7 @@
           <top>144</top>
           <width>92</width>
           <height>48</height>
-          <texture border="tab_border" colordiffuse="$VAR[ColorHighlight]">tab_fill.png</texture>
+          <texture border="tab_border" colordiffuse="highlight">tab_fill.png</texture>
           <visible>!ControlGroup(600).HasFocus + String.IsEqual(Window.Property(Starlight.Settings.Section),Hub)</visible>
         </control>
         <control type="button" id="601">
@@ -149,7 +149,7 @@
           <top>144</top>
           <width>126</width>
           <height>48</height>
-          <texture border="tab_border" colordiffuse="$VAR[ColorHighlight]">tab_fill.png</texture>
+          <texture border="tab_border" colordiffuse="highlight">tab_fill.png</texture>
           <visible>!ControlGroup(600).HasFocus + String.IsEqual(Window.Property(Starlight.Settings.Section),Widgets)</visible>
         </control>
         <control type="button" id="602">
@@ -174,7 +174,7 @@
           <top>144</top>
           <width>164</width>
           <height>48</height>
-          <texture border="tab_border" colordiffuse="$VAR[ColorHighlight]">tab_fill.png</texture>
+          <texture border="tab_border" colordiffuse="highlight">tab_fill.png</texture>
           <visible>!ControlGroup(600).HasFocus + String.IsEqual(Window.Property(Starlight.Settings.Section),Appearance)</visible>
         </control>
         <control type="button" id="603">
@@ -199,7 +199,7 @@
           <top>144</top>
           <width>108</width>
           <height>48</height>
-          <texture border="tab_border" colordiffuse="$VAR[ColorHighlight]">tab_fill.png</texture>
+          <texture border="tab_border" colordiffuse="highlight">tab_fill.png</texture>
           <visible>!ControlGroup(600).HasFocus + String.IsEqual(Window.Property(Starlight.Settings.Section),Music)</visible>
         </control>
         <control type="button" id="604">
@@ -224,7 +224,7 @@
           <top>144</top>
           <width>158</width>
           <height>48</height>
-          <texture border="tab_border" colordiffuse="$VAR[ColorHighlight]">tab_fill.png</texture>
+          <texture border="tab_border" colordiffuse="highlight">tab_fill.png</texture>
           <visible>!ControlGroup(600).HasFocus + String.IsEqual(Window.Property(Starlight.Settings.Section),Screensaver)</visible>
         </control>
         <control type="button" id="605">

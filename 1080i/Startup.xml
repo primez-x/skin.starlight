@@ -26,7 +26,7 @@
       <top>0</top>
       <width>1920</width>
       <height>1080</height>
-      <texture colordiffuse="$VAR[ColorHighlight]">settings/splash_stars.png</texture>
+      <texture colordiffuse="highlight">settings/splash_stars.png</texture>
       <animation effect="fade" start="0" end="100" delay="250" time="350">WindowOpen</animation>
     </control>
     <control type="image">
@@ -34,7 +34,7 @@
       <top>760</top>
       <width>680</width>
       <height>80</height>
-      <texture colordiffuse="$VAR[ColorHighlight]">settings/splash_wordmark.png</texture>
+      <texture colordiffuse="highlight">settings/splash_wordmark.png</texture>
       <animation effect="fade" start="0" end="100" delay="500" time="250">WindowOpen</animation>
     </control>
   </controls>

@@ -77,7 +77,7 @@
           <width>$PARAM[width]</width>
           <height>64</height>
           <visible>$PARAM[selected] + !$PARAM[active]</visible>
-          <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
+          <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
         </control>
         <control type="image">
           <left>0</left>
@@ -138,7 +138,7 @@
           <width>24</width>
           <height>24</height>
           <visible>ListItem.IsSelected</visible>
-          <texture colordiffuse="$VAR[ColorHighlight]">icons/check.png</texture>
+          <texture colordiffuse="highlight">icons/check.png</texture>
         </control>
       </control>
     </definition>
@@ -395,7 +395,7 @@
           <width>$PARAM[width]</width>
           <height>66</height>
           <visible>$PARAM[done] + !Control.HasFocus($PARAM[id])</visible>
-          <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">keyboard_done.png</texture>
+          <texture border="capsule_border" colordiffuse="highlight">keyboard_done.png</texture>
         </control>
         <control type="image">
           <left>0</left>
@@ -427,7 +427,7 @@
           <onup condition="![$PARAM[searchreturn] + [Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))]]">$PARAM[up]</onup>
           <ondown>$PARAM[down]</ondown>
           <textcolor>$PARAM[color]</textcolor>
-          <focusedcolor>$VAR[ColorFrost]</focusedcolor>
+          <focusedcolor>frost</focusedcolor>
           <texturefocus />
           <texturenofocus />
         </control>
@@ -458,8 +458,8 @@
         <ondown>$PARAM[id]</ondown>
         <onright>$PARAM[return]</onright>
         <onleft>$PARAM[return]</onleft>
-        <texturesliderbackground border="progress_border" colordiffuse="$VAR[ColorHighlight]">progress_track.png</texturesliderbackground>
-        <texturesliderbar border="progress_border" colordiffuse="$VAR[ColorHighlight]">progress_frost.png</texturesliderbar>
+        <texturesliderbackground border="progress_border" colordiffuse="highlight">progress_track.png</texturesliderbackground>
+        <texturesliderbar border="progress_border" colordiffuse="highlight">progress_frost.png</texturesliderbar>
         <texturesliderbarfocus border="progress_border" colordiffuse="$VAR[ColorAccent]">progress_gold.png</texturesliderbarfocus>
         <textureslidernib />
         <textureslidernibfocus />

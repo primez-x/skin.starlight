@@ -3,7 +3,7 @@
   <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <defaultcontrol always="true">50</defaultcontrol>
   <views>50</views>
-  <onload condition="!String.IsEmpty(Skin.String(Starlight.Config.Applied))">RunScript(script.starlight,config.focus)</onload>
+  <onload condition="!String.IsEmpty(Skin.String(Starlight.Config.Applied))">NotifyAll(script.starlight,config.focus)</onload>
   <controls>
     <include content="SettingsBackdrop" />
     <include content="LiveTVGroups" />

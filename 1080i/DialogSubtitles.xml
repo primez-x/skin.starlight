@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
-  <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <zorder>10</zorder>
   <defaultcontrol>120</defaultcontrol>
   <controls>
@@ -21,7 +20,7 @@
         <height>56</height>
         <label>$LOCALIZE[24012]</label>
         <font>font_hub_title</font>
-        <textcolor>$VAR[ColorFrost]</textcolor>
+        <textcolor>frost</textcolor>
       </control>
       <control type="label">
         <left>960</left>
@@ -80,7 +79,7 @@
               <top>0</top>
               <width>340</width>
               <height>68</height>
-              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
               <visible>!Control.HasFocus(150)</visible>
             </control>
             <control type="image">
@@ -106,7 +105,7 @@
               <height>68</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_body_large</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
           </control>
         </focusedlayout>
@@ -144,7 +143,7 @@
               <height>70</height>
               <label>$INFO[ListItem.Label2]</label>
               <font>font_body_large</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
             <control type="label">
               <left>1104</left>
@@ -170,7 +169,7 @@
               <top>0</top>
               <width>1224</width>
               <height>70</height>
-              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
               <visible>!Control.HasFocus(120)</visible>
             </control>
             <control type="image">
@@ -205,7 +204,7 @@
               <height>70</height>
               <label>$INFO[ListItem.Label2]</label>
               <font>font_body_large</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
             <control type="label">
               <left>1104</left>
@@ -227,8 +226,8 @@
         <width>6</width>
         <height>592</height>
         <orientation>vertical</orientation>
-        <texturesliderbackground colordiffuse="$VAR[ColorHighlight]">progress_track.png</texturesliderbackground>
-        <texturesliderbar colordiffuse="$VAR[ColorHighlight]">progress_frost.png</texturesliderbar>
+        <texturesliderbackground colordiffuse="highlight">progress_track.png</texturesliderbackground>
+        <texturesliderbar colordiffuse="highlight">progress_frost.png</texturesliderbar>
         <texturesliderbarfocus colordiffuse="$VAR[ColorAccent]">progress_gold.png</texturesliderbarfocus>
         <textureslidernib />
         <textureslidernibfocus />

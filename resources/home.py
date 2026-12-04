@@ -10,15 +10,18 @@ import xbmcgui
 import xbmcplugin
 import xbmcvfs
 
-sys.path.insert(0, str(Path(__file__).resolve().parent / 'lib'))
+_LIB = str(Path(__file__).resolve().parent / 'lib')
+if _LIB not in sys.path:
+    sys.path.insert(0, _LIB)
 from home_content import (
-    blurred_art, clear_snapshots, duration_label, library_items, native_cache_key,
-    native_items, partition, playback, rpc_result, shared_snapshot, validate_native_path,
+    clear_snapshots, duration_label, library_items, native_cache_key, native_items,
+    partition, playback, resolve_blurred, rpc_result, shared_snapshot, validate_native_path,
 )
 from info_content import episode_items, person_items
 
 BOARD_TOKEN = 'Starlight.Board.Token'
 BOARD_TTL = 15
+BLUR_FALLBACK = 'special://skin/media/background_void.png'
 
 
 def snapshot_db():
@@ -39,18 +42,35 @@ def rpc(method, params):
         {'jsonrpc': '2.0', 'id': 1, 'method': method, 'params': params}))))
 
 
+def rpc_batch(calls):
+    if not calls:
+        return []
+    payload = [
+        {'jsonrpc': '2.0', 'id': index, 'method': method, 'params': params}
+        for index, (method, params) in enumerate(calls, 1)
+    ]
+    raw = json.loads(xbmc.executeJSONRPC(json.dumps(payload)))
+    if not isinstance(raw, list):
+        raise RuntimeError('Kodi library batch query failed')
+    by_id = {entry.get('id'): entry for entry in raw}
+    return [rpc_result(by_id[index]) for index in range(1, len(calls) + 1)]
+
+
+def warm_texture(url):
+    # Opening the image URL makes Kodi decode the source and write the resized cache file.
+    try:
+        xbmcvfs.File(url).close()
+    except (RuntimeError, OSError):
+        pass
+
+
+def blurred_paths(arts, warm=True):
+    """Map backdrops to Kodi's resized 16x9 cache files. Without warm, a cold backdrop maps to None."""
+    return resolve_blurred(arts, snapshot_db(), rpc_batch, xbmcvfs.exists, warm_texture if warm else None)
+
+
 def cached_blurred_art(art):
-    # Kodi's first large-image load returns the decoded source before disk resize.
-    # Bind the resized cache file so the first backdrop also uses 16x9 pixels.
-    url = blurred_art(art)
-    query = {'properties': ['cachedurl'],
-             'filter': {'field': 'url', 'operator': 'is', 'value': url}}
-    rows = rpc('Textures.GetTextures', query).get('textures', [])
-    if not rows:
-        image = xbmcvfs.File(url)
-        image.close()
-        rows = rpc('Textures.GetTextures', query).get('textures', [])
-    return 'special://masterprofile/Thumbnails/' + rows[0]['cachedurl'] if rows else 'special://skin/media/background_void.png'
+    return blurred_paths([art])[art] or BLUR_FALLBACK
 
 
 def listing():
@@ -85,7 +105,7 @@ def listing():
         return
     try:
         rows = shared_snapshot('source:' + source, active_board_token, BOARD_TTL,
-                               lambda: library_items(source, rpc), snapshot_db())
+                               lambda: library_items(source, rpc, rpc_batch=rpc_batch), snapshot_db())
     except (RuntimeError, ValueError) as error:
         xbmc.log(str(error), xbmc.LOGERROR)
         xbmcplugin.endOfDirectory(handle, succeeded=False)
@@ -115,8 +135,24 @@ def native_listing(handle, args, part):
     xbmcplugin.endOfDirectory(handle, cacheToDisc=False)
 
 
+def native_art(row):
+    art = dict(row.get('art') or {})
+    if row.get('thumbnail') and 'thumb' not in art:
+        art['thumb'] = row['thumbnail']
+    if row.get('fanart') and 'fanart' not in art:
+        art['fanart'] = row['fanart']
+    return art
+
+
+def native_backdrop(row):
+    art = native_art(row)
+    return art.get('fanart') or art.get('tvshow.fanart') or art.get('thumb', '')
+
+
 def add_native_items(handle, rows, media):
-    for row in rows:
+    backdrops = [native_backdrop(row) for row in rows]
+    blurred = blurred_paths(backdrops)
+    for row, backdrop in zip(rows, backdrops):
         is_folder = row.get('filetype') == 'directory'
         path = row.get('file', '')
         title = row.get('title') or row.get('label', '')
@@ -132,14 +168,8 @@ def add_native_items(handle, rows, media):
         item = xbmcgui.ListItem(label=label, label2=label2, path=path)
         if not is_folder:
             item.setProperty('IsPlayable', 'true')
-        art = dict(row.get('art') or {})
-        if row.get('thumbnail') and 'thumb' not in art:
-            art['thumb'] = row['thumbnail']
-        if row.get('fanart') and 'fanart' not in art:
-            art['fanart'] = row['fanart']
-        backdrop = art.get('fanart') or art.get('tvshow.fanart') or art.get('thumb', '')
-        item.setArt(art)
-        item.setProperty('Starlight.Blurred', cached_blurred_art(backdrop))
+        item.setArt(native_art(row))
+        item.setProperty('Starlight.Blurred', blurred[backdrop] or BLUR_FALLBACK)
         dbid = row.get('id', 0)
         if media == 'music' or row_type in ('song', 'album', 'artist'):
             tag = item.getMusicInfoTag()
@@ -200,7 +230,19 @@ def add_native_items(handle, rows, media):
         xbmcplugin.addDirectoryItem(handle, path, item, isFolder=is_folder)
 
 
-def add_videos(handle, rows, source):
+def video_backdrop(row):
+    art = row.get('art', {})
+    return art.get('fanart') or art.get('tvshow.fanart') or 'special://skin/fanart.jpg'
+
+
+def add_videos(handle, rows, source, blur=True):
+    resume_action = xbmc.getLocalizedString(31016) or 'Resume'
+    play_action = xbmc.getLocalizedString(31017) or 'Play'
+    templates = (xbmc.getLocalizedString(31039) or '%d h %d m',
+                 xbmc.getLocalizedString(31019) or '%d m')
+    left_fmt = xbmc.getLocalizedString(31018) or '%s left'
+    ep_fmt = xbmc.getLocalizedString(31038) or 'S%d E%d · %s'
+    blurred = blurred_paths([video_backdrop(row) for row in rows]) if blur else {}
     for row in rows:
         state = playback(row)
         title = row.get('title') or row.get('label', '')
@@ -208,7 +250,7 @@ def add_videos(handle, rows, source):
         item = xbmcgui.ListItem(label=label or title, label2=row.get('role', ''), path=row.get('file', ''))
         item.setProperty('IsPlayable', 'true')
         art = row.get('art', {})
-        art['fanart'] = art.get('fanart') or art.get('tvshow.fanart') or 'special://skin/fanart.jpg'
+        art['fanart'] = video_backdrop(row)
         if row['media'] == 'episode':
             art['landscape'] = art.get('thumb') or art.get('tvshow.landscape') or art['fanart']
         item.setArt(art)
@@ -231,20 +273,16 @@ def add_videos(handle, rows, source):
             tag.setTvShowTitle(row.get('showtitle', ''))
             tag.setSeason(row.get('season', 0))
             tag.setEpisode(row.get('episode', 0))
-        item.setProperty('Starlight.Blurred', cached_blurred_art(art.get('fanart') or art.get('tvshow.fanart', '')))
+        if blur:
+            item.setProperty('Starlight.Blurred', blurred[art['fanart']] or BLUR_FALLBACK)
         item.setProperty('Starlight.Progress', str(state['progress']))
         item.setProperty('Starlight.Resume', 'true' if state['resume'] else '')
-        item.setProperty('Starlight.Action', xbmc.getLocalizedString(31016 if state['resume'] else 31017)
-                         or ('Resume' if state['resume'] else 'Play'))
-        templates = (xbmc.getLocalizedString(31039) or '%d h %d m',
-                     xbmc.getLocalizedString(31019) or '%d m')
+        item.setProperty('Starlight.Action', resume_action if state['resume'] else play_action)
         duration = duration_label(state['minutes'], *templates)
         if source == 'infoepisodes' and not state['resume']:
             duration = duration_label(row.get('runtime', 0) // 60, *templates)
         item.setProperty('Starlight.Duration', duration_label(row.get('runtime', 0) / 60, *templates))
         item.setProperty('Starlight.Time', duration)
-        left_fmt = xbmc.getLocalizedString(31018) or '%s left'
-        ep_fmt = xbmc.getLocalizedString(31038) or 'S%d E%d · %s'
         detail = left_fmt % duration if state['resume'] else duration
         detail = ep_fmt % (row['season'], row['episode'], detail) if row['media'] == 'episode' else detail
         item.setProperty('Starlight.Detail', detail)
@@ -261,13 +299,13 @@ def info_listing(handle, source, args):
     try:
         if source == 'person':
             rows = person_items(xbmcgui.Window(11103).getProperty('Starlight.Person.Name'), rpc)
-            add_videos(handle, rows, source)
+            add_videos(handle, rows, source, blur=False)
         elif source == 'infoepisodes':
             showid = args.get('showid', [''])[0]
             season = args.get('season', [''])[0]
             rows = episode_items(showid, season, rpc) if showid and season else []
             nextid = xbmcgui.Window(12003).getProperty('Starlight.Info.NextID')
-            add_videos(handle, [dict(row, next=str(row['episodeid']) == nextid) for row in rows], source)
+            add_videos(handle, [dict(row, next=str(row['episodeid']) == nextid) for row in rows], source, blur=False)
         else:
             info = xbmcgui.Window(12003)
             records = json.loads(info.getProperty('Starlight.Info.' + source) or '[]')

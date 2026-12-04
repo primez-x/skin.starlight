@@ -92,7 +92,10 @@ class Step6Tests(unittest.TestCase):
         tree=expanded('Custom_1107')
         contents=[n.text for n in tree.iter('content')]
         self.assertIn('pvr://channels/tv/All channels/?view=lastplayed',contents)
-        self.assertIn('plugin://plugin.video.smarttube/live_now',contents)
+        self.assertIn('$VAR[LiveTVSmartTubePath]',contents)
+        var=ET.parse(ROOT/'1080i/Includes_Settings.xml').find(".//variable[@name='LiveTVSmartTubePath']")
+        values=[(n.get('condition'),n.text or '') for n in var.findall('value')]
+        self.assertEqual(values,[('System.HasAddon(plugin.video.smarttube)','plugin://plugin.video.smarttube/live_now'),(None,'')])
         text=ET.tostring(tree,encoding='unicode')
         self.assertIn('System.HasAddon(plugin.video.smarttube)',text)
         self.assertIn('$VAR[LiveTVTileSource]',text)

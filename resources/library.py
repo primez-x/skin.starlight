@@ -4,23 +4,24 @@ import json
 import os
 from pathlib import Path
 import re
-import sqlite3
 import sys
 import time
 from urllib.parse import urlencode
-import xml.etree.ElementTree as ET
 
 import xbmc
 import xbmcgui
 import xbmcplugin
 import xbmcvfs
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-sys.path.insert(0, str(Path(__file__).resolve().parent / 'lib'))
+_RES = str(Path(__file__).resolve().parent)
+_LIB = str(Path(__file__).resolve().parent / 'lib')
+for _entry in (_LIB, _RES):
+    if _entry not in sys.path:
+        sys.path.insert(0, _entry)
+from card_geometry import discover_card_rect, library_card_rect, search_card_rect
 from home import rpc, cached_blurred_art
 from home_content import duration_label, playback
 from library_content import HUBS, PKC, board_rows, edit_query, provider_item
-from skin_xml import expand, card_rect
 
 SEARCH = 11100
 SEARCH_PREFIX = 'Starlight.Search.'
@@ -28,6 +29,14 @@ DISCOVER = 11101
 SOURCES = ('top', 'movies', 'tvshows', 'episodes', 'music', 'spotify',
            'people', 'collections', 'genres', 'plex')
 VIEW_IDS = tuple(range(4200, 4226))
+VIEW_LABELS = (
+    (4200, 31414), (4201, 31415), (4202, 31416), (4203, 31417), (4204, 31418),
+    (4205, 31419), (4206, 31405), (4207, 31406), (4208, 31407), (4209, 31408),
+    (4210, 31409), (4211, 31410), (4212, 31411), (4213, 31412), (4214, 31420),
+    (4215, 31413), (4216, 31421), (4217, 31422), (4218, 31423), (4219, 31424),
+    (4220, 31425), (4221, 31426), (4222, 31427), (4223, 31428), (4224, 31429),
+    (4225, 31430),
+)
 
 
 def selected(control, field):
@@ -36,24 +45,48 @@ def selected(control, field):
 
 def helper(command, *arguments):
     # Query text stays in the Home property, outside command strings.
-    xbmc.executebuiltin(','.join(('RunScript(script.starlight', command, *arguments)) + ')')
+    payload = {}
+    for item in arguments:
+        key, sep, value = item.partition('=')
+        if sep:
+            payload[key] = value
+    xbmc.executeJSONRPC(json.dumps({
+        'jsonrpc': '2.0',
+        'id': 1,
+        'method': 'JSONRPC.NotifyAll',
+        'params': {'sender': 'script.starlight', 'message': command, 'data': payload},
+    }))
 
 
 @contextmanager
-def search_state():
+def search_state(connection=None):
     """Serialize Search owner changes across Kodi's separate interpreters."""
-    connection = sqlite3.connect(xbmcvfs.translatePath('special://temp/starlight-search-state.db'))
+    import sqlite3
+    owned = connection is None
+    if owned:
+        connection = sqlite3.connect(
+            xbmcvfs.translatePath('special://temp/starlight-search-state.db'),
+            timeout=5.0,
+            isolation_level=None,
+        )
     try:
         connection.execute('BEGIN IMMEDIATE')
-        yield
+        try:
+            yield
+        finally:
+            if connection.in_transaction:
+                connection.execute('COMMIT')
     finally:
-        connection.close()
+        if owned:
+            connection.close()
 
 
 class SearchMonitor(xbmc.Monitor):
     """Own ordered input, request generations, and visible Search state."""
 
     def __init__(self):
+        import sqlite3
+        import threading
         super().__init__()
         self.window = xbmcgui.Window(SEARCH)
         self.home = xbmcgui.Window(10000)
@@ -62,7 +95,20 @@ class SearchMonitor(xbmc.Monitor):
         self.query = self.response = self.recent = None
         self.request = ''
         self.previous_art = None
-        with search_state():
+        self._state_lock = threading.Lock()
+        self._db = sqlite3.connect(
+            xbmcvfs.translatePath('special://temp/starlight-search-state.db'),
+            timeout=5.0,
+            isolation_level=None,
+            check_same_thread=False,
+        )
+        try:
+            self._db.execute('PRAGMA journal_mode=WAL')
+            self._db.execute('PRAGMA synchronous=OFF')
+            self._db.execute('PRAGMA temp_store=MEMORY')
+        except sqlite3.OperationalError:
+            pass
+        with self._state_lock, search_state(self._db):
             if xbmcgui.getCurrentWindowId() == SEARCH and not self.home.getProperty(SEARCH_PREFIX + 'Monitor'):
                 for name in ('Request', 'Busy', 'Keyboard'):
                     self.home.clearProperty(SEARCH_PREFIX + name)
@@ -80,7 +126,7 @@ class SearchMonitor(xbmc.Monitor):
     def onNotification(self, sender, method, data):
         if sender != 'skin.starlight' or not method.startswith('Other.search.'):
             return
-        with search_state():
+        with self._state_lock, search_state(self._db):
             if not self.active():
                 return
             event = method[len('Other.search.'):]
@@ -155,7 +201,7 @@ class SearchMonitor(xbmc.Monitor):
             self.home.clearProperty(key)
 
     def refresh(self):
-        with search_state():
+        with self._state_lock, search_state(self._db):
             if not self.active():
                 return
             if (self.home.getProperty(SEARCH_PREFIX + 'Keyboard') == self.token
@@ -194,8 +240,21 @@ class SearchMonitor(xbmc.Monitor):
             self.home.clearProperty(SEARCH_PREFIX + 'Response.' + self.request)
 
     def close(self):
-        with search_state():
-            self.clear_owned()
+        with self._state_lock:
+            with search_state(self._db):
+                self.clear_owned()
+            if self._db is not None:
+                self._db.close()
+                self._db = None
+
+    def __del__(self):
+        database = getattr(self, '_db', None)
+        if database is not None:
+            try:
+                database.close()
+            except Exception:
+                pass
+            self._db = None
 
 
 def search_monitor():
@@ -345,6 +404,8 @@ def discover_listing(handle, args):
     key = 'Starlight.Discover.Snapshot.' + hub
     try:
         snapshot = discover_snapshot(hub, home, key)
+        hours_fmt = xbmc.getLocalizedString(31039)
+        mins_fmt = xbmc.getLocalizedString(31019)
         for record in board_rows(snapshot['records'], part):
             properties = {name.casefold(): value for name, value in record.get('customproperties', {}).items()}
             path = provider_item(properties.get('starlight.infopath', ''))
@@ -358,7 +419,7 @@ def discover_listing(handle, args):
             item.setProperty('Starlight.Source', 'Plex')
             item.setProperty('Starlight.ProviderKey', properties.get('starlight.providerkey', ''))
             item.setProperty('Starlight.Duration', duration_label(record.get('runtime', 0) / 60,
-                             xbmc.getLocalizedString(31039), xbmc.getLocalizedString(31019)) if record.get('runtime', 0) > 0 else '')
+                             hours_fmt, mins_fmt) if record.get('runtime', 0) > 0 else '')
             tag = item.getVideoInfoTag()
             tag.setTitle(record.get('title') or record.get('label', ''))
             tag.setYear(record.get('year', 0))
@@ -426,19 +487,10 @@ def discover_tab():
 
 
 def views():
-    # Read labels from the shared XML so the menu and native view names cannot drift.
-    root = ET.parse(Path(__file__).resolve().parents[1] / '1080i/Includes_Library.xml')
-    views = root.find("include[@name='LibraryViews']/definition")
-    names = {}
-    for node in views.findall('control'):
-        view = node.find('viewtype')
-        if view is not None:
-            identity = int(node.get('id'))
-            string_id = re.fullmatch(r'\$LOCALIZE\[(\d+)\]', view.get('label')).group(1)
-            names[identity] = xbmc.getLocalizedString(int(string_id))
+    names = [xbmc.getLocalizedString(string_id) for _, string_id in VIEW_LABELS]
     window = xbmcgui.Window(xbmcgui.getCurrentWindowId())
     current = window.getProperty('Starlight.Library.Container')
-    index = xbmcgui.Dialog().select(xbmc.getLocalizedString(31431), [names[identity] for identity in VIEW_IDS],
+    index = xbmcgui.Dialog().select(xbmc.getLocalizedString(31431), names,
                                    preselect=VIEW_IDS.index(int(current)) if current.isdecimal() and int(current) in VIEW_IDS else 0)
     if index >= 0:
         identity = VIEW_IDS[index]
@@ -465,34 +517,50 @@ def page_monitor(kind):
     monitor = xbmc.Monitor()
     previous = ''
     previous_record = None
+    pending_record = None
+    pending_since = 0.0
+    previous_container = window.getProperty('Starlight.Library.Container')
+    hours_fmt = xbmc.getLocalizedString(31039)
+    mins_fmt = xbmc.getLocalizedString(31019)
+    left_fmt = xbmc.getLocalizedString(31018)
     expected = (DISCOVER,) if kind == 'discover' else (10025, 10502)
     while window_id in expected and xbmcgui.getCurrentWindowId() == window_id and window.getProperty('Starlight.Library.Monitor') == token:
         focused = window.getFocusId()
         if focused in VIEW_IDS and kind != 'discover':
-            window.setProperty('Starlight.Library.Container', str(focused))
-        control = focused if kind == 'discover' and focused in (510, 511, 512) else 510 if kind == 'discover' else int(window.getProperty('Starlight.Library.Container') or 4212)
+            focused_str = str(focused)
+            if focused_str != previous_container:
+                window.setProperty('Starlight.Library.Container', focused_str)
+                previous_container = focused_str
+        control = focused if kind == 'discover' and focused in (510, 511, 512) else 510 if kind == 'discover' else int(previous_container or 4212)
         art = selected(control, 'Art(fanart)') or selected(control, 'Art(thumb)')
         if art != previous:
             previous = art
             window.setProperty('Starlight.Library.Blurred', cached_blurred_art(art))
-        record = (control, selected(control, 'DBTYPE'), selected(control, 'DBID'))
-        if record != previous_record and kind == 'library':
-            previous_record = record
-            window.clearProperty('Starlight.Library.Time')
-            media, rawid = record[1:]
-            if media in ('episode', 'song') and rawid.isdecimal() and int(rawid) > 0:
+        if kind == 'library':
+            record = (control, selected(control, 'DBTYPE'), selected(control, 'DBID'))
+            if record != previous_record:
+                previous_record = record
+                window.clearProperty('Starlight.Library.Time')
+                media, rawid = record[1:]
+                if media in ('episode', 'song') and rawid.isdecimal() and int(rawid) > 0:
+                    pending_record = record
+                    pending_since = time.monotonic()
+                else:
+                    pending_record = None
+            elif pending_record is not None and time.monotonic() - pending_since >= 0.12:
+                _, media, rawid = pending_record
+                pending_record = None
                 try:
                     if media == 'episode':
                         details = rpc('VideoLibrary.GetEpisodeDetails', {'episodeid': int(rawid),
                                       'properties': ['runtime', 'resume']})['episodedetails']
                         state = playback(details)
-                        duration = duration_label(state['minutes'], xbmc.getLocalizedString(31039), xbmc.getLocalizedString(31019))
-                        value = xbmc.getLocalizedString(31018) % duration if state['resume'] else duration
+                        duration = duration_label(state['minutes'], hours_fmt, mins_fmt)
+                        value = left_fmt % duration if state['resume'] else duration
                     else:
                         details = rpc('AudioLibrary.GetSongDetails', {'songid': int(rawid),
                                       'properties': ['duration']})['songdetails']
-                        value = duration_label(details.get('duration', 0) / 60,
-                                               xbmc.getLocalizedString(31039), xbmc.getLocalizedString(31019))
+                        value = duration_label(details.get('duration', 0) / 60, hours_fmt, mins_fmt)
                     window.setProperty('Starlight.Library.Time', value)
                 except (RuntimeError, KeyError) as error:
                     xbmc.log('Starlight library duration: ' + str(error), xbmc.LOGWARNING)
@@ -520,50 +588,25 @@ def search_results():
 
 
 def library_context_anchor(window, window_id, focused):
-    """Compute the selected card rectangle from native cursor and scroll metrics."""
-    filenames = {10025: 'MyVideoNav.xml', 10502: 'MyMusicNav.xml',
-                 SEARCH: 'Custom_1100.xml', DISCOVER: 'Custom_1101.xml'}
-    allowed = set(VIEW_IDS) if window_id in (10025, 10502) else set(range(610, 621)) if window_id == SEARCH else {510, 511, 512}
-    if window_id not in filenames or focused not in allowed:
+    """Compute the selected card rectangle from precomputed geometry and scroll metrics."""
+    allowed = (set(VIEW_IDS) if window_id in (10025, 10502)
+               else set(range(610, 621)) if window_id == SEARCH
+               else {510, 511, 512} if window_id == DISCOVER else set())
+    if focused not in allowed:
         return None
-    directory = Path(__file__).resolve().parents[1] / '1080i'
-    includes, constants = {}, {}
-    for path in directory.glob('Includes*.xml'):
-        root = ET.parse(path)
-        includes.update({node.get('name'): node for node in root.iter('include') if node.get('name')})
-        constants.update({node.get('name'): node.text for node in root.iter('constant')})
-
-    cond_cache = {}
-
-    def condition(expression):
-        cached = cond_cache.get(expression)
-        if cached is not None:
-            return cached
-        evaluated = re.sub(r'Control.HasFocus\((\d+)\)',
-                           lambda match: 'true' if int(match[1]) == focused else 'false', expression)
-        evaluated = evaluated.replace('Window.Property(', f'Window({window_id}).Property(')
-        result = xbmc.getCondVisibility(evaluated)
-        cond_cache[expression] = result
-        return result
-
-    tree = expand(ET.parse(directory / filenames[window_id]).getroot(), includes, condition, prune_hidden=True)
+    top_nav = xbmc.getCondVisibility('Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)')
     cursor = int(window.getControl(6502).getLabel() or 0)
-    if window_id == SEARCH:
-        shape = window.getControl(6503).getLabel()
-        container = tree.find(f".//control[@id='{focused}']")
-        layouts = container.findall('focusedlayout')
-        layout = next((node for node in layouts if condition(node.get('condition', 'true'))), None)
-        for node in layouts:
-            if node is not layout:
-                container.remove(node)
-        if layout is not None:
-            chosen = next((node for node in layout.findall('control')
-                           if node.findtext('visible', '').endswith(',' + shape + ')')), None)
-            if chosen is not None:
-                layout[:] = list(chosen)
-                layout[:] = [node for node in layout if node.tag == 'control']
+    if window_id in (10025, 10502):
+        return library_card_rect(focused, cursor, top_nav)
     scroll = int(window.getControl(6501).getLabel().split('/')[0] or 0)
-    return card_rect(tree, focused, cursor, scroll, constants, condition)
+    if window_id == DISCOVER:
+        return discover_card_rect(focused, cursor, scroll, top_nav)
+    home = xbmcgui.Window(10000)
+    shape = window.getControl(6503).getLabel()
+    counts = {name: int(home.getProperty('Starlight.Search.Count.' + name) or 0) for name in SOURCES}
+    keyboard = home.getProperty(SEARCH_PREFIX + 'Keyboard')
+    keyboard_active = bool(keyboard and keyboard == home.getProperty(SEARCH_PREFIX + 'Monitor'))
+    return search_card_rect(focused, cursor, scroll, top_nav, shape, counts, keyboard_active=keyboard_active)
 
 
 if __name__ == '__main__':

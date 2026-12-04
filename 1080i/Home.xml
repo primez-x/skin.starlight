@@ -4,12 +4,8 @@
   <defaultcontrol always="true">6900</defaultcontrol>
   <onload>SetProperty(Starlight.Hub,home,home)</onload>
   <onload>SetProperty(Starlight.Container,6011,home)</onload>
-  <onload>RunScript(script.starlight,config.repair)</onload>
-  <onload>ClearProperty(Starlight.Board.Token,home)</onload>
-  <onload>ClearProperty(Starlight.Source.continue,home)</onload>
-  <onload>ClearProperty(Starlight.Source.next,home)</onload>
-  <onload>ClearProperty(Starlight.Source.movies,home)</onload>
-  <onload>ClearProperty(Starlight.Source.episodes,home)</onload>
+  <onload condition="String.IsEmpty(Skin.String(Starlight.Config.Applied)) | Skin.String(Starlight.Config.Status,damaged)">RunScript(script.starlight,config.repair)</onload>
+  <onload condition="!String.IsEmpty(Skin.String(Starlight.Config.Applied)) + !Skin.String(Starlight.Config.Status,damaged)">NotifyAll(script.starlight,config.repair)</onload>
   <controls>
     <control type="image">
       <left>0</left>
@@ -25,7 +21,7 @@
       <height>1296</height>
       <colordiffuse>art_dim</colordiffuse>
       <fadetime>400</fadetime>
-      <texture>$VAR[HomeBlurred]</texture>
+      <texture background="true">$VAR[HomeBlurred]</texture>
     </control>
     <include content="ThemeBackdropTint" />
     <control type="image">
@@ -35,7 +31,7 @@
       <height>900</height>
       <aspectratio scalediffuse="false">scale</aspectratio>
       <fadetime>400</fadetime>
-      <texture diffuse="art_falloff.png">$VAR[HomeFanart]</texture>
+      <texture background="true" diffuse="art_falloff.png">$VAR[HomeFanart]</texture>
       <visible>Skin.String(Home.Art.Mode,bound)</visible>
     </control>
     <control type="image">

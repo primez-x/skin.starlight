@@ -27,7 +27,7 @@
       <height>65</height>
       <label>$INFO[MusicPlayer.Title]</label>
       <font>font_heading_large</font>
-      <textcolor>$VAR[ColorFrost]</textcolor>
+      <textcolor>frost</textcolor>
     </control>
     <control type="label">
       <left>304</left>
@@ -55,7 +55,7 @@
         <width min="1" max="400">auto</width>
         <height>40</height>
         <font>font_heading_small</font>
-        <textcolor>$VAR[ColorFrost]</textcolor>
+        <textcolor>frost</textcolor>
         <label>$LOCALIZE[31209]</label>
       </control>
       <control type="label">
@@ -73,7 +73,7 @@
       <height>40</height>
       <label>$LOCALIZE[31210]</label>
       <font>font_heading_small</font>
-      <textcolor>$VAR[ColorFrost]</textcolor>
+      <textcolor>frost</textcolor>
       <visible>Integer.IsGreater(Container(520).NumItems,0)</visible>
     </control>
     <control type="fixedlist" id="510">
@@ -161,7 +161,7 @@
             <height>31</height>
             <label>$INFO[ListItem.Label]</label>
             <font>font_label_semibold</font>
-            <textcolor>$VAR[ColorFrost]</textcolor>
+            <textcolor>frost</textcolor>
           </control>
           <control type="label">
             <left>0</left>
@@ -217,7 +217,7 @@
             <height>31</height>
             <label>$INFO[ListItem.Label]</label>
             <font>font_label_semibold</font>
-            <textcolor>$VAR[ColorFrost]</textcolor>
+            <textcolor>frost</textcolor>
           </control>
           <control type="label">
             <left>0</left>

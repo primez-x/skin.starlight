@@ -1,5 +1,114 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
+  <include name="LibraryCardFocusGlow">
+    <definition>
+      <control type="image">
+        <left>-48</left>
+        <top>-48</top>
+        <width>$PARAM[glow_width]</width>
+        <height>$PARAM[glow_height]</height>
+        <visible>$PARAM[circle] + $PARAM[active]</visible>
+        <texture colordiffuse="$VAR[ColorFocusGlow]">library/circle_glow.png</texture>
+      </control>
+      <control type="image">
+        <left>-48</left>
+        <top>-48</top>
+        <width>$PARAM[glow_width]</width>
+        <height>$PARAM[glow_height]</height>
+        <visible>!$PARAM[circle] + $PARAM[active]</visible>
+        <texture border="card_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_card_glow.png</texture>
+      </control>
+    </definition>
+  </include>
+  <include name="LibraryCardFocusRim">
+    <definition>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>$PARAM[width]</width>
+        <height>$PARAM[height]</height>
+        <visible>$PARAM[active] + !$PARAM[circle]</visible>
+        <texture border="card_border">focus_card.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>$PARAM[width]</width>
+        <height>$PARAM[height]</height>
+        <visible>$PARAM[active] + !$PARAM[circle]</visible>
+        <texture border="card_border" colordiffuse="$VAR[ColorAccent]">focus_card_accent.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>$PARAM[width]</width>
+        <height>$PARAM[height]</height>
+        <visible>$PARAM[active] + $PARAM[circle]</visible>
+        <texture>library/circle_focus.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>$PARAM[width]</width>
+        <height>$PARAM[height]</height>
+        <visible>$PARAM[active] + $PARAM[circle]</visible>
+        <texture colordiffuse="$VAR[ColorAccent]">library/circle_focus_accent.png</texture>
+      </control>
+    </definition>
+  </include>
+  <include name="LibraryCardNativeCapsule">
+    <definition>
+      <control type="group">
+        <left>12</left>
+        <top>$PARAM[native_capsule_y]</top>
+        <width>$PARAM[native_capsule_width]</width>
+        <height>50</height>
+        <visible>[String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,song) | String.IsEqual(ListItem.Property(Starlight.Search.Type),song)] + $PARAM[active]</visible>
+        <control type="image">
+          <width>$PARAM[native_capsule_width]</width>
+          <height>50</height>
+          <texture border="play_capsule_border">play_capsule.png</texture>
+        </control>
+        <control type="image">
+          <width>$PARAM[native_capsule_width]</width>
+          <height>50</height>
+          <texture border="play_capsule_border" colordiffuse="$VAR[ColorAccent]">play_capsule_accent.png</texture>
+        </control>
+        <control type="image">
+          <left>12</left>
+          <top>14</top>
+          <width>22</width>
+          <height>22</height>
+          <texture colordiffuse="highlight">icons/play.png</texture>
+        </control>
+        <control type="label">
+          <left>44</left>
+          <width>100</width>
+          <height>50</height>
+          <label>$VAR[LibraryPlayLabel]</label>
+          <font>font_label_semibold</font>
+        </control>
+        <control type="label">
+          <left>144</left>
+          <width>150</width>
+          <height>50</height>
+          <visible>$PARAM[show_native_time]</visible>
+          <label>$INFO[Window.Property(Starlight.Library.Time)]</label>
+          <font>font_label_small</font>
+        </control>
+        <control type="progress">
+          <left>44</left>
+          <top>43</top>
+          <width>$PARAM[native_bar_width]</width>
+          <height>4</height>
+          <info>ListItem.PercentPlayed</info>
+          <texturebg colordiffuse="highlight">progress_track.png</texturebg>
+          <midtexture colordiffuse="$VAR[ColorAccent]">progress_gold.png</midtexture>
+          <righttexture colordiffuse="$VAR[ColorFocusGlow]">progress_playhead.png</righttexture>
+        </control>
+      </control>
+    </definition>
+  </include>
   <include name="LibraryCard">
     <param name="id" default="" />
     <param name="selected" default="false" />
@@ -30,117 +139,39 @@
           <param name="opacity" value="40" />
         </include>
         <animation effect="zoom" start="100" end="110" time="180" center="$PARAM[center]" condition="$PARAM[active] + $PARAM[selected]">Conditional</animation>
-        <control type="image">
-          <left>-48</left>
-          <top>-48</top>
-          <width>$PARAM[glow_width]</width>
-          <height>$PARAM[glow_height]</height>
-          <visible>$PARAM[circle] + $PARAM[active] + $PARAM[selected]</visible>
-          <texture colordiffuse="$VAR[ColorFocusGlow]">library/circle_glow.png</texture>
-        </control>
-        <control type="image">
-          <left>-48</left>
-          <top>-48</top>
-          <width>$PARAM[glow_width]</width>
-          <height>$PARAM[glow_height]</height>
-          <visible>!$PARAM[circle] + $PARAM[active] + $PARAM[selected]</visible>
-          <texture border="card_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_card_glow.png</texture>
-        </control>
+        <include content="LibraryCardFocusGlow" condition="$PARAM[selected]">
+          <param name="glow_width" value="$PARAM[glow_width]" />
+          <param name="glow_height" value="$PARAM[glow_height]" />
+          <param name="circle" value="$PARAM[circle]" />
+          <param name="active" value="$PARAM[active]" />
+        </include>
         <control type="image">
           <left>0</left>
           <top>0</top>
           <width>$PARAM[width]</width>
           <height>$PARAM[height]</height>
-          <texture diffuse="$PARAM[mask]">$PARAM[art]</texture>
+          <texture background="true" diffuse="$PARAM[mask]">$PARAM[art]</texture>
           <aspectratio scalediffuse="false">scale</aspectratio>
         </control>
-        <control type="image">
-          <left>0</left>
-          <top>0</top>
-          <width>$PARAM[width]</width>
-          <height>$PARAM[height]</height>
-          <visible>$PARAM[active] + $PARAM[selected] + !$PARAM[circle]</visible>
-          <texture border="card_border">focus_card.png</texture>
-        </control>
-        <control type="image">
-          <left>0</left>
-          <top>0</top>
-          <width>$PARAM[width]</width>
-          <height>$PARAM[height]</height>
-          <visible>$PARAM[active] + $PARAM[selected] + !$PARAM[circle]</visible>
-          <texture border="card_border" colordiffuse="$VAR[ColorAccent]">focus_card_accent.png</texture>
-        </control>
-        <control type="image">
-          <left>0</left>
-          <top>0</top>
-          <width>$PARAM[width]</width>
-          <height>$PARAM[height]</height>
-          <visible>$PARAM[active] + $PARAM[selected] + $PARAM[circle]</visible>
-          <texture>library/circle_focus.png</texture>
-        </control>
-        <control type="image">
-          <left>0</left>
-          <top>0</top>
-          <width>$PARAM[width]</width>
-          <height>$PARAM[height]</height>
-          <visible>$PARAM[active] + $PARAM[selected] + $PARAM[circle]</visible>
-          <texture colordiffuse="$VAR[ColorAccent]">library/circle_focus_accent.png</texture>
-        </control>
-        <include content="HomePlayCapsule" condition="$PARAM[playable]">
+        <include content="LibraryCardFocusRim" condition="$PARAM[selected]">
+          <param name="width" value="$PARAM[width]" />
+          <param name="height" value="$PARAM[height]" />
+          <param name="circle" value="$PARAM[circle]" />
+          <param name="active" value="$PARAM[active]" />
+        </include>
+        <include content="HomePlayCapsule" condition="$PARAM[selected] + $PARAM[playable]">
           <param name="id" value="$PARAM[id]" />
           <param name="selected" value="$PARAM[selected]" />
           <param name="width" value="$PARAM[capsule_width]" />
           <param name="y" value="$PARAM[capsule_y]" />
         </include>
-        <control type="group">
-          <left>12</left>
-          <top>$PARAM[native_capsule_y]</top>
-          <width>$PARAM[native_capsule_width]</width>
-          <height>50</height>
-          <visible>[String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,song) | String.IsEqual(ListItem.Property(Starlight.Search.Type),song)] + $PARAM[active] + $PARAM[selected]</visible>
-          <control type="image">
-            <width>$PARAM[native_capsule_width]</width>
-            <height>50</height>
-            <texture border="play_capsule_border">play_capsule.png</texture>
-          </control>
-          <control type="image">
-            <width>$PARAM[native_capsule_width]</width>
-            <height>50</height>
-            <texture border="play_capsule_border" colordiffuse="$VAR[ColorAccent]">play_capsule_accent.png</texture>
-          </control>
-          <control type="image">
-            <left>12</left>
-            <top>14</top>
-            <width>22</width>
-            <height>22</height>
-            <texture colordiffuse="$VAR[ColorHighlight]">icons/play.png</texture>
-          </control>
-          <control type="label">
-            <left>44</left>
-            <width>100</width>
-            <height>50</height>
-            <label>$VAR[LibraryPlayLabel]</label>
-            <font>font_label_semibold</font>
-          </control>
-          <control type="label">
-            <left>144</left>
-            <width>150</width>
-            <height>50</height>
-            <visible>$PARAM[show_native_time]</visible>
-            <label>$INFO[Window.Property(Starlight.Library.Time)]</label>
-            <font>font_label_small</font>
-          </control>
-          <control type="progress">
-            <left>44</left>
-            <top>43</top>
-            <width>$PARAM[native_bar_width]</width>
-            <height>4</height>
-            <info>ListItem.PercentPlayed</info>
-            <texturebg colordiffuse="$VAR[ColorHighlight]">progress_track.png</texturebg>
-            <midtexture colordiffuse="$VAR[ColorAccent]">progress_gold.png</midtexture>
-            <righttexture colordiffuse="$VAR[ColorFocusGlow]">progress_playhead.png</righttexture>
-          </control>
-        </control>
+        <include content="LibraryCardNativeCapsule" condition="$PARAM[selected]">
+          <param name="active" value="$PARAM[active]" />
+          <param name="native_capsule_y" value="$PARAM[native_capsule_y]" />
+          <param name="native_capsule_width" value="$PARAM[native_capsule_width]" />
+          <param name="native_bar_width" value="$PARAM[native_bar_width]" />
+          <param name="show_native_time" value="$PARAM[show_native_time]" />
+        </include>
       </control>
       <control type="label">
         <left>$PARAM[card_left]</left>
@@ -149,7 +180,7 @@
         <height>28</height>
         <label>$PARAM[title]</label>
         <font>font_label_semibold</font>
-        <textcolor>$VAR[ColorFrost]</textcolor>
+        <textcolor>frost</textcolor>
         <include content="InactiveRowFade">
           <param name="active" value="$PARAM[active]" />
           <param name="opacity" value="70" />
@@ -237,6 +268,62 @@
     <value condition="String.StartsWith(Container.FolderPath,videodb://tvshows)">videodb://tvshows/genres/</value>
     <value>videodb://movies/genres/</value>
   </variable>
+  <variable name="LibraryCategoryTopPath">
+    <value condition="Control.IsVisible(4217) | Control.IsVisible(4218) | Control.IsVisible(4219) | Control.IsVisible(4220) | Control.IsVisible(4221) | Control.IsVisible(4224) | Control.IsVisible(4225)">$VAR[LibraryCategoryPath]</value>
+    <value />
+  </variable>
+  <variable name="LibraryCategorySidePath">
+    <value condition="Control.IsVisible(4222) | Control.IsVisible(4223)">$VAR[LibraryCategoryPath]</value>
+    <value />
+  </variable>
+  <variable name="SearchContentRecent">
+    <value condition="String.IsEmpty(Window(home).Property(Starlight.Search.Query))">plugin://skin.starlight/?source=searchresults&amp;row=recent&amp;revision=$INFO[Window.Property(Starlight.Search.RecentRevision)]</value>
+    <value />
+  </variable>
+  <variable name="SearchContentTop">
+    <value condition="[String.IsEqual(Window.Property(Starlight.Search.Source),top) | [Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))]] + Integer.IsGreater(Window(home).Property(Starlight.Search.Count.top),0)">plugin://skin.starlight/?source=searchresults&amp;row=top&amp;revision=$INFO[Window.Property(Starlight.Search.Revision)]</value>
+    <value />
+  </variable>
+  <variable name="SearchContentMovies">
+    <value condition="String.IsEqual(Window.Property(Starlight.Search.Source),top) + ![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))] + Integer.IsGreater(Window(home).Property(Starlight.Search.Count.movies),0)">plugin://skin.starlight/?source=searchresults&amp;row=movies&amp;revision=$INFO[Window.Property(Starlight.Search.Revision)]</value>
+    <value />
+  </variable>
+  <variable name="SearchContentTVShows">
+    <value condition="String.IsEqual(Window.Property(Starlight.Search.Source),top) + ![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))] + Integer.IsGreater(Window(home).Property(Starlight.Search.Count.tvshows),0)">plugin://skin.starlight/?source=searchresults&amp;row=tvshows&amp;revision=$INFO[Window.Property(Starlight.Search.Revision)]</value>
+    <value />
+  </variable>
+  <variable name="SearchContentEpisodes">
+    <value condition="String.IsEqual(Window.Property(Starlight.Search.Source),top) + ![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))] + Integer.IsGreater(Window(home).Property(Starlight.Search.Count.episodes),0)">plugin://skin.starlight/?source=searchresults&amp;row=episodes&amp;revision=$INFO[Window.Property(Starlight.Search.Revision)]</value>
+    <value />
+  </variable>
+  <variable name="SearchContentMusic">
+    <value condition="String.IsEqual(Window.Property(Starlight.Search.Source),top) + ![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))] + Integer.IsGreater(Window(home).Property(Starlight.Search.Count.music),0)">plugin://skin.starlight/?source=searchresults&amp;row=music&amp;revision=$INFO[Window.Property(Starlight.Search.Revision)]</value>
+    <value />
+  </variable>
+  <variable name="SearchContentSpotify">
+    <value condition="String.IsEqual(Window.Property(Starlight.Search.Source),top) + ![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))] + Integer.IsGreater(Window(home).Property(Starlight.Search.Count.spotify),0)">plugin://skin.starlight/?source=searchresults&amp;row=spotify&amp;revision=$INFO[Window.Property(Starlight.Search.Revision)]</value>
+    <value />
+  </variable>
+  <variable name="SearchContentPeople">
+    <value condition="String.IsEqual(Window.Property(Starlight.Search.Source),top) + ![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))] + Integer.IsGreater(Window(home).Property(Starlight.Search.Count.people),0)">plugin://skin.starlight/?source=searchresults&amp;row=people&amp;revision=$INFO[Window.Property(Starlight.Search.Revision)]</value>
+    <value />
+  </variable>
+  <variable name="SearchContentCollections">
+    <value condition="String.IsEqual(Window.Property(Starlight.Search.Source),top) + ![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))] + Integer.IsGreater(Window(home).Property(Starlight.Search.Count.collections),0)">plugin://skin.starlight/?source=searchresults&amp;row=collections&amp;revision=$INFO[Window.Property(Starlight.Search.Revision)]</value>
+    <value />
+  </variable>
+  <variable name="SearchContentGenres">
+    <value condition="String.IsEqual(Window.Property(Starlight.Search.Source),top) + ![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))] + Integer.IsGreater(Window(home).Property(Starlight.Search.Count.genres),0)">plugin://skin.starlight/?source=searchresults&amp;row=genres&amp;revision=$INFO[Window.Property(Starlight.Search.Revision)]</value>
+    <value />
+  </variable>
+  <variable name="SearchContentPlex">
+    <value condition="String.IsEqual(Window.Property(Starlight.Search.Source),top) + ![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))] + Integer.IsGreater(Window(home).Property(Starlight.Search.Count.plex),0)">plugin://skin.starlight/?source=searchresults&amp;row=plex&amp;revision=$INFO[Window.Property(Starlight.Search.Revision)]</value>
+    <value />
+  </variable>
+  <variable name="SearchContentFiltered">
+    <value condition="!String.IsEqual(Window.Property(Starlight.Search.Source),top) + !String.IsEmpty(Window.Property(Starlight.Search.Source)) + ![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))] + !String.IsEmpty(Window(home).Property(Starlight.Search.Query))">plugin://skin.starlight/?source=searchresults&amp;row=$INFO[Window.Property(Starlight.Search.Source)]&amp;revision=$INFO[Window.Property(Starlight.Search.Revision)]</value>
+    <value />
+  </variable>
   <variable name="DiscoverKicker">
     <value condition="String.IsEqual(Window.Property(Starlight.Discover.Hub),trending)">$LOCALIZE[31402]</value>
     <value>$LOCALIZE[31403]</value>
@@ -279,7 +366,7 @@
           <height>50</height>
           <label>$PARAM[message]</label>
           <font>font_heading</font>
-          <textcolor>$VAR[ColorFrost]</textcolor>
+          <textcolor>frost</textcolor>
           <align>center</align>
         </control>
       </control>
@@ -303,7 +390,7 @@
           <height>110</height>
           <aspectratio align="left" aligny="bottom">keep</aspectratio>
           <visible>!String.IsEmpty(Container($PARAM[id]).ListItem.Art(clearlogo))</visible>
-          <texture>$INFO[Container($PARAM[id]).ListItem.Art(clearlogo)]</texture>
+          <texture background="true">$INFO[Container($PARAM[id]).ListItem.Art(clearlogo)]</texture>
         </control>
         <left>$PARAM[x]</left>
         <top>$PARAM[y]</top>
@@ -317,7 +404,7 @@
           <height>$PARAM[title_height]</height>
           <label>$PARAM[title]</label>
           <font>$PARAM[title_font]</font>
-          <textcolor>$VAR[ColorFrost]</textcolor>
+          <textcolor>frost</textcolor>
           <visible>String.IsEmpty(Container($PARAM[id]).ListItem.Art(clearlogo))</visible>
         </control>
         <control type="label">
@@ -337,7 +424,7 @@
           <visible>$PARAM[show_plot]</visible>
           <label>$INFO[Container($PARAM[id]).ListItem.Plot]</label>
           <font>font_body</font>
-          <textcolor>$VAR[ColorFrost]</textcolor>
+          <textcolor>frost</textcolor>
         </control>
       </control>
       <control type="image">
@@ -346,7 +433,7 @@
         <width>430</width>
         <height>645</height>
         <visible>Control.IsVisible($PARAM[id]) + $PARAM[poster] + !$PARAM[square]</visible>
-        <texture diffuse="library/preview-poster_mask.png">$INFO[Container($PARAM[id]).ListItem.Art(poster)]</texture>
+        <texture background="true" diffuse="library/preview-poster_mask.png">$INFO[Container($PARAM[id]).ListItem.Art(poster)]</texture>
         <aspectratio scalediffuse="false">scale</aspectratio>
       </control>
       <control type="image">
@@ -355,7 +442,7 @@
         <width>430</width>
         <height>430</height>
         <visible>Control.IsVisible($PARAM[id]) + $PARAM[poster] + $PARAM[square] + !String.StartsWith(Container($PARAM[id]).ListItem.Art(thumb),special://skin/media/icons/)</visible>
-        <texture diffuse="library/preview-album_mask.png">$INFO[Container($PARAM[id]).ListItem.Art(thumb)]</texture>
+        <texture background="true" diffuse="library/preview-album_mask.png">$INFO[Container($PARAM[id]).ListItem.Art(thumb)]</texture>
         <aspectratio scalediffuse="false">scale</aspectratio>
       </control>
     </definition>
@@ -863,7 +950,7 @@
               <width>670</width>
               <height>70</height>
               <visible>false</visible>
-              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -896,7 +983,7 @@
               <height>70</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_label_large</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
             <control type="label">
               <left>560</left>
@@ -929,7 +1016,7 @@
               <width>670</width>
               <height>70</height>
               <visible>!Control.HasFocus(4212)</visible>
-              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -962,7 +1049,7 @@
               <height>70</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_label_large</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
             <control type="label">
               <left>560</left>
@@ -1022,7 +1109,7 @@
               <width>1160</width>
               <height>76</height>
               <visible>false</visible>
-              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -1055,7 +1142,7 @@
               <height>34</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_label_large</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
             <control type="label">
               <left>90</left>
@@ -1106,7 +1193,7 @@
               <width>1160</width>
               <height>76</height>
               <visible>!Control.HasFocus(4213)</visible>
-              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -1139,7 +1226,7 @@
               <height>34</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_label_large</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
             <control type="label">
               <left>90</left>
@@ -1224,7 +1311,7 @@
               <width>1160</width>
               <height>196</height>
               <visible>false</visible>
-              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -1257,7 +1344,7 @@
               <height>48</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_heading_small</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
             <control type="label">
               <left>332</left>
@@ -1275,7 +1362,7 @@
               <height>72</height>
               <label>$INFO[ListItem.Plot]</label>
               <font>font_body_small</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
           </control>
         </itemlayout>
@@ -1299,7 +1386,7 @@
               <width>1160</width>
               <height>196</height>
               <visible>!Control.HasFocus(4215)</visible>
-              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -1332,7 +1419,7 @@
               <height>48</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_heading_small</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
             <control type="label">
               <left>332</left>
@@ -1350,7 +1437,7 @@
               <height>72</height>
               <label>$INFO[ListItem.Plot]</label>
               <font>font_body_small</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
           </control>
         </focusedlayout>
@@ -1782,7 +1869,7 @@
               <width>1660</width>
               <height>76</height>
               <visible>false</visible>
-              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -1816,7 +1903,7 @@
               <height>34</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_label_large</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
               <animation effect="slide" start="0,0" end="-74,0" time="0" condition="!Window.IsActive(music)">Conditional</animation>
             </control>
             <control type="label">
@@ -1900,7 +1987,7 @@
               <width>1660</width>
               <height>76</height>
               <visible>!Control.HasFocus(4214)</visible>
-              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -1934,7 +2021,7 @@
               <height>34</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_label_large</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
               <animation effect="slide" start="0,0" end="-74,0" time="0" condition="!Window.IsActive(music)">Conditional</animation>
             </control>
             <control type="label">
@@ -2047,7 +2134,7 @@
               <width>1660</width>
               <height>220</height>
               <visible>false</visible>
-              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -2080,7 +2167,7 @@
               <height>48</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_heading_small</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
             <control type="label">
               <left>384</left>
@@ -2098,7 +2185,7 @@
               <height>90</height>
               <label>$INFO[ListItem.Plot]</label>
               <font>font_body_small</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
           </control>
         </itemlayout>
@@ -2122,7 +2209,7 @@
               <width>1660</width>
               <height>220</height>
               <visible>!Control.HasFocus(4216)</visible>
-              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -2155,7 +2242,7 @@
               <height>48</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_heading_small</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
             <control type="label">
               <left>384</left>
@@ -2173,7 +2260,7 @@
               <height>90</height>
               <label>$INFO[ListItem.Plot]</label>
               <font>font_body_small</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
           </control>
         </focusedlayout>
@@ -2566,7 +2653,7 @@
               <width>1134</width>
               <height>196</height>
               <visible>false</visible>
-              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -2599,7 +2686,7 @@
               <height>48</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_heading_small</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
             <control type="label">
               <left>332</left>
@@ -2617,7 +2704,7 @@
               <height>72</height>
               <label>$INFO[ListItem.Plot]</label>
               <font>font_body_small</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
           </control>
         </itemlayout>
@@ -2641,7 +2728,7 @@
               <width>1134</width>
               <height>196</height>
               <visible>!Control.HasFocus(4222)</visible>
-              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -2674,7 +2761,7 @@
               <height>48</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_heading_small</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
             <control type="label">
               <left>332</left>
@@ -2692,7 +2779,7 @@
               <height>72</height>
               <label>$INFO[ListItem.Plot]</label>
               <font>font_body_small</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
           </control>
         </focusedlayout>
@@ -2796,7 +2883,7 @@
               <width>1160</width>
               <height>196</height>
               <visible>false</visible>
-              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -2829,7 +2916,7 @@
               <height>48</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_heading_small</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
             <control type="label">
               <left>332</left>
@@ -2847,7 +2934,7 @@
               <height>72</height>
               <label>$INFO[ListItem.Plot]</label>
               <font>font_body_small</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
           </control>
         </itemlayout>
@@ -2871,7 +2958,7 @@
               <width>1160</width>
               <height>196</height>
               <visible>!Control.HasFocus(4224)</visible>
-              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -2904,7 +2991,7 @@
               <height>48</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_heading_small</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
             <control type="label">
               <left>332</left>
@@ -2922,7 +3009,7 @@
               <height>72</height>
               <label>$INFO[ListItem.Plot]</label>
               <font>font_body_small</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
           </control>
         </focusedlayout>
@@ -2980,7 +3067,7 @@
               <width>1660</width>
               <height>220</height>
               <visible>false</visible>
-              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -3013,7 +3100,7 @@
               <height>48</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_heading_small</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
             <control type="label">
               <left>384</left>
@@ -3031,7 +3118,7 @@
               <height>90</height>
               <label>$INFO[ListItem.Plot]</label>
               <font>font_body_small</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
           </control>
         </itemlayout>
@@ -3055,7 +3142,7 @@
               <width>1660</width>
               <height>220</height>
               <visible>!Control.HasFocus(4225)</visible>
-              <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
+              <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
             </control>
             <control type="image">
               <left>0</left>
@@ -3088,7 +3175,7 @@
               <height>48</height>
               <label>$INFO[ListItem.Label]</label>
               <font>font_heading_small</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
             <control type="label">
               <left>384</left>
@@ -3106,7 +3193,7 @@
               <height>90</height>
               <label>$INFO[ListItem.Plot]</label>
               <font>font_body_small</font>
-              <textcolor>$VAR[ColorFrost]</textcolor>
+              <textcolor>frost</textcolor>
             </control>
           </control>
         </focusedlayout>
@@ -3130,7 +3217,7 @@
         <animation effect="slide" start="0,0" end="0,-310" time="0" condition="Control.IsVisible(4224) | Control.IsVisible(4225)">Conditional</animation>
         <orientation>horizontal</orientation>
         <focusposition>0</focusposition>
-        <content target="videos" browse="never">$VAR[LibraryCategoryPath]</content>
+        <content target="videos" browse="never">$VAR[LibraryCategoryTopPath]</content>
         <itemlayout width="230" height="72">
           <control type="image">
             <left>0</left>
@@ -3148,30 +3235,6 @@
             <visible>Control.HasFocus(700)</visible>
             <texture border="capsule_border">glass_capsule.png</texture>
           </control>
-          <control type="image">
-            <left>0</left>
-            <top>0</top>
-            <width>230</width>
-            <height>64</height>
-            <visible>false</visible>
-            <texture border="focus_border">focus_button.png</texture>
-          </control>
-          <control type="image">
-            <left>0</left>
-            <top>0</top>
-            <width>230</width>
-            <height>64</height>
-            <visible>false</visible>
-            <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
-          </control>
-          <control type="image">
-            <left>0</left>
-            <top>0</top>
-            <width>230</width>
-            <height>64</height>
-            <visible>false</visible>
-            <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
-          </control>
           <control type="label">
             <left>22</left>
             <top>0</top>
@@ -3179,7 +3242,7 @@
             <height>64</height>
             <label>$INFO[ListItem.Label]</label>
             <font>font_label_large</font>
-            <textcolor>$VAR[ColorFrost]</textcolor>
+            <textcolor>frost</textcolor>
           </control>
         </itemlayout>
         <focusedlayout width="230" height="72">
@@ -3205,7 +3268,7 @@
             <width>230</width>
             <height>64</height>
             <visible>!Control.HasFocus(700)</visible>
-            <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
+            <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
           </control>
           <control type="label">
             <left>22</left>
@@ -3214,7 +3277,7 @@
             <height>64</height>
             <label>$INFO[ListItem.Label]</label>
             <font>font_label_large</font>
-            <textcolor>$VAR[ColorFrost]</textcolor>
+            <textcolor>frost</textcolor>
           </control>
         </focusedlayout>
         <onup>22</onup>
@@ -3230,7 +3293,7 @@
         <height>760</height>
         <visible>Control.IsVisible(4222) | Control.IsVisible(4223)</visible>
         <orientation>vertical</orientation>
-        <content target="videos" browse="never">$VAR[LibraryCategoryPath]</content>
+        <content target="videos" browse="never">$VAR[LibraryCategorySidePath]</content>
         <itemlayout width="440" height="72">
           <control type="image">
             <left>0</left>
@@ -3248,30 +3311,6 @@
             <visible>Control.HasFocus(701)</visible>
             <texture border="capsule_border">glass_capsule.png</texture>
           </control>
-          <control type="image">
-            <left>0</left>
-            <top>0</top>
-            <width>440</width>
-            <height>64</height>
-            <visible>false</visible>
-            <texture border="focus_border">focus_button.png</texture>
-          </control>
-          <control type="image">
-            <left>0</left>
-            <top>0</top>
-            <width>440</width>
-            <height>64</height>
-            <visible>false</visible>
-            <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
-          </control>
-          <control type="image">
-            <left>0</left>
-            <top>0</top>
-            <width>440</width>
-            <height>64</height>
-            <visible>false</visible>
-            <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
-          </control>
           <control type="label">
             <left>22</left>
             <top>0</top>
@@ -3279,7 +3318,7 @@
             <height>64</height>
             <label>$INFO[ListItem.Label]</label>
             <font>font_label_large</font>
-            <textcolor>$VAR[ColorFrost]</textcolor>
+            <textcolor>frost</textcolor>
           </control>
         </itemlayout>
         <focusedlayout width="440" height="72">
@@ -3305,7 +3344,7 @@
             <width>440</width>
             <height>64</height>
             <visible>!Control.HasFocus(701)</visible>
-            <texture border="capsule_border" colordiffuse="$VAR[ColorHighlight]">frost_fill.png</texture>
+            <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
           </control>
           <control type="label">
             <left>22</left>
@@ -3314,7 +3353,7 @@
             <height>64</height>
             <label>$INFO[ListItem.Label]</label>
             <font>font_label_large</font>
-            <textcolor>$VAR[ColorFrost]</textcolor>
+            <textcolor>frost</textcolor>
           </control>
         </focusedlayout>
         <onup>22</onup>
@@ -3487,7 +3526,7 @@
         <width>$PARAM[width]</width>
         <height>48</height>
         <visible>!Control.HasFocus($PARAM[id]) + $PARAM[selected]</visible>
-        <texture border="tab_border" colordiffuse="$VAR[ColorHighlight]">tab_fill.png</texture>
+        <texture border="tab_border" colordiffuse="highlight">tab_fill.png</texture>
       </control>
       <control type="label">
         <left>8</left>
@@ -3497,7 +3536,7 @@
         <align>center</align>
         <label>$PARAM[label]</label>
         <font>font_label</font>
-        <textcolor>$VAR[ColorFrost]</textcolor>
+        <textcolor>frost</textcolor>
       </control>
     </definition>
     <param name="label_width" default="180" />
@@ -3625,7 +3664,7 @@
             <height>56</height>
             <label>$VAR[LibraryTitle]</label>
             <font>font_hub_title</font>
-            <textcolor>$VAR[ColorFrost]</textcolor>
+            <textcolor>frost</textcolor>
           </control>
           <control type="label">
             <left>0</left>
@@ -3703,7 +3742,7 @@
               <top>20</top>
               <width>24</width>
               <height>24</height>
-              <texture colordiffuse="$VAR[ColorHighlight]">icons/sort.png</texture>
+              <texture colordiffuse="highlight">icons/sort.png</texture>
             </control>
           </control>
           <control type="group">
@@ -3772,7 +3811,7 @@
               <top>20</top>
               <width>24</width>
               <height>24</height>
-              <texture colordiffuse="$VAR[ColorHighlight]">icons/filter.png</texture>
+              <texture colordiffuse="highlight">icons/filter.png</texture>
             </control>
           </control>
           <control type="group">
@@ -3842,7 +3881,7 @@
               <top>20</top>
               <width>24</width>
               <height>24</height>
-              <texture colordiffuse="$VAR[ColorHighlight]">icons/view_grid.png</texture>
+              <texture colordiffuse="highlight">icons/view_grid.png</texture>
             </control>
           </control>
           <control type="label">
@@ -3943,7 +3982,7 @@
         <top>57</top>
         <width>46</width>
         <height>46</height>
-        <texture colordiffuse="$VAR[ColorHighlight]">library/key_fill.png</texture>
+        <texture colordiffuse="highlight">library/key_fill.png</texture>
         <visible>!Control.HasFocus(40) + $PARAM[selected]</visible>
       </control>
       <control type="label">
