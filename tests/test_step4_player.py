@@ -71,6 +71,57 @@ class PlayerWindowTests(unittest.TestCase):
             self.assertIn('focus_card.png', focused_xml)
             self.assertIn('focus_card_glow.png', focused_xml)
 
+    def test_player_and_sibling_artwork_preserve_aspect_ratio(self):
+        from render_home import HomePreview
+        preview = HomePreview(ROOT)
+        for window, expected_textures in (
+            ('MusicVisualisation.xml', ('$INFO[MusicPlayer.Cover]', '$INFO[Window(home).Property(Starlight.NextTrack.Art)]')),
+            ('Custom_1104.xml', ('$INFO[MusicPlayer.Cover]', '$INFO[ListItem.Art(thumb)]')),
+        ):
+            tree = preview.expand(ET.parse(ROOT / '1080i' / window).getroot())
+            for texture in expected_textures:
+                matches = [
+                    c for c in tree.iter('control')
+                    if c.get('type') == 'image' and c.findtext('texture') == texture
+                ]
+                self.assertTrue(matches, f'{window} missing image control for {texture}')
+                for control in matches:
+                    aspect = control.find('aspectratio')
+                    self.assertIsNotNone(aspect, f'{window} {texture} missing aspectratio')
+                    self.assertEqual(aspect.text, 'scale')
+                    self.assertEqual(aspect.get('align'), 'center')
+                    self.assertEqual(aspect.get('aligny'), 'center')
+                    self.assertEqual(aspect.get('scalediffuse'), 'false')
+        osd = preview.expand(ET.parse(ROOT / '1080i/VideoOSD.xml').getroot())
+        logo = next(
+            c for c in osd.iter('control')
+            if c.get('type') == 'image' and c.findtext('texture') == '$VAR[PlayerVideoLogo]'
+        )
+        logo_aspect = logo.find('aspectratio')
+        self.assertIsNotNone(logo_aspect)
+        self.assertEqual(logo_aspect.text, 'keep')
+        self.assertEqual(logo_aspect.get('align'), 'left')
+        self.assertEqual(logo_aspect.get('aligny'), 'center')
+        addon_info = ET.parse(ROOT / '1080i/DialogAddonInfo.xml').getroot()
+        icon = next(
+            c for c in addon_info.iter('control')
+            if c.get('type') == 'image' and c.findtext('texture') == '$INFO[ListItem.Icon]'
+        )
+        self.assertEqual(icon.findtext('aspectratio'), 'keep')
+        thumbs = [
+            c for c in addon_info.iter('control')
+            if c.get('type') == 'image' and c.findtext('texture') == '$INFO[ListItem.Thumb]'
+        ]
+        self.assertEqual(len(thumbs), 2)
+        for thumb in thumbs:
+            self.assertEqual(thumb.findtext('aspectratio'), 'scale')
+        guide = ET.parse(ROOT / '1080i/MyPVRGuide.xml').getroot()
+        guide_icon = next(
+            c for c in guide.iter('control')
+            if c.get('type') == 'image' and c.findtext('texture') == '$INFO[Container(50).ListItem.Icon]'
+        )
+        self.assertEqual(guide_icon.findtext('aspectratio'), 'keep')
+
 
 class QueueTests(unittest.TestCase):
     @classmethod

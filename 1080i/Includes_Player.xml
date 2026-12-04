@@ -97,6 +97,7 @@
         <width>$PARAM[size]</width>
         <height>$PARAM[size]</height>
         <texture diffuse="$PARAM[mask]">$PARAM[art]</texture>
+        <aspectratio align="center" aligny="center" scalediffuse="false">scale</aspectratio>
       </control>
     </definition>
   </include>
@@ -539,6 +540,7 @@
         <width>320</width>
         <height>70</height>
         <texture>$VAR[PlayerVideoLogo]</texture>
+        <aspectratio align="left" aligny="center">keep</aspectratio>
         <visible>!String.IsEmpty(Player.Art(clearlogo)) | !String.IsEmpty(Player.Art(tvshow.clearlogo))</visible>
       </control>
       <control type="label">
