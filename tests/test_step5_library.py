@@ -28,6 +28,36 @@ class LibraryTests(unittest.TestCase):
         from render_home import HomePreview
         return HomePreview(ROOT).expand(ET.parse(ROOT / '1080i' / name).getroot())
 
+    def test_clearing_the_query_empties_the_filtered_panel(self):
+        # Kodi keeps a container's rows while the content URL is empty. A visible panel whose URL
+        # needs a query would keep the old cards after the query is cleared.
+        variables = ET.parse(ROOT / '1080i/Includes_Library.xml').getroot()
+        content = next(node for node in variables.iter('variable')
+                       if node.get('name') == 'SearchContentFiltered').find('value').get('condition')
+        panel = ET.parse(ROOT / '1080i/Custom_1100.xml').getroot().find(".//control[@id='620']")
+        self.assertEqual('Starlight.Search.Query' in content, 'Starlight.Search.Query' in panel.findtext('visible'))
+
+    def test_search_requests_reach_the_helper_when_the_service_is_not_listening(self):
+        nodes = [node for node in ast.parse((ROOT / 'resources/library.py').read_text()).body
+                 if isinstance(node, ast.FunctionDef) and node.name == 'helper']
+        for live in ('token', ''):
+            with self.subTest(live=live):
+                home = SimpleNamespace(getProperty=lambda key: live if key == 'Starlight.Service' else '')
+                calls, builtins = [], []
+                namespace = {'json': json,
+                             'xbmc': SimpleNamespace(executeJSONRPC=calls.append, executebuiltin=builtins.append),
+                             'xbmcgui': SimpleNamespace(Window=lambda number: home)}
+                exec(compile(ast.Module(body=nodes, type_ignores=[]), '<helper>', 'exec'), namespace)
+                namespace['helper']('search', 'plex=true', 'request=7.1')
+                if live:
+                    self.assertEqual(builtins, [])
+                    self.assertEqual(json.loads(calls[0])['params'], {
+                        'sender': 'script.starlight', 'message': 'search',
+                        'data': {'plex': 'true', 'request': '7.1'}})
+                else:
+                    self.assertEqual(calls, [])
+                    self.assertEqual(builtins, ['RunScript(script.starlight,search,plex=true,request=7.1)'])
+
     def test_native_views_and_navigation_targets(self):
         for name in ('MyVideoNav.xml', 'MyMusicNav.xml'):
             with self.subTest(window=name):
@@ -597,6 +627,30 @@ class SearchInputTests(unittest.TestCase):
         self.keyboard_window.getControl = lambda identity: field
         self.namespace['keyboard_ready']()
         self.assertEqual(changes, [(196, 154), 1644])
+
+    def test_busy_ends_when_the_helper_never_answers(self):
+        clock = [100.0]
+        self.namespace['time'] = SimpleNamespace(monotonic=lambda: clock[0], monotonic_ns=time.monotonic_ns)
+        controller = self.controller()
+        timeout = controller.TIMEOUT
+        clock[0] += timeout + 1
+        controller.refresh()
+        self.assertFalse(self.home.getProperty('Starlight.Search.Errors'), 'No request is pending yet')
+        self.event(controller, 'key.a')
+        controller.refresh()
+        request = self.home.getProperty('Starlight.Search.Request')
+        self.assertEqual(self.home.getProperty('Starlight.Search.Busy'), request)
+        clock[0] += timeout - 1
+        self.response(request, 'partial', False)
+        controller.refresh()
+        self.assertEqual(self.home.getProperty('Starlight.Search.Busy'), request)
+        clock[0] += timeout - 1
+        controller.refresh()
+        self.assertEqual(self.home.getProperty('Starlight.Search.Busy'), request, 'A staged answer restarts the wait')
+        clock[0] += 2
+        controller.refresh()
+        self.assertFalse(self.home.getProperty('Starlight.Search.Busy'))
+        self.assertIn('helper', self.home.getProperty('Starlight.Search.Errors').split(','))
 
     def test_art_fetch_never_runs_on_the_input_owner(self):
         controller = self.controller()

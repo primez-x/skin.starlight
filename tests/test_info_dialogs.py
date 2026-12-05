@@ -5,6 +5,7 @@ encoded actor names, mixed credits, missing roles, and invalid provider paths.
 """
 import ast
 import importlib.util
+import json
 from pathlib import Path
 import re
 import sys
@@ -258,6 +259,165 @@ class WindowTests(unittest.TestCase):
         buttons = [node.find("param[@name='id']").get('value')
                    for node in group.findall("include[@content='DialogButton']")]
         self.assertEqual(buttons[0], '10')
+
+
+class InfoWindow:
+    """Window 12003 with real properties, focus history and per-control mocks."""
+
+    def __init__(self, properties=None):
+        self.properties = dict(properties or {})
+        self.controls, self.focus, self.log = {}, [], []
+
+    def getProperty(self, key):
+        return self.properties.get(key, '')
+
+    def setProperty(self, key, value):
+        self.log.append(('set', key, value))
+        self.properties[key] = value
+
+    def clearProperty(self, key):
+        self.log.append(('clear', key))
+        self.properties.pop(key, None)
+
+    def getControl(self, number):
+        return self.controls.setdefault(number, Mock())
+
+    def setFocusId(self, number):
+        self.focus.append(number)
+
+
+def info_function(name, namespace):
+    source = ast.parse((ROOT / 'resources/info.py').read_text())
+    nodes = [node for node in source.body if isinstance(node, ast.FunctionDef) and node.name in name]
+    exec(compile(ast.Module(body=nodes, type_ignores=[]), '<info>', 'exec'), namespace)
+    return namespace
+
+
+class StaleRowTests(unittest.TestCase):
+    """Video Info is KEEP_IN_MEMORY: show A's episode and season rows stay in 550 and 560
+    until show B's listing replaces them. Old rows must never select, focus or play."""
+
+    def containers(self, episodes, seasons, request, updating=False):
+        return {550: {'updating': updating, 'rows': [{'DBID': str(dbid), 'request': request} for dbid in episodes]},
+                560: {'updating': updating, 'rows': [{'season': str(number), 'request': request} for number in seasons]}}
+
+    def kodi(self, state, waits):
+        def label(key):
+            match = re.fullmatch(r'Container\((\d+)\)\.(.+)', key)
+            rows = state['containers'][int(match[1])]['rows']
+            field = match[2]
+            if field == 'NumItems':
+                return str(len(rows))
+            row = re.fullmatch(r'ListItemAbsolute\((\d+)\)\.(.+)', field)
+            item = rows[int(row[1])] if int(row[1]) < len(rows) else {}
+            return {'DBID': item.get('DBID', ''), 'Property(Starlight.Request)': item.get('request', ''),
+                    'Property(Starlight.Season)': item.get('season', '')}[row[2]]
+
+        def condition(key):
+            if key == 'Window.IsVisible(movieinformation)':
+                return True
+            match = re.fullmatch(r'Container\((\d+)\)\.IsUpdating', key)
+            return state['containers'][int(match[1])]['updating']
+
+        def wait(delay):
+            waits.append(delay)
+            for step, containers in state['script']:
+                if len(waits) == step:
+                    state['containers'] = containers
+            return False
+        return Mock(getInfoLabel=Mock(side_effect=label), getCondVisibility=Mock(side_effect=condition),
+                    Monitor=lambda: Mock(waitForAbort=wait))
+
+    def land(self, script, clock=None):
+        window = InfoWindow({'Starlight.Info.Request': 'B', 'Starlight.Info.Season': '2'})
+        waits = []
+        state = {'containers': self.containers([11, 12], [1, 3], 'A'), 'script': script}
+        ticks = iter(range(1000)) if clock is None else clock
+        namespace = info_function({'land', 'rows_ready'},
+                                  {'xbmc': self.kodi(state, waits), 'time': Mock(monotonic=lambda: next(ticks) * .01)})
+        namespace['land'](window, 550, 22, 'B')
+        return window, waits
+
+    def test_landing_waits_for_rows_of_the_current_request(self):
+        fresh = self.containers([21, 22, 23], [1, 2], 'B')
+        loading = self.containers([21, 22, 23], [1, 2], 'B', updating=True)
+        window, waits = self.land([(3, loading), (5, fresh)])
+        self.assertEqual(len(waits), 5, 'Landing acted on rows of the previous show')
+        window.controls[550].selectItem.assert_called_once_with(1)
+        window.controls[560].selectItem.assert_called_once_with(1)
+        self.assertEqual(window.focus, [550])
+
+    def test_old_rows_never_select_before_the_deadline(self):
+        window, waits = self.land([])
+        self.assertNotIn(550, window.controls)
+        self.assertEqual(window.focus, [560])
+
+    def test_episode_and_season_rows_carry_the_dialog_request(self):
+        includes = ET.parse(ROOT / '1080i/Includes_Info.xml').getroot()
+        for name, source in (('InfoEpisodesContent', 'infoepisodes'), ('InfoSeasonsContent', 'seasons')):
+            url = next(node for node in includes.iter('variable') if node.get('name') == name).find('value').text
+            with self.subTest(variable=name):
+                self.assertIn('source=' + source, url)
+                self.assertIn('request=$INFO[Window.Property(Starlight.Info.Request)]', url)
+        stamped = []
+        item = lambda *args, **kwargs: Mock(setProperty=lambda key, value: stamped.append((key, value)))
+        info = InfoWindow({'Starlight.Info.seasons': json.dumps([{'label': 'Season 1', 'season': 1}])})
+        namespace = {'xbmcgui': Mock(ListItem=item, Window=lambda number: info), 'xbmcplugin': Mock(),
+                     'xbmc': Mock(), 'json': json, 'RuntimeError': RuntimeError,
+                     'episode_items': lambda showid, season, rpc: [{'episodeid': 5}], 'rpc': None,
+                     'add_videos': lambda handle, rows, source, blur=True, request='':
+                         stamped.append(('rows', request))}
+        source = ast.parse((ROOT / 'resources/home.py').read_text())
+        nodes = [node for node in source.body if isinstance(node, ast.FunctionDef) and node.name == 'info_listing']
+        exec(compile(ast.Module(body=nodes, type_ignores=[]), '<listing>', 'exec'), namespace)
+        namespace['info_listing'](1, 'seasons', {'request': ['B']})
+        namespace['info_listing'](1, 'infoepisodes', {'showid': ['3'], 'season': ['1'], 'request': ['B']})
+        self.assertIn(('Starlight.Request', 'B'), stamped)
+        self.assertIn(('rows', 'B'), stamped)
+        home = (ROOT / 'resources/home.py').read_text()
+        self.assertIn("item.setProperty('Starlight.Request', request)", home)
+
+    def test_old_rows_cannot_play_or_change_the_season(self):
+        window = InfoWindow({'Starlight.Info.Request': 'B'})
+        xbmc = Mock(getInfoLabel=lambda key: {'Container(550).ListItem.DBID': '12',
+                                              'Container(550).ListItem.Property(Starlight.Request)': 'A'}.get(key, ''))
+        play = Mock()
+        namespace = info_function({'play_episode'}, {'xbmc': xbmc, 'xbmcgui': Mock(Window=lambda number: window),
+                                                     'INFO': 12003, 'library_id': int, 'play': play})
+        namespace['play_episode']()
+        play.assert_not_called()
+        xbmc.executebuiltin.assert_not_called()
+        tabs = ET.parse(ROOT / '1080i/DialogVideoInfo.xml').getroot().find(".//control[@id='560']")
+        for action in tabs.findall('onclick'):
+            with self.subTest(action=action.text):
+                self.assertIn('String.IsEqual(ListItem.Property(Starlight.Request),Window(12003).Property(Starlight.Info.Request))',
+                              action.get('condition', ''))
+
+
+class ColdBackdropTests(unittest.TestCase):
+    FALLBACK = 'special://skin/media/background_void.png'
+
+    def test_cold_backdrop_shows_the_dark_layer_and_focus_lands_before_the_warm_load(self):
+        window = InfoWindow({'Starlight.Info.Blurred': 'previous-title.jpg'})
+        order = []
+        labels = {'ListItem.DBTYPE': 'movie', 'ListItem.DBID': '7', 'ListItem.Art(fanart)': 'fanart.jpg'}
+        xbmc = Mock(getInfoLabel=lambda key: labels.get(key, ''), getLocalizedString=lambda number: '%d m')
+
+        def blurred(arts, warm=True):
+            order.append('warm' if warm else 'lookup')
+            return {art: None for art in arts}
+        namespace = info_function({'initialize'}, {
+            'xbmc': xbmc, 'xbmcgui': Mock(Window=lambda number: window), 'INFO': 12003, 're': re, 'json': json,
+            'time': Mock(monotonic_ns=lambda: 42), 'BLUR_FALLBACK': self.FALLBACK,
+            'cached_blurred_art': lambda art: order.append('warm') or self.FALLBACK,
+            'blurred_paths': blurred, 'library_id': int,
+            'rpc': lambda method, params: {'moviedetails': {'cast': [], 'playcount': 0}},
+            'playback': lambda detail: {'resume': 0, 'progress': 0, 'minutes': 0},
+            'duration_label': lambda *args: '', 'land': lambda *args, **kwargs: order.append('land')})
+        namespace['initialize']()
+        self.assertNotIn(('set', 'Starlight.Info.Blurred', self.FALLBACK), window.log)
+        self.assertEqual(window.getProperty('Starlight.Info.Blurred'), '')
+        self.assertEqual(order, ['lookup', 'land', 'warm'])
 
 
 class InfoContentTests(unittest.TestCase):

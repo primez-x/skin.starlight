@@ -74,7 +74,7 @@
     <param name="top" default="0" />
     <param name="size" default="60" />
     <param name="mask" default="home_square_mask.png" />
-    <param name="art" default="" />
+    <param name="info" default="MusicPlayer.Cover" />
     <definition>
       <control type="image">
         <left>$PARAM[left]</left>
@@ -88,7 +88,16 @@
         <top>$PARAM[top]</top>
         <width>$PARAM[size]</width>
         <height>$PARAM[size]</height>
-        <texture background="true" diffuse="$PARAM[mask]" fallback="player/album_placeholder.png">$PARAM[art]</texture>
+        <visible>String.IsEmpty($PARAM[info]) | String.IsEqual($PARAM[info],DefaultAlbumCover.png)</visible>
+        <texture diffuse="$PARAM[mask]" colordiffuse="$VAR[ColorMist]">player/album_icon.png</texture>
+      </control>
+      <control type="image">
+        <left>$PARAM[left]</left>
+        <top>$PARAM[top]</top>
+        <width>$PARAM[size]</width>
+        <height>$PARAM[size]</height>
+        <visible>![String.IsEmpty($PARAM[info]) | String.IsEqual($PARAM[info],DefaultAlbumCover.png)]</visible>
+        <texture background="true" diffuse="$PARAM[mask]" fallback="player/album_placeholder.png">$INFO[$PARAM[info]]</texture>
         <aspectratio align="center" aligny="center" scalediffuse="false">scale</aspectratio>
       </control>
     </definition>
@@ -129,6 +138,8 @@
     <param name="up" default="401" />
     <param name="down" default="410" />
     <param name="action" default="PlayerControl(Play)" />
+    <param name="condition" default="true" />
+    <param name="fallback" default="Action(noop)" />
     <param name="color" default="frost" />
     <param name="visible" default="true" />
     <param name="enable" default="true" />
@@ -174,7 +185,8 @@
           <onright>$PARAM[right]</onright>
           <onup>$PARAM[up]</onup>
           <ondown>$PARAM[down]</ondown>
-          <onclick>$PARAM[action]</onclick>
+          <onclick condition="$PARAM[condition]">$PARAM[action]</onclick>
+          <onclick condition="![$PARAM[condition]]">$PARAM[fallback]</onclick>
           <enable>$PARAM[enable]</enable>
           <texturefocus />
           <texturenofocus />
@@ -313,6 +325,8 @@
             <param name="up" value="401" />
             <param name="down" value="RunScript(special://skin/resources/player.py,open-queue)" />
             <param name="action" value="NotifyAll(script.starlight,music.like)" />
+            <param name="condition" value="!String.IsEmpty(Window(home).Property(Starlight.Service))" />
+            <param name="fallback" value="RunScript(script.starlight,music.like)" />
             <param name="top" value="48" />
             <param name="color" value="$VAR[PlayerHeartColor]" />
             <param name="enable" value="$EXP[PlayerLikeAvailable]" />
@@ -447,7 +461,7 @@
           <param name="left" value="10" />
           <param name="top" value="10" />
           <param name="mask" value="player/next_art_mask.png" />
-          <param name="art" value="$INFO[Window(home).Property(Starlight.NextTrack.Art)]" />
+          <param name="info" value="Window(home).Property(Starlight.NextTrack.Art)" />
         </include>
         <control type="label">
           <left>86</left>
@@ -659,7 +673,7 @@
         </include>
         <include content="PlayerArt">
           <param name="size" value="$PARAM[size]" />
-          <param name="art" value="$INFO[ListItem.Art(thumb)]" />
+          <param name="info" value="ListItem.Art(thumb)" />
         </include>
         <include content="QueueCardFocusOverlay" condition="$PARAM[focus]">
           <param name="size" value="$PARAM[size]" />

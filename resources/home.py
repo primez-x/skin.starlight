@@ -235,7 +235,7 @@ def video_backdrop(row):
     return art.get('fanart') or art.get('tvshow.fanart') or 'special://skin/fanart.jpg'
 
 
-def add_videos(handle, rows, source, blur=True):
+def add_videos(handle, rows, source, blur=True, request=''):
     resume_action = xbmc.getLocalizedString(31016) or 'Resume'
     play_action = xbmc.getLocalizedString(31017) or 'Play'
     templates = (xbmc.getLocalizedString(31039) or '%d h %d m',
@@ -275,6 +275,9 @@ def add_videos(handle, rows, source, blur=True):
             tag.setEpisode(row.get('episode', 0))
         if blur:
             item.setProperty('Starlight.Blurred', blurred[art['fanart']] or BLUR_FALLBACK)
+        if request:
+            # Video Info keeps the previous title's rows until this listing replaces them.
+            item.setProperty('Starlight.Request', request)
         item.setProperty('Starlight.Progress', str(state['progress']))
         item.setProperty('Starlight.Resume', 'true' if state['resume'] else '')
         item.setProperty('Starlight.Action', resume_action if state['resume'] else play_action)
@@ -296,6 +299,8 @@ def add_videos(handle, rows, source, blur=True):
 
 
 def info_listing(handle, source, args):
+    # Video Info rows carry the dialog request, so the dialog can tell a new listing from old rows.
+    request = args.get('request', [''])[0]
     try:
         if source == 'person':
             rows = person_items(xbmcgui.Window(11103).getProperty('Starlight.Person.Name'), rpc)
@@ -305,7 +310,8 @@ def info_listing(handle, source, args):
             season = args.get('season', [''])[0]
             rows = episode_items(showid, season, rpc) if showid and season else []
             nextid = xbmcgui.Window(12003).getProperty('Starlight.Info.NextID')
-            add_videos(handle, [dict(row, next=str(row['episodeid']) == nextid) for row in rows], source, blur=False)
+            add_videos(handle, [dict(row, next=str(row['episodeid']) == nextid) for row in rows], source,
+                       blur=False, request=request)
         else:
             info = xbmcgui.Window(12003)
             records = json.loads(info.getProperty('Starlight.Info.' + source) or '[]')
@@ -313,6 +319,7 @@ def info_listing(handle, source, args):
                 item = xbmcgui.ListItem(label=record['label'], label2=record.get('role', ''))
                 item.setArt({'thumb': record.get('thumbnail') or 'special://skin/media/person_placeholder.png'})
                 item.setProperty('Starlight.Season', str(record.get('season', '')))
+                item.setProperty('Starlight.Request', request)
                 xbmcplugin.addDirectoryItem(handle, '', item, isFolder=False)
         xbmcplugin.setContent(handle, 'videos' if source == 'infoepisodes' else 'files')
     except (RuntimeError, ValueError) as error:

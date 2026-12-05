@@ -620,11 +620,11 @@
     <value />
   </variable>
   <variable name="InfoEpisodesContent">
-    <value condition="!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + [String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)] + !String.IsEmpty(Window.Property(Starlight.Info.ShowID)) + !String.IsEmpty(Window.Property(Starlight.Info.Season))">plugin://skin.starlight/?source=infoepisodes&amp;showid=$INFO[Window.Property(Starlight.Info.ShowID)]&amp;season=$INFO[Window.Property(Starlight.Info.Season)]&amp;revision=$INFO[Window.Property(Starlight.Info.Revision)]</value>
+    <value condition="!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + [String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)] + !String.IsEmpty(Window.Property(Starlight.Info.ShowID)) + !String.IsEmpty(Window.Property(Starlight.Info.Season))">plugin://skin.starlight/?source=infoepisodes&amp;showid=$INFO[Window.Property(Starlight.Info.ShowID)]&amp;season=$INFO[Window.Property(Starlight.Info.Season)]&amp;revision=$INFO[Window.Property(Starlight.Info.Revision)]&amp;request=$INFO[Window.Property(Starlight.Info.Request)]</value>
     <value />
   </variable>
   <variable name="InfoSeasonsContent">
-    <value condition="!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + [String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)] + !String.IsEmpty(Window.Property(Starlight.Info.Ready))">plugin://skin.starlight/?source=seasons&amp;record=$INFO[Window.Property(Starlight.Info.DBID)]&amp;ready=$INFO[Window.Property(Starlight.Info.Ready)]</value>
+    <value condition="!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + [String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)] + !String.IsEmpty(Window.Property(Starlight.Info.Ready))">plugin://skin.starlight/?source=seasons&amp;record=$INFO[Window.Property(Starlight.Info.DBID)]&amp;request=$INFO[Window.Property(Starlight.Info.Request)]</value>
     <value />
   </variable>
 </includes>

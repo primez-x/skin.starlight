@@ -116,7 +116,8 @@ class FoundationTests(unittest.TestCase):
             for match in pattern.finditer(path.read_text()):
                 with self.subTest(path=path.name, argument=match[1]):
                     # `$PARAM[progress]` always carries the info label of the card progress source.
-                    self.assertRegex(match[1], r'^(?:ListItem\.|Container(?:\(|\.)|Window(?:\(|\.)|Skin\.(?:String\(|CurrentColourTheme)|Control\.|System\.|Player\.|MusicPlayer\.|VideoPlayer\.|Weather\.|\$PARAM\[progress\]$)')
+                    # `$PARAM[info]` always carries the PlayerArt cover info label (checked in test_step4_player).
+                    self.assertRegex(match[1], r'^(?:ListItem\.|Container(?:\(|\.)|Window(?:\(|\.)|Skin\.(?:String\(|CurrentColourTheme)|Control\.|System\.|Player\.|MusicPlayer\.|VideoPlayer\.|Weather\.|\$PARAM\[(?:progress|info)\]$)')
 
     def test_item_layouts_use_fixed_controls(self):
         import sys

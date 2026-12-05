@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.starlight" name="Starlight" version="2.5.0" provider-name="primez-x">
+<addon id="skin.starlight" name="Starlight" version="2.5.1" provider-name="primez-x">
   <requires>
     <import addon="xbmc.gui" version="5.17.0"/>
     <import addon="xbmc.python" version="3.0.0"/>
@@ -17,7 +17,13 @@
     <description lang="en_GB">Starlight brings smoked glass, warm gold focus, and Manrope type to Kodi. Home presents a library board and a shared hub rail.</description>
     <platform>all</platform>
     <license>GPL-2.0-or-later</license>
-    <news>v2.5.0
+    <news>v2.5.1
+Video Info no longer shows or selects the previous show's episodes and seasons, and a title whose backdrop is still loading shows the dark background instead of a grey wash. The focus now lands before the backdrop loads.
+Clearing the Search text now clears the results of a filtered Search tab, and Search never shows the loading spinner forever.
+Like, Search, Home settings checks, page focus and Theme Picker restore now work while the helper service starts, restarts after an update, or is stopped.
+Music covers that are missing show the album icon in the colour of the current theme again, and the backdrop cache stays small.
+
+v2.5.0
 Read Manual custom theme colours from Home window properties with skin-string fallback and replace six theme-invariant colour variables with direct colour names across all windows.
 Enable Python language invoker reuse, resolve blurred artwork with one batched texture lookup and a stored path cache so warm loads send no RPC and first views stay blurred, batch Next Up and series watched-state JSON-RPC calls, switch board and search SQLite stores to WAL mode with lock-free read hits (existing board caches convert too), and debounce library detail lookups.
 Pre-bake single-layer preset atmospheric washes and opaque Settings backdrops, keep one dark surface under asynchronously loaded PlayerArt with a fallback cover, convert theme previews to JPEG, and downscale feature_shade.png and player/halo.png.

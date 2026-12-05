@@ -32,7 +32,7 @@
       <param name="top" value="206" />
       <param name="size" value="352" />
       <param name="mask" value="circle_mask.png" />
-      <param name="art" value="$INFO[MusicPlayer.Cover]" />
+      <param name="info" value="MusicPlayer.Cover" />
     </include>
     <control type="image">
       <left>782</left>

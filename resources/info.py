@@ -15,7 +15,7 @@ for _entry in (_LIB, _RES):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 from card_geometry import home_card_rect, live_card_rect, person_card_rect
-from home import BLUR_FALLBACK, blurred_paths, rpc, rpc_batch, play, clear_home_cache, cached_blurred_art
+from home import blurred_paths, rpc, rpc_batch, play, clear_home_cache
 from home_content import capacity, duration_label, home_context_ids, playback
 from info_content import landing_episode, library_id
 
@@ -35,22 +35,25 @@ def initialize():
                 'Resume', 'Time', 'Duration', 'Genre', 'Progress', 'Media', 'DBID', 'Watched', 'SeasonCount',
                 'Provider', 'ProviderKey', 'ProviderType', 'ProviderIdentity'):
         window.clearProperty('Starlight.Info.' + key)
-    # Replace the previous record's backdrop at once. A cold backdrop shows the placeholder
-    # until ready() warms the resized texture, so a slow decode never delays the dialog.
+    # Replace the previous record's backdrop at once. A cold backdrop shows the dark void layer
+    # until warm_blur() loads the resized texture after the focus lands, so a slow decode never
+    # delays the dialog or the focus.
     blurred = blurred_paths([fanart], warm=False)[fanart]
-    window.setProperty('Starlight.Info.Blurred', blurred or BLUR_FALLBACK)
+    if blurred:
+        window.setProperty('Starlight.Info.Blurred', blurred)
+    else:
+        window.clearProperty('Starlight.Info.Blurred')
 
     def warm_blur():
         nonlocal blurred
         if blurred or window.getProperty('Starlight.Info.Request') != request:
             return
-        blurred = cached_blurred_art(fanart)
-        if window.getProperty('Starlight.Info.Request') == request:
+        blurred = blurred_paths([fanart])[fanart]
+        if blurred and window.getProperty('Starlight.Info.Request') == request:
             window.setProperty('Starlight.Info.Blurred', blurred)
 
     def ready():
         window.setProperty('Starlight.Info.Ready', 'true')
-        warm_blur()
 
     raw_genre = xbmc.getInfoLabel('ListItem.Genre')
     if raw_genre:
@@ -69,11 +72,11 @@ def initialize():
                                'plugin://plugin.video.plexkodiconnect/starlight/cast?rating_key=' + key)
             ready()
             land(window, 418, request=request)
-        else:
-            warm_blur()
+        warm_blur()
         return
     if media not in ('movie', 'episode', 'tvshow', 'season'):
         ready()
+        warm_blur()
         return
     try:
         dbid = library_id(rawid)
@@ -144,6 +147,18 @@ def initialize():
         window.setProperty('Starlight.Info.Error', 'true')
         ready()
         land(window, 8, request=request)
+    warm_blur()
+
+
+def rows_ready(control, request):
+    """True when the container finished a listing that the current dialog request started.
+
+    Video Info stays in memory, so 550 and 560 show the previous title's rows until the new
+    listing replaces them. Each row carries the request of its listing in Starlight.Request.
+    """
+    return (not xbmc.getCondVisibility(f'Container({control}).IsUpdating')
+            and int(xbmc.getInfoLabel(f'Container({control}).NumItems') or 0) > 0
+            and xbmc.getInfoLabel(f'Container({control}).ListItemAbsolute(0).Property(Starlight.Request)') == request)
 
 
 def land(window, control, target=None, request=None):
@@ -155,9 +170,9 @@ def land(window, control, target=None, request=None):
         if control != 550:
             window.setFocusId(control)
             return
-        listing = window.getControl(control)
-        count = int(xbmc.getInfoLabel(f'Container({control}).NumItems') or 0)
-        if count:
+        if rows_ready(control, request) and rows_ready(560, request):
+            listing = window.getControl(control)
+            count = int(xbmc.getInfoLabel(f'Container({control}).NumItems') or 0)
             tabs = window.getControl(560)
             season = window.getProperty('Starlight.Info.Season')
             for index in range(int(xbmc.getInfoLabel('Container(560).NumItems') or 0)):
@@ -256,6 +271,10 @@ def watched():
 
 
 def play_episode():
+    request = xbmcgui.Window(INFO).getProperty('Starlight.Info.Request')
+    if xbmc.getInfoLabel('Container(550).ListItem.Property(Starlight.Request)') != request:
+        # A row of the previous title is still on screen until the new listing replaces the rows.
+        return
     dbid = library_id(xbmc.getInfoLabel('Container(550).ListItem.DBID'))
     xbmc.executebuiltin('Dialog.Close(movieinformation)', wait=True)
     play('episode', str(dbid))

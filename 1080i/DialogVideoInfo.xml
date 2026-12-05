@@ -672,8 +672,8 @@
               <align>center</align>
             </control>
           </focusedlayout>
-          <onclick>SetProperty(Starlight.Info.Season,$INFO[ListItem.Property(Starlight.Season)])</onclick>
-          <onclick>SetFocus(550)</onclick>
+          <onclick condition="String.IsEqual(ListItem.Property(Starlight.Request),Window(12003).Property(Starlight.Info.Request))">SetProperty(Starlight.Info.Season,$INFO[ListItem.Property(Starlight.Season)])</onclick>
+          <onclick condition="String.IsEqual(ListItem.Property(Starlight.Request),Window(12003).Property(Starlight.Info.Request))">SetFocus(550)</onclick>
         </control>
       </control>
     </control>
