@@ -4,8 +4,8 @@
   <defaultcontrol always="true">6900</defaultcontrol>
   <onload>SetProperty(Starlight.Hub,home,home)</onload>
   <onload>SetProperty(Starlight.Container,6011,home)</onload>
-  <onload condition="String.IsEmpty(Skin.String(Starlight.Config.Applied)) | Skin.String(Starlight.Config.Status,damaged)">RunScript(script.starlight,config.repair)</onload>
-  <onload condition="!String.IsEmpty(Skin.String(Starlight.Config.Applied)) + !Skin.String(Starlight.Config.Status,damaged)">NotifyAll(script.starlight,config.repair)</onload>
+  <onload condition="String.IsEmpty(Skin.String(Starlight.Config.Applied)) | Skin.String(Starlight.Config.Status,damaged) | String.IsEmpty(Window(home).Property(Starlight.Service))">RunScript(script.starlight,config.repair)</onload>
+  <onload condition="!String.IsEmpty(Skin.String(Starlight.Config.Applied)) + !Skin.String(Starlight.Config.Status,damaged) + !String.IsEmpty(Window(home).Property(Starlight.Service))">NotifyAll(script.starlight,config.repair)</onload>
   <controls>
     <control type="image">
       <left>0</left>

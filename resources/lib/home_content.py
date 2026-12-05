@@ -30,6 +30,9 @@ SNAPSHOT_WAIT_LIMIT = 5.0
 BLUR_THUMBNAILS = 'special://masterprofile/Thumbnails/'
 BLUR_SCHEMA_SQL = 'CREATE TABLE IF NOT EXISTS blur_v1 (url TEXT PRIMARY KEY, cached TEXT NOT NULL)'
 TEXTURE_BATCH = 100
+# Stored blur paths. A write drops the oldest rows past this count; a dropped path costs one
+# Textures.GetTextures lookup. The rows point into Kodi's own texture cache, so no file is deleted.
+BLUR_LIMIT = 2000
 SQL_BATCH = 500
 # Database paths that run in WAL mode. Older files start in rollback-journal mode.
 _WAL_VERIFIED = set()
@@ -464,6 +467,18 @@ def _texture_lookup(urls, rpc_batch, exists):
     return found
 
 
+def _store_blur(database, rows):
+    """Store new blur paths and drop the oldest rows past BLUR_LIMIT in the same transaction.
+
+    INSERT OR REPLACE gives a stored URL a new rowid, so rowid order is write order.
+    """
+    database.execute('BEGIN IMMEDIATE')
+    database.execute(BLUR_SCHEMA_SQL)
+    database.executemany('INSERT OR REPLACE INTO blur_v1 (url, cached) VALUES (?, ?)', rows)
+    database.execute('DELETE FROM blur_v1 WHERE rowid <= (SELECT MAX(rowid) FROM blur_v1) - ?', (BLUR_LIMIT,))
+    database.execute('COMMIT')
+
+
 def resolve_blurred(arts, db_path, rpc_batch, exists, warm=None):
     """Map each backdrop to the resized 16x9 file in Kodi's texture cache, or None.
 
@@ -485,8 +500,6 @@ def resolve_blurred(arts, db_path, rpc_batch, exists, warm=None):
             warm(url)
         found.update(_texture_lookup(cold, rpc_batch, exists))
     if found:
-        _with_snapshot_db(db_file, lambda database: _write(
-            database, BLUR_SCHEMA_SQL, 'INSERT OR REPLACE INTO blur_v1 (url, cached) VALUES (?, ?)',
-            list(found.items())))
+        _with_snapshot_db(db_file, lambda database: _store_blur(database, list(found.items())))
     resolved.update(found)
     return {art: resolved.get(url) for art, url in urls.items()}

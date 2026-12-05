@@ -534,7 +534,8 @@ class NavigationTests(unittest.TestCase):
             window = ET.parse(ROOT / f'1080i/{name}.xml').getroot()
             calls = [n for n in window.findall('onload') if 'config.focus' in (n.text or '')]
             with self.subTest(window=name):
-                self.assertEqual([n.text for n in calls], ['NotifyAll(script.starlight,config.focus)'])
+                self.assertEqual(sorted(n.text for n in calls), ['NotifyAll(script.starlight,config.focus)',
+                                                                 'RunScript(script.starlight,config.focus)'])
         for name in ('Home', 'Custom_1100', 'Settings', 'SkinSettings', 'Startup'):
             window = ET.parse(ROOT / f'1080i/{name}.xml').getroot()
             with self.subTest(window=name):
@@ -550,12 +551,40 @@ class FirstUseTests(unittest.TestCase):
         # the warm service, whose signature check also covers add-ons enabled mid-session.
         self.assertEqual(calls, {
             'RunScript(script.starlight,config.repair)':
-                'String.IsEmpty(Skin.String(Starlight.Config.Applied)) | Skin.String(Starlight.Config.Status,damaged)',
+                'String.IsEmpty(Skin.String(Starlight.Config.Applied)) | Skin.String(Starlight.Config.Status,damaged)'
+                ' | String.IsEmpty(Window(home).Property(Starlight.Service))',
             'NotifyAll(script.starlight,config.repair)':
-                '!String.IsEmpty(Skin.String(Starlight.Config.Applied)) + !Skin.String(Starlight.Config.Status,damaged)',
+                '!String.IsEmpty(Skin.String(Starlight.Config.Applied)) + !Skin.String(Starlight.Config.Status,damaged)'
+                ' + !String.IsEmpty(Window(home).Property(Starlight.Service))',
         })
         clears = [n.text for n in window.findall('onload') if n.text]
         self.assertNotIn('ClearProperty(Starlight.Board.Token,home)', clears)
+
+    def test_every_notifyall_has_a_runscript_route_while_the_service_is_down(self):
+        # NotifyAll reaches only a listening service. Boot, an update restart or a crash would drop
+        # the command, so each window action pairs NotifyAll with RunScript on Starlight.Service.
+        live = '!String.IsEmpty(Window(home).Property(Starlight.Service))'
+        down = re.compile(r'(?<!!)String\.IsEmpty\(Window\(home\)\.Property\(Starlight\.Service\)\)')
+        from render_home import HomePreview
+        trees = [ET.parse(path).getroot() for path in (ROOT / '1080i').glob('*.xml')]
+        trees.append(HomePreview(ROOT).expand(ET.parse(ROOT / '1080i/MusicOSD.xml').getroot()))
+        found = set()
+        for tree in trees:
+            for parent in tree.iter():
+                for node in parent:
+                    if not (node.text or '').startswith('NotifyAll(script.starlight,'):
+                        continue
+                    command = node.text[len('NotifyAll(script.starlight,'):-1]
+                    found.add(command)
+                    with self.subTest(command=command, tag=node.tag):
+                        self.assertIn(live, node.get('condition', ''))
+                        twins = [twin for twin in parent if twin.tag == node.tag
+                                 and twin.text == 'RunScript(script.starlight,' + command + ')']
+                        self.assertEqual(len(twins), 1)
+                        condition = twins[0].get('condition', '')
+                        if condition != '![' + live + ']':
+                            self.assertRegex(condition, down)
+        self.assertEqual(found, {'config.repair', 'config.focus', 'theme.restore', 'music.like'})
 
     def test_startup_never_repairs(self):
         text = (ROOT / '1080i/Startup.xml').read_text()
@@ -1326,10 +1355,10 @@ class ContractDocumentTests(unittest.TestCase):
 
     def test_candidate_versions_are_preserved_without_ambiguous_pronouns(self):
         addon = ET.parse(ROOT / 'addon.xml').getroot()
-        self.assertEqual(addon.get('version'), '2.5.0')
+        self.assertEqual(addon.get('version'), '2.5.1')
         self.assertEqual(addon.find(".//import[@addon='script.starlight']").get('version'), '2.2.0')
         news = addon.findtext('.//news')
-        self.assertEqual(news.splitlines()[0], 'v2.5.0')
+        self.assertEqual(news.splitlines()[0], 'v2.5.1')
         self.assertNotRegex(news, r'\b(?:it|its)\b')
 
 
@@ -1837,6 +1866,22 @@ class BlurCacheTests(unittest.TestCase):
         self.assertEqual(self.resolve(['/art/b.jpg']), {'/art/b.jpg': self.THUMBS + 'b/b.jpg'})
         self.assertEqual(self.resolve(['/art/b.jpg']), {'/art/b.jpg': self.THUMBS + 'b/b.jpg'})
         self.assertEqual(len(self.batches), 1)
+
+    def test_the_blur_cache_keeps_only_the_newest_paths(self):
+        import sqlite3
+        self.addCleanup(setattr, self.module, 'BLUR_LIMIT', self.module.BLUR_LIMIT)
+        self.module.BLUR_LIMIT = 5
+        for n in range(8):
+            self.cold[self.module.blurred_art(f'/art/{n}.jpg')] = f'c/{n}.jpg'
+            self.resolve([f'/art/{n}.jpg'])
+        database = sqlite3.connect(str(self.db_path))
+        kept = sorted(path for (path,) in database.execute('SELECT cached FROM blur_v1'))
+        database.close()
+        self.assertEqual(kept, [self.THUMBS + f'c/{n}.jpg' for n in range(3, 8)])
+        # A pruned path is found again with one lookup; nothing else changes.
+        self.files.add(self.THUMBS + 'c/0.jpg')
+        self.textures[self.module.blurred_art('/art/0.jpg')] = 'c/0.jpg'
+        self.assertEqual(self.resolve(['/art/0.jpg']), {'/art/0.jpg': self.THUMBS + 'c/0.jpg'})
 
     def test_an_existing_rollback_journal_database_switches_to_wal(self):
         import sqlite3

@@ -2,7 +2,8 @@
 <window id="1108">
   <onload>SetProperty(Starlight.Theme.Refresh,true,home)</onload>
   <defaultcontrol always="true">616</defaultcontrol>
-  <onload>NotifyAll(script.starlight,theme.restore)</onload>
+  <onload condition="!String.IsEmpty(Window(home).Property(Starlight.Service))">NotifyAll(script.starlight,theme.restore)</onload>
+  <onload condition="String.IsEmpty(Window(home).Property(Starlight.Service))">RunScript(script.starlight,theme.restore)</onload>
   <controls>
     <include content="SettingsBackdrop" />
     <include content="HubRail">

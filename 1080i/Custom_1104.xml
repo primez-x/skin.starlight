@@ -18,7 +18,7 @@
       <param name="top" value="70" />
       <param name="size" value="150" />
       <param name="mask" value="circle_mask.png" />
-      <param name="art" value="$INFO[MusicPlayer.Cover]" />
+      <param name="info" value="MusicPlayer.Cover" />
     </include>
     <control type="label">
       <left>304</left>
@@ -136,7 +136,7 @@
           </control>
           <include content="PlayerArt">
             <param name="size" value="170" />
-            <param name="art" value="$INFO[ListItem.Art(thumb)]" />
+            <param name="info" value="ListItem.Art(thumb)" />
           </include>
           <control type="image">
             <left>0</left>
@@ -192,7 +192,7 @@
           </control>
           <include content="PlayerArt">
             <param name="size" value="170" />
-            <param name="art" value="$INFO[ListItem.Art(thumb)]" />
+            <param name="info" value="ListItem.Art(thumb)" />
           </include>
           <control type="image">
             <left>0</left>

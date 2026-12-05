@@ -76,6 +76,32 @@ class PlayerWindowTests(unittest.TestCase):
             self.assertIn('focus_card.png', focused_xml)
             self.assertIn('focus_card_glow.png', focused_xml)
 
+    def test_missing_cover_placeholder_follows_the_theme(self):
+        from PIL import Image
+        include = next(node for node in ET.parse(ROOT / '1080i/Includes_Player.xml').getroot().iter('include')
+                       if node.get('name') == 'PlayerArt')
+        images = include.findall('definition/control')
+        empty = 'String.IsEmpty($PARAM[info]) | String.IsEqual($PARAM[info],DefaultAlbumCover.png)'
+        tinted = [node for node in images if node.findtext('texture') == 'player/album_icon.png']
+        self.assertEqual(len(tinted), 1)
+        self.assertEqual(tinted[0].find('texture').get('colordiffuse'), '$VAR[ColorMist]')
+        self.assertEqual(tinted[0].findtext('visible'), empty)
+        art = next(node for node in images if node.find('texture').get('fallback'))
+        self.assertEqual(art.findtext('visible'), '![' + empty + ']')
+        self.assertEqual(art.findtext('texture'), '$INFO[$PARAM[info]]')
+        callers = [node for path in (ROOT / '1080i').glob('*.xml') for node in ET.parse(path).iter('include')
+                   if node.get('content') == 'PlayerArt']
+        self.assertEqual(len(callers), 6)
+        for caller in callers:
+            info = caller.find("param[@name='info']")
+            self.assertIsNone(caller.find("param[@name='art']"))
+            self.assertRegex(info.get('value') if info is not None else 'MusicPlayer.Cover',
+                             r'^(?:ListItem\.|MusicPlayer\.|Window\(home\)\.Property\()')
+        icon = Image.open(ROOT / 'media/player/album_icon.png').convert('RGBA')
+        opaque = {pixel[:3] for pixel in icon.getdata() if pixel[3]}
+        self.assertEqual(opaque, {(255, 255, 255)}, 'The tinted icon must be neutral white')
+        self.assertEqual(icon.getpixel((0, 0))[3], 0)
+
     def test_player_and_sibling_artwork_preserve_aspect_ratio(self):
         from render_home import HomePreview
         preview = HomePreview(ROOT)

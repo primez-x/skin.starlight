@@ -45,6 +45,11 @@ def selected(control, field):
 
 def helper(command, *arguments):
     # Query text stays in the Home property, outside command strings.
+    if not xbmcgui.Window(10000).getProperty('Starlight.Service'):
+        # NotifyAll reaches only a listening service. At boot, during an update restart or after
+        # a crash, RunScript starts the command in a new interpreter.
+        xbmc.executebuiltin(','.join(('RunScript(script.starlight', command, *arguments)) + ')')
+        return
     payload = {}
     for item in arguments:
         key, sep, value = item.partition('=')
@@ -84,6 +89,10 @@ def search_state(connection=None):
 class SearchMonitor(xbmc.Monitor):
     """Own ordered input, request generations, and visible Search state."""
 
+    # Seconds without a staged answer before a Busy request ends with the helper error. A lost
+    # helper command (a service that stopped after the request) must not spin forever.
+    TIMEOUT = 30
+
     def __init__(self):
         import sqlite3
         import threading
@@ -94,6 +103,7 @@ class SearchMonitor(xbmc.Monitor):
         self.generation = 0
         self.query = self.response = self.recent = None
         self.request = ''
+        self.answered = 0.0
         self.previous_art = None
         self._state_lock = threading.Lock()
         self._db = sqlite3.connect(
@@ -172,6 +182,7 @@ class SearchMonitor(xbmc.Monitor):
         self.generation += 1
         self.request = self.token + '.' + str(self.generation)
         self.response = None
+        self.answered = time.monotonic()
         self.home.setProperty(SEARCH_PREFIX + 'Request', self.request)
         self.home.setProperty(SEARCH_PREFIX + 'Busy', self.request if query.strip() else '')
         if xbmc.getCondVisibility('System.HasAddon(script.starlight)'):
@@ -191,6 +202,7 @@ class SearchMonitor(xbmc.Monitor):
         if not self.active():
             return
         self.response = response
+        self.answered = time.monotonic()
         self.home.setProperty(SEARCH_PREFIX + 'Results', json.dumps(payload['rows'], ensure_ascii=False, sort_keys=True))
         self.home.setProperty(SEARCH_PREFIX + 'Errors', ','.join(payload['errors']))
         for source in SOURCES:
@@ -211,6 +223,11 @@ class SearchMonitor(xbmc.Monitor):
                 self.set_query(keyboard_window.getControl(312).getText())
             self.update_request()
             self.publish_response()
+            if (self.request and self.home.getProperty(SEARCH_PREFIX + 'Busy') == self.request
+                    and time.monotonic() - self.answered > self.TIMEOUT):
+                errors = {name for name in self.home.getProperty(SEARCH_PREFIX + 'Errors').split(',') if name}
+                self.home.setProperty(SEARCH_PREFIX + 'Errors', ','.join(sorted(errors | {'helper'})))
+                self.home.clearProperty(SEARCH_PREFIX + 'Busy')
             recent = self.home.getProperty(SEARCH_PREFIX + 'Recent')
             if recent != self.recent:
                 self.recent = recent

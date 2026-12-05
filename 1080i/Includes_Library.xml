@@ -321,7 +321,7 @@
     <value />
   </variable>
   <variable name="SearchContentFiltered">
-    <value condition="!String.IsEqual(Window.Property(Starlight.Search.Source),top) + !String.IsEmpty(Window.Property(Starlight.Search.Source)) + ![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))] + !String.IsEmpty(Window(home).Property(Starlight.Search.Query))">plugin://skin.starlight/?source=searchresults&amp;row=$INFO[Window.Property(Starlight.Search.Source)]&amp;revision=$INFO[Window.Property(Starlight.Search.Revision)]</value>
+    <value condition="!String.IsEqual(Window.Property(Starlight.Search.Source),top) + !String.IsEmpty(Window.Property(Starlight.Search.Source)) + ![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))]">plugin://skin.starlight/?source=searchresults&amp;row=$INFO[Window.Property(Starlight.Search.Source)]&amp;revision=$INFO[Window.Property(Starlight.Search.Revision)]</value>
     <value />
   </variable>
   <variable name="DiscoverKicker">

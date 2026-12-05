@@ -55,6 +55,10 @@ def player_textures():
     mist_icon.putalpha(icon.getchannel('A'))
     album_icon.alpha_composite(mist_icon, (80, 80))
     textures['player/album_placeholder.png'] = album_icon
+    # Neutral white icon on a clear field. PlayerArt tints the icon with ColorMist when no cover exists.
+    neutral_icon = Image.new('RGBA', (320, 320), (255, 255, 255, 0))
+    neutral_icon.alpha_composite(icon, (80, 80))
+    textures['player/album_icon.png'] = neutral_icon
     default_album = Image.new('RGBA', (320, 320), (16, 16, 18, 255))
     default_album.alpha_composite(icon, (80, 80))
     textures['DefaultAlbumCover.png'] = default_album
