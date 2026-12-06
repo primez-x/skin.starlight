@@ -1763,7 +1763,7 @@
           <ondown>$PARAM[down]</ondown>
           <scrolltime>220</scrolltime>
           <onfocus>SetProperty(Starlight.Container,$PARAM[feature],home)</onfocus>
-          <onback>SetFocus(9000)</onback>
+          <onback>9000</onback>
           <content target="$PARAM[target]" browse="never">$PARAM[feature_url]$PARAM[source]$PARAM[feature_part]</content>
           <itemlayout width="968" height="600">
             <include content="HomeLibraryCard">
@@ -1837,7 +1837,7 @@
           <ondown>$PARAM[down]</ondown>
           <scrolltime>220</scrolltime>
           <onfocus>SetProperty(Starlight.Container,$PARAM[tiles],home)</onfocus>
-          <onback>SetFocus(9000)</onback>
+          <onback>9000</onback>
           <content target="$PARAM[target]" browse="never">$PARAM[tiles_url]$PARAM[source]$PARAM[tiles_part]</content>
           <itemlayout width="365" height="268">
             <include content="HomeLibraryCard">
@@ -2015,7 +2015,7 @@
           <ondown>$PARAM[down]</ondown>
           <scrolltime>220</scrolltime>
           <onfocus>SetProperty(Starlight.Container,$PARAM[row],home)</onfocus>
-          <onback>SetFocus(9000)</onback>
+          <onback>9000</onback>
           <content target="$PARAM[target]" browse="never">$PARAM[row_url]$PARAM[source]$PARAM[row_part]</content>
           <itemlayout width="456" height="352">
             <include content="HomeLibraryCard">
@@ -2132,7 +2132,7 @@
           <ondown>$PARAM[down]</ondown>
           <scrolltime>220</scrolltime>
           <onfocus>SetProperty(Starlight.Container,$PARAM[row],home)</onfocus>
-          <onback>SetFocus(9000)</onback>
+          <onback>9000</onback>
           <content target="$PARAM[target]" browse="never">$PARAM[row_url]$PARAM[source]$PARAM[row_part]</content>
           <itemlayout width="$PARAM[stride]" height="$PARAM[container_height]">
             <include content="HomeLibraryCard">

@@ -9,7 +9,6 @@
       <height>1080</height>
       <label />
       <onclick>ReplaceWindow(11104)</onclick>
-      <onback>ActivateWindow(visualisation)</onback>
       <texturefocus />
       <texturenofocus />
     </control>

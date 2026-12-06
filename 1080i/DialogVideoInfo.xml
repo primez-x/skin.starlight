@@ -542,7 +542,7 @@
         </focusedlayout>
         <onclick>RunScript(special://skin/resources/info.py,person)</onclick>
         <onback>ClearProperty(Starlight.Info.Cast)</onback>
-        <onback>SetFocus(400)</onback>
+        <onback>400</onback>
       </control>
       <control type="fixedlist" id="550">
         <left>-56</left>
@@ -705,6 +705,7 @@
         <onup>410</onup>
         <ondown>410</ondown>
         <onback>ClearProperty(Starlight.Info.More)</onback>
+        <onback>403</onback>
         <include content="InfoNativeOption">
           <param name="id" value="6" />
           <param name="label" value="$LOCALIZE[31064]" />
@@ -762,7 +763,6 @@
           <texturefocus border="tab_border" colordiffuse="$VAR[ColorFocusBtn]">tab_focus_mask.png</texturefocus>
           <onclick>RunScript(special://skin/resources/info.py,cast)</onclick>
         </control>
-        <onback>SetFocus(403)</onback>
       </control>
     </control>
     <include content="HubRail">

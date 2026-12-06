@@ -103,10 +103,9 @@
       <label />
       <onclick>ActivateWindow(musicosd)</onclick>
       <onup>ActivateWindow(musicosd)</onup>
-      <ondown>RunScript(special://skin/resources/player.py,open-queue)</ondown>
+      <ondown>ActivateWindow(11104)</ondown>
       <onleft>Action(StepBack)</onleft>
       <onright>Action(StepForward)</onright>
-      <onback>ActivateWindow(Music)</onback>
       <texturefocus />
       <texturenofocus />
     </control>

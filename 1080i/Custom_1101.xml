@@ -137,7 +137,7 @@
             <content target="videos" browse="never">plugin://skin.starlight/?source=discover&amp;hub=$INFO[Window.Property(Starlight.Discover.Hub)]&amp;part=row</content>
             <onclick>RunScript(special://skin/resources/library.py,discover-open)</onclick>
             <onfocus>SetProperty(Starlight.Container,512,home)</onfocus>
-            <onback>SetFocus(9000)</onback>
+            <onback>9000</onback>
             <itemlayout width="229" height="395">
               <include content="LibraryCard">
                 <param name="id" value="512" />

@@ -73,7 +73,6 @@
         <label />
         <onup>505</onup>
         <ondown>502</ondown>
-        <onback>Dialog.Close(11105)</onback>
         <texturefocus border="focus_border" colordiffuse="$VAR[ColorFocusBtn]">focus_button_mask.png</texturefocus>
         <texturenofocus />
         <onclick>Dialog.Close(11105)</onclick>
@@ -118,7 +117,6 @@
         <label />
         <onup>501</onup>
         <ondown>503</ondown>
-        <onback>Dialog.Close(11105)</onback>
         <texturefocus border="focus_border" colordiffuse="$VAR[ColorFocusBtn]">focus_button_mask.png</texturefocus>
         <texturenofocus />
         <onclick>Dialog.Close(11105)</onclick>
@@ -164,7 +162,6 @@
         <label />
         <onup>502</onup>
         <ondown>504</ondown>
-        <onback>Dialog.Close(11105)</onback>
         <texturefocus border="focus_border" colordiffuse="$VAR[ColorFocusBtn]">focus_button_mask.png</texturefocus>
         <texturenofocus />
         <onclick>Dialog.Close(11105)</onclick>
@@ -210,7 +207,6 @@
         <label />
         <onup>503</onup>
         <ondown>505</ondown>
-        <onback>Dialog.Close(11105)</onback>
         <texturefocus border="focus_border" colordiffuse="$VAR[ColorFocusBtn]">focus_button_mask.png</texturefocus>
         <texturenofocus />
         <onclick>Dialog.Close(11105)</onclick>
@@ -255,7 +251,6 @@
         <label />
         <onup>504</onup>
         <ondown>501</ondown>
-        <onback>Dialog.Close(11105)</onback>
         <texturefocus border="focus_border" colordiffuse="$VAR[ColorFocusBtn]">focus_button_mask.png</texturefocus>
         <texturenofocus />
         <onclick>Dialog.Close(11105)</onclick>

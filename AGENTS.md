@@ -145,7 +145,7 @@
 
 ## Step 4 player contracts
 
-- `MusicVisualisation.xml` owns the fixed music stage. Back opens Music. Down opens queue window 11104.
+- `MusicVisualisation.xml` owns the fixed music stage. Back returns to the previous window via Kodi native navigation. Down opens queue window 11104.
 - MusicOSD keeps native transport controls in one capsule. More opens modal window 11105 above a 35% dim.
 - `MyPlaylist.xml` redirects Kodi's MusicPlaylist entry to window 11104. Up and Back return to the music stage.
 - Queue rows 510 and 520 read one skin-owned snapshot through native directory bindings. Kodi dispatches the row actions.

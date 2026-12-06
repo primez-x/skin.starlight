@@ -43,19 +43,21 @@ def audio_state(rpc):
         return None
     state = rpc('Player.GetProperties', {'playerid': player['playerid'],
                 'properties': ['playlistid', 'position', 'repeat', 'shuffled']})
-    return state if state.get('playlistid') == 0 and state.get('position', -1) >= 0 else None
+    playlist_id = state.get('playlistid')
+    return state if playlist_id in (0, 1) and state.get('position', -1) >= 0 else None
 
 
 def queue_snapshot(rpc):
     state = audio_state(rpc)
     if state is None:
         return None
+    playlist_id = state['playlistid']
     position = state['position']
     rows = []
     total = 1
     while len(rows) < total:
         start = len(rows)
-        result = rpc('Playlist.GetItems', {'playlistid': 0, 'limits': {'start': start, 'end': start + 200},
+        result = rpc('Playlist.GetItems', {'playlistid': playlist_id, 'limits': {'start': start, 'end': start + 200},
                      'properties': ['title', 'artist', 'displayartist', 'album', 'art', 'thumbnail', 'file', 'duration']})
         page = result.get('items', [])
         total = result.get('limits', {}).get('total', start + len(page))
@@ -76,14 +78,16 @@ def queue_snapshot(rpc):
 def play_queue_item(position, expected_file, rpc):
     if not isinstance(position, str) or not position.isdecimal() or not expected_file:
         return False
-    if audio_state(rpc) is None:
+    state = audio_state(rpc)
+    if state is None:
         return False
+    playlist_id = state['playlistid']
     index = int(position)
-    result = rpc('Playlist.GetItems', {'playlistid': 0, 'properties': ['file'],
+    result = rpc('Playlist.GetItems', {'playlistid': playlist_id, 'properties': ['file'],
                  'limits': {'start': index, 'end': index + 1}}).get('items', [])
     if len(result) != 1 or result[0].get('file') != expected_file:
         return False
-    rpc('Player.Open', {'item': {'playlistid': 0, 'position': index}})
+    rpc('Player.Open', {'item': {'playlistid': playlist_id, 'position': index}})
     return True
 
 

@@ -123,6 +123,8 @@ def _queue_signal():
         xbmc.getCondVisibility('Player.HasAudio'),
         get_label('MusicPlayer.PlaylistPosition'),
         get_label('MusicPlayer.PlaylistLength'),
+        get_label('VideoPlayer.PlaylistPosition'),
+        get_label('VideoPlayer.PlaylistLength'),
         xbmc.getCondVisibility('Playlist.IsRandom'),
         xbmc.getCondVisibility('Playlist.IsRepeat'),
         xbmc.getCondVisibility('Playlist.IsRepeatOne'),

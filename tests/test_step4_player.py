@@ -60,6 +60,7 @@ class PlayerWindowTests(unittest.TestCase):
         self.assertTrue(path.exists(), 'Queue view is missing')
         from render_home import HomePreview
         tree = HomePreview(ROOT).expand(ET.parse(path).getroot())
+        self.assertEqual(tree.findtext('previouswindow'), 'visualisation')
         for identity in (510, 520):
             row = tree.find(f".//control[@id='{identity}']")
             self.assertIsNotNone(row)
@@ -70,7 +71,7 @@ class PlayerWindowTests(unittest.TestCase):
             else:
                 self.assertEqual([n.text for n in row.findall('onup')], ['510', '900'])
                 self.assertEqual(row.findtext('ondown'), '520')
-            self.assertEqual(row.findtext('onback'), 'ActivateWindow(visualisation)')
+            self.assertIsNone(row.find('onback'))
             self.assertIn('queue-play', row.findtext('onclick'))
             focused_xml = ET.tostring(row.find('focusedlayout')).decode()
             self.assertIn('focus_card.png', focused_xml)
@@ -153,6 +154,26 @@ class PlayerWindowTests(unittest.TestCase):
         )
         self.assertEqual(guide_icon.findtext('aspectratio'), 'keep')
 
+    def test_every_onback_control_includes_a_numeric_navigation_target(self):
+        # Kodi CGUIWindow::OnMove returns false unless CGUIAction::GetNavigation finds an integer
+        # control ID, so builtin-only <onback> falls through to CGUIWindow::OnBack / PreviousWindow.
+        for path in sorted((ROOT / '1080i').glob('*.xml')):
+            root = ET.parse(path).getroot()
+            for control in root.iter('control'):
+                onbacks = [node.text.strip() for node in control.findall('onback') if node.text]
+                if not onbacks:
+                    continue
+                with self.subTest(file=path.name, control=control.get('id')):
+                    self.assertTrue(
+                        any(value.isdigit() for value in onbacks),
+                        f'{path.name} control {control.get("id")} has builtin-only onback {onbacks}',
+                    )
+        vis = ET.parse(ROOT / '1080i/MusicVisualisation.xml').getroot()
+        stage = vis.find(".//control[@id='900']")
+        self.assertIsNotNone(stage)
+        self.assertIsNone(stage.find('onback'))
+        self.assertEqual(stage.findtext('ondown'), 'ActivateWindow(11104)')
+
 
 class QueueTests(unittest.TestCase):
     @classmethod
@@ -226,6 +247,28 @@ class QueueTests(unittest.TestCase):
         self.assertTrue(self.module.play_queue_item('3', 'file-3', rpc))
         self.assertEqual(calls[-1], ('Player.Open', {'item': {'playlistid': 0, 'position': 3}}))
         self.assertFalse(any(m in ('Playlist.Clear', 'Playlist.Add', 'Playlist.Remove') for m,p in calls))
+
+    def test_audio_playback_in_video_playlist_keeps_queue_and_playback_working(self):
+        calls = []
+        def rpc(method, params):
+            calls.append((method, params))
+            if method == 'Player.GetActivePlayers':
+                return [{'playerid': 0, 'type': 'audio'}]
+            if method == 'Player.GetProperties':
+                return {'playlistid': 1, 'position': 1, 'repeat': 'off', 'shuffled': False}
+            if method == 'Playlist.GetItems':
+                if params['limits']['end'] - params['limits']['start'] == 1:
+                    return {'items': [{'file': 'file-2'}]}
+                return {'items': [{'file': f'file-{n}', 'title': f'Track {n}'} for n in range(3)],
+                        'limits': {'total': 3}}
+            if method == 'Player.Open':
+                return 'OK'
+            raise AssertionError(method)
+        snapshot = self.module.queue_snapshot(rpc)
+        self.assertEqual([r['position'] for r in snapshot['next']], [2])
+        self.assertEqual([r['position'] for r in snapshot['played']], [0])
+        self.assertTrue(self.module.play_queue_item('2', 'file-2', rpc))
+        self.assertEqual(calls[-1], ('Player.Open', {'item': {'playlistid': 1, 'position': 2}}))
 
     def test_track_metadata_formatting_uses_m_ss_and_normalizes_milliseconds(self):
         self.assertEqual(self.module.track_duration(235), '3:55')
