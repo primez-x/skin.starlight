@@ -42,7 +42,7 @@
 - Next up selects the first unwatched regular episode from each started, unfinished series.
 - Recently added sources use `VideoLibrary.GetRecentlyAddedMovies` and `VideoLibrary.GetRecentlyAddedEpisodes`.
 - Widget lists contain at most 20 videos. Next up examines the 50 most recently played unfinished series.
-- Playback uses a validated database ID and `Player.Open` with resume enabled.
+- A Home card click runs `home.py select`: a validated database ID, then Kodi's Videos > Default select action (`myvideos.selectaction`): Show information opens the info dialog, Play offers Resume or Play from beginning, Resume resumes, Queue item queues, and Choose shows all four.
 - Background blur uses Kodi's native image cache at 16×9 pixels, then linear enlargement.
 - Bind the resized cache file (`special://masterprofile/Thumbnails/...`), never the `image://...?width=16&height=9` URL. Kodi draws the full-size source on the first load of that URL. `resolve_blurred` stores the paths in `starlight-board-cache.db`, so a warm load sends no RPC.
 - Library art stays outside the repository. Native episode cards prefer the episode thumbnail.

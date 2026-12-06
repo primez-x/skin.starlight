@@ -702,7 +702,7 @@ class WidgetContractTests(unittest.TestCase):
         tree = scenario(widgets=[widget('continue', 'row', 'landscape', 'adapter')]).home
         node = tree.find(f".//control[@id='{slot_ids(1)['row']}']")
         clicks = [n.text for n in node.findall('onclick')]
-        self.assertIn('RunScript(special://skin/resources/home.py,play,$INFO[ListItem.Property(Starlight.Media)],$INFO[ListItem.DBID])', clicks)
+        self.assertIn('RunScript(special://skin/resources/home.py,select,$INFO[ListItem.Property(Starlight.Media)],$INFO[ListItem.DBID])', clicks)
         self.assertIn('RunScript(special://skin/resources/home.py,provider,$INFO[ListItem.Property(Starlight.InfoPath)])', clicks)
         self.assertNotIn('', [n.text for n in node.findall('onclick')])
         self.assertNotIn(None, [n.text for n in node.findall('onclick')])
@@ -1355,10 +1355,10 @@ class ContractDocumentTests(unittest.TestCase):
 
     def test_candidate_versions_are_preserved_without_ambiguous_pronouns(self):
         addon = ET.parse(ROOT / 'addon.xml').getroot()
-        self.assertEqual(addon.get('version'), '2.6.0')
+        self.assertEqual(addon.get('version'), '2.7.0')
         self.assertEqual(addon.find(".//import[@addon='script.starlight']").get('version'), '2.2.0')
         news = addon.findtext('.//news')
-        self.assertEqual(news.splitlines()[0], 'v2.6.0')
+        self.assertEqual(news.splitlines()[0], 'v2.7.0')
         self.assertNotRegex(news, r'\b(?:it|its)\b')
 
 
@@ -1762,6 +1762,127 @@ class NativeBoardSnapshotTests(unittest.TestCase):
         token_index = next(i for i, e in enumerate(events) if e == ('clear_prop', home_mod.BOARD_TOKEN))
         self.assertLess(token_index, rpc_index)
         self.assertLess(rpc_index, clear_db_index)
+
+
+class HomeSelectActionTests(unittest.TestCase):
+    """A Home card follows Kodi's Videos > Default select action.
+
+    Failure cases: Show information starts playback; Play skips the resume choice
+    or resumes without asking; Resume restarts from the beginning; Queue item
+    plays; Choose ignores the user's pick; a cancelled menu plays anyway; an
+    unsafe or empty id reaches JSON-RPC; an unreadable setting blocks playback.
+    """
+
+    def run_select(self, setting, media='movie', dbid='7', resume=1800, menu=None):
+        calls, infos, menus = [], [], []
+        details = {'title': 'Arrival', 'file': 'smb://server/Arrival.mkv', 'art': {'poster': 'p.jpg'},
+                   'resume': {'position': resume, 'total': 6000}}
+
+        def execute(payload):
+            request = json.loads(payload)
+            calls.append((request['method'], request['params']))
+            if request['method'] == 'Settings.GetSettingValue':
+                if setting is None:
+                    return json.dumps({'error': {'code': -32602}})
+                return json.dumps({'result': {'value': setting}})
+            if request['method'].startswith('VideoLibrary.Get'):
+                key = 'moviedetails' if media == 'movie' else 'episodedetails'
+                return json.dumps({'result': {key: details}})
+            return json.dumps({'result': 'OK'})
+
+        class FakeWindow:
+            def getProperty(self, key): return ''
+            def setProperty(self, key, value): pass
+            def clearProperty(self, key): pass
+
+        class Tag:
+            def __init__(self): self.values = {}
+            def setMediaType(self, value): self.values['media'] = value
+            def setDbId(self, value): self.values['dbid'] = value
+
+        class Item:
+            def __init__(self, label='', path=''):
+                self.label, self.path, self.tag, self.art = label, path, Tag(), {}
+            def setArt(self, art): self.art = art
+            def getVideoInfoTag(self): return self.tag
+
+        class Dialog:
+            def info(self, item): infos.append(item)
+            def contextmenu(self, labels):
+                menus.append(list(labels))
+                return -1 if menu is None else menu(labels)
+
+        fake_xbmc = ModuleType('xbmc')
+        fake_xbmc.LOGERROR = 4
+        fake_xbmc.log = lambda *a: None
+        fake_xbmc.executeJSONRPC = execute
+        fake_xbmc.getLocalizedString = lambda n: {12022: 'Resume from {0:s}', 12021: 'Play from beginning',
+                                                  208: 'Play', 22081: 'Show information',
+                                                  13347: 'Queue item'}.get(n, str(n))
+        fake_gui = ModuleType('xbmcgui')
+        fake_gui.ListItem = Item
+        fake_gui.Dialog = Dialog
+        fake_gui.Window = lambda wid: FakeWindow()
+        fake_vfs = ModuleType('xbmcvfs')
+        fake_vfs.translatePath = lambda p: '/tmp/'
+        with patch.dict(sys.modules, {'xbmc': fake_xbmc, 'xbmcgui': fake_gui,
+                                      'xbmcplugin': ModuleType('xbmcplugin'), 'xbmcvfs': fake_vfs}):
+            spec = importlib.util.spec_from_file_location('home_select_test_mod', ROOT / 'resources/home.py')
+            home_mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(home_mod)
+            with patch.object(home_mod, 'clear_snapshots', lambda p: None):
+                home_mod.select(media, dbid)
+        opens = [params for method, params in calls if method == 'Player.Open']
+        queued = [params for method, params in calls if method == 'Playlist.Add']
+        return opens, queued, infos, menus
+
+    def test_show_information_opens_the_info_dialog_and_never_plays(self):
+        opens, queued, infos, _ = self.run_select(3)
+        self.assertEqual((opens, queued), ([], []))
+        self.assertEqual(len(infos), 1)
+        self.assertEqual(infos[0].tag.values, {'media': 'movie', 'dbid': 7})
+        self.assertEqual(infos[0].path, 'smb://server/Arrival.mkv')
+        _, _, episode_infos, _ = self.run_select(3, media='episode', dbid='42')
+        self.assertEqual(episode_infos[0].tag.values, {'media': 'episode', 'dbid': 42})
+
+    def test_play_asks_before_resuming_and_starts_over_when_chosen(self):
+        opens, _, _, menus = self.run_select(1, menu=lambda labels: 1)
+        self.assertEqual(menus, [['Resume from 00:30:00', 'Play from beginning']])
+        self.assertEqual(opens, [{'item': {'movieid': 7}, 'options': {'resume': False}}])
+        opens, _, _, _ = self.run_select(1, menu=lambda labels: 0)
+        self.assertEqual(opens, [{'item': {'movieid': 7}, 'options': {'resume': True}}])
+
+    def test_play_without_a_resume_point_starts_without_a_menu(self):
+        opens, _, _, menus = self.run_select(1, resume=0)
+        self.assertEqual(menus, [])
+        self.assertEqual(opens, [{'item': {'movieid': 7}, 'options': {'resume': False}}])
+
+    def test_resume_resumes_without_a_menu(self):
+        opens, _, _, menus = self.run_select(2)
+        self.assertEqual(menus, [])
+        self.assertEqual(opens, [{'item': {'movieid': 7}, 'options': {'resume': True}}])
+
+    def test_queue_item_queues_and_never_plays(self):
+        opens, queued, _, _ = self.run_select(7, media='episode', dbid='42')
+        self.assertEqual(opens, [])
+        self.assertEqual(queued, [{'playlistid': 1, 'item': {'episodeid': 42}}])
+
+    def test_choose_follows_the_pick_and_a_cancel_does_nothing(self):
+        opens, queued, infos, menus = self.run_select(0, menu=lambda labels: labels.index('Show information'))
+        self.assertEqual(menus[0], ['Resume from 00:30:00', 'Play from beginning', 'Show information', 'Queue item'])
+        self.assertEqual((opens, queued, len(infos)), ([], [], 1))
+        self.assertEqual(self.run_select(0)[:3], ([], [], []))
+        self.assertEqual(self.run_select(1)[:3], ([], [], []))
+
+    def test_unsafe_ids_never_reach_json_rpc(self):
+        for media, dbid in (('movie', '0'), ('movie', '-1'), ('movie', '7)'), ('song', '7'), ('movie', '')):
+            with self.subTest(media=media, dbid=dbid):
+                self.assertEqual(self.run_select(3, media=media, dbid=dbid), ([], [], [], []))
+
+    def test_an_unreadable_setting_uses_kodi_default_play(self):
+        opens, _, infos, menus = self.run_select(None, resume=0)
+        self.assertEqual(infos, [])
+        self.assertEqual(opens, [{'item': {'movieid': 7}, 'options': {'resume': False}}])
 
 
 class BlurCacheTests(unittest.TestCase):

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.starlight" name="Starlight" version="2.6.0" provider-name="primez-x">
+<addon id="skin.starlight" name="Starlight" version="2.7.0" provider-name="primez-x">
   <requires>
     <import addon="xbmc.gui" version="5.17.0"/>
     <import addon="xbmc.python" version="3.0.0"/>
@@ -17,7 +17,10 @@
     <description lang="en_GB">Starlight brings smoked glass, warm gold focus, and Manrope type to Kodi. Home presents a library board and a shared hub rail.</description>
     <platform>all</platform>
     <license>GPL-2.0-or-later</license>
-    <news>v2.6.0
+    <news>v2.7.0
+Home cards follow the Kodi setting Settings > Media > Videos > Default select action. Show information opens the info dialog instead of starting playback, Play asks whether to resume, Resume resumes, Queue item queues, and Choose offers every option.
+
+v2.6.0
 Redraw the Starlight emblem as a ray-traced black hole with real gravitational lensing, a photon ring and a turbulent accretion disk. The icon, fanart, splash (now with a white-hot core layer) and theme previews use the new emblem, and the busy spinner shows a hot spot orbiting the disk and bending over the shadow. Album and library fallback art is now drawn sharp at full size.
 
 v2.5.2

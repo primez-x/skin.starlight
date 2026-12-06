@@ -341,11 +341,77 @@ def clear_home_cache():
     clear_snapshots(snapshot_db())
 
 
-def play(media, dbid):
+# Kodi's Videos > Default select action (myvideos.selectaction) values.
+CHOOSE, PLAY, RESUME, INFO, QUEUE = 0, 1, 2, 3, 7
+
+
+def play(media, dbid, resume=True):
     if media in ('movie', 'episode') and dbid.isdecimal() and int(dbid) > 0:
         clear_home_properties()
-        rpc('Player.Open', {'item': {media + 'id': int(dbid)}, 'options': {'resume': True}})
+        rpc('Player.Open', {'item': {media + 'id': int(dbid)}, 'options': {'resume': resume}})
         clear_snapshots(snapshot_db())
+
+
+def select_action():
+    try:
+        return rpc('Settings.GetSettingValue', {'setting': 'myvideos.selectaction'})['value']
+    except (RuntimeError, KeyError, TypeError):
+        return PLAY
+
+
+def library_details(media, dbid):
+    method = 'VideoLibrary.GetMovieDetails' if media == 'movie' else 'VideoLibrary.GetEpisodeDetails'
+    return rpc(method, {media + 'id': int(dbid), 'properties': ['title', 'file', 'art', 'resume']})[
+        media + 'details']
+
+
+def show_info(media, dbid, detail):
+    item = xbmcgui.ListItem(label=detail.get('title', ''), path=detail.get('file', ''))
+    item.setArt(detail.get('art', {}))
+    tag = item.getVideoInfoTag()
+    tag.setMediaType(media)
+    tag.setDbId(int(dbid))
+    xbmcgui.Dialog().info(item)
+
+
+def resume_label(seconds):
+    clock = f'{seconds // 3600:02d}:{seconds % 3600 // 60:02d}:{seconds % 60:02d}'
+    return xbmc.getLocalizedString(12022).replace('{0:s}', clock)
+
+
+def select(media, dbid):
+    """Open a Home card the way Kodi's own library does: follow the Default select action."""
+    if media not in ('movie', 'episode') or not dbid.isdecimal() or int(dbid) <= 0:
+        return
+    action = select_action()
+    if action == RESUME:
+        play(media, dbid, resume=True)
+        return
+    if action == QUEUE:
+        rpc('Playlist.Add', {'playlistid': 1, 'item': {media + 'id': int(dbid)}})
+        return
+    detail = library_details(media, dbid)
+    position = int((detail.get('resume') or {}).get('position') or 0)
+    starts = [(RESUME, resume_label(position))] if position > 0 else []
+    starts.append((PLAY, xbmc.getLocalizedString(12021) if position > 0 else xbmc.getLocalizedString(208)))
+    if action == CHOOSE:
+        choices = starts + [(INFO, xbmc.getLocalizedString(22081)), (QUEUE, xbmc.getLocalizedString(13347))]
+    elif action == INFO:
+        choices = [(INFO, '')]
+    elif position > 0:
+        choices = starts
+    else:
+        choices = [(PLAY, '')]
+    index = 0 if len(choices) == 1 else xbmcgui.Dialog().contextmenu([label for _, label in choices])
+    if index < 0:
+        return
+    picked = choices[index][0]
+    if picked == INFO:
+        show_info(media, dbid, detail)
+    elif picked == QUEUE:
+        rpc('Playlist.Add', {'playlistid': 1, 'item': {media + 'id': int(dbid)}})
+    else:
+        play(media, dbid, resume=picked == RESUME)
 
 
 def open_provider(path):
@@ -357,8 +423,8 @@ def open_provider(path):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) == 4 and sys.argv[1] == 'play':
-        play(*sys.argv[2:])
+    if len(sys.argv) == 4 and sys.argv[1] == 'select':
+        select(*sys.argv[2:])
     elif len(sys.argv) == 3 and sys.argv[1] == 'provider':
         open_provider(sys.argv[2])
     else:

@@ -1264,7 +1264,7 @@
     </definition>
   </include>
   <include name="HomeRowPoster">
-    <param name="onclick" default="RunScript(special://skin/resources/home.py,play,$INFO[ListItem.Property(Starlight.Media)],$INFO[ListItem.DBID])" />
+    <param name="onclick" default="RunScript(special://skin/resources/home.py,select,$INFO[ListItem.Property(Starlight.Media)],$INFO[ListItem.DBID])" />
     <param name="onclick_provider" default="" />
     <param name="adapter" default="true" />
     <param name="provider" default="false" />
@@ -1318,7 +1318,7 @@
     </definition>
   </include>
   <include name="HomeRowWide">
-    <param name="onclick" default="RunScript(special://skin/resources/home.py,play,$INFO[ListItem.Property(Starlight.Media)],$INFO[ListItem.DBID])" />
+    <param name="onclick" default="RunScript(special://skin/resources/home.py,select,$INFO[ListItem.Property(Starlight.Media)],$INFO[ListItem.DBID])" />
     <param name="onclick_provider" default="" />
     <param name="adapter" default="true" />
     <param name="provider" default="false" />
@@ -1372,7 +1372,7 @@
     </definition>
   </include>
   <include name="HomeRowSquare">
-    <param name="onclick" default="RunScript(special://skin/resources/home.py,play,$INFO[ListItem.Property(Starlight.Media)],$INFO[ListItem.DBID])" />
+    <param name="onclick" default="RunScript(special://skin/resources/home.py,select,$INFO[ListItem.Property(Starlight.Media)],$INFO[ListItem.DBID])" />
     <param name="onclick_provider" default="" />
     <param name="adapter" default="true" />
     <param name="provider" default="false" />
@@ -1443,7 +1443,7 @@
         <param name="x" value="$PARAM[x]" />
         <param name="label" value="$INFO[Skin.String(Home.Widget.$PARAM[n].Title)]" />
         <param name="visible" value="$PARAM[visible]" />
-        <param name="onclick" value="RunScript(special://skin/resources/home.py,play,$INFO[ListItem.Property(Starlight.Media)],$INFO[ListItem.DBID])" />
+        <param name="onclick" value="RunScript(special://skin/resources/home.py,select,$INFO[ListItem.Property(Starlight.Media)],$INFO[ListItem.DBID])" />
         <param name="onclick_provider" value="RunScript(special://skin/resources/home.py,provider,$INFO[ListItem.Property(Starlight.InfoPath)])" />
         <param name="provider" value="true" />
         <param name="playable" value="true" />
@@ -1495,7 +1495,7 @@
         <param name="x" value="$PARAM[x]" />
         <param name="label" value="$INFO[Skin.String(Home.Widget.$PARAM[n].Title)]" />
         <param name="visible" value="$PARAM[visible]" />
-        <param name="onclick" value="RunScript(special://skin/resources/home.py,play,$INFO[ListItem.Property(Starlight.Media)],$INFO[ListItem.DBID])" />
+        <param name="onclick" value="RunScript(special://skin/resources/home.py,select,$INFO[ListItem.Property(Starlight.Media)],$INFO[ListItem.DBID])" />
         <param name="onclick_provider" value="RunScript(special://skin/resources/home.py,provider,$INFO[ListItem.Property(Starlight.InfoPath)])" />
         <param name="provider" value="true" />
         <param name="playable" value="true" />
@@ -1554,7 +1554,7 @@
         <param name="x" value="$PARAM[x]" />
         <param name="label" value="$INFO[Skin.String(Home.Widget.$PARAM[n].Title)]" />
         <param name="visible" value="$PARAM[visible]" />
-        <param name="onclick" value="RunScript(special://skin/resources/home.py,play,$INFO[ListItem.Property(Starlight.Media)],$INFO[ListItem.DBID])" />
+        <param name="onclick" value="RunScript(special://skin/resources/home.py,select,$INFO[ListItem.Property(Starlight.Media)],$INFO[ListItem.DBID])" />
         <param name="onclick_provider" value="RunScript(special://skin/resources/home.py,provider,$INFO[ListItem.Property(Starlight.InfoPath)])" />
         <param name="provider" value="true" />
         <param name="playable" value="true" />
@@ -1599,7 +1599,7 @@
         <param name="x" value="$PARAM[x]" />
         <param name="label" value="$INFO[Skin.String(Home.Widget.$PARAM[n].Title)]" />
         <param name="visible" value="$PARAM[visible]" />
-        <param name="onclick" value="RunScript(special://skin/resources/home.py,play,$INFO[ListItem.Property(Starlight.Media)],$INFO[ListItem.DBID])" />
+        <param name="onclick" value="RunScript(special://skin/resources/home.py,select,$INFO[ListItem.Property(Starlight.Media)],$INFO[ListItem.DBID])" />
         <param name="onclick_provider" value="RunScript(special://skin/resources/home.py,provider,$INFO[ListItem.Property(Starlight.InfoPath)])" />
         <param name="provider" value="true" />
         <param name="playable" value="true" />
@@ -1644,7 +1644,7 @@
         <param name="x" value="$PARAM[x]" />
         <param name="label" value="$INFO[Skin.String(Home.Widget.$PARAM[n].Title)]" />
         <param name="visible" value="$PARAM[visible]" />
-        <param name="onclick" value="RunScript(special://skin/resources/home.py,play,$INFO[ListItem.Property(Starlight.Media)],$INFO[ListItem.DBID])" />
+        <param name="onclick" value="RunScript(special://skin/resources/home.py,select,$INFO[ListItem.Property(Starlight.Media)],$INFO[ListItem.DBID])" />
         <param name="onclick_provider" value="RunScript(special://skin/resources/home.py,provider,$INFO[ListItem.Property(Starlight.InfoPath)])" />
         <param name="provider" value="true" />
         <param name="playable" value="true" />
@@ -1716,7 +1716,7 @@
   </include>
   <include name="HomeBoardWidget">
     <param name="progress" default="ListItem.Property(Starlight.Progress)" />
-    <param name="onclick" default="RunScript(special://skin/resources/home.py,play,$INFO[ListItem.Property(Starlight.Media)],$INFO[ListItem.DBID])" />
+    <param name="onclick" default="RunScript(special://skin/resources/home.py,select,$INFO[ListItem.Property(Starlight.Media)],$INFO[ListItem.DBID])" />
     <param name="onclick_provider" default="" />
     <param name="adapter" default="true" />
     <param name="provider" default="false" />
@@ -1897,7 +1897,7 @@
   </include>
   <include name="HomeHeroWidget">
     <param name="progress" default="ListItem.Property(Starlight.Progress)" />
-    <param name="onclick" default="RunScript(special://skin/resources/home.py,play,$INFO[ListItem.Property(Starlight.Media)],$INFO[ListItem.DBID])" />
+    <param name="onclick" default="RunScript(special://skin/resources/home.py,select,$INFO[ListItem.Property(Starlight.Media)],$INFO[ListItem.DBID])" />
     <param name="onclick_provider" default="" />
     <param name="adapter" default="true" />
     <param name="provider" default="false" />
@@ -2212,7 +2212,7 @@
         </include>
       </control>
     </definition>
-    <param name="onclick" default="RunScript(special://skin/resources/home.py,play,$INFO[ListItem.Property(Starlight.Media)],$INFO[ListItem.DBID])" />
+    <param name="onclick" default="RunScript(special://skin/resources/home.py,select,$INFO[ListItem.Property(Starlight.Media)],$INFO[ListItem.DBID])" />
     <param name="onclick_provider" default="" />
     <param name="adapter" default="true" />
     <param name="provider" default="false" />

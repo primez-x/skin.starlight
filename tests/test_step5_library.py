@@ -197,7 +197,7 @@ class LibraryTests(unittest.TestCase):
         raw = ET.parse(ROOT / '1080i/Custom_1101.xml')
         self.assertIsNotNone(raw.find(".//include[@content='HomeBoardWidget']"))
         source = (ROOT / '1080i/Includes_Home.xml').read_text()
-        self.assertIn('name="onclick" default="RunScript(special://skin/resources/home.py,play,', source)
+        self.assertIn('name="onclick" default="RunScript(special://skin/resources/home.py,select,', source)
         self.assertIn('name="playable" default="true"', source)
         tree = self.expanded('Custom_1101.xml')
         self.assertIn('source=discover', ET.tostring(tree, encoding='unicode'))
