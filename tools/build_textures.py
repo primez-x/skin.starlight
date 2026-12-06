@@ -6,7 +6,7 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
-from build_branding import horizon, rasterize
+from build_branding import art, emblem, rasterize
 from textures_library import build_library_textures
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -205,17 +205,6 @@ def point_sprite(twinkle=False):
     return canvas.resize((size, size), Image.Resampling.LANCZOS)
 
 
-def busy_frame(frame, orbit=True):
-    size = 96
-    canvas = horizon((size * SCALE, size * SCALE), 13 * SCALE, neutral=True).copy()
-    if orbit:
-        angle = 2 * math.pi * frame / 24
-        x, y = 48 + 20 * math.cos(angle), 48 + 23 * math.sin(angle)
-        point = point_sprite().resize((40 * SCALE, 40 * SCALE), Image.Resampling.LANCZOS)
-        canvas.alpha_composite(point, (round((x - 20) * SCALE), round((y - 20) * SCALE)))
-    return canvas.resize((size, size), Image.Resampling.LANCZOS)
-
-
 ICON_PATHS = {
     'search': '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>',
     'home': '<path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9"/>',
@@ -404,7 +393,7 @@ def build(output):
                                                   (.62, (255, 255, 255, 191)), (1, (255, 255, 255, 220))]).resize((4, 270)),
         'sweep.png': point_sprite().resize((480, 8)),
         'keyboard_done.png': Image.new('RGBA', (132, 68), (255, 255, 255, 255)),
-        'busy_horizon.png': busy_frame(0, orbit=False),
+        'busy_horizon.png': art('busy_horizon.png'),
     }
     textures['feature_mask.png'].putalpha(mask((880, 495), 26).resize((880, 495)))
     textures['keyboard_done.png'].putalpha(mask((132, 68), 28).resize((132, 68)))
@@ -415,7 +404,7 @@ def build(output):
     for name in ICON_PATHS:
         textures['icons/' + name + '.png'] = rasterize(icon_svg(name), 96, 96).resize((48, 48), Image.Resampling.LANCZOS)
     for kind, icon in [('Info', 'notification'), ('Warning', 'warning'), ('Error', 'error')]:
-        textures['DefaultIcon' + kind + '.png'] = textures['icons/' + icon + '.png'].copy()
+        textures['DefaultIcon' + kind + '.png'] = rasterize(icon_svg(icon), 384, 384).resize((192, 192), Image.Resampling.LANCZOS)
     for name, size, radius, color in [
             ('card_mask.png', (68, 68), CONSTANTS['card_border'], (255, 255, 255, 255)),
             ('circle_mask.png', (128, 128), 64, (255, 255, 255, 255)),
@@ -431,12 +420,11 @@ def build(output):
         canvas.putalpha(mask((128, 128), 64))
         textures[f'palette_{name}.png'] = canvas.resize((128, 128), Image.Resampling.LANCZOS)
     card = gradient((300, 168), [(0, (22, 22, 24, 255)), (1, (6, 6, 8, 255))])
-    emblem = busy_frame(0).resize((144 * SCALE, 144 * SCALE), Image.Resampling.LANCZOS)
-    card.alpha_composite(emblem, (78 * SCALE, 12 * SCALE))
+    card.alpha_composite(emblem(144 * SCALE), (78 * SCALE, 12 * SCALE))
     card.putalpha(mask((300, 168), CONSTANTS['card_border']))
     textures['card_demo.png'] = card.resize((300, 168), Image.Resampling.LANCZOS)
     for frame in range(24):
-        textures[f'busy/frame_{frame:02d}.png'] = busy_frame(frame)
+        textures[f'busy/frame_{frame:02d}.png'] = art(f'busy/frame_{frame:02d}.png')
     textures.update(__import__('textures_player').player_textures())
     build_library_textures(textures, mask, surface, glow, card_focus, focus_accent, card_focus_accent)
     for name, texture in sorted(textures.items()):

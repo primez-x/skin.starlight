@@ -50,7 +50,13 @@ def player_textures():
         svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + path + '</svg>'
         textures['player/' + name + '.png'] = rasterize(svg, 96, 96).resize((48, 48), Image.Resampling.LANCZOS)
     album_icon = Image.new('RGBA', (320, 320), (12, 14, 19, 255))
-    icon = textures['player/album.png'].resize((160, 160), Image.Resampling.LANCZOS)
+    # Rasterize the placeholder glyph at its drawn size; enlarging the 48 px icon blurred it.
+    disc = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="320" height="320" fill="none" '
+            'stroke="#ffffff" stroke-width="1.15" stroke-linecap="round">'
+            '<circle cx="12" cy="12" r="9.4"/><circle cx="12" cy="12" r="2.6"/>'
+            '<circle cx="12" cy="12" r="6.9" stroke-opacity=".28" stroke-width=".45"/>'
+            '<circle cx="12" cy="12" r="5.2" stroke-opacity=".2" stroke-width=".45"/></svg>')
+    icon = rasterize(disc, 320, 320).resize((160, 160), Image.Resampling.LANCZOS)
     mist_icon = Image.new('RGBA', icon.size, (180, 190, 204, 255))
     mist_icon.putalpha(icon.getchannel('A'))
     album_icon.alpha_composite(mist_icon, (80, 80))

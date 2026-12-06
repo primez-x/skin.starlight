@@ -53,7 +53,7 @@
           <width>234</width>
           <height>132</height>
           <aspectratio>keep</aspectratio>
-          <texture fallback="icons/movies.png">$VAR[FileBrowserRowArt]</texture>
+          <texture fallback="DefaultVideo.png">$VAR[FileBrowserRowArt]</texture>
         </control>
         <control type="label">
           <left>12</left>
@@ -71,7 +71,7 @@
           <width>234</width>
           <height>132</height>
           <aspectratio>keep</aspectratio>
-          <texture fallback="icons/movies.png">$VAR[FileBrowserRowArt]</texture>
+          <texture fallback="DefaultVideo.png">$VAR[FileBrowserRowArt]</texture>
         </control>
         <control type="image">
           <left>0</left>
@@ -155,7 +155,7 @@
       <width>860</width>
       <height>420</height>
       <aspectratio>keep</aspectratio>
-      <texture fallback="icons/movies.png">$VAR[FileBrowserArt]</texture>
+      <texture fallback="DefaultVideo.png">$VAR[FileBrowserArt]</texture>
     </control>
     <control type="label">
       <left>980</left>

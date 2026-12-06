@@ -3,7 +3,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-from build_branding import horizon, rasterize, splash_stars
+from build_branding import art, rasterize
 
 
 def build(output):
@@ -32,12 +32,14 @@ def build(output):
     }
     for name, path in native_paths.items():
         source = '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 32 32" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + path + '</svg>'
-        rasterize(source, 96, 96).save(Path(output) / (name + '.png'))
+        rasterize(source, 384, 384).resize((192, 192), Image.Resampling.LANCZOS).save(Path(output) / (name + '.png'))
+    # Kodi draws these fallbacks at card size, so rasterize them large instead of copying 48 px icons.
+    from build_textures import icon_svg
     for name, icon in {'DefaultTVShows': 'tv', 'DefaultVideo': 'movies', 'DefaultVideoDeleted': 'movies',
                        'DefaultAudio': 'music', 'DefaultMusicSongs': 'music', 'DefaultPlaylist': 'music',
                        'DefaultScript': 'settings', 'DefaultFavourites': 'watched',
                        'DefaultAddon': 'discover'}.items():
-        Image.open(Path(output) / 'icons' / (icon + '.png')).save(Path(output) / (name + '.png'))
+        rasterize(icon_svg(icon), 384, 384).resize((192, 192), Image.Resampling.LANCZOS).save(Path(output) / (name + '.png'))
     for state in range(1, 5):
         source = '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="48"><path d="M4 3 4 36 13 28 20 43 27 39 20 25 32 25Z" fill="#ffffff" stroke="#080808" stroke-width="2"/></svg>'
         rasterize(source, 40, 48).save(target / f'pointer_{state}.png')
@@ -51,14 +53,16 @@ def build(output):
         ImageDraw.Draw(canvas).rounded_rectangle((0, 0, 63, 63), radius=16,
                                                  fill=(255, 255, 255, alpha), outline=(255, 255, 255, 18), width=1)
         canvas.save(target / (name + '.png'))
-    horizon((960, 720), 120, neutral=True).save(target / 'splash_horizon.png')
-    splash_stars().save(target / 'splash_stars.png')
-    canvas = Image.new('RGBA', (680, 80))
+    art('emblem.png').save(target / 'splash_horizon.png')
+    art('emblem_core.png').save(target / 'splash_core.png')
+    art('splash_stars.png').save(target / 'splash_stars.png')
+    scale = 4
+    canvas = Image.new('RGBA', (680 * scale, 80 * scale))
     draw = ImageDraw.Draw(canvas)
-    font = ImageFont.truetype(str(Path(__file__).resolve().parents[1] / 'fonts/manrope-light.ttf'), 40)
+    font = ImageFont.truetype(str(Path(__file__).resolve().parents[1] / 'fonts/manrope-light.ttf'), 40 * scale)
     widths = [draw.textlength(c, font=font) for c in 'STARLIGHT']
-    x = (680 - sum(widths) - 8 * 20) / 2
+    x = (680 * scale - sum(widths) - 8 * 20 * scale) / 2
     for character, width in zip('STARLIGHT', widths):
-        draw.text((x, 16), character, font=font, fill=(255, 255, 255, 217), anchor='lt')
-        x += width + 20
-    canvas.save(target / 'splash_wordmark.png')
+        draw.text((x, 16 * scale), character, font=font, fill=(255, 255, 255, 217), anchor='lt')
+        x += width + 20 * scale
+    canvas.resize((680, 80), Image.Resampling.LANCZOS).save(target / 'splash_wordmark.png')

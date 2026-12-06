@@ -12,7 +12,8 @@
 ## Build
 
 - Run `python3 tools/build_textures.py`. Requires Pillow, system librsvg, and Cairo.
-- Run `python3 tools/build_branding.py`. Requires Pillow, system librsvg, and Cairo.
+- The emblem, splash, busy frames, icon and fanart are ray-traced offline by `python3 tools/render_cosmos.py --skin .` (NumPy and Pillow). Commit the masters in `tools/art`, `icon.png` and `fanart.jpg`. The same tool renders `--screensaver`, `--script` and `--visualization` art for the sibling add-ons.
+- `tools/build_branding.py` only loads those masters and rasterizes SVG for the Pillow build.
 - Run `python3 tools/render_home.py --art /path/to/sample/art --output /tmp/starlight-step2/home.png`.
 - Add `--rail-open` for the expanded rail preview.
 - Run `python3 -m unittest discover -s tests`.

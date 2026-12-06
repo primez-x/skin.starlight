@@ -22,6 +22,16 @@
       <animation effect="fade" start="0" end="100" time="400">WindowOpen</animation>
     </control>
     <control type="image">
+      <description>White-hot inner disk and photon ring over the tinted horizon</description>
+      <left>480</left>
+      <top>120</top>
+      <width>960</width>
+      <height>720</height>
+      <texture colordiffuse="highlight">settings/splash_core.png</texture>
+      <animation effect="zoom" start="86" end="100" center="960,480" time="500">WindowOpen</animation>
+      <animation effect="fade" start="0" end="100" delay="150" time="450">WindowOpen</animation>
+    </control>
+    <control type="image">
       <left>0</left>
       <top>0</top>
       <width>1920</width>

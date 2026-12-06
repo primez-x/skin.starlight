@@ -511,7 +511,7 @@ def build(output):
         save(render_swatch(theme['stops']), output / 'themes/swatches' / (theme['id'] + '.png'))
 
     from render_home import HomePreview
-    from build_branding import horizon
+    from build_branding import emblem
 
     def preview_art(theme, index):
         s1, s2, s3, s4 = (tuple(bytes.fromhex(s)) for s in theme['stops'])
@@ -537,7 +537,7 @@ def build(output):
         draw.ellipse(box3, fill=(*c3, 48))
         canvas = Image.alpha_composite(canvas, lobe.filter(ImageFilter.GaussianBlur(72)))
         if index == 0:
-            mark = horizon((360, 360), 66, neutral=True)
+            mark = emblem(360)
             tinted = ImageChops.multiply(mark, Image.new('RGBA', mark.size, (*accent, 255)))
             canvas.alpha_composite(tinted, (275, 0))
         return canvas

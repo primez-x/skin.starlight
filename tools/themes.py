@@ -285,6 +285,7 @@ MASKS = {
     'settings/pointer_2.png': 'accent',
     'settings/pointer_3.png': 'accent',
     'settings/pointer_4.png': 'accent',
+    'settings/splash_core.png': 'highlight',
     'settings/splash_stars.png': 'highlight',
     'settings/splash_wordmark.png': 'highlight',
     'settings/toggle_off.png': 'text_muted',
