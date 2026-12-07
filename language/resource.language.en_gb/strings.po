@@ -1337,3 +1337,27 @@ msgstr ""
 msgctxt "#31481"
 msgid "Combined"
 msgstr ""
+
+msgctxt "#31921"
+msgid "Left rail style"
+msgstr ""
+
+msgctxt "#31922"
+msgid "Choose the left rail width, padding, and Settings placement."
+msgstr ""
+
+msgctxt "#31923"
+msgid "Condensed top-left"
+msgstr ""
+
+msgctxt "#31924"
+msgid "Condensed + Settings orb"
+msgstr ""
+
+msgctxt "#31925"
+msgid "Slim full-height"
+msgstr ""
+
+msgctxt "#31926"
+msgid "Classic full-height"
+msgstr ""

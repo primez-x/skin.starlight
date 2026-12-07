@@ -614,6 +614,12 @@
     <value condition="Skin.String(Hub.Navigation,top_centre)">$LOCALIZE[31635]</value>
     <value>$LOCALIZE[31632]</value>
   </variable>
+  <variable name="SettingValueRailStyle">
+    <value condition="Skin.String(Hub.RailStyle,split)">$LOCALIZE[31924]</value>
+    <value condition="Skin.String(Hub.RailStyle,slim)">$LOCALIZE[31925]</value>
+    <value condition="Skin.String(Hub.RailStyle,classic)">$LOCALIZE[31926]</value>
+    <value>$LOCALIZE[31923]</value>
+  </variable>
   <variable name="SettingValue5">
     <value condition="Skin.String(Home.Art.Mode,blurred)">$LOCALIZE[31651]</value>
     <value condition="Skin.String(Home.Art.Mode,bound)">$LOCALIZE[31652]</value>

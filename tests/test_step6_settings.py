@@ -47,6 +47,7 @@ class Step6Tests(unittest.TestCase):
     def test_skin_options_have_complete_native_actions(self):
         text = (ROOT / '1080i/Custom_1106.xml').read_text()
         for key, values in {'Hub.Navigation':['rail','icons','top_left','top_centre'],
+                            'Hub.RailStyle':['compact','split','slim','classic'],
                             'Home.Art.Mode':['blurred','bound']}.items():
             for value in values: self.assertIn(f'Skin.SetString({key},{value})',text)
         self.assertNotIn('.Layout,',text)

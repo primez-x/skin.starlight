@@ -51,6 +51,7 @@
 ## Home configuration and appearance
 
 - `Skin.String(Hub.Navigation)`: `rail` (default), `icons`, `top_left`, or `top_centre`.
+- `Skin.String(Hub.RailStyle)`: `compact` (default condensed top-left pill), `split` (condensed top-left pill + bottom-left Settings orb), `slim` (80 px full-height), or `classic` (96 px full-height).
 - `script.starlight` 1.1.0 owns the JSON document in `special://profile/addon_data/script.starlight/home.json` and the default hubs and widgets.
 - The helper writes `home.json` atomically and projects `Hub.N.*` and `Home.Widget.N.*` with stock Kodi `Skin.SetString` and `Skin.Reset` builtins. `Starlight.Config.Applied` clears before updates and sets last to gate the native controls.
 - `Starlight.Config.Status` is `ready` or `damaged`. A damaged Home says the saved file is kept and offers `config.reset` (preserving the old bytes in `home.json.rejected`).

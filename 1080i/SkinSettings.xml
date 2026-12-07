@@ -39,6 +39,16 @@
           <onclick>SetProperty(Starlight.Settings.Title,$LOCALIZE[31636],home)</onclick>
           <onclick>ActivateWindow(11106)</onclick>
         </control>
+        <control type="button" id="722">
+          <label>$LOCALIZE[31921]</label>
+          <label2>$VAR[SettingValueRailStyle]</label2>
+          <visible>String.IsEqual(Window.Property(Starlight.Settings.Section),Hub) + ![Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]</visible>
+          <onfocus>SetProperty(Starlight.Settings.Help,$LOCALIZE[31922])</onfocus>
+          <include>SettingsRowStyle</include>
+          <onclick>SetProperty(Starlight.Settings.Key,Hub.RailStyle,home)</onclick>
+          <onclick>SetProperty(Starlight.Settings.Title,$LOCALIZE[31921],home)</onclick>
+          <onclick>ActivateWindow(11106)</onclick>
+        </control>
         <control type="button" id="719">
           <label>$LOCALIZE[31463]</label>
           <visible>String.IsEqual(Window.Property(Starlight.Settings.Section),Hub)</visible>

@@ -204,6 +204,85 @@
       <onup>$PARAM[target]</onup>
     </definition>
   </include>
+  <expression name="RailClassic">Skin.String(Hub.RailStyle,classic)</expression>
+  <expression name="RailTight">!Skin.String(Hub.RailStyle,classic)</expression>
+  <expression name="RailSplit">Skin.String(Hub.RailStyle,split)</expression>
+  <expression name="RailSlim">Skin.String(Hub.RailStyle,slim)</expression>
+  <expression name="RailCompact">![Skin.String(Hub.RailStyle,split) | Skin.String(Hub.RailStyle,slim) | Skin.String(Hub.RailStyle,classic)]</expression>
+  <expression name="RailExpanded">ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)</expression>
+  <expression name="HubReady">!String.IsEmpty(Skin.String(Starlight.Config.Applied))</expression>
+  <expression name="HubCount0">!$EXP[HubReady] | String.IsEmpty(Skin.String(Hub.1.Id))</expression>
+  <expression name="HubCount1">$EXP[HubReady] + !String.IsEmpty(Skin.String(Hub.1.Id)) + String.IsEmpty(Skin.String(Hub.2.Id))</expression>
+  <expression name="HubCount2">$EXP[HubReady] + !String.IsEmpty(Skin.String(Hub.2.Id)) + String.IsEmpty(Skin.String(Hub.3.Id))</expression>
+  <expression name="HubCount3">$EXP[HubReady] + !String.IsEmpty(Skin.String(Hub.3.Id)) + String.IsEmpty(Skin.String(Hub.4.Id))</expression>
+  <expression name="HubCount4">$EXP[HubReady] + !String.IsEmpty(Skin.String(Hub.4.Id)) + String.IsEmpty(Skin.String(Hub.5.Id))</expression>
+  <expression name="HubCount5">$EXP[HubReady] + !String.IsEmpty(Skin.String(Hub.5.Id)) + String.IsEmpty(Skin.String(Hub.6.Id))</expression>
+  <expression name="HubCount6">$EXP[HubReady] + !String.IsEmpty(Skin.String(Hub.6.Id)) + String.IsEmpty(Skin.String(Hub.7.Id))</expression>
+  <expression name="HubCount7">$EXP[HubReady] + !String.IsEmpty(Skin.String(Hub.7.Id)) + String.IsEmpty(Skin.String(Hub.8.Id))</expression>
+  <expression name="HubCount8">$EXP[HubReady] + !String.IsEmpty(Skin.String(Hub.8.Id)) + String.IsEmpty(Skin.String(Hub.9.Id))</expression>
+  <expression name="HubCount9">$EXP[HubReady] + !String.IsEmpty(Skin.String(Hub.9.Id)) + String.IsEmpty(Skin.String(Hub.10.Id))</expression>
+  <expression name="HubCount10">$EXP[HubReady] + !String.IsEmpty(Skin.String(Hub.10.Id))</expression>
+  <include name="HubRailSlimShell">
+    <param name="y" default="0" />
+    <param name="height" default="568" />
+    <param name="visible" default="true" />
+    <definition>
+      <control type="image">
+        <left>0</left>
+        <top>$PARAM[y]</top>
+        <width>80</width>
+        <height>$PARAM[height]</height>
+        <texture border="rail_slim_border" colordiffuse="$VAR[ColorSurface]">glass_rail_slim_base.png</texture>
+        <visible>[$PARAM[visible]] + !$EXP[RailExpanded]</visible>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>$PARAM[y]</top>
+        <width>80</width>
+        <height>$PARAM[height]</height>
+        <texture border="rail_slim_border">glass_rail_slim.png</texture>
+        <visible>[$PARAM[visible]] + !$EXP[RailExpanded]</visible>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>$PARAM[y]</top>
+        <width>276</width>
+        <height>$PARAM[height]</height>
+        <texture border="rail_slim_border" colordiffuse="$VAR[ColorSurface]">glass_rail_slim_base.png</texture>
+        <animation effect="zoom" start="29,100" end="100,100" time="240" tween="cubic" easing="out" center="0,0" reversible="true">Visible</animation>
+        <visible>[$PARAM[visible]] + $EXP[RailExpanded]</visible>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>$PARAM[y]</top>
+        <width>276</width>
+        <height>$PARAM[height]</height>
+        <texture border="rail_slim_border">glass_rail_slim.png</texture>
+        <animation effect="zoom" start="29,100" end="100,100" time="240" tween="cubic" easing="out" center="0,0" reversible="true">Visible</animation>
+        <visible>[$PARAM[visible]] + $EXP[RailExpanded]</visible>
+      </control>
+    </definition>
+  </include>
+  <include name="HubCompactHubSlides">
+    <definition>
+      <animation effect="slide" start="0,0" end="0,68" time="0" condition="$EXP[RailCompact] + $EXP[HubReady] + !String.IsEmpty(Skin.String(Hub.1.Id))">Conditional</animation>
+      <animation effect="slide" start="0,0" end="0,68" time="0" condition="$EXP[RailCompact] + $EXP[HubReady] + !String.IsEmpty(Skin.String(Hub.2.Id))">Conditional</animation>
+      <animation effect="slide" start="0,0" end="0,68" time="0" condition="$EXP[RailCompact] + $EXP[HubReady] + !String.IsEmpty(Skin.String(Hub.3.Id))">Conditional</animation>
+      <animation effect="slide" start="0,0" end="0,68" time="0" condition="$EXP[RailCompact] + $EXP[HubReady] + !String.IsEmpty(Skin.String(Hub.4.Id))">Conditional</animation>
+      <animation effect="slide" start="0,0" end="0,68" time="0" condition="$EXP[RailCompact] + $EXP[HubReady] + !String.IsEmpty(Skin.String(Hub.5.Id))">Conditional</animation>
+      <animation effect="slide" start="0,0" end="0,68" time="0" condition="$EXP[RailCompact] + $EXP[HubReady] + !String.IsEmpty(Skin.String(Hub.6.Id))">Conditional</animation>
+      <animation effect="slide" start="0,0" end="0,68" time="0" condition="$EXP[RailCompact] + $EXP[HubReady] + !String.IsEmpty(Skin.String(Hub.7.Id))">Conditional</animation>
+      <animation effect="slide" start="0,0" end="0,68" time="0" condition="$EXP[RailCompact] + $EXP[HubReady] + !String.IsEmpty(Skin.String(Hub.8.Id))">Conditional</animation>
+      <animation effect="slide" start="0,0" end="0,68" time="0" condition="$EXP[RailCompact] + $EXP[HubReady] + !String.IsEmpty(Skin.String(Hub.9.Id))">Conditional</animation>
+      <animation effect="slide" start="0,0" end="0,68" time="0" condition="$EXP[RailCompact] + $EXP[HubReady] + !String.IsEmpty(Skin.String(Hub.10.Id))">Conditional</animation>
+    </definition>
+  </include>
+  <include name="HubSettingsPosition">
+    <definition>
+      <include content="HubCompactHubSlides" />
+      <animation effect="slide" start="0,0" end="0,772" time="0" condition="$EXP[RailSplit] | $EXP[RailSlim]">Conditional</animation>
+    </definition>
+  </include>
   <include name="HubRail">
     <param name="return" default="510" />
     <definition>
@@ -246,13 +325,19 @@
           <onfocus condition="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.10.Id)) + !String.IsEmpty(Skin.String(Hub.10.Id)) + [Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">SetFocus(950)</onfocus>
         </control>
         <control type="group">
+          <left>40</left>
+          <top>40</top>
+          <width>300</width>
+          <height>1000</height>
+          <visible>![Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]</visible>
+          <!-- Classic full-height wide rail (96 collapsed / 300 expanded) -->
           <control type="image">
             <left>0</left>
             <top>0</top>
             <width>96</width>
             <height>1000</height>
             <texture border="rail_collapsed_border" colordiffuse="$VAR[ColorSurface]">glass_rail_collapsed_base.png</texture>
-            <visible>![ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
+            <visible>$EXP[RailClassic] + !$EXP[RailExpanded]</visible>
           </control>
           <control type="image">
             <left>0</left>
@@ -260,13 +345,8 @@
             <width>96</width>
             <height>1000</height>
             <texture border="rail_collapsed_border">glass_rail_collapsed.png</texture>
-            <visible>![ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
+            <visible>$EXP[RailClassic] + !$EXP[RailExpanded]</visible>
           </control>
-          <left>40</left>
-          <top>40</top>
-          <width>300</width>
-          <height>1000</height>
-          <visible>![Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]</visible>
           <control type="image">
             <left>0</left>
             <top>0</top>
@@ -274,7 +354,7 @@
             <height>1000</height>
             <texture border="rail_border" colordiffuse="$VAR[ColorSurface]">glass_rail_base.png</texture>
             <animation effect="zoom" start="32,100" end="100,100" time="240" tween="cubic" easing="out" center="0,0" reversible="true">Visible</animation>
-            <visible>ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)</visible>
+            <visible>$EXP[RailClassic] + $EXP[RailExpanded]</visible>
           </control>
           <control type="image">
             <left>0</left>
@@ -283,35 +363,160 @@
             <height>1000</height>
             <texture border="rail_border">glass_rail.png</texture>
             <animation effect="zoom" start="32,100" end="100,100" time="240" tween="cubic" easing="out" center="0,0" reversible="true">Visible</animation>
-            <visible>ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)</visible>
+            <visible>$EXP[RailClassic] + $EXP[RailExpanded]</visible>
+          </control>
+          <!-- Slim full-height rail (80 collapsed / 276 expanded) -->
+          <include content="HubRailSlimShell">
+            <param name="height" value="1000" />
+            <param name="visible" value="$EXP[RailSlim]" />
+          </include>
+          <!-- Condensed top-left rail (compact: hugs 0..10 active hubs + Settings) -->
+          <include content="HubRailSlimShell"><param name="height" value="228" /><param name="visible" value="$EXP[RailCompact] + $EXP[HubCount0]" /></include>
+          <include content="HubRailSlimShell"><param name="height" value="296" /><param name="visible" value="$EXP[RailCompact] + $EXP[HubCount1]" /></include>
+          <include content="HubRailSlimShell"><param name="height" value="364" /><param name="visible" value="$EXP[RailCompact] + $EXP[HubCount2]" /></include>
+          <include content="HubRailSlimShell"><param name="height" value="432" /><param name="visible" value="$EXP[RailCompact] + $EXP[HubCount3]" /></include>
+          <include content="HubRailSlimShell"><param name="height" value="500" /><param name="visible" value="$EXP[RailCompact] + $EXP[HubCount4]" /></include>
+          <include content="HubRailSlimShell"><param name="height" value="568" /><param name="visible" value="$EXP[RailCompact] + $EXP[HubCount5]" /></include>
+          <include content="HubRailSlimShell"><param name="height" value="636" /><param name="visible" value="$EXP[RailCompact] + $EXP[HubCount6]" /></include>
+          <include content="HubRailSlimShell"><param name="height" value="704" /><param name="visible" value="$EXP[RailCompact] + $EXP[HubCount7]" /></include>
+          <include content="HubRailSlimShell"><param name="height" value="772" /><param name="visible" value="$EXP[RailCompact] + $EXP[HubCount8]" /></include>
+          <include content="HubRailSlimShell"><param name="height" value="840" /><param name="visible" value="$EXP[RailCompact] + $EXP[HubCount9]" /></include>
+          <include content="HubRailSlimShell"><param name="height" value="908" /><param name="visible" value="$EXP[RailCompact] + $EXP[HubCount10]" /></include>
+          <!-- Condensed top-left hub pill + detached bottom-left Settings orb (split) -->
+          <include content="HubRailSlimShell"><param name="height" value="148" /><param name="visible" value="$EXP[RailSplit] + $EXP[HubCount0]" /></include>
+          <include content="HubRailSlimShell"><param name="height" value="216" /><param name="visible" value="$EXP[RailSplit] + $EXP[HubCount1]" /></include>
+          <include content="HubRailSlimShell"><param name="height" value="284" /><param name="visible" value="$EXP[RailSplit] + $EXP[HubCount2]" /></include>
+          <include content="HubRailSlimShell"><param name="height" value="352" /><param name="visible" value="$EXP[RailSplit] + $EXP[HubCount3]" /></include>
+          <include content="HubRailSlimShell"><param name="height" value="420" /><param name="visible" value="$EXP[RailSplit] + $EXP[HubCount4]" /></include>
+          <include content="HubRailSlimShell"><param name="height" value="488" /><param name="visible" value="$EXP[RailSplit] + $EXP[HubCount5]" /></include>
+          <include content="HubRailSlimShell"><param name="height" value="556" /><param name="visible" value="$EXP[RailSplit] + $EXP[HubCount6]" /></include>
+          <include content="HubRailSlimShell"><param name="height" value="624" /><param name="visible" value="$EXP[RailSplit] + $EXP[HubCount7]" /></include>
+          <include content="HubRailSlimShell"><param name="height" value="692" /><param name="visible" value="$EXP[RailSplit] + $EXP[HubCount8]" /></include>
+          <include content="HubRailSlimShell"><param name="height" value="760" /><param name="visible" value="$EXP[RailSplit] + $EXP[HubCount9]" /></include>
+          <include content="HubRailSlimShell"><param name="height" value="828" /><param name="visible" value="$EXP[RailSplit] + $EXP[HubCount10]" /></include>
+          <include content="HubRailSlimShell">
+            <param name="y" value="920" />
+            <param name="height" value="80" />
+            <param name="visible" value="$EXP[RailSplit]" />
+          </include>
+          <!-- Subtle hairline divider above Settings in condensed mode -->
+          <control type="group">
+            <left>20</left>
+            <top>148</top>
+            <width>236</width>
+            <height>1</height>
+            <visible>$EXP[RailCompact]</visible>
+            <include content="HubCompactHubSlides" />
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>40</width>
+              <height>1</height>
+              <visible>!$EXP[RailExpanded]</visible>
+              <texture>rail_divider.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>236</width>
+              <height>1</height>
+              <visible>$EXP[RailExpanded]</visible>
+              <texture>rail_divider.png</texture>
+            </control>
           </control>
           <!-- Single shared vertical Traveling Lens gliding smoothly across all Hub Rail slots -->
           <control type="group">
-            <left>14</left>
-            <top>26</top>
+            <left>8</left>
+            <top>8</top>
             <width>272</width>
             <height>64</height>
             <visible>ControlGroup(9000).HasFocus + ![Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]</visible>
             <animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out">Visible</animation>
             <animation effect="fade" start="100" end="0" time="150" tween="cubic" easing="out">Hidden</animation>
-            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="Control.HasFocus(902) | Control.HasFocus(921) | Control.HasFocus(922) | Control.HasFocus(923) | Control.HasFocus(924) | Control.HasFocus(925) | Control.HasFocus(926) | Control.HasFocus(927) | Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930) | Control.HasFocus(907)">Conditional</animation>
-            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="Control.HasFocus(921) | Control.HasFocus(922) | Control.HasFocus(923) | Control.HasFocus(924) | Control.HasFocus(925) | Control.HasFocus(926) | Control.HasFocus(927) | Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930) | Control.HasFocus(907)">Conditional</animation>
-            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="Control.HasFocus(922) | Control.HasFocus(923) | Control.HasFocus(924) | Control.HasFocus(925) | Control.HasFocus(926) | Control.HasFocus(927) | Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930) | Control.HasFocus(907)">Conditional</animation>
-            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="Control.HasFocus(923) | Control.HasFocus(924) | Control.HasFocus(925) | Control.HasFocus(926) | Control.HasFocus(927) | Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930) | Control.HasFocus(907)">Conditional</animation>
-            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="Control.HasFocus(924) | Control.HasFocus(925) | Control.HasFocus(926) | Control.HasFocus(927) | Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930) | Control.HasFocus(907)">Conditional</animation>
-            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="Control.HasFocus(925) | Control.HasFocus(926) | Control.HasFocus(927) | Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930) | Control.HasFocus(907)">Conditional</animation>
-            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="Control.HasFocus(926) | Control.HasFocus(927) | Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930) | Control.HasFocus(907)">Conditional</animation>
-            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="Control.HasFocus(927) | Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930) | Control.HasFocus(907)">Conditional</animation>
-            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930) | Control.HasFocus(907)">Conditional</animation>
-            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="Control.HasFocus(929) | Control.HasFocus(930) | Control.HasFocus(907)">Conditional</animation>
-            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="Control.HasFocus(930) | Control.HasFocus(907)">Conditional</animation>
-            <animation effect="slide" start="0,0" end="0,114" time="240" tween="cubic" easing="out" condition="Control.HasFocus(907)">Conditional</animation>
+            <animation effect="slide" start="0,0" end="6,18" time="0" condition="$EXP[RailClassic]">Conditional</animation>
+            <!-- Tight rail glide steps (68 px pitch) -->
+            <animation effect="slide" start="0,0" end="0,68" time="240" tween="cubic" easing="out" condition="$EXP[RailTight] + [Control.HasFocus(902) | Control.HasFocus(921) | Control.HasFocus(922) | Control.HasFocus(923) | Control.HasFocus(924) | Control.HasFocus(925) | Control.HasFocus(926) | Control.HasFocus(927) | Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930) | [$EXP[RailCompact] + Control.HasFocus(907)]]">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,68" time="240" tween="cubic" easing="out" condition="$EXP[RailTight] + [Control.HasFocus(921) | Control.HasFocus(922) | Control.HasFocus(923) | Control.HasFocus(924) | Control.HasFocus(925) | Control.HasFocus(926) | Control.HasFocus(927) | Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930) | [$EXP[RailCompact] + Control.HasFocus(907) + $EXP[HubReady] + !String.IsEmpty(Skin.String(Hub.1.Id))]]">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,68" time="240" tween="cubic" easing="out" condition="$EXP[RailTight] + [Control.HasFocus(922) | Control.HasFocus(923) | Control.HasFocus(924) | Control.HasFocus(925) | Control.HasFocus(926) | Control.HasFocus(927) | Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930) | [$EXP[RailCompact] + Control.HasFocus(907) + $EXP[HubReady] + !String.IsEmpty(Skin.String(Hub.2.Id))]]">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,68" time="240" tween="cubic" easing="out" condition="$EXP[RailTight] + [Control.HasFocus(923) | Control.HasFocus(924) | Control.HasFocus(925) | Control.HasFocus(926) | Control.HasFocus(927) | Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930) | [$EXP[RailCompact] + Control.HasFocus(907) + $EXP[HubReady] + !String.IsEmpty(Skin.String(Hub.3.Id))]]">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,68" time="240" tween="cubic" easing="out" condition="$EXP[RailTight] + [Control.HasFocus(924) | Control.HasFocus(925) | Control.HasFocus(926) | Control.HasFocus(927) | Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930) | [$EXP[RailCompact] + Control.HasFocus(907) + $EXP[HubReady] + !String.IsEmpty(Skin.String(Hub.4.Id))]]">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,68" time="240" tween="cubic" easing="out" condition="$EXP[RailTight] + [Control.HasFocus(925) | Control.HasFocus(926) | Control.HasFocus(927) | Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930) | [$EXP[RailCompact] + Control.HasFocus(907) + $EXP[HubReady] + !String.IsEmpty(Skin.String(Hub.5.Id))]]">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,68" time="240" tween="cubic" easing="out" condition="$EXP[RailTight] + [Control.HasFocus(926) | Control.HasFocus(927) | Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930) | [$EXP[RailCompact] + Control.HasFocus(907) + $EXP[HubReady] + !String.IsEmpty(Skin.String(Hub.6.Id))]]">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,68" time="240" tween="cubic" easing="out" condition="$EXP[RailTight] + [Control.HasFocus(927) | Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930) | [$EXP[RailCompact] + Control.HasFocus(907) + $EXP[HubReady] + !String.IsEmpty(Skin.String(Hub.7.Id))]]">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,68" time="240" tween="cubic" easing="out" condition="$EXP[RailTight] + [Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930) | [$EXP[RailCompact] + Control.HasFocus(907) + $EXP[HubReady] + !String.IsEmpty(Skin.String(Hub.8.Id))]]">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,68" time="240" tween="cubic" easing="out" condition="$EXP[RailTight] + [Control.HasFocus(929) | Control.HasFocus(930) | [$EXP[RailCompact] + Control.HasFocus(907) + $EXP[HubReady] + !String.IsEmpty(Skin.String(Hub.9.Id))]]">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,68" time="240" tween="cubic" easing="out" condition="$EXP[RailTight] + [Control.HasFocus(930) | [$EXP[RailCompact] + Control.HasFocus(907) + $EXP[HubReady] + !String.IsEmpty(Skin.String(Hub.10.Id))]]">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,80" time="240" tween="cubic" easing="out" condition="$EXP[RailCompact] + Control.HasFocus(907)">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,920" time="240" tween="cubic" easing="out" condition="[$EXP[RailSplit] | $EXP[RailSlim]] + Control.HasFocus(907)">Conditional</animation>
+            <!-- Classic rail glide steps (70 px pitch) -->
+            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="$EXP[RailClassic] + [Control.HasFocus(902) | Control.HasFocus(921) | Control.HasFocus(922) | Control.HasFocus(923) | Control.HasFocus(924) | Control.HasFocus(925) | Control.HasFocus(926) | Control.HasFocus(927) | Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930)]">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="$EXP[RailClassic] + [Control.HasFocus(921) | Control.HasFocus(922) | Control.HasFocus(923) | Control.HasFocus(924) | Control.HasFocus(925) | Control.HasFocus(926) | Control.HasFocus(927) | Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930)]">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="$EXP[RailClassic] + [Control.HasFocus(922) | Control.HasFocus(923) | Control.HasFocus(924) | Control.HasFocus(925) | Control.HasFocus(926) | Control.HasFocus(927) | Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930)]">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="$EXP[RailClassic] + [Control.HasFocus(923) | Control.HasFocus(924) | Control.HasFocus(925) | Control.HasFocus(926) | Control.HasFocus(927) | Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930)]">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="$EXP[RailClassic] + [Control.HasFocus(924) | Control.HasFocus(925) | Control.HasFocus(926) | Control.HasFocus(927) | Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930)]">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="$EXP[RailClassic] + [Control.HasFocus(925) | Control.HasFocus(926) | Control.HasFocus(927) | Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930)]">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="$EXP[RailClassic] + [Control.HasFocus(926) | Control.HasFocus(927) | Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930)]">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="$EXP[RailClassic] + [Control.HasFocus(927) | Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930)]">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="$EXP[RailClassic] + [Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930)]">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="$EXP[RailClassic] + [Control.HasFocus(929) | Control.HasFocus(930)]">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="$EXP[RailClassic] + Control.HasFocus(930)">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,884" time="240" tween="cubic" easing="out" condition="$EXP[RailClassic] + Control.HasFocus(907)">Conditional</animation>
+            <!-- Expanded focus pill (260 tight / 272 classic) -->
+            <control type="image">
+              <left>-48</left>
+              <top>-48</top>
+              <width>356</width>
+              <height>160</height>
+              <visible>!Skin.String(Hub.Navigation,icons) + $EXP[RailTight]</visible>
+              <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
+            </control>
             <control type="image">
               <left>-48</left>
               <top>-48</top>
               <width>368</width>
               <height>160</height>
-              <visible>!Skin.String(Hub.Navigation,icons)</visible>
+              <visible>!Skin.String(Hub.Navigation,icons) + $EXP[RailClassic]</visible>
+              <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>260</width>
+              <height>64</height>
+              <visible>!Skin.String(Hub.Navigation,icons) + $EXP[RailTight]</visible>
+              <texture border="focus_border">focus_button.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>260</width>
+              <height>64</height>
+              <visible>!Skin.String(Hub.Navigation,icons) + $EXP[RailTight]</visible>
+              <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>272</width>
+              <height>64</height>
+              <visible>!Skin.String(Hub.Navigation,icons) + $EXP[RailClassic]</visible>
+              <texture border="focus_border">focus_button.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>272</width>
+              <height>64</height>
+              <visible>!Skin.String(Hub.Navigation,icons) + $EXP[RailClassic]</visible>
+              <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
+            </control>
+            <!-- Icons-only focus circle (64x64 at left=0 tight / left=2 classic) -->
+            <control type="image">
+              <left>-48</left>
+              <top>-48</top>
+              <width>160</width>
+              <height>160</height>
+              <visible>Skin.String(Hub.Navigation,icons) + $EXP[RailTight]</visible>
               <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
             </control>
             <control type="image">
@@ -319,23 +524,23 @@
               <top>-48</top>
               <width>160</width>
               <height>160</height>
-              <visible>Skin.String(Hub.Navigation,icons)</visible>
+              <visible>Skin.String(Hub.Navigation,icons) + $EXP[RailClassic]</visible>
               <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
             </control>
             <control type="image">
               <left>0</left>
               <top>0</top>
-              <width>272</width>
+              <width>64</width>
               <height>64</height>
-              <visible>!Skin.String(Hub.Navigation,icons)</visible>
+              <visible>Skin.String(Hub.Navigation,icons) + $EXP[RailTight]</visible>
               <texture border="focus_border">focus_button.png</texture>
             </control>
             <control type="image">
               <left>0</left>
               <top>0</top>
-              <width>272</width>
+              <width>64</width>
               <height>64</height>
-              <visible>!Skin.String(Hub.Navigation,icons)</visible>
+              <visible>Skin.String(Hub.Navigation,icons) + $EXP[RailTight]</visible>
               <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
             </control>
             <control type="image">
@@ -343,7 +548,7 @@
               <top>0</top>
               <width>64</width>
               <height>64</height>
-              <visible>Skin.String(Hub.Navigation,icons)</visible>
+              <visible>Skin.String(Hub.Navigation,icons) + $EXP[RailClassic]</visible>
               <texture border="focus_border">focus_button.png</texture>
             </control>
             <control type="image">
@@ -351,12 +556,13 @@
               <top>0</top>
               <width>64</width>
               <height>64</height>
-              <visible>Skin.String(Hub.Navigation,icons)</visible>
+              <visible>Skin.String(Hub.Navigation,icons) + $EXP[RailClassic]</visible>
               <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
             </control>
           </control>
           <include content="HubRailItem">
-            <param name="y" value="26" />
+            <param name="y" value="8" />
+            <param name="classic_dy" value="18" />
             <param name="id" value="901" />
             <param name="hub" value="search" />
             <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),search)" />
@@ -368,7 +574,8 @@
             <param name="onclick" value="ActivateWindow(11100)" />
           </include>
           <include content="HubRailItem">
-            <param name="y" value="96" />
+            <param name="y" value="76" />
+            <param name="classic_dy" value="20" />
             <param name="id" value="902" />
             <param name="hub" value="home" />
             <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),home)" />
@@ -380,7 +587,8 @@
             <param name="onclick" value="ActivateWindow(Home)" />
           </include>
           <include content="HubRailItem">
-            <param name="y" value="166" />
+            <param name="y" value="144" />
+            <param name="classic_dy" value="22" />
             <param name="id" value="921" />
             <param name="fixed" value="false" />
             <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.1.Id))" />
@@ -393,7 +601,8 @@
             <param name="visible" value="!String.IsEmpty(Skin.String(Hub.1.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
           </include>
           <include content="HubRailItem">
-            <param name="y" value="236" />
+            <param name="y" value="212" />
+            <param name="classic_dy" value="24" />
             <param name="id" value="922" />
             <param name="fixed" value="false" />
             <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.2.Id))" />
@@ -406,7 +615,8 @@
             <param name="visible" value="!String.IsEmpty(Skin.String(Hub.2.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
           </include>
           <include content="HubRailItem">
-            <param name="y" value="306" />
+            <param name="y" value="280" />
+            <param name="classic_dy" value="26" />
             <param name="id" value="923" />
             <param name="fixed" value="false" />
             <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.3.Id))" />
@@ -419,7 +629,8 @@
             <param name="visible" value="!String.IsEmpty(Skin.String(Hub.3.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
           </include>
           <include content="HubRailItem">
-            <param name="y" value="376" />
+            <param name="y" value="348" />
+            <param name="classic_dy" value="28" />
             <param name="id" value="924" />
             <param name="fixed" value="false" />
             <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.4.Id))" />
@@ -432,7 +643,8 @@
             <param name="visible" value="!String.IsEmpty(Skin.String(Hub.4.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
           </include>
           <include content="HubRailItem">
-            <param name="y" value="446" />
+            <param name="y" value="416" />
+            <param name="classic_dy" value="30" />
             <param name="id" value="925" />
             <param name="fixed" value="false" />
             <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.5.Id))" />
@@ -445,7 +657,8 @@
             <param name="visible" value="!String.IsEmpty(Skin.String(Hub.5.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
           </include>
           <include content="HubRailItem">
-            <param name="y" value="516" />
+            <param name="y" value="484" />
+            <param name="classic_dy" value="32" />
             <param name="id" value="926" />
             <param name="fixed" value="false" />
             <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.6.Id))" />
@@ -458,7 +671,8 @@
             <param name="visible" value="!String.IsEmpty(Skin.String(Hub.6.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
           </include>
           <include content="HubRailItem">
-            <param name="y" value="586" />
+            <param name="y" value="552" />
+            <param name="classic_dy" value="34" />
             <param name="id" value="927" />
             <param name="fixed" value="false" />
             <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.7.Id))" />
@@ -471,7 +685,8 @@
             <param name="visible" value="!String.IsEmpty(Skin.String(Hub.7.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
           </include>
           <include content="HubRailItem">
-            <param name="y" value="656" />
+            <param name="y" value="620" />
+            <param name="classic_dy" value="36" />
             <param name="id" value="928" />
             <param name="fixed" value="false" />
             <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.8.Id))" />
@@ -484,7 +699,8 @@
             <param name="visible" value="!String.IsEmpty(Skin.String(Hub.8.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
           </include>
           <include content="HubRailItem">
-            <param name="y" value="726" />
+            <param name="y" value="688" />
+            <param name="classic_dy" value="38" />
             <param name="id" value="929" />
             <param name="fixed" value="false" />
             <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.9.Id))" />
@@ -497,7 +713,8 @@
             <param name="visible" value="!String.IsEmpty(Skin.String(Hub.9.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
           </include>
           <include content="HubRailItem">
-            <param name="y" value="796" />
+            <param name="y" value="756" />
+            <param name="classic_dy" value="40" />
             <param name="id" value="930" />
             <param name="fixed" value="false" />
             <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),custom) + String.IsEqual(Window(home).Property(Starlight.Hub.Id),Skin.String(Hub.10.Id))" />
@@ -510,7 +727,9 @@
             <param name="visible" value="!String.IsEmpty(Skin.String(Hub.10.Id)) + !String.IsEmpty(Skin.String(Starlight.Config.Applied))" />
           </include>
           <include content="HubRailItem">
-            <param name="y" value="910" />
+            <param name="y" value="156" />
+            <param name="classic_dy" value="754" />
+            <param name="settings" value="true" />
             <param name="id" value="907" />
             <param name="hub" value="settings" />
             <param name="active" value="String.IsEqual(Window(home).Property(Starlight.Hub),settings)" />
@@ -531,18 +750,18 @@
           <animation effect="slide" start="0,0" end="-48,0" time="220" condition="Skin.String(Hub.Navigation,top_centre)">Conditional</animation>
           <control type="image">
             <left>-8</left>
-            <top>-6</top>
+            <top>-8</top>
             <width>1640</width>
-            <height>76</height>
-            <texture border="capsule_border" colordiffuse="$VAR[ColorSurface]">glass_capsule_base.png</texture>
+            <height>80</height>
+            <texture border="next_pill_border" colordiffuse="$VAR[ColorSurface]">player/next_pill_base.png</texture>
             <visible>ControlGroup(9000).HasFocus</visible>
           </control>
           <control type="image">
             <left>-8</left>
-            <top>-6</top>
+            <top>-8</top>
             <width>1640</width>
-            <height>76</height>
-            <texture border="capsule_border">glass_capsule.png</texture>
+            <height>80</height>
+            <texture border="next_pill_border">player/next_pill.png</texture>
             <visible>ControlGroup(9000).HasFocus</visible>
           </control>
           <control type="grouplist">
@@ -738,7 +957,7 @@
           <width>196</width>
           <height>64</height>
           <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
-          <visible>$PARAM[active]</visible>
+          <visible>[$PARAM[active]] + !Control.HasFocus($PARAM[id])</visible>
         </control>
         <control type="image">
           <left>-48</left>
@@ -748,12 +967,30 @@
           <visible>Control.HasFocus($PARAM[id])</visible>
           <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
         </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>196</width>
+          <height>64</height>
+          <visible>Control.HasFocus($PARAM[id])</visible>
+          <texture border="focus_border">focus_button.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>196</width>
+          <height>64</height>
+          <visible>Control.HasFocus($PARAM[id])</visible>
+          <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
+        </control>
         <control type="button" id="$PARAM[id]">
           <left>0</left>
           <top>0</top>
           <width>196</width>
           <height>64</height>
           <label>$PARAM[label]</label>
+          <texturefocus />
+          <texturenofocus />
           <onleft>$PARAM[onleft]</onleft>
           <onright>$PARAM[onright]</onright>
           <onup>Action(noop)</onup>
@@ -2550,20 +2787,41 @@
     <param name="visible" default="true" />
     <param name="fixed" default="true" />
     <param name="hub" default="" />
+    <param name="classic_dy" default="0" />
+    <param name="settings" default="false" />
     <definition>
       <control type="group">
         <visible>$PARAM[visible]</visible>
-        <left>14</left>
+        <left>8</left>
         <top>$PARAM[y]</top>
         <width>272</width>
         <height>64</height>
+        <animation effect="slide" start="0,0" end="6,$PARAM[classic_dy]" time="0" condition="$EXP[RailClassic]">Conditional</animation>
+        <include content="HubSettingsPosition" condition="$PARAM[settings]" />
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>64</width>
+          <height>64</height>
+          <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
+          <visible>[$PARAM[active]] + !Control.HasFocus($PARAM[id]) + !$EXP[RailExpanded] + $EXP[RailTight]</visible>
+        </control>
         <control type="image">
           <left>2</left>
           <top>0</top>
           <width>64</width>
           <height>64</height>
           <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
-          <visible>[$PARAM[active]] + !Control.HasFocus($PARAM[id]) + ![ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
+          <visible>[$PARAM[active]] + !Control.HasFocus($PARAM[id]) + !$EXP[RailExpanded] + $EXP[RailClassic]</visible>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>260</width>
+          <height>64</height>
+          <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
+          <visible>[$PARAM[active]] + !Control.HasFocus($PARAM[id]) + $EXP[RailExpanded] + $EXP[RailTight]</visible>
+          <animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out">Visible</animation>
         </control>
         <control type="image">
           <left>0</left>
@@ -2571,34 +2829,36 @@
           <width>272</width>
           <height>64</height>
           <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
-          <visible>[$PARAM[active]] + !Control.HasFocus($PARAM[id]) + [ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
+          <visible>[$PARAM[active]] + !Control.HasFocus($PARAM[id]) + $EXP[RailExpanded] + $EXP[RailClassic]</visible>
           <animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out">Visible</animation>
         </control>
         <control type="image">
-          <left>21</left>
+          <left>19</left>
           <top>19</top>
           <width>26</width>
           <height>26</height>
           <visible>!Control.HasFocus($PARAM[id])</visible>
+          <animation effect="slide" start="0,0" end="2,0" time="0" condition="$EXP[RailClassic] | $EXP[RailExpanded]">Conditional</animation>
           <texture>$PARAM[icon]</texture>
         </control>
         <control type="image">
-          <left>21</left>
+          <left>19</left>
           <top>19</top>
           <width>26</width>
           <height>26</height>
           <visible>Control.HasFocus($PARAM[id])</visible>
+          <animation effect="slide" start="0,0" end="2,0" time="0" condition="$EXP[RailClassic] | $EXP[RailExpanded]">Conditional</animation>
           <texture colordiffuse="$VAR[ColorAccent]">$PARAM[icon]</texture>
         </control>
         <control type="label">
-          <left>64</left>
+          <left>62</left>
           <top>0</top>
           <width>190</width>
           <height>64</height>
           <label>$PARAM[label]</label>
           <font>font_label_large</font>
-          <visible>ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)</visible>
-          <animation effect="slide" start="-18,0" end="0,0" time="240" tween="cubic" easing="out" condition="ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)">Conditional</animation>
+          <visible>$EXP[RailExpanded]</visible>
+          <animation effect="slide" start="-18,0" end="0,0" time="240" tween="cubic" easing="out" condition="$EXP[RailExpanded]">Conditional</animation>
         </control>
         <control type="button" id="$PARAM[id]">
           <left>0</left>

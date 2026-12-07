@@ -36,6 +36,7 @@
   <constant name="c2_border">16</constant>
   <constant name="c2_glow_border">64</constant>
   <constant name="rail_border">28</constant>
+  <constant name="rail_slim_border">40</constant>
   <constant name="rail_collapsed_border">48</constant>
   <constant name="guide_now_border">8</constant>
   <constant name="guide_cell_border">16</constant>

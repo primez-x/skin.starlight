@@ -204,6 +204,7 @@ MASKS = {
     'glass_panel_base.png': 'surface',
     'glass_rail_base.png': 'surface',
     'glass_rail_collapsed_base.png': 'surface',
+    'glass_rail_slim_base.png': 'surface',
     'glass_tile_base.png': 'surface',
     'home_shade.png': 'void',
     'icons/addons.png': 'highlight',
