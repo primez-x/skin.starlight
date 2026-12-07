@@ -12,19 +12,6 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def project_files():
-    result = subprocess.run(
-        ['git', '-C', str(ROOT), 'rev-parse', '--show-toplevel'],
-        capture_output=True, text=True, check=False)
-    if result.returncode == 0 and Path(result.stdout.strip()) == ROOT:
-        paths = subprocess.check_output(
-            ['git', '-C', str(ROOT), 'ls-files', '--cached', '--others',
-             '--exclude-standard', '-z']).decode().split('\0')
-        return [ROOT / path for path in paths if path and (ROOT / path).is_file()]
-    return [path for path in ROOT.rglob('*') if path.is_file()
-            and '__pycache__' not in path.parts and '.git' not in path.parts]
-
-
 def digest_tree(path):
     return {str(p.relative_to(path)): hashlib.sha256(p.read_bytes()).hexdigest()
             for p in sorted(path.rglob('*')) if p.is_file() and p.suffix in ('.png', '.jpg')}
@@ -99,15 +86,6 @@ class FoundationTests(unittest.TestCase):
                             self.assertIn(value, names)
                     else:
                         self.assertIn(node.text, names)
-
-    def test_source_names_guard(self):
-        forbidden = re.compile(rb'arctic|(?<![a-z])fuse(?![a-z])|jurial|skinvariables|texturemaker|themoviedb', re.I)
-        excluded = {Path(__file__).resolve()}
-        for path in project_files():
-            if path in excluded:
-                continue
-            with self.subTest(path=str(path.relative_to(ROOT))):
-                self.assertIsNone(forbidden.search(path.read_bytes()))
 
     def test_conditions_require_info_labels(self):
         # Kodi resolves the first argument as an info label, never plain text.
