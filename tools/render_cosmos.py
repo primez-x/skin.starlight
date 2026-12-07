@@ -774,6 +774,17 @@ def knot_mask(width=24, height=72, s=4):
     return downsample(tonemap(1.6 * light.astype(np.float32), 1.4), s)
 
 
+def sun_mask(size=64, s=4):
+    """A star close to the hole: a bright disc in a soft glow, with short diffraction spikes."""
+    n = size * s
+    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32) / s - size / 2
+    r2 = xx * xx + yy * yy
+    light = 2.2 * np.exp(-r2 / (2 * 2.6 ** 2)) + .5 * np.exp(-r2 / (2 * 7.5 ** 2)) + .12 * np.exp(-np.sqrt(r2) / 9)
+    for a, b in ((xx, yy), (yy, xx)):
+        light += .55 * np.exp(-np.abs(a) / 7.5) * np.exp(-(b * b) / (2 * .45 ** 2))
+    return downsample(tonemap(light.astype(np.float32), 1.6), s)
+
+
 def comet_mask():
     width, height, s = 640, 32, 4
     yy, xx = np.mgrid[0:height * s, 0:width * s].astype(np.float32) / s
@@ -858,6 +869,7 @@ def screensaver_art(root):
     save(oled_mask(hotspot_mask(), 106), art / 'hotspot.png')
     save(oled_mask(jet_mask(), 107), art / 'jet.png')
     save(oled_mask(knot_mask(), 108), art / 'knot.png')
+    save(oled_mask(sun_mask(), 109), art / 'sun.png')
     twinkle = bright_star(96, 96, 48, 48, 1.0, spike=1.4, halo=2.0)
     save(mask_image(tonemap(twinkle, 1.6), 111), art / 'twinkle.png')
     save(mask_image(comet_mask(), 112), art / 'comet.png')
