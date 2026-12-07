@@ -756,14 +756,70 @@ def hotspot_mask(size=48, s=4):
     return downsample(tonemap(light.astype(np.float32), 1.5), s)
 
 
-def jet_mask(width=64, height=880, s=2):
-    """Both polar jets through the centre: a narrow beam that widens, flickers in knots and fades."""
+def lensed_jet(width, height, scale, elevation=10.0, roll=18.0, steps=900, reach=19.0):
+    """The base of both polar jets, ray-traced through the same light paths as the disk.
+
+    Each pixel's photon path P(phi) = r (cos phi o + sin phi d) is marched from the
+    observer until it escapes or falls in, and collects emission from a narrow
+    cone along the disk axis (y). The counter-jet bends round the shadow and both
+    roots close to the hole are lensed into arcs. Emission behind a disk crossing
+    is dimmed, because the disk is mostly opaque there. ``reach`` (in masses)
+    fades the beam out where the flat outer jet sprite takes over.
+    """
+    table = geodesics()
+    cx, cy = (width - 1) / 2, (height - 1) / 2
+    elev = math.radians(elevation)
+    cr, sr = math.cos(math.radians(roll)), math.sin(math.radians(roll))
+    X, Y = np.meshgrid(np.arange(width, dtype=np.float32), np.arange(height, dtype=np.float32))
+    dx, dy = (X - cx) / scale, (cy - Y) / scale
+    alpha = cr * dx + sr * dy
+    beta = -sr * dx + cr * dy
+    b = np.hypot(alpha, beta) + 1e-6
+    psi = np.arctan2(beta, alpha)
+    bi = table.index(b)
+    first = np.mod(np.arctan2(np.sin(psi) * math.cos(elev), math.sin(elev)) + math.pi / 2, math.pi)
+    light = np.zeros_like(b)
+    behind = np.ones_like(b)
+    previous = None
+    phis = np.linspace(0, 3.1 * math.pi, steps, dtype=np.float32)
+    for phi in phis:
+        u = table.u(bi, phi)
+        alive = u > 1e-4
+        r = np.where(alive, 1 / np.maximum(u, 1e-4), 0)
+        point = np.stack([r * math.sin(phi) * np.cos(psi),
+                          r * (math.cos(phi) * math.sin(elev) + math.sin(phi) * np.sin(psi) * math.cos(elev)),
+                          r * (math.cos(phi) * math.cos(elev) - math.sin(phi) * np.sin(psi) * math.sin(elev))])
+        if previous is not None:
+            ds = np.where(alive & (u < .5), np.linalg.norm(point - previous, axis=0), 0)
+            along = point[1]
+            perp2 = point[0] ** 2 + point[2] ** 2
+            width_ = .2 + .02 * np.abs(along)
+            core = np.exp(-perp2 / (2 * width_ ** 2)) / width_
+            launch = smoothstep(2.2, 4.5, np.abs(along)) * (1 - smoothstep(reach * .6, reach, np.abs(along)))
+            beaming = np.where(along > 0, 1.0, .55)        # the upper jet leans toward us
+            light += behind * core * launch * beaming * np.minimum(ds, 2.0)
+        # Past each crossing of the disk annulus, most light is blocked.
+        for order in range(3):
+            crossing = (phi >= first + order * math.pi) & (phi - (phis[1] - phis[0]) < first + order * math.pi)
+            ring = crossing & (r > R_IN) & (r < R_OUT)
+            behind = np.where(ring, behind * .35, behind)
+        previous = point
+    return light.astype(np.float32)
+
+
+def jet_mask(width=64, height=880, s=2, phase=0.0):
+    """Both outer jets through the centre: a twisting beam that widens, breaks into knots and fades.
+
+    Two ``phase`` values give two states of the helix; crossfading them makes the beam writhe.
+    The root fades out where ``lensed_jet`` takes over.
+    """
     yy, xx = np.mgrid[0:height * s, 0:width * s].astype(np.float32) / s
     along = np.abs(yy - height / 2) / (height / 2)
-    spread = 1.6 + 9.0 * along
-    knots = .75 + .25 * np.cos(along * 31) * np.exp(-along * 1.5)
-    light = np.exp(-((xx - width / 2) ** 2) / (2 * spread ** 2)) * np.exp(-along * 3.2) * knots
-    light *= smoothstep(.02, .10, along)                     # the root hides behind the shadow
+    spread = 1.4 + 8.5 * along
+    twist = (1.2 + 7.0 * along) * np.sin(along * 23 + phase) * smoothstep(.25, .55, along)
+    knots = .7 + .3 * np.cos(along * 37 - 2 * phase) * np.exp(-along * 1.2)
+    light = np.exp(-((xx - width / 2 - twist) ** 2) / (2 * spread ** 2)) * np.exp(-along * 3.0) * knots
+    light *= smoothstep(.30, .45, along)
     return downsample(tonemap(light.astype(np.float32), .85), s)
 
 
@@ -868,6 +924,9 @@ def screensaver_art(root):
     save(Image.fromarray(pixels, 'RGBA'), art / 'horizon-front.png')
     save(oled_mask(hotspot_mask(), 106), art / 'hotspot.png')
     save(oled_mask(jet_mask(), 107), art / 'jet.png')
+    save(oled_mask(jet_mask(phase=math.pi), 110), art / 'jet-b.png')
+    root = lensed_jet(HOLE[0], HOLE[1], HOLE_SCALE)
+    save(oled_mask(.55 * tonemap(1.5 * root / np.percentile(root, 99.9), 1.0), 115), art / 'jet-lensed.png')
     save(oled_mask(knot_mask(), 108), art / 'knot.png')
     save(oled_mask(sun_mask(), 109), art / 'sun.png')
     twinkle = bright_star(96, 96, 48, 48, 1.0, spike=1.4, halo=2.0)
