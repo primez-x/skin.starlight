@@ -233,14 +233,23 @@
           </item>
         </content>
       </control>
-      <control type="fixedlist" id="50">
+      <include content="TravelingTabLens">
+        <param name="id" value="50" />
+        <param name="x" value="0" />
+        <param name="y" value="244" />
+        <param name="width" value="210" />
+        <param name="height" value="48" />
+        <param name="stride" value="220" />
+        <param name="visible" value="Control.HasFocus(50) + String.IsEmpty(Window(home).Property(Starlight.Search.Query)) + Integer.IsGreater(Container(50).NumItems,0)" />
+      </include>
+      <control type="list" id="50">
         <left>0</left>
         <top>244</top>
         <width>1644</width>
         <height>72</height>
         <visible allowhiddenfocus="true">String.IsEmpty(Window(home).Property(Starlight.Search.Query))</visible>
         <orientation>horizontal</orientation>
-        <focusposition>0</focusposition>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup>40</onup>
         <ondown>50</ondown>
         <include content="HubLeftNav" />
@@ -253,6 +262,7 @@
             <param name="selected" value="false" />
             <param name="width" value="210" />
             <param name="label_width" value="194" />
+            <param name="glider" value="true" />
           </include>
         </itemlayout>
         <focusedlayout width="220" height="52">
@@ -261,9 +271,19 @@
             <param name="selected" value="true" />
             <param name="width" value="210" />
             <param name="label_width" value="194" />
+            <param name="glider" value="true" />
           </include>
         </focusedlayout>
       </control>
+      <include content="TravelingTabLens">
+        <param name="id" value="600" />
+        <param name="x" value="0" />
+        <param name="y" value="222" />
+        <param name="width" value="164" />
+        <param name="height" value="48" />
+        <param name="stride" value="172" />
+        <param name="visible" value="Control.HasFocus(600) + !String.IsEmpty(Window(home).Property(Starlight.Search.Query)) + ![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))]" />
+      </include>
       <control type="list" id="600">
         <left>0</left>
         <top>222</top>
@@ -271,6 +291,7 @@
         <height>48</height>
         <visible allowhiddenfocus="true">!String.IsEmpty(Window(home).Property(Starlight.Search.Query)) + ![Window.IsActive(11100) + !String.IsEmpty(Window(home).Property(Starlight.Search.Keyboard)) + String.IsEqual(Window(home).Property(Starlight.Search.Keyboard),Window(home).Property(Starlight.Search.Monitor))]</visible>
         <orientation>horizontal</orientation>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup>40</onup>
         <ondown>NotifyAll(skin.starlight,search.results)</ondown>
         <include content="HubLeftNav" />
@@ -282,6 +303,7 @@
             <param name="selected" value="false" />
             <param name="width" value="164" />
             <param name="label_width" value="148" />
+            <param name="glider" value="true" />
           </include>
         </itemlayout>
         <focusedlayout width="172" height="48">
@@ -290,6 +312,7 @@
             <param name="selected" value="true" />
             <param name="width" value="164" />
             <param name="label_width" value="148" />
+            <param name="glider" value="true" />
           </include>
         </focusedlayout>
         <content>
@@ -372,15 +395,14 @@
             <font>font_heading_small</font>
             <textcolor>frost</textcolor>
           </control>
-          <control type="fixedlist" id="610">
+          <control type="list" id="610">
             <visible allowhiddenfocus="true">true</visible>
             <left>0</left>
             <top>40</top>
             <width>1692</width>
             <height>392</height>
             <orientation>horizontal</orientation>
-            <focusposition>0</focusposition>
-            <scrolltime>220</scrolltime>
+            <scrolltime tween="cubic" easing="out">260</scrolltime>
             <onup>600</onup>
             <ondown>1511</ondown>
             <include content="HubLeftNav" />
@@ -430,15 +452,23 @@
             <font>font_heading_small</font>
             <textcolor>frost</textcolor>
           </control>
-          <control type="fixedlist" id="611">
+          <include content="TravelingDrawerLens">
+            <param name="id" value="611" />
+            <param name="x" value="28" />
+            <param name="y" value="347" />
+            <param name="width" value="181" />
+            <param name="height" value="92" />
+            <param name="glow_height" value="188" />
+            <param name="stride" value="229" />
+          </include>
+          <control type="list" id="611">
             <visible allowhiddenfocus="true">true</visible>
             <left>0</left>
             <top>40</top>
             <width>1692</width>
             <height>392</height>
             <orientation>horizontal</orientation>
-            <focusposition>0</focusposition>
-            <scrolltime>220</scrolltime>
+            <scrolltime tween="cubic" easing="out">260</scrolltime>
             <onup>1510</onup>
             <ondown>1512</ondown>
             <include content="HubLeftNav" />
@@ -476,15 +506,23 @@
             <font>font_heading_small</font>
             <textcolor>frost</textcolor>
           </control>
-          <control type="fixedlist" id="612">
+          <include content="TravelingDrawerLens">
+            <param name="id" value="612" />
+            <param name="x" value="28" />
+            <param name="y" value="347" />
+            <param name="width" value="181" />
+            <param name="height" value="92" />
+            <param name="glow_height" value="188" />
+            <param name="stride" value="229" />
+          </include>
+          <control type="list" id="612">
             <visible allowhiddenfocus="true">true</visible>
             <left>0</left>
             <top>40</top>
             <width>1692</width>
             <height>392</height>
             <orientation>horizontal</orientation>
-            <focusposition>0</focusposition>
-            <scrolltime>220</scrolltime>
+            <scrolltime tween="cubic" easing="out">260</scrolltime>
             <onup>1511</onup>
             <ondown>1513</ondown>
             <include content="HubLeftNav" />
@@ -522,15 +560,14 @@
             <font>font_heading_small</font>
             <textcolor>frost</textcolor>
           </control>
-          <control type="fixedlist" id="613">
+          <control type="list" id="613">
             <visible allowhiddenfocus="true">true</visible>
             <left>0</left>
             <top>40</top>
             <width>1692</width>
             <height>220</height>
             <orientation>horizontal</orientation>
-            <focusposition>0</focusposition>
-            <scrolltime>220</scrolltime>
+            <scrolltime tween="cubic" easing="out">260</scrolltime>
             <onup>1512</onup>
             <ondown>1514</ondown>
             <include content="HubLeftNav" />
@@ -568,15 +605,14 @@
             <font>font_heading_small</font>
             <textcolor>frost</textcolor>
           </control>
-          <control type="fixedlist" id="614">
+          <control type="list" id="614">
             <visible allowhiddenfocus="true">true</visible>
             <left>0</left>
             <top>40</top>
             <width>1692</width>
             <height>304</height>
             <orientation>horizontal</orientation>
-            <focusposition>0</focusposition>
-            <scrolltime>220</scrolltime>
+            <scrolltime tween="cubic" easing="out">260</scrolltime>
             <onup>1513</onup>
             <ondown>1515</ondown>
             <include content="HubLeftNav" />
@@ -614,15 +650,14 @@
             <font>font_heading_small</font>
             <textcolor>frost</textcolor>
           </control>
-          <control type="fixedlist" id="615">
+          <control type="list" id="615">
             <visible allowhiddenfocus="true">true</visible>
             <left>0</left>
             <top>40</top>
             <width>1692</width>
             <height>304</height>
             <orientation>horizontal</orientation>
-            <focusposition>0</focusposition>
-            <scrolltime>220</scrolltime>
+            <scrolltime tween="cubic" easing="out">260</scrolltime>
             <onup>1514</onup>
             <ondown>1516</ondown>
             <include content="HubLeftNav" />
@@ -660,15 +695,14 @@
             <font>font_heading_small</font>
             <textcolor>frost</textcolor>
           </control>
-          <control type="fixedlist" id="616">
+          <control type="list" id="616">
             <visible allowhiddenfocus="true">true</visible>
             <left>0</left>
             <top>40</top>
             <width>1692</width>
             <height>304</height>
             <orientation>horizontal</orientation>
-            <focusposition>0</focusposition>
-            <scrolltime>220</scrolltime>
+            <scrolltime tween="cubic" easing="out">260</scrolltime>
             <onup>1515</onup>
             <ondown>1517</ondown>
             <include content="HubLeftNav" />
@@ -706,15 +740,23 @@
             <font>font_heading_small</font>
             <textcolor>frost</textcolor>
           </control>
-          <control type="fixedlist" id="617">
+          <include content="TravelingDrawerLens">
+            <param name="id" value="617" />
+            <param name="x" value="28" />
+            <param name="y" value="347" />
+            <param name="width" value="181" />
+            <param name="height" value="92" />
+            <param name="glow_height" value="188" />
+            <param name="stride" value="229" />
+          </include>
+          <control type="list" id="617">
             <visible allowhiddenfocus="true">true</visible>
             <left>0</left>
             <top>40</top>
             <width>1692</width>
             <height>392</height>
             <orientation>horizontal</orientation>
-            <focusposition>0</focusposition>
-            <scrolltime>220</scrolltime>
+            <scrolltime tween="cubic" easing="out">260</scrolltime>
             <onup>1516</onup>
             <ondown>1518</ondown>
             <include content="HubLeftNav" />
@@ -752,15 +794,14 @@
             <font>font_heading_small</font>
             <textcolor>frost</textcolor>
           </control>
-          <control type="fixedlist" id="618">
+          <control type="list" id="618">
             <visible allowhiddenfocus="true">true</visible>
             <left>0</left>
             <top>40</top>
             <width>1692</width>
             <height>304</height>
             <orientation>horizontal</orientation>
-            <focusposition>0</focusposition>
-            <scrolltime>220</scrolltime>
+            <scrolltime tween="cubic" easing="out">260</scrolltime>
             <onup>1517</onup>
             <ondown>1519</ondown>
             <include content="HubLeftNav" />
@@ -798,15 +839,23 @@
             <font>font_heading_small</font>
             <textcolor>frost</textcolor>
           </control>
-          <control type="fixedlist" id="619">
+          <include content="TravelingDrawerLens">
+            <param name="id" value="619" />
+            <param name="x" value="28" />
+            <param name="y" value="347" />
+            <param name="width" value="181" />
+            <param name="height" value="92" />
+            <param name="glow_height" value="188" />
+            <param name="stride" value="229" />
+          </include>
+          <control type="list" id="619">
             <visible allowhiddenfocus="true">true</visible>
             <left>0</left>
             <top>40</top>
             <width>1692</width>
             <height>392</height>
             <orientation>horizontal</orientation>
-            <focusposition>0</focusposition>
-            <scrolltime>220</scrolltime>
+            <scrolltime tween="cubic" easing="out">260</scrolltime>
             <onup>1518</onup>
             <ondown>619</ondown>
             <include content="HubLeftNav" />

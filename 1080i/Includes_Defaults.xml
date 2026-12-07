@@ -27,7 +27,7 @@
   </default>
   <default type="list">
     <orientation>horizontal</orientation>
-    <scrolltime>220</scrolltime>
+    <scrolltime tween="cubic" easing="out">260</scrolltime>
     <focusposition>0</focusposition>
     <itemlayout width="260" height="64">
       <control type="label">

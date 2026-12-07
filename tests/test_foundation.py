@@ -266,7 +266,7 @@ class FoundationTests(unittest.TestCase):
         actions = video_info.find(".//control[@type='grouplist'][@id='400']")
         self.assertGreaterEqual(int(actions.findtext('height')), 160)
         queue = ET.parse(ROOT / '1080i/Custom_1104.xml').getroot()
-        played = queue.find(".//control[@type='fixedlist'][@id='520']")
+        played = queue.find(".//control[@type='list'][@id='520']")
         self.assertGreaterEqual(int(played.findtext('height')), 306)
         settings = ET.parse(ROOT / '1080i/Includes_Settings.xml').getroot()
         home_panel = settings.find(".//control[@type='panel'][@id='510']")

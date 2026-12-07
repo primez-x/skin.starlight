@@ -194,11 +194,13 @@ class HomePreview:
         if match:
             rows = self.containers.get(int(match[1]), [])
             if match[2] == 'NumItems': return str(len(rows))
+            if match[2] == 'Position': return '0'
             item = rows[0] if rows else {}; text = match[2]
         elif text.startswith('Container.'):
             rows = self.containers.get(self.focus, [])
             rest = text[10:]
             if rest == 'NumItems': return str(len(rows))
+            if rest == 'Position': return '0'
             item = rows[0] if rows else {}; text = rest
         if text.startswith('ListItem.'):
             text = text[9:]
@@ -231,8 +233,10 @@ class HomePreview:
         if match: return self.focus == int(match[1])
         match = re.fullmatch(r'ControlGroup\((\d+)\).HasFocus', expression)
         if match: return self.focus in self.groups.get(int(match[1]), set())
-        match = re.fullmatch(r'Container\((\d+)\).IsUpdating', expression)
+        match = re.fullmatch(r'Container\((\d+)\)\.IsUpdating', expression)
         if match: return int(match[1]) in self.updating
+        match = re.fullmatch(r'Container\((\d+)\)\.Position\((\d+)\)', expression)
+        if match: return int(match[2]) == 0
         if expression.startswith('System.Time('): return expression == 'System.Time(12:00,18:00)'
         if expression.startswith('System.HasAddon('): return True
         match = re.fullmatch(r'ListItem\.(IsFolder|IsPlayable)', expression)

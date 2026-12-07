@@ -26,7 +26,365 @@
     <param name="active" default="true" />
     <param name="opacity" default="40" />
     <definition>
-      <animation effect="fade" start="100" end="$PARAM[opacity]" time="180" condition="![$PARAM[active]]">Conditional</animation>
+      <animation effect="fade" start="100" end="$PARAM[opacity]" time="200" tween="cubic" easing="out" condition="![$PARAM[active]]">Conditional</animation>
+    </definition>
+  </include>
+  <include name="HorizontalSlideSteps">
+    <param name="id" default="550" />
+    <param name="stride" default="420" />
+    <param name="time" default="240" />
+    <definition>
+      <animation effect="slide" start="0,0" end="$PARAM[stride],0" time="$PARAM[time]" tween="cubic" easing="out" condition="Integer.IsGreater(Container($PARAM[id]).Position,0)">Conditional</animation>
+      <animation effect="slide" start="0,0" end="$PARAM[stride],0" time="$PARAM[time]" tween="cubic" easing="out" condition="Integer.IsGreater(Container($PARAM[id]).Position,1)">Conditional</animation>
+      <animation effect="slide" start="0,0" end="$PARAM[stride],0" time="$PARAM[time]" tween="cubic" easing="out" condition="Integer.IsGreater(Container($PARAM[id]).Position,2)">Conditional</animation>
+      <animation effect="slide" start="0,0" end="$PARAM[stride],0" time="$PARAM[time]" tween="cubic" easing="out" condition="Integer.IsGreater(Container($PARAM[id]).Position,3)">Conditional</animation>
+      <animation effect="slide" start="0,0" end="$PARAM[stride],0" time="$PARAM[time]" tween="cubic" easing="out" condition="Integer.IsGreater(Container($PARAM[id]).Position,4)">Conditional</animation>
+      <animation effect="slide" start="0,0" end="$PARAM[stride],0" time="$PARAM[time]" tween="cubic" easing="out" condition="Integer.IsGreater(Container($PARAM[id]).Position,5)">Conditional</animation>
+      <animation effect="slide" start="0,0" end="$PARAM[stride],0" time="$PARAM[time]" tween="cubic" easing="out" condition="Integer.IsGreater(Container($PARAM[id]).Position,6)">Conditional</animation>
+      <animation effect="slide" start="0,0" end="$PARAM[stride],0" time="$PARAM[time]" tween="cubic" easing="out" condition="Integer.IsGreater(Container($PARAM[id]).Position,7)">Conditional</animation>
+      <animation effect="slide" start="0,0" end="$PARAM[stride],0" time="$PARAM[time]" tween="cubic" easing="out" condition="Integer.IsGreater(Container($PARAM[id]).Position,8)">Conditional</animation>
+      <animation effect="slide" start="0,0" end="$PARAM[stride],0" time="$PARAM[time]" tween="cubic" easing="out" condition="Integer.IsGreater(Container($PARAM[id]).Position,9)">Conditional</animation>
+      <animation effect="slide" start="0,0" end="$PARAM[stride],0" time="$PARAM[time]" tween="cubic" easing="out" condition="Integer.IsGreater(Container($PARAM[id]).Position,10)">Conditional</animation>
+      <animation effect="slide" start="0,0" end="$PARAM[stride],0" time="$PARAM[time]" tween="cubic" easing="out" condition="Integer.IsGreater(Container($PARAM[id]).Position,11)">Conditional</animation>
+    </definition>
+  </include>
+  <include name="VerticalSlideSteps">
+    <param name="id" default="3" />
+    <param name="stride" default="68" />
+    <param name="time" default="240" />
+    <definition>
+      <animation effect="slide" start="0,0" end="0,$PARAM[stride]" time="$PARAM[time]" tween="cubic" easing="out" condition="Integer.IsGreater(Container($PARAM[id]).Position,0)">Conditional</animation>
+      <animation effect="slide" start="0,0" end="0,$PARAM[stride]" time="$PARAM[time]" tween="cubic" easing="out" condition="Integer.IsGreater(Container($PARAM[id]).Position,1)">Conditional</animation>
+      <animation effect="slide" start="0,0" end="0,$PARAM[stride]" time="$PARAM[time]" tween="cubic" easing="out" condition="Integer.IsGreater(Container($PARAM[id]).Position,2)">Conditional</animation>
+      <animation effect="slide" start="0,0" end="0,$PARAM[stride]" time="$PARAM[time]" tween="cubic" easing="out" condition="Integer.IsGreater(Container($PARAM[id]).Position,3)">Conditional</animation>
+      <animation effect="slide" start="0,0" end="0,$PARAM[stride]" time="$PARAM[time]" tween="cubic" easing="out" condition="Integer.IsGreater(Container($PARAM[id]).Position,4)">Conditional</animation>
+      <animation effect="slide" start="0,0" end="0,$PARAM[stride]" time="$PARAM[time]" tween="cubic" easing="out" condition="Integer.IsGreater(Container($PARAM[id]).Position,5)">Conditional</animation>
+      <animation effect="slide" start="0,0" end="0,$PARAM[stride]" time="$PARAM[time]" tween="cubic" easing="out" condition="Integer.IsGreater(Container($PARAM[id]).Position,6)">Conditional</animation>
+      <animation effect="slide" start="0,0" end="0,$PARAM[stride]" time="$PARAM[time]" tween="cubic" easing="out" condition="Integer.IsGreater(Container($PARAM[id]).Position,7)">Conditional</animation>
+      <animation effect="slide" start="0,0" end="0,$PARAM[stride]" time="$PARAM[time]" tween="cubic" easing="out" condition="Integer.IsGreater(Container($PARAM[id]).Position,8)">Conditional</animation>
+      <animation effect="slide" start="0,0" end="0,$PARAM[stride]" time="$PARAM[time]" tween="cubic" easing="out" condition="Integer.IsGreater(Container($PARAM[id]).Position,9)">Conditional</animation>
+      <animation effect="slide" start="0,0" end="0,$PARAM[stride]" time="$PARAM[time]" tween="cubic" easing="out" condition="Integer.IsGreater(Container($PARAM[id]).Position,10)">Conditional</animation>
+      <animation effect="slide" start="0,0" end="0,$PARAM[stride]" time="$PARAM[time]" tween="cubic" easing="out" condition="Integer.IsGreater(Container($PARAM[id]).Position,11)">Conditional</animation>
+    </definition>
+  </include>
+  <include name="TravelingDrawerLens">
+    <param name="id" default="550" />
+    <param name="x" default="0" />
+    <param name="y" default="0" />
+    <param name="width" default="368" />
+    <param name="height" default="92" />
+    <param name="glow_height" default="188" />
+    <param name="stride" default="420" />
+    <param name="visible" default="true" />
+    <definition>
+      <control type="group">
+        <left>$PARAM[x]</left>
+        <top>$PARAM[y]</top>
+        <width>$PARAM[width]</width>
+        <height>$PARAM[height]</height>
+        <visible>Control.HasFocus($PARAM[id]) + Integer.IsGreater(Container($PARAM[id]).NumItems,0) + [$PARAM[visible]]</visible>
+        <animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out">Visible</animation>
+        <animation effect="fade" start="100" end="0" time="150" tween="cubic" easing="out">Hidden</animation>
+        <include content="HorizontalSlideSteps">
+          <param name="id" value="$PARAM[id]" />
+          <param name="stride" value="$PARAM[stride]" />
+        </include>
+        <control type="image">
+          <left>-48</left>
+          <top>-48</top>
+          <right>-48</right>
+          <height>$PARAM[glow_height]</height>
+          <texture border="drawer_glow_border" colordiffuse="$VAR[ColorFocusGlow]">drawer_glow.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>$PARAM[width]</width>
+          <height>$PARAM[height]</height>
+          <texture border="drawer_border">drawer_glass.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>$PARAM[width]</width>
+          <height>$PARAM[height]</height>
+          <texture border="drawer_border" colordiffuse="$VAR[ColorAccent]">drawer_accent.png</texture>
+        </control>
+      </control>
+    </definition>
+  </include>
+  <include name="TravelingOrbLens">
+    <param name="id" default="550" />
+    <param name="x" default="0" />
+    <param name="y" default="0" />
+    <param name="stride" default="420" />
+    <param name="visible" default="true" />
+    <definition>
+      <control type="group">
+        <left>$PARAM[x]</left>
+        <top>$PARAM[y]</top>
+        <width>44</width>
+        <height>44</height>
+        <visible>Control.HasFocus($PARAM[id]) + Integer.IsGreater(Container($PARAM[id]).NumItems,0) + [$PARAM[visible]]</visible>
+        <animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out">Visible</animation>
+        <animation effect="fade" start="100" end="0" time="150" tween="cubic" easing="out">Hidden</animation>
+        <include content="HorizontalSlideSteps">
+          <param name="id" value="$PARAM[id]" />
+          <param name="stride" value="$PARAM[stride]" />
+        </include>
+        <control type="image">
+          <left>-48</left>
+          <top>-48</top>
+          <width>140</width>
+          <height>140</height>
+          <texture colordiffuse="$VAR[ColorFocusGlow]">play_orb_glow.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>44</width>
+          <height>44</height>
+          <texture>play_orb.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>44</width>
+          <height>44</height>
+          <texture colordiffuse="$VAR[ColorAccent]">play_orb_accent.png</texture>
+        </control>
+        <control type="image">
+          <left>14</left>
+          <top>13</top>
+          <width>18</width>
+          <height>18</height>
+          <texture colordiffuse="$VAR[ColorAccent]">icons/play.png</texture>
+        </control>
+      </control>
+    </definition>
+  </include>
+  <include name="TravelingC2Lens">
+    <param name="id" default="250" />
+    <param name="x" default="0" />
+    <param name="y" default="0" />
+    <param name="width" default="164" />
+    <param name="height" default="64" />
+    <param name="glow_height" default="160" />
+    <param name="stride" default="180" />
+    <param name="visible" default="true" />
+    <definition>
+      <control type="group">
+        <left>$PARAM[x]</left>
+        <top>$PARAM[y]</top>
+        <width>$PARAM[width]</width>
+        <height>$PARAM[height]</height>
+        <visible>Control.HasFocus($PARAM[id]) + Integer.IsGreater(Container($PARAM[id]).NumItems,0) + [$PARAM[visible]]</visible>
+        <animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out">Visible</animation>
+        <animation effect="fade" start="100" end="0" time="150" tween="cubic" easing="out">Hidden</animation>
+        <include content="HorizontalSlideSteps">
+          <param name="id" value="$PARAM[id]" />
+          <param name="stride" value="$PARAM[stride]" />
+        </include>
+        <control type="image">
+          <left>-48</left>
+          <top>-48</top>
+          <right>-48</right>
+          <height>$PARAM[glow_height]</height>
+          <texture border="c2_glow_border" colordiffuse="$VAR[ColorFocusGlow]">c2_pill_glow.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>$PARAM[width]</width>
+          <height>$PARAM[height]</height>
+          <texture border="c2_border">c2_pill.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>$PARAM[width]</width>
+          <height>$PARAM[height]</height>
+          <texture border="c2_border" colordiffuse="$VAR[ColorAccent]">c2_pill_accent.png</texture>
+        </control>
+      </control>
+    </definition>
+  </include>
+  <include name="TravelingTabLens">
+    <param name="id" default="560" />
+    <param name="x" default="0" />
+    <param name="y" default="0" />
+    <param name="width" default="118" />
+    <param name="height" default="48" />
+    <param name="stride" default="126" />
+    <param name="visible" default="true" />
+    <definition>
+      <control type="group">
+        <left>$PARAM[x]</left>
+        <top>$PARAM[y]</top>
+        <width>$PARAM[width]</width>
+        <height>$PARAM[height]</height>
+        <visible>Control.HasFocus($PARAM[id]) + Integer.IsGreater(Container($PARAM[id]).NumItems,0) + [$PARAM[visible]]</visible>
+        <animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out">Visible</animation>
+        <animation effect="fade" start="100" end="0" time="150" tween="cubic" easing="out">Hidden</animation>
+        <include content="HorizontalSlideSteps">
+          <param name="id" value="$PARAM[id]" />
+          <param name="stride" value="$PARAM[stride]" />
+        </include>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>$PARAM[width]</width>
+          <height>$PARAM[height]</height>
+          <texture border="tab_border">tab_focus.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>$PARAM[width]</width>
+          <height>$PARAM[height]</height>
+          <texture border="tab_border" colordiffuse="$VAR[ColorAccent]">tab_focus_accent.png</texture>
+        </control>
+      </control>
+    </definition>
+  </include>
+  <include name="TravelingRowLens">
+    <param name="id" default="3" />
+    <param name="x" default="32" />
+    <param name="y" default="116" />
+    <param name="width" default="696" />
+    <param name="height" default="64" />
+    <param name="glow_height" default="160" />
+    <param name="stride" default="68" />
+    <param name="visible" default="true" />
+    <definition>
+      <control type="group">
+        <left>$PARAM[x]</left>
+        <top>$PARAM[y]</top>
+        <width>$PARAM[width]</width>
+        <height>$PARAM[height]</height>
+        <visible>Control.HasFocus($PARAM[id]) + Integer.IsGreater(Container($PARAM[id]).NumItems,0) + [$PARAM[visible]]</visible>
+        <animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out">Visible</animation>
+        <animation effect="fade" start="100" end="0" time="150" tween="cubic" easing="out">Hidden</animation>
+        <include content="VerticalSlideSteps">
+          <param name="id" value="$PARAM[id]" />
+          <param name="stride" value="$PARAM[stride]" />
+        </include>
+        <control type="image">
+          <left>-48</left>
+          <top>-48</top>
+          <right>-48</right>
+          <height>$PARAM[glow_height]</height>
+          <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>$PARAM[width]</width>
+          <height>$PARAM[height]</height>
+          <texture border="focus_border">focus_button.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>$PARAM[width]</width>
+          <height>$PARAM[height]</height>
+          <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
+        </control>
+      </control>
+    </definition>
+  </include>
+  <include name="TravelingBoardDrawerLens">
+    <param name="id" default="6012" />
+    <param name="x" default="951" />
+    <param name="y" default="229" />
+    <param name="width" default="321" />
+    <param name="height" default="86" />
+    <param name="glow_height" default="182" />
+    <param name="col_stride" default="365" />
+    <param name="row_stride" default="268" />
+    <param name="visible" default="true" />
+    <definition>
+      <control type="group">
+        <left>$PARAM[x]</left>
+        <top>$PARAM[y]</top>
+        <width>$PARAM[width]</width>
+        <height>$PARAM[height]</height>
+        <visible>Control.HasFocus($PARAM[id]) + Integer.IsGreater(Container($PARAM[id]).NumItems,0) + [$PARAM[visible]]</visible>
+        <animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out">Visible</animation>
+        <animation effect="fade" start="100" end="0" time="150" tween="cubic" easing="out">Hidden</animation>
+        <animation effect="slide" start="0,0" end="$PARAM[col_stride],0" time="240" tween="cubic" easing="out" condition="Container($PARAM[id]).Position(1) | Container($PARAM[id]).Position(3)">Conditional</animation>
+        <animation effect="slide" start="0,0" end="0,$PARAM[row_stride]" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container($PARAM[id]).Position,1)">Conditional</animation>
+        <control type="image">
+          <left>-48</left>
+          <top>-48</top>
+          <right>-48</right>
+          <height>$PARAM[glow_height]</height>
+          <texture border="drawer_glow_border" colordiffuse="$VAR[ColorFocusGlow]">drawer_glow.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>$PARAM[width]</width>
+          <height>$PARAM[height]</height>
+          <texture border="drawer_border">drawer_glass.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>$PARAM[width]</width>
+          <height>$PARAM[height]</height>
+          <texture border="drawer_border" colordiffuse="$VAR[ColorAccent]">drawer_accent.png</texture>
+        </control>
+      </control>
+    </definition>
+  </include>
+  <include name="TravelingBoardOrbLens">
+    <param name="id" default="6012" />
+    <param name="x" default="1238" />
+    <param name="y" default="218" />
+    <param name="col_stride" default="365" />
+    <param name="row_stride" default="268" />
+    <param name="visible" default="true" />
+    <definition>
+      <control type="group">
+        <left>$PARAM[x]</left>
+        <top>$PARAM[y]</top>
+        <width>44</width>
+        <height>44</height>
+        <visible>Control.HasFocus($PARAM[id]) + Integer.IsGreater(Container($PARAM[id]).NumItems,0) + [$PARAM[visible]]</visible>
+        <animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out">Visible</animation>
+        <animation effect="fade" start="100" end="0" time="150" tween="cubic" easing="out">Hidden</animation>
+        <animation effect="slide" start="0,0" end="$PARAM[col_stride],0" time="240" tween="cubic" easing="out" condition="Container($PARAM[id]).Position(1) | Container($PARAM[id]).Position(3)">Conditional</animation>
+        <animation effect="slide" start="0,0" end="0,$PARAM[row_stride]" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container($PARAM[id]).Position,1)">Conditional</animation>
+        <control type="image">
+          <left>-48</left>
+          <top>-48</top>
+          <width>140</width>
+          <height>140</height>
+          <texture colordiffuse="$VAR[ColorFocusGlow]">play_orb_glow.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>44</width>
+          <height>44</height>
+          <texture>play_orb.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>44</width>
+          <height>44</height>
+          <texture colordiffuse="$VAR[ColorAccent]">play_orb_accent.png</texture>
+        </control>
+        <control type="image">
+          <left>14</left>
+          <top>13</top>
+          <width>18</width>
+          <height>18</height>
+          <texture colordiffuse="$VAR[ColorAccent]">icons/play.png</texture>
+        </control>
+      </control>
     </definition>
   </include>
   <include name="FrostSelection">

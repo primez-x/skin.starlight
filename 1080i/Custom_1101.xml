@@ -28,12 +28,22 @@
         <font>font_heading</font>
         <textcolor>frost</textcolor>
       </control>
+      <include content="TravelingTabLens">
+        <param name="id" value="600" />
+        <param name="x" value="0" />
+        <param name="y" value="144" />
+        <param name="width" value="168" />
+        <param name="height" value="48" />
+        <param name="stride" value="176" />
+        <param name="visible" value="Control.HasFocus(600) + System.HasAddon(plugin.video.plexkodiconnect)" />
+      </include>
       <control type="list" id="600">
         <left>0</left>
         <top>144</top>
         <width>1644</width>
         <height>48</height>
         <orientation>horizontal</orientation>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <include content="HubUpNav" />
         <ondown>510</ondown>
         <include content="HubLeftNav" />
@@ -45,6 +55,7 @@
             <param name="selected" value="false" />
             <param name="width" value="168" />
             <param name="label_width" value="152" />
+            <param name="glider" value="true" />
           </include>
         </itemlayout>
         <focusedlayout width="176" height="48">
@@ -53,6 +64,7 @@
             <param name="selected" value="true" />
             <param name="width" value="168" />
             <param name="label_width" value="152" />
+            <param name="glider" value="true" />
           </include>
         </focusedlayout>
         <content>
@@ -86,7 +98,7 @@
         <height>870</height>
         <orientation>vertical</orientation>
         <itemgap>0</itemgap>
-        <scrolltime>220</scrolltime>
+        <scrolltime tween="cubic" easing="out">280</scrolltime>
         <usecontrolcoords>true</usecontrolcoords>
         <pagecontrol>6500</pagecontrol>
         <onup>600</onup>
@@ -123,13 +135,22 @@
             <font>font_heading_small</font>
             <textcolor>frost</textcolor>
           </control>
-          <control type="fixedlist" id="512">
+          <include content="TravelingDrawerLens">
+            <param name="id" value="512" />
+            <param name="x" value="4" />
+            <param name="y" value="351" />
+            <param name="width" value="181" />
+            <param name="height" value="92" />
+            <param name="glow_height" value="188" />
+            <param name="stride" value="229" />
+          </include>
+          <control type="list" id="512">
             <left>-24</left>
             <top>40</top>
             <width>1692</width>
             <height>395</height>
             <orientation>horizontal</orientation>
-            <focusposition>0</focusposition>
+            <scrolltime tween="cubic" easing="out">260</scrolltime>
             <onup>1510</onup>
             <ondown>512</ondown>
             <include content="HubLeftNav" />

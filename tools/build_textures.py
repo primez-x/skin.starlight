@@ -21,12 +21,17 @@ def rgba(rgb, alpha):
     return (*rgb, round(alpha * 255))
 
 
-def mask(size, radius, inset=0):
+def mask(size, radius, inset=0, flat_top=False):
     canvas = Image.new('L', (size[0] * SCALE, size[1] * SCALE))
-    ImageDraw.Draw(canvas).rounded_rectangle(
-        (inset * SCALE, inset * SCALE,
-         (size[0] - inset) * SCALE - 1, (size[1] - inset) * SCALE - 1),
-        radius=max(0, radius - inset) * SCALE, fill=255)
+    draw = ImageDraw.Draw(canvas)
+    x0 = inset * SCALE
+    y0 = 0 if flat_top else inset * SCALE
+    x1 = (size[0] - inset) * SCALE - 1
+    y1 = (size[1] - inset) * SCALE - 1
+    rad = max(0, radius - inset) * SCALE
+    draw.rounded_rectangle((x0, y0, x1, y1), radius=rad, fill=255)
+    if flat_top and rad > 0:
+        draw.rectangle((x0, y0, x1, y0 + rad), fill=255)
     return canvas
 
 
@@ -50,17 +55,18 @@ def glass_base(size, radius, opacity=.42):
 
 
 def glass_sheen(size, radius):
-    """Theme-neutral specular sheen, 1px hairline and curved top highlight rim."""
-    canvas = gradient(size, [(0, rgba(WHITE, .12)), (1, rgba(WHITE, .04))])
+    """Theme-neutral specular sheen, 1px hairline and curved starlight top highlight rim."""
+    canvas = gradient(size, [
+        (0, rgba((232, 243, 255), .15)), (.52, rgba(WHITE, .05)), (1, rgba(WHITE, .02))])
     shape = mask(size, radius)
     canvas.putalpha(ImageChops.multiply(canvas.getchannel('A'), shape))
     edge = ImageChops.subtract(shape, mask(size, radius, 1))
     rim = Image.new('RGBA', canvas.size, (255, 255, 255, 0))
-    rim.putalpha(edge.point(lambda a: round(a * .09)))
+    rim.putalpha(edge.point(lambda a: round(a * .12)))
     canvas = Image.alpha_composite(canvas, rim)
-    band = ImageChops.subtract(shape, mask(size, radius, 1))
+    band = ImageChops.subtract(shape, mask(size, radius, 1.25))
     top_rim = Image.new('RGBA', canvas.size)
-    ImageDraw.Draw(top_rim).rectangle((0, 0, top_rim.width, round(radius * SCALE)), fill=rgba(WHITE, .32))
+    ImageDraw.Draw(top_rim).rectangle((0, 0, top_rim.width, round(radius * SCALE)), fill=rgba((236, 246, 255), .42))
     top_rim.putalpha(ImageChops.multiply(top_rim.getchannel('A'), band))
     canvas = Image.alpha_composite(canvas, top_rim)
     return canvas.resize(size, Image.Resampling.LANCZOS)
@@ -70,23 +76,61 @@ def glass_btn_mask(size, radius, opacity=.60):
     """Single-slot pure white capsule mask for native button texturenofocus + ColorGlassBtn."""
     canvas = Image.new('RGBA', (size[0] * SCALE, size[1] * SCALE), rgba(WHITE, opacity))
     canvas = Image.alpha_composite(canvas, gradient(size, [
-        (0, rgba(WHITE, .24)), (1, rgba(WHITE, .06))]))
+        (0, rgba(WHITE, .24)), (.55, rgba(WHITE, .10)), (1, rgba(WHITE, .04))]))
     shape = mask(size, radius)
     canvas.putalpha(ImageChops.multiply(canvas.getchannel('A'), shape))
     band = ImageChops.subtract(shape, mask(size, radius, 1))
     rim = Image.new('RGBA', canvas.size)
     ImageDraw.Draw(rim).rectangle((0, 0, rim.width, rim.height), fill=rgba(WHITE, .22))
-    ImageDraw.Draw(rim).rectangle((0, 0, rim.width, round(radius * SCALE)), fill=rgba(WHITE, .56))
+    ImageDraw.Draw(rim).rectangle((0, 0, rim.width, round(radius * SCALE)), fill=rgba(WHITE, .58))
     rim.putalpha(ImageChops.multiply(rim.getchannel('A'), band))
     canvas = Image.alpha_composite(canvas, rim)
     return canvas.resize(size, Image.Resampling.LANCZOS)
 
 
-def focus_glass(size, radius):
-    """Focus G neutral smoked glass body, top specular sheen and crisp white top rim."""
-    canvas = Image.new('RGBA', (size[0] * SCALE, size[1] * SCALE), rgba((12, 12, 14), .38))
+def _accretion_glow(size, peak=.30):
+    """Pure white bottom-centered elliptical accretion glow for runtime ColorAccent tinting."""
+    w, h = size
+    low = Image.new('RGBA', (w, h))
+    pixels = low.load()
+    cx = (w - 1) / 2.0
+    rx = max(1.0, w * 0.44)
+    ry = max(1.0, h * 0.62)
+    for y in range(h):
+        dy = (h - 1 - y) / ry
+        if dy >= 1.0:
+            continue
+        for x in range(w):
+            dx = (x - cx) / rx
+            d = math.hypot(dx, dy)
+            if d < 1.0:
+                falloff = (1.0 - d) ** 1.65
+                pixels[x, y] = (255, 255, 255, round(255 * peak * falloff))
+    return low.resize((w * SCALE, h * SCALE), Image.Resampling.BICUBIC)
+
+
+def _horizon_filament(size, radius, inset_frac=.16):
+    """Hot-center bottom accretion filament along the lower edge, pure white for ColorAccent tinting."""
+    w, h = size
+    canvas = Image.new('RGBA', (w * SCALE, h * SCALE))
+    draw = ImageDraw.Draw(canvas)
+    x0 = round(w * SCALE * inset_frac)
+    x1 = round(w * SCALE * (1.0 - inset_frac))
+    span = max(1, x1 - x0)
+    bar_h = max(2, round(2.2 * SCALE))
+    y0 = h * SCALE - bar_h
+    for x in range(x0, x1):
+        t = (x - x0) / span
+        intensity = math.sin(t * math.pi) ** 1.4
+        draw.line((x, y0, x, h * SCALE - 1), fill=(255, 255, 255, round(255 * intensity)))
+    return canvas.filter(ImageFilter.GaussianBlur(1.2 * SCALE))
+
+
+def focus_glass(size, radius, body_alpha=.44):
+    """Event Horizon smoked optical glass body, cool starlight wash and crisp top specular rim."""
+    canvas = Image.new('RGBA', (size[0] * SCALE, size[1] * SCALE), rgba((14, 17, 26), body_alpha))
     canvas = Image.alpha_composite(canvas, gradient(size, [
-        (0, rgba(WHITE, .32)), (.65, rgba(WHITE, .12)), (1, rgba(WHITE, .02))]))
+        (0, rgba((232, 243, 255), .30)), (.52, rgba(WHITE, .11)), (1, rgba(WHITE, .02))]))
     shape = mask(size, radius)
     canvas.putalpha(ImageChops.multiply(canvas.getchannel('A'), shape))
     edge = ImageChops.subtract(shape, mask(size, radius, 1))
@@ -95,40 +139,61 @@ def focus_glass(size, radius):
     canvas = Image.alpha_composite(canvas, rim)
     band = ImageChops.subtract(shape, mask(size, radius, 1.5))
     top_rim = Image.new('RGBA', canvas.size)
-    ImageDraw.Draw(top_rim).rectangle((0, 0, top_rim.width, round(radius * SCALE)), fill=rgba(WHITE, .82))
+    ImageDraw.Draw(top_rim).rectangle((0, 0, top_rim.width, round(radius * SCALE)), fill=rgba((240, 248, 255), .86))
     top_rim.putalpha(ImageChops.multiply(top_rim.getchannel('A'), band))
     canvas = Image.alpha_composite(canvas, top_rim)
     return canvas.resize(size, Image.Resampling.LANCZOS)
 
 
-def focus_accent(size, radius):
-    """Focus G pure white lower glow and curved bottom rim for runtime ColorAccent tinting."""
-    canvas = gradient(size, [(0, rgba(WHITE, 0)), (.55, rgba(WHITE, 0)), (1, rgba(WHITE, .28))])
-    shape = mask(size, radius)
+def focus_accent(size, radius, glow_peak=.30, flat_top=False):
+    """Event Horizon pure white bottom accretion wash, curved lower rim and hot-center filament."""
+    shape = mask(size, radius, flat_top=flat_top)
+    canvas = _accretion_glow(size, peak=glow_peak)
     canvas.putalpha(ImageChops.multiply(canvas.getchannel('A'), shape))
-    band = ImageChops.subtract(shape, mask(size, radius, 1.5))
+    band = ImageChops.subtract(shape, mask(size, radius, 1.5, flat_top=flat_top))
     bottom_rim = Image.new('RGBA', canvas.size)
-    ImageDraw.Draw(bottom_rim).rectangle((0, (size[1] - radius) * SCALE, bottom_rim.width, bottom_rim.height),
-                                         fill=rgba(WHITE, .92))
+    ImageDraw.Draw(bottom_rim).rectangle(
+        (0, (size[1] - radius) * SCALE, bottom_rim.width, bottom_rim.height),
+        fill=rgba(WHITE, .92))
     bottom_rim.putalpha(ImageChops.multiply(bottom_rim.getchannel('A'), band))
     canvas = Image.alpha_composite(canvas, bottom_rim)
+    filament = _horizon_filament(size, radius)
+    filament.putalpha(ImageChops.multiply(filament.getchannel('A'), shape))
+    canvas = Image.alpha_composite(canvas, filament)
+    return canvas.resize(size, Image.Resampling.LANCZOS)
+
+
+def drawer_glass(size, radius):
+    """5OR-A tucked optical glass drawer: flat top edge tucked behind lifted card, rounded bottom."""
+    canvas = Image.new('RGBA', (size[0] * SCALE, size[1] * SCALE), rgba((14, 17, 28), .58))
+    canvas = Image.alpha_composite(canvas, gradient(size, [
+        (0, rgba((226, 238, 255), .16)), (.55, rgba(WHITE, .06)), (1, rgba(WHITE, .03))]))
+    shape = mask(size, radius, flat_top=True)
+    canvas.putalpha(ImageChops.multiply(canvas.getchannel('A'), shape))
+    edge = ImageChops.subtract(shape, mask(size, radius, 1, flat_top=True))
+    rim = Image.new('RGBA', canvas.size, (255, 255, 255, 0))
+    rim.putalpha(edge.point(lambda a: round(a * .22)))
+    canvas = Image.alpha_composite(canvas, rim)
     return canvas.resize(size, Image.Resampling.LANCZOS)
 
 
 def focus_btn_mask(size, radius):
-    """Single-slot smoked Focus G mask: quiet translucent interior with crisp glowing accent border."""
+    """Single-slot Event Horizon mask: quiet translucent interior with crisp top/bottom rims."""
     canvas = gradient(size, [
-        (0, rgba(WHITE, .15)), (.55, rgba(WHITE, .08)), (1, rgba(WHITE, .20))])
+        (0, rgba(WHITE, .18)), (.52, rgba(WHITE, .08)), (1, rgba(WHITE, .22))])
     shape = mask(size, radius)
     canvas.putalpha(ImageChops.multiply(canvas.getchannel('A'), shape))
     band = ImageChops.subtract(shape, mask(size, radius, 1.5))
     rim = Image.new('RGBA', canvas.size)
     draw = ImageDraw.Draw(rim)
-    draw.rectangle((0, 0, rim.width, rim.height), fill=rgba(WHITE, .30))
+    draw.rectangle((0, 0, rim.width, rim.height), fill=rgba(WHITE, .28))
     draw.rectangle((0, 0, rim.width, round(radius * SCALE)), fill=rgba(WHITE, .86))
-    draw.rectangle((0, (size[1] - radius) * SCALE, rim.width, rim.height), fill=rgba(WHITE, .94))
+    draw.rectangle((0, (size[1] - radius) * SCALE, rim.width, rim.height), fill=rgba(WHITE, .96))
     rim.putalpha(ImageChops.multiply(rim.getchannel('A'), band))
     canvas = Image.alpha_composite(canvas, rim)
+    filament = _horizon_filament(size, radius)
+    filament.putalpha(ImageChops.multiply(filament.getchannel('A'), shape))
+    canvas = Image.alpha_composite(canvas, filament)
     return canvas.resize(size, Image.Resampling.LANCZOS)
 
 
@@ -175,15 +240,15 @@ def card_focus_mask(size, radius):
     return canvas
 
 
-def glow(size, radius):
+def glow(size, radius, y_shift=12, blur=15, strength=.68, flat_top=False):
     padding = CONSTANTS['glow_padding']
     full = (size[0] + padding * 2, size[1] + padding * 2)
     silhouette = Image.new('L', (full[0] * SCALE, full[1] * SCALE))
-    silhouette.paste(mask(size, radius), (padding * SCALE, (padding + 14) * SCALE))
-    silhouette = silhouette.filter(ImageFilter.GaussianBlur(16 * SCALE))
+    silhouette.paste(mask(size, radius, flat_top=flat_top), (padding * SCALE, (padding + y_shift) * SCALE))
+    silhouette = silhouette.filter(ImageFilter.GaussianBlur(blur * SCALE))
     cutout = Image.new('L', silhouette.size)
-    cutout.paste(mask(size, radius), (padding * SCALE, padding * SCALE))
-    silhouette = ImageChops.subtract(silhouette, cutout).point(lambda a: round(a * .7))
+    cutout.paste(mask(size, radius, flat_top=flat_top), (padding * SCALE, padding * SCALE))
+    silhouette = ImageChops.subtract(silhouette, cutout).point(lambda a: round(a * strength))
     canvas = Image.new('RGBA', silhouette.size, (*WHITE, 0))
     canvas.putalpha(silhouette)
     return canvas.resize(full, Image.Resampling.LANCZOS)
@@ -361,12 +426,21 @@ def build(output):
         'player/focus_circle_glow.png': glow((68, 68), 34),
         'play_capsule.png': focus_glass((132, 50), 25),
         'play_capsule_accent.png': focus_accent((132, 50), 25),
+        'drawer_glass.png': drawer_glass((132, 88), 16),
+        'drawer_accent.png': focus_accent((132, 88), 16, glow_peak=.28, flat_top=True),
+        'drawer_glow.png': glow((132, 88), 16, y_shift=10, blur=15, strength=.68, flat_top=True),
+        'play_orb.png': focus_glass((44, 44), 22, body_alpha=.66),
+        'play_orb_accent.png': focus_accent((44, 44), 22, glow_peak=.36),
+        'play_orb_glow.png': glow((44, 44), 22, y_shift=4, blur=12, strength=.65),
+        'c2_pill.png': focus_glass((96, 64), 18, body_alpha=.54),
+        'c2_pill_accent.png': focus_accent((96, 64), 18, glow_peak=.28),
+        'c2_pill_glow.png': glow((96, 64), 18, y_shift=8, blur=14, strength=.66),
         'tab_fill.png': surface((96, 48), 22, selected=True),
         'focus_glow.png': glow((132, 64), CONSTANTS['focus_border']),
         'focus_card.png': card_focus((68, 68), CONSTANTS['card_border']),
         'focus_card_accent.png': card_focus_accent((68, 68), CONSTANTS['card_border']),
         'focus_card_mask.png': card_focus_mask((68, 68), CONSTANTS['card_border']),
-        'focus_card_glow.png': glow((68, 68), CONSTANTS['card_border']),
+        'focus_card_glow.png': glow((68, 68), CONSTANTS['card_border'], y_shift=4, blur=13, strength=.52),
         'focus_feature.png': feature_focus(),
         'focus_feature_accent.png': card_focus_accent((104, 104), 26),
         'focus_feature_glow.png': glow((104, 104), 26),

@@ -44,6 +44,43 @@
         <height>92</height>
         <texture border="transport_border">player/transport_capsule.png</texture>
       </control>
+      <!-- Single circular Traveling Lens gliding smoothly across all 7 Video OSD buttons -->
+      <control type="group">
+        <left>8</left>
+        <top>12</top>
+        <width>68</width>
+        <height>68</height>
+        <visible>ControlGroup(400).HasFocus</visible>
+        <animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out">Visible</animation>
+        <animation effect="fade" start="100" end="0" time="150" tween="cubic" easing="out">Hidden</animation>
+        <animation effect="slide" start="0,0" end="78,0" time="240" tween="cubic" easing="out" condition="Control.HasFocus(411) | Control.HasFocus(413) | Control.HasFocus(412) | Control.HasFocus(414) | Control.HasFocus(415) | Control.HasFocus(416)">Conditional</animation>
+        <animation effect="slide" start="0,0" end="78,0" time="240" tween="cubic" easing="out" condition="Control.HasFocus(413) | Control.HasFocus(412) | Control.HasFocus(414) | Control.HasFocus(415) | Control.HasFocus(416)">Conditional</animation>
+        <animation effect="slide" start="0,0" end="78,0" time="240" tween="cubic" easing="out" condition="Control.HasFocus(412) | Control.HasFocus(414) | Control.HasFocus(415) | Control.HasFocus(416)">Conditional</animation>
+        <animation effect="slide" start="0,0" end="78,0" time="240" tween="cubic" easing="out" condition="Control.HasFocus(414) | Control.HasFocus(415) | Control.HasFocus(416)">Conditional</animation>
+        <animation effect="slide" start="0,0" end="78,0" time="240" tween="cubic" easing="out" condition="Control.HasFocus(415) | Control.HasFocus(416)">Conditional</animation>
+        <animation effect="slide" start="0,0" end="78,0" time="240" tween="cubic" easing="out" condition="Control.HasFocus(416)">Conditional</animation>
+        <control type="image">
+          <left>-48</left>
+          <top>-48</top>
+          <width>164</width>
+          <height>164</height>
+          <texture colordiffuse="$VAR[ColorFocusGlow]">player/focus_circle_glow.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>68</width>
+          <height>68</height>
+          <texture>player/focus_circle.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>68</width>
+          <height>68</height>
+          <texture colordiffuse="$VAR[ColorAccent]">player/focus_circle_accent.png</texture>
+        </control>
+      </control>
       <control type="group">
         <left>8</left>
         <top>8</top>
@@ -51,6 +88,7 @@
         <height>76</height>
         <include content="PlayerButton">
           <param name="id" value="410" />
+          <param name="glider" value="true" />
           <param name="icon" value="player/subtitles.png" />
           <param name="label" value="$LOCALIZE[31220]" />
           <param name="left" value="416" />
@@ -67,6 +105,7 @@
         <height>76</height>
         <include content="PlayerButton">
           <param name="id" value="411" />
+          <param name="glider" value="true" />
           <param name="icon" value="player/rewind.png" />
           <param name="label" value="$LOCALIZE[31221]" />
           <param name="left" value="410" />
@@ -83,6 +122,7 @@
         <height>76</height>
         <include content="PlayerButton">
           <param name="id" value="413" />
+          <param name="glider" value="true" />
           <param name="icon" value="$VAR[PlayerPlayIcon]" />
           <param name="label" value="$VAR[PlayerPlayLabel]" />
           <param name="left" value="411" />
@@ -99,6 +139,7 @@
         <height>76</height>
         <include content="PlayerButton">
           <param name="id" value="412" />
+          <param name="glider" value="true" />
           <param name="icon" value="player/stop.png" />
           <param name="label" value="$LOCALIZE[31234]" />
           <param name="left" value="413" />
@@ -115,6 +156,7 @@
         <height>76</height>
         <include content="PlayerButton">
           <param name="id" value="414" />
+          <param name="glider" value="true" />
           <param name="icon" value="player/forward.png" />
           <param name="label" value="$LOCALIZE[31222]" />
           <param name="left" value="412" />
@@ -131,6 +173,7 @@
         <height>76</height>
         <include content="PlayerButton">
           <param name="id" value="415" />
+          <param name="glider" value="true" />
           <param name="icon" value="icons/speaker.png" />
           <param name="label" value="$LOCALIZE[31223]" />
           <param name="left" value="414" />
@@ -147,6 +190,7 @@
         <height>76</height>
         <include content="PlayerButton">
           <param name="id" value="416" />
+          <param name="glider" value="true" />
           <param name="icon" value="player/chapters.png" />
           <param name="label" value="$LOCALIZE[31224]" />
           <param name="left" value="415" />

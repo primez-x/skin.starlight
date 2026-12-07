@@ -138,7 +138,7 @@
           <param name="active" value="$PARAM[active] | $PARAM[selected]" />
           <param name="opacity" value="40" />
         </include>
-        <animation effect="zoom" start="100" end="110" time="180" center="$PARAM[center]" condition="$PARAM[active] + $PARAM[selected]">Conditional</animation>
+        <animation effect="zoom" start="100" end="110" time="240" tween="cubic" easing="out" center="$PARAM[center]" condition="$PARAM[active] + $PARAM[selected]">Conditional</animation>
         <include content="LibraryCardFocusGlow" condition="$PARAM[selected]">
           <param name="glow_width" value="$PARAM[glow_width]" />
           <param name="glow_height" value="$PARAM[glow_height]" />
@@ -159,45 +159,189 @@
           <param name="circle" value="$PARAM[circle]" />
           <param name="active" value="$PARAM[active]" />
         </include>
-        <include content="HomePlayCapsule" condition="$PARAM[selected] + $PARAM[playable]">
-          <param name="id" value="$PARAM[id]" />
-          <param name="selected" value="$PARAM[selected]" />
-          <param name="width" value="$PARAM[capsule_width]" />
-          <param name="y" value="$PARAM[capsule_y]" />
-        </include>
-        <include content="LibraryCardNativeCapsule" condition="$PARAM[selected]">
-          <param name="active" value="$PARAM[active]" />
-          <param name="native_capsule_y" value="$PARAM[native_capsule_y]" />
-          <param name="native_capsule_width" value="$PARAM[native_capsule_width]" />
-          <param name="native_bar_width" value="$PARAM[native_bar_width]" />
-          <param name="show_native_time" value="$PARAM[show_native_time]" />
-        </include>
+        <control type="progress">
+          <left>12</left>
+          <top>$PARAM[progress_bar_y]</top>
+          <right>12</right>
+          <height>4</height>
+          <info>ListItem.PercentPlayed</info>
+          <visible>!$PARAM[circle] + Integer.IsGreater(ListItem.PercentPlayed,0) + ![$PARAM[active] + $PARAM[selected]]</visible>
+          <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
+          <lefttexture />
+          <midtexture border="progress_border" colordiffuse="highlight">progress_frost.png</midtexture>
+          <righttexture />
+          <overlaytexture />
+        </control>
+        <control type="progress">
+          <left>12</left>
+          <top>$PARAM[progress_bar_y]</top>
+          <right>12</right>
+          <height>4</height>
+          <info>ListItem.PercentPlayed</info>
+          <visible>!$PARAM[circle] + Integer.IsGreater(ListItem.PercentPlayed,0) + $PARAM[active] + $PARAM[selected]</visible>
+          <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
+          <lefttexture />
+          <midtexture border="progress_border" colordiffuse="$VAR[ColorAccent]">progress_gold.png</midtexture>
+          <righttexture colordiffuse="$VAR[ColorFocusGlow]">progress_playhead.png</righttexture>
+          <overlaytexture />
+        </control>
       </control>
-      <control type="label">
+      <control type="group">
         <left>$PARAM[card_left]</left>
         <top>$PARAM[label_y]</top>
         <width>$PARAM[width]</width>
         <height>28</height>
-        <label>$PARAM[title]</label>
-        <font>font_label_semibold</font>
-        <textcolor>frost</textcolor>
-        <include content="InactiveRowFade">
-          <param name="active" value="$PARAM[active]" />
-          <param name="opacity" value="70" />
-        </include>
+        <visible>!$PARAM[circle]</visible>
+        <control type="label">
+          <left>14</left>
+          <top>0</top>
+          <right>14</right>
+          <height>28</height>
+          <label>$PARAM[title]</label>
+          <font>font_label_semibold</font>
+          <textcolor>FFFFFFFF</textcolor>
+          <visible>$PARAM[active] + $PARAM[selected]</visible>
+        </control>
+        <control type="label">
+          <left>14</left>
+          <top>0</top>
+          <right>14</right>
+          <height>28</height>
+          <label>$PARAM[title]</label>
+          <font>font_label_semibold</font>
+          <textcolor>frost</textcolor>
+          <visible>![$PARAM[active] + $PARAM[selected]]</visible>
+          <include content="InactiveRowFade">
+            <param name="active" value="$PARAM[active]" />
+            <param name="opacity" value="70" />
+          </include>
+        </control>
       </control>
-      <control type="label">
+      <control type="group">
         <left>$PARAM[card_left]</left>
         <top>$PARAM[detail_y]</top>
         <width>$PARAM[width]</width>
         <height>28</height>
-        <label>$PARAM[detail]</label>
-        <font>font_label_small</font>
-        <textcolor>$VAR[ColorMist]</textcolor>
-        <include content="InactiveRowFade">
-          <param name="active" value="$PARAM[active]" />
-          <param name="opacity" value="70" />
-        </include>
+        <visible>!$PARAM[circle]</visible>
+        <control type="label">
+          <left>14</left>
+          <top>0</top>
+          <right>14</right>
+          <height>28</height>
+          <label>$PARAM[detail]</label>
+          <font>font_label_small</font>
+          <textcolor>$VAR[ColorGold]</textcolor>
+          <visible>$PARAM[active] + $PARAM[selected]</visible>
+        </control>
+        <control type="label">
+          <left>14</left>
+          <top>0</top>
+          <right>14</right>
+          <height>28</height>
+          <label>$PARAM[detail]</label>
+          <font>font_label_small</font>
+          <textcolor>$VAR[ColorGold]</textcolor>
+          <visible>![$PARAM[active]] + $PARAM[selected]</visible>
+          <include content="InactiveRowFade">
+            <param name="active" value="false" />
+            <param name="opacity" value="72" />
+          </include>
+        </control>
+        <control type="label">
+          <left>14</left>
+          <top>0</top>
+          <right>14</right>
+          <height>28</height>
+          <label>$PARAM[detail]</label>
+          <font>font_label_small</font>
+          <textcolor>$VAR[ColorMist]</textcolor>
+          <visible>!$PARAM[selected]</visible>
+          <include content="InactiveRowFade">
+            <param name="active" value="$PARAM[active]" />
+            <param name="opacity" value="70" />
+          </include>
+        </control>
+      </control>
+      <control type="group">
+        <left>$PARAM[card_left]</left>
+        <top>$PARAM[label_y]</top>
+        <width>$PARAM[width]</width>
+        <height>28</height>
+        <visible>$PARAM[circle]</visible>
+        <control type="label">
+          <left>-8</left>
+          <top>0</top>
+          <right>-8</right>
+          <height>28</height>
+          <align>center</align>
+          <label>$PARAM[title]</label>
+          <font>font_label_semibold</font>
+          <textcolor>FFFFFFFF</textcolor>
+          <visible>$PARAM[active] + $PARAM[selected]</visible>
+        </control>
+        <control type="label">
+          <left>-8</left>
+          <top>0</top>
+          <right>-8</right>
+          <height>28</height>
+          <align>center</align>
+          <label>$PARAM[title]</label>
+          <font>font_label_semibold</font>
+          <textcolor>frost</textcolor>
+          <visible>![$PARAM[active] + $PARAM[selected]]</visible>
+          <include content="InactiveRowFade">
+            <param name="active" value="$PARAM[active]" />
+            <param name="opacity" value="70" />
+          </include>
+        </control>
+      </control>
+      <control type="group">
+        <left>$PARAM[card_left]</left>
+        <top>$PARAM[detail_y]</top>
+        <width>$PARAM[width]</width>
+        <height>28</height>
+        <visible>$PARAM[circle]</visible>
+        <control type="label">
+          <left>-8</left>
+          <top>0</top>
+          <right>-8</right>
+          <height>28</height>
+          <align>center</align>
+          <label>$PARAM[detail]</label>
+          <font>font_label_small</font>
+          <textcolor>$VAR[ColorGold]</textcolor>
+          <visible>$PARAM[active] + $PARAM[selected]</visible>
+        </control>
+        <control type="label">
+          <left>-8</left>
+          <top>0</top>
+          <right>-8</right>
+          <height>28</height>
+          <align>center</align>
+          <label>$PARAM[detail]</label>
+          <font>font_label_small</font>
+          <textcolor>$VAR[ColorGold]</textcolor>
+          <visible>![$PARAM[active]] + $PARAM[selected]</visible>
+          <include content="InactiveRowFade">
+            <param name="active" value="false" />
+            <param name="opacity" value="72" />
+          </include>
+        </control>
+        <control type="label">
+          <left>-8</left>
+          <top>0</top>
+          <right>-8</right>
+          <height>28</height>
+          <align>center</align>
+          <label>$PARAM[detail]</label>
+          <font>font_label_small</font>
+          <textcolor>$VAR[ColorMist]</textcolor>
+          <visible>!$PARAM[selected]</visible>
+          <include content="InactiveRowFade">
+            <param name="active" value="$PARAM[active]" />
+            <param name="opacity" value="70" />
+          </include>
+        </control>
       </control>
     </definition>
     <param name="glow_width" default="285" />
@@ -210,6 +354,7 @@
     <param name="native_capsule_width" default="160" />
     <param name="native_bar_width" default="104" />
     <param name="show_native_time" default="false" />
+    <param name="progress_bar_y" default="268" />
   </include>
   <variable name="LibraryPoster">
     <value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
@@ -490,7 +635,17 @@
         <texture border="capsule_border">glass_capsule.png</texture>
         <animation effect="slide" start="0,0" end="0,-310" time="0" condition="Control.IsVisible(4224) | Control.IsVisible(4225)">Conditional</animation>
       </control>
-      <control type="fixedlist" id="4206">
+      <include content="TravelingDrawerLens">
+        <param name="id" value="4206" />
+        <param name="x" value="5" />
+        <param name="y" value="818" />
+        <param name="width" value="220" />
+        <param name="height" value="96" />
+        <param name="glow_height" value="192" />
+        <param name="stride" value="266" />
+        <param name="visible" value="Control.IsVisible(4206) + Control.HasFocus(4206) + Integer.IsGreater(Container(4206).NumItems,0)" />
+      </include>
+      <control type="list" id="4206">
         <visible>!Container.Content(seasons)</visible>
         <left>-56</left>
         <top>540</top>
@@ -499,7 +654,6 @@
         <orientation>horizontal</orientation>
         <viewtype label="$LOCALIZE[31405]">wrap</viewtype>
         <pagecontrol>60</pagecontrol>
-        <focusposition>0</focusposition>
         <itemlayout width="266" height="390">
           <include content="LibraryCard">
             <param name="id" value="4206" />
@@ -546,7 +700,7 @@
             <param name="show_native_time" value="false" />
           </include>
         </focusedlayout>
-        <scrolltime>220</scrolltime>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup>22</onup>
         <ondown>4206</ondown>
         <include content="HubLeftNav" />
@@ -565,7 +719,17 @@
         <param name="container" value="4206" />
         <param name="visible" value="Control.IsVisible(4206)" />
       </include>
-      <control type="fixedlist" id="4207">
+      <include content="TravelingDrawerLens">
+        <param name="id" value="4207" />
+        <param name="x" value="8" />
+        <param name="y" value="820" />
+        <param name="width" value="400" />
+        <param name="height" value="96" />
+        <param name="glow_height" value="192" />
+        <param name="stride" value="456" />
+        <param name="visible" value="Control.IsVisible(4207) + Control.HasFocus(4207) + Integer.IsGreater(Container(4207).NumItems,0)" />
+      </include>
+      <control type="list" id="4207">
         <visible>!Container.Content(seasons)</visible>
         <left>-56</left>
         <top>540</top>
@@ -574,7 +738,6 @@
         <orientation>horizontal</orientation>
         <viewtype label="$LOCALIZE[31406]">wrap</viewtype>
         <pagecontrol>60</pagecontrol>
-        <focusposition>0</focusposition>
         <itemlayout width="456" height="390">
           <include content="LibraryCard">
             <param name="id" value="4207" />
@@ -621,7 +784,7 @@
             <param name="show_native_time" value="true" />
           </include>
         </focusedlayout>
-        <scrolltime>220</scrolltime>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup>22</onup>
         <ondown>4207</ondown>
         <include content="HubLeftNav" />
@@ -640,7 +803,17 @@
         <param name="container" value="4207" />
         <param name="visible" value="Control.IsVisible(4207)" />
       </include>
-      <control type="fixedlist" id="4208">
+      <include content="TravelingDrawerLens">
+        <param name="id" value="4208" />
+        <param name="x" value="4" />
+        <param name="y" value="871" />
+        <param name="width" value="181" />
+        <param name="height" value="96" />
+        <param name="glow_height" value="192" />
+        <param name="stride" value="229" />
+        <param name="visible" value="Control.IsVisible(4208) + Control.HasFocus(4208) + Integer.IsGreater(Container(4208).NumItems,0)" />
+      </include>
+      <control type="list" id="4208">
         <visible>!Container.Content(seasons)</visible>
         <left>-56</left>
         <top>540</top>
@@ -649,7 +822,6 @@
         <orientation>horizontal</orientation>
         <viewtype label="$LOCALIZE[31407]">wrap</viewtype>
         <pagecontrol>60</pagecontrol>
-        <focusposition>0</focusposition>
         <itemlayout width="229" height="440">
           <include content="LibraryCard">
             <param name="id" value="4208" />
@@ -696,7 +868,7 @@
             <param name="show_native_time" value="false" />
           </include>
         </focusedlayout>
-        <scrolltime>220</scrolltime>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup>22</onup>
         <ondown>4208</ondown>
         <include content="HubLeftNav" />
@@ -715,7 +887,17 @@
         <param name="container" value="4208" />
         <param name="visible" value="Control.IsVisible(4208)" />
       </include>
-      <control type="fixedlist" id="4209">
+      <include content="TravelingC2Lens">
+        <param name="id" value="4209" />
+        <param name="x" value="-8" />
+        <param name="y" value="820" />
+        <param name="width" value="226" />
+        <param name="height" value="68" />
+        <param name="glow_height" value="164" />
+        <param name="stride" value="274" />
+        <param name="visible" value="Control.IsVisible(4209) + Control.HasFocus(4209) + Integer.IsGreater(Container(4209).NumItems,0)" />
+      </include>
+      <control type="list" id="4209">
         <visible>!Container.Content(seasons)</visible>
         <left>-24</left>
         <top>560</top>
@@ -724,7 +906,6 @@
         <orientation>horizontal</orientation>
         <viewtype label="$LOCALIZE[31408]">wrap</viewtype>
         <pagecontrol>60</pagecontrol>
-        <focusposition>0</focusposition>
         <itemlayout width="274" height="332">
           <include content="LibraryCard">
             <param name="id" value="4209" />
@@ -767,7 +948,7 @@
             <param name="show_native_time" value="false" />
           </include>
         </focusedlayout>
-        <scrolltime>220</scrolltime>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup>22</onup>
         <ondown>4209</ondown>
         <include content="HubLeftNav" />
@@ -786,7 +967,17 @@
         <param name="container" value="4209" />
         <param name="visible" value="Control.IsVisible(4209)" />
       </include>
-      <control type="fixedlist" id="4210">
+      <include content="TravelingDrawerLens">
+        <param name="id" value="4210" />
+        <param name="x" value="10" />
+        <param name="y" value="863" />
+        <param name="width" value="468" />
+        <param name="height" value="96" />
+        <param name="glow_height" value="192" />
+        <param name="stride" value="528" />
+        <param name="visible" value="Control.IsVisible(4210) + Control.HasFocus(4210) + Integer.IsGreater(Container(4210).NumItems,0)" />
+      </include>
+      <control type="list" id="4210">
         <visible>!Container.Content(seasons)</visible>
         <left>-24</left>
         <top>560</top>
@@ -795,7 +986,6 @@
         <orientation>horizontal</orientation>
         <viewtype label="$LOCALIZE[31409]">wrap</viewtype>
         <pagecontrol>60</pagecontrol>
-        <focusposition>0</focusposition>
         <itemlayout width="528" height="397">
           <include content="LibraryCard">
             <param name="id" value="4210" />
@@ -838,7 +1028,7 @@
             <param name="show_native_time" value="true" />
           </include>
         </focusedlayout>
-        <scrolltime>220</scrolltime>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup>22</onup>
         <ondown>4210</ondown>
         <include content="HubLeftNav" />
@@ -909,7 +1099,7 @@
             <param name="show_native_time" value="true" />
           </include>
         </focusedlayout>
-        <scrolltime>220</scrolltime>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup>22</onup>
         <ondown>4211</ondown>
         <include content="HubLeftNav" />
@@ -1069,7 +1259,7 @@
             </control>
           </control>
         </focusedlayout>
-        <scrolltime>220</scrolltime>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup>22</onup>
         <ondown>4212</ondown>
         <include content="HubLeftNav" />
@@ -1265,7 +1455,7 @@
             </control>
           </control>
         </focusedlayout>
-        <scrolltime>220</scrolltime>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup>22</onup>
         <ondown>4213</ondown>
         <include content="HubLeftNav" />
@@ -1450,7 +1640,7 @@
             </control>
           </control>
         </focusedlayout>
-        <scrolltime>220</scrolltime>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup>22</onup>
         <ondown>4215</ondown>
         <include content="HubLeftNav" />
@@ -1527,7 +1717,7 @@
             <param name="show_native_time" value="false" />
           </include>
         </focusedlayout>
-        <scrolltime>220</scrolltime>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup>22</onup>
         <ondown>4200</ondown>
         <include content="HubLeftNav" />
@@ -1589,7 +1779,7 @@
             <param name="show_native_time" value="true" />
           </include>
         </focusedlayout>
-        <scrolltime>220</scrolltime>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup>22</onup>
         <ondown>4201</ondown>
         <include content="HubLeftNav" />
@@ -1651,7 +1841,7 @@
             <param name="show_native_time" value="false" />
           </include>
         </focusedlayout>
-        <scrolltime>220</scrolltime>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup>22</onup>
         <ondown>4202</ondown>
         <include content="HubLeftNav" />
@@ -1713,7 +1903,7 @@
             <param name="show_native_time" value="false" />
           </include>
         </focusedlayout>
-        <scrolltime>220</scrolltime>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup>22</onup>
         <ondown>4203</ondown>
         <include content="HubLeftNav" />
@@ -1775,7 +1965,7 @@
             <param name="show_native_time" value="true" />
           </include>
         </focusedlayout>
-        <scrolltime>220</scrolltime>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup>22</onup>
         <ondown>4204</ondown>
         <include content="HubLeftNav" />
@@ -1837,7 +2027,7 @@
             <param name="show_native_time" value="false" />
           </include>
         </focusedlayout>
-        <scrolltime>220</scrolltime>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup>22</onup>
         <ondown>4205</ondown>
         <include content="HubLeftNav" />
@@ -2101,7 +2291,7 @@
             </control>
           </control>
         </focusedlayout>
-        <scrolltime>220</scrolltime>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup>22</onup>
         <ondown>4214</ondown>
         <include content="HubLeftNav" />
@@ -2281,7 +2471,7 @@
             </control>
           </control>
         </focusedlayout>
-        <scrolltime>220</scrolltime>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup>22</onup>
         <ondown>4216</ondown>
         <include content="HubLeftNav" />
@@ -2292,7 +2482,17 @@
         <param name="container" value="4216" />
         <param name="visible" value="Control.IsVisible(4216)" />
       </include>
-      <control type="fixedlist" id="4217">
+      <include content="TravelingDrawerLens">
+        <param name="id" value="4217" />
+        <param name="x" value="5" />
+        <param name="y" value="808" />
+        <param name="width" value="220" />
+        <param name="height" value="96" />
+        <param name="glow_height" value="192" />
+        <param name="stride" value="266" />
+        <param name="visible" value="Control.IsVisible(4217) + Control.HasFocus(4217) + Integer.IsGreater(Container(4217).NumItems,0)" />
+      </include>
+      <control type="list" id="4217">
         <visible>!Container.Content(seasons)</visible>
         <left>-24</left>
         <top>550</top>
@@ -2301,7 +2501,6 @@
         <orientation>horizontal</orientation>
         <viewtype label="$LOCALIZE[31422]">wrap</viewtype>
         <pagecontrol>60</pagecontrol>
-        <focusposition>0</focusposition>
         <itemlayout width="266" height="352">
           <include content="LibraryCard">
             <param name="id" value="4217" />
@@ -2344,7 +2543,7 @@
             <param name="show_native_time" value="false" />
           </include>
         </focusedlayout>
-        <scrolltime>220</scrolltime>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup>700</onup>
         <ondown>4217</ondown>
         <include content="HubLeftNav" />
@@ -2363,7 +2562,17 @@
         <param name="container" value="4217" />
         <param name="visible" value="Control.IsVisible(4217)" />
       </include>
-      <control type="fixedlist" id="4218">
+      <include content="TravelingDrawerLens">
+        <param name="id" value="4218" />
+        <param name="x" value="8" />
+        <param name="y" value="810" />
+        <param name="width" value="400" />
+        <param name="height" value="96" />
+        <param name="glow_height" value="192" />
+        <param name="stride" value="456" />
+        <param name="visible" value="Control.IsVisible(4218) + Control.HasFocus(4218) + Integer.IsGreater(Container(4218).NumItems,0)" />
+      </include>
+      <control type="list" id="4218">
         <visible>!Container.Content(seasons)</visible>
         <left>-24</left>
         <top>550</top>
@@ -2372,7 +2581,6 @@
         <orientation>horizontal</orientation>
         <viewtype label="$LOCALIZE[31423]">wrap</viewtype>
         <pagecontrol>60</pagecontrol>
-        <focusposition>0</focusposition>
         <itemlayout width="456" height="354">
           <include content="LibraryCard">
             <param name="id" value="4218" />
@@ -2415,7 +2623,7 @@
             <param name="show_native_time" value="true" />
           </include>
         </focusedlayout>
-        <scrolltime>220</scrolltime>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup>700</onup>
         <ondown>4218</ondown>
         <include content="HubLeftNav" />
@@ -2434,7 +2642,17 @@
         <param name="container" value="4218" />
         <param name="visible" value="Control.IsVisible(4218)" />
       </include>
-      <control type="fixedlist" id="4219">
+      <include content="TravelingDrawerLens">
+        <param name="id" value="4219" />
+        <param name="x" value="4" />
+        <param name="y" value="861" />
+        <param name="width" value="181" />
+        <param name="height" value="96" />
+        <param name="glow_height" value="192" />
+        <param name="stride" value="229" />
+        <param name="visible" value="Control.IsVisible(4219) + Control.HasFocus(4219) + Integer.IsGreater(Container(4219).NumItems,0)" />
+      </include>
+      <control type="list" id="4219">
         <visible>!Container.Content(seasons)</visible>
         <left>-24</left>
         <top>550</top>
@@ -2443,7 +2661,6 @@
         <orientation>horizontal</orientation>
         <viewtype label="$LOCALIZE[31424]">wrap</viewtype>
         <pagecontrol>60</pagecontrol>
-        <focusposition>0</focusposition>
         <itemlayout width="229" height="405">
           <include content="LibraryCard">
             <param name="id" value="4219" />
@@ -2486,7 +2703,7 @@
             <param name="show_native_time" value="false" />
           </include>
         </focusedlayout>
-        <scrolltime>220</scrolltime>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup>700</onup>
         <ondown>4219</ondown>
         <include content="HubLeftNav" />
@@ -2505,7 +2722,17 @@
         <param name="container" value="4219" />
         <param name="visible" value="Control.IsVisible(4219)" />
       </include>
-      <control type="fixedlist" id="4220">
+      <include content="TravelingC2Lens">
+        <param name="id" value="4220" />
+        <param name="x" value="-8" />
+        <param name="y" value="810" />
+        <param name="width" value="226" />
+        <param name="height" value="68" />
+        <param name="glow_height" value="164" />
+        <param name="stride" value="274" />
+        <param name="visible" value="Control.IsVisible(4220) + Control.HasFocus(4220) + Integer.IsGreater(Container(4220).NumItems,0)" />
+      </include>
+      <control type="list" id="4220">
         <visible>!Container.Content(seasons)</visible>
         <left>-24</left>
         <top>550</top>
@@ -2514,7 +2741,6 @@
         <orientation>horizontal</orientation>
         <viewtype label="$LOCALIZE[31425]">wrap</viewtype>
         <pagecontrol>60</pagecontrol>
-        <focusposition>0</focusposition>
         <itemlayout width="274" height="332">
           <include content="LibraryCard">
             <param name="id" value="4220" />
@@ -2557,7 +2783,7 @@
             <param name="show_native_time" value="false" />
           </include>
         </focusedlayout>
-        <scrolltime>220</scrolltime>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup>700</onup>
         <ondown>4220</ondown>
         <include content="HubLeftNav" />
@@ -2576,7 +2802,17 @@
         <param name="container" value="4220" />
         <param name="visible" value="Control.IsVisible(4220)" />
       </include>
-      <control type="fixedlist" id="4221">
+      <include content="TravelingDrawerLens">
+        <param name="id" value="4221" />
+        <param name="x" value="10" />
+        <param name="y" value="853" />
+        <param name="width" value="468" />
+        <param name="height" value="96" />
+        <param name="glow_height" value="192" />
+        <param name="stride" value="528" />
+        <param name="visible" value="Control.IsVisible(4221) + Control.HasFocus(4221) + Integer.IsGreater(Container(4221).NumItems,0)" />
+      </include>
+      <control type="list" id="4221">
         <visible>!Container.Content(seasons)</visible>
         <left>-24</left>
         <top>550</top>
@@ -2585,7 +2821,6 @@
         <orientation>horizontal</orientation>
         <viewtype label="$LOCALIZE[31426]">wrap</viewtype>
         <pagecontrol>60</pagecontrol>
-        <focusposition>0</focusposition>
         <itemlayout width="528" height="397">
           <include content="LibraryCard">
             <param name="id" value="4221" />
@@ -2628,7 +2863,7 @@
             <param name="show_native_time" value="true" />
           </include>
         </focusedlayout>
-        <scrolltime>220</scrolltime>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup>700</onup>
         <ondown>4221</ondown>
         <include content="HubLeftNav" />
@@ -2806,7 +3041,7 @@
             </control>
           </control>
         </focusedlayout>
-        <scrolltime>220</scrolltime>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup>22</onup>
         <ondown>4222</ondown>
         <onleft>701</onleft>
@@ -2868,7 +3103,7 @@
             <param name="show_native_time" value="false" />
           </include>
         </focusedlayout>
-        <scrolltime>220</scrolltime>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup>22</onup>
         <ondown>4223</ondown>
         <onleft>701</onleft>
@@ -3038,7 +3273,7 @@
             </control>
           </control>
         </focusedlayout>
-        <scrolltime>220</scrolltime>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup>700</onup>
         <ondown>4224</ondown>
         <include content="HubLeftNav" />
@@ -3223,7 +3458,7 @@
             </control>
           </control>
         </focusedlayout>
-        <scrolltime>220</scrolltime>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup>700</onup>
         <ondown>4225</ondown>
         <include content="HubLeftNav" />
@@ -3389,12 +3624,22 @@
         <onclick>RunScript(special://skin/resources/library.py,category,701)</onclick>
       </control>
       <!-- Combined (seasons): season tabs, the selected episode's details and the selected season's episodes. -->
+      <include content="TravelingTabLens">
+        <param name="id" value="4226" />
+        <param name="x" value="0" />
+        <param name="y" value="150" />
+        <param name="width" value="142" />
+        <param name="height" value="48" />
+        <param name="stride" value="150" />
+        <param name="visible" value="Control.HasFocus(4226) + Container.Content(seasons) + Integer.IsGreater(Container(4226).NumItems,0)" />
+      </include>
       <control type="list" id="4226">
         <left>0</left>
         <top>150</top>
         <width>1600</width>
         <height>48</height>
         <orientation>horizontal</orientation>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <viewtype label="$LOCALIZE[31481]">list</viewtype>
         <visible>Container.Content(seasons)</visible>
         <onup>22</onup>
@@ -3420,22 +3665,6 @@
               <height>48</height>
               <visible>!Control.HasFocus(4226)</visible>
               <texture border="tab_border" colordiffuse="highlight">tab_fill.png</texture>
-            </control>
-            <control type="image">
-              <left>0</left>
-              <top>0</top>
-              <width>142</width>
-              <height>48</height>
-              <visible>Control.HasFocus(4226)</visible>
-              <texture border="tab_border">tab_focus.png</texture>
-            </control>
-            <control type="image">
-              <left>0</left>
-              <top>0</top>
-              <width>142</width>
-              <height>48</height>
-              <visible>Control.HasFocus(4226)</visible>
-              <texture border="tab_border" colordiffuse="$VAR[ColorAccent]">tab_focus_accent.png</texture>
             </control>
             <control type="label">
               <left>0</left>
@@ -3481,13 +3710,23 @@
           <autoscroll>false</autoscroll>
         </control>
       </control>
-      <control type="fixedlist" id="4227">
+      <include content="TravelingDrawerLens">
+        <param name="id" value="4227" />
+        <param name="x" value="8" />
+        <param name="y" value="740" />
+        <param name="width" value="400" />
+        <param name="height" value="92" />
+        <param name="glow_height" value="188" />
+        <param name="stride" value="452" />
+        <param name="visible" value="Control.IsVisible(4226) + Control.HasFocus(4227) + Integer.IsGreater(Container(4227).NumItems,0)" />
+      </include>
+      <control type="list" id="4227">
         <left>-56</left>
         <top>452</top>
         <width>1700</width>
         <height>400</height>
         <orientation>horizontal</orientation>
-        <focusposition>0</focusposition>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <visible>Control.IsVisible(4226)</visible>
         <onup>4226</onup>
         <include content="HubLeftNav">
@@ -3531,6 +3770,13 @@
         </focusedlayout>
         <onclick>RunScript(special://skin/resources/home.py,select,episode,$INFO[ListItem.DBID])</onclick>
       </control>
+      <include content="TravelingOrbLens">
+        <param name="id" value="4227" />
+        <param name="x" value="379" />
+        <param name="y" value="730" />
+        <param name="stride" value="452" />
+        <param name="visible" value="Control.IsVisible(4226) + Control.HasFocus(4227) + Integer.IsGreater(Container(4227).NumItems,0)" />
+      </include>
     </definition>
   </include>
   <include name="SearchResultCard">
@@ -3656,13 +3902,14 @@
     <param name="selected" default="false" />
     <param name="label" default="$INFO[ListItem.Label]" />
     <param name="width" default="196" />
+    <param name="glider" default="false" />
     <definition>
       <control type="image">
         <left>0</left>
         <top>0</top>
         <width>$PARAM[width]</width>
         <height>48</height>
-        <visible>Control.HasFocus($PARAM[id])</visible>
+        <visible>Control.HasFocus($PARAM[id]) + !$PARAM[glider]</visible>
         <texture border="tab_border" colordiffuse="$VAR[ColorSurface]">tab_capsule_base.png</texture>
       </control>
       <control type="image">
@@ -3670,7 +3917,7 @@
         <top>0</top>
         <width>$PARAM[width]</width>
         <height>48</height>
-        <visible>Control.HasFocus($PARAM[id])</visible>
+        <visible>Control.HasFocus($PARAM[id]) + !$PARAM[glider]</visible>
         <texture border="tab_border">tab_capsule.png</texture>
       </control>
       <control type="image">
@@ -3678,7 +3925,7 @@
         <top>0</top>
         <width>$PARAM[width]</width>
         <height>48</height>
-        <visible>Control.HasFocus($PARAM[id]) + $PARAM[selected]</visible>
+        <visible>Control.HasFocus($PARAM[id]) + $PARAM[selected] + !$PARAM[glider]</visible>
         <texture border="tab_border">tab_focus.png</texture>
       </control>
       <control type="image">
@@ -3686,7 +3933,7 @@
         <top>0</top>
         <width>$PARAM[width]</width>
         <height>48</height>
-        <visible>Control.HasFocus($PARAM[id]) + $PARAM[selected]</visible>
+        <visible>Control.HasFocus($PARAM[id]) + $PARAM[selected] + !$PARAM[glider]</visible>
         <texture border="tab_border" colordiffuse="$VAR[ColorAccent]">tab_focus_accent.png</texture>
       </control>
       <control type="image">

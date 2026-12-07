@@ -133,9 +133,9 @@
   </include>
   <include name="InfoContentMotion">
     <definition>
-      <animation effect="slide" start="0,0" end="204,0" time="220" condition="ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)">Conditional</animation>
-      <animation effect="slide" start="0,0" end="0,120" time="220" condition="Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)">Conditional</animation>
-      <animation effect="zoom" start="100" end="86" center="0,0" time="220" condition="Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)">Conditional</animation>
+      <animation effect="slide" start="0,0" end="204,0" time="240" tween="cubic" easing="out" condition="ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)">Conditional</animation>
+      <animation effect="slide" start="0,0" end="0,120" time="240" tween="cubic" easing="out" condition="Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)">Conditional</animation>
+      <animation effect="zoom" start="100" end="86" center="0,0" time="240" tween="cubic" easing="out" condition="Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)">Conditional</animation>
     </definition>
   </include>
   <include name="InfoClock">
@@ -273,6 +273,22 @@
           <top>0</top>
           <width>390</width>
           <height>64</height>
+          <visible>Control.HasFocus($PARAM[id])</visible>
+          <texture border="focus_border">focus_button.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>390</width>
+          <height>64</height>
+          <visible>Control.HasFocus($PARAM[id])</visible>
+          <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>390</width>
+          <height>64</height>
           <visible>ControlGroup(400).HasFocus + !Control.HasFocus($PARAM[id])</visible>
           <texture border="capsule_border" colordiffuse="$VAR[ColorSurface]">glass_capsule_base.png</texture>
         </control>
@@ -300,12 +316,14 @@
           <label>$PARAM[label]</label>
           <textcolor>transparent</textcolor>
           <focusedcolor>transparent</focusedcolor>
+          <texturefocus />
+          <texturenofocus />
           <onclick>$PARAM[onclick]</onclick>
           <include content="HubLeftNav">
             <param name="fallback" value="$PARAM[id]" />
           </include>
           <onright condition="Control.IsVisible($PARAM[right])">$PARAM[right]</onright>
-        <onright condition="!Control.IsVisible($PARAM[right])">$PARAM[right_alt]</onright>
+          <onright condition="!Control.IsVisible($PARAM[right])">$PARAM[right_alt]</onright>
           <include content="HubUpNav" />
           <ondown>$PARAM[down]</ondown>
         </control>
@@ -314,7 +332,16 @@
           <top>20</top>
           <width>24</width>
           <height>24</height>
+          <visible>!Control.HasFocus($PARAM[id])</visible>
           <texture colordiffuse="highlight">icons/play.png</texture>
+        </control>
+        <control type="image">
+          <left>20</left>
+          <top>20</top>
+          <width>24</width>
+          <height>24</height>
+          <visible>Control.HasFocus($PARAM[id])</visible>
+          <texture colordiffuse="$VAR[ColorAccent]">icons/play.png</texture>
         </control>
         <control type="label">
           <left>56</left>
@@ -456,7 +483,16 @@
           <top>18</top>
           <width>28</width>
           <height>28</height>
+          <visible>!Control.HasFocus($PARAM[id])</visible>
           <texture>icons/$PARAM[icon].png</texture>
+        </control>
+        <control type="image">
+          <left>18</left>
+          <top>18</top>
+          <width>28</width>
+          <height>28</height>
+          <visible>Control.HasFocus($PARAM[id])</visible>
+          <texture colordiffuse="$VAR[ColorAccent]">icons/$PARAM[icon].png</texture>
         </control>
         <control type="label">
           <left>56</left>
@@ -467,9 +503,9 @@
           <font>font_label_large</font>
           <visible>$PARAM[primary] | Control.HasFocus($PARAM[id])</visible>
         </control>
-        <animation effect="slide" start="0,0" end="160,0" time="180" condition="$PARAM[shift]">Conditional</animation>
-        <animation effect="slide" start="0,0" end="256,0" time="180" condition="$PARAM[shift_wide]">Conditional</animation>
-        <animation effect="slide" start="0,0" end="216,0" time="180" condition="$PARAM[shift_medium]">Conditional</animation>
+        <animation effect="slide" start="0,0" end="160,0" time="220" tween="cubic" easing="out" condition="$PARAM[shift]">Conditional</animation>
+        <animation effect="slide" start="0,0" end="256,0" time="220" tween="cubic" easing="out" condition="$PARAM[shift_wide]">Conditional</animation>
+        <animation effect="slide" start="0,0" end="216,0" time="220" tween="cubic" easing="out" condition="$PARAM[shift_medium]">Conditional</animation>
       </control>
     </definition>
     <param name="shift" default="false" />

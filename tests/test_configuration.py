@@ -716,7 +716,7 @@ class WidgetContractTests(unittest.TestCase):
             sizes = {(n.findtext('width'), n.findtext('height')) for n in node.iter('control') if n.get('type') == 'image'}
             with self.subTest(shape=shape):
                 self.assertIn((width, height), sizes)
-                self.assertEqual(node.get('type'), 'fixedlist')
+                self.assertEqual(node.get('type'), 'list')
 
     def test_hero_follows_the_focused_record(self):
         tree = scenario(widgets=[widget('h', 'hero', mode='adapter')]).home
@@ -764,7 +764,7 @@ class WidgetContractTests(unittest.TestCase):
         self.assertEqual(row.find('itemlayout').get('width'), '334')
         other = scenario(widgets=[widget('tv', 'row', 'poster', target='tvchannels')]).home
         generic = other.find(f".//control[@id='{slot_ids(1)['row']}']")
-        self.assertEqual(generic.get('type'), 'fixedlist')
+        self.assertEqual(generic.get('type'), 'list')
 
     def test_stored_native_tv_source_keeps_native_order_and_every_item(self):
         url = 'pvr://channels/tv/Movies/'
@@ -1355,10 +1355,10 @@ class ContractDocumentTests(unittest.TestCase):
 
     def test_candidate_versions_are_preserved_without_ambiguous_pronouns(self):
         addon = ET.parse(ROOT / 'addon.xml').getroot()
-        self.assertEqual(addon.get('version'), '2.11.0')
+        self.assertEqual(addon.get('version'), '2.12.0')
         self.assertEqual(addon.find(".//import[@addon='script.starlight']").get('version'), '2.2.0')
         news = addon.findtext('.//news')
-        self.assertEqual(news.splitlines()[0], 'v2.11.0')
+        self.assertEqual(news.splitlines()[0], 'v2.12.0')
         self.assertNotRegex(news, r'\b(?:it|its)\b')
 
 

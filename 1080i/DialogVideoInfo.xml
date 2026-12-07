@@ -221,7 +221,8 @@
         <top>580</top>
         <width>486</width>
         <height>160</height>
-        <visible>Control.HasFocus(8) | Control.HasFocus(9) | Control.HasFocus(418)</visible>
+        <visible>Control.HasFocus(8) | Control.HasFocus(9) | Control.HasFocus(418) | Control.HasFocus(420)</visible>
+        <animation effect="slide" start="0,0" end="0,-130" time="0" condition="!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + $EXP[InfoSeriesType]">Conditional</animation>
         <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
       </control>
       <control type="grouplist" id="400">
@@ -386,13 +387,30 @@
         <visible>String.IsEqual(Window.Property(Starlight.Info.Provider),true) | !$EXP[InfoSeriesType] | [$EXP[InfoSeries] + [Control.HasFocus(560) | Control.HasFocus(250)] + Integer.IsGreater(Container(250).NumItems,0)]</visible>
         <animation effect="slide" start="0,0" end="0,280" time="0" condition="$EXP[InfoSeries]">Conditional</animation>
       </control>
+      <control type="group">
+        <left>0</left>
+        <top>0</top>
+        <width>1644</width>
+        <height>1080</height>
+        <animation effect="slide" start="0,0" end="0,262" time="0" condition="$EXP[InfoSeries]">Conditional</animation>
+        <include content="TravelingC2Lens">
+          <param name="id" value="250" />
+          <param name="x" value="-12" />
+          <param name="y" value="978" />
+          <param name="width" value="164" />
+          <param name="height" value="66" />
+          <param name="glow_height" value="162" />
+          <param name="stride" value="180" />
+          <param name="visible" value="Control.HasFocus(250) + Integer.IsGreater(Container(250).NumItems,0) + !String.IsEmpty(Window.Property(Starlight.Info.Ready))" />
+        </include>
+      </control>
       <control type="list" id="250">
         <left>-24</left>
         <top>794</top>
         <width>1644</width>
         <height>250</height>
         <orientation>horizontal</orientation>
-        <focusposition>0</focusposition>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup condition="!$EXP[InfoSeries]">400</onup>
         <onup condition="$EXP[InfoSeries]">560</onup>
         <ondown>250</ondown>
@@ -417,13 +435,23 @@
         <onback>ClearProperty(Starlight.Info.Cast)</onback>
         <onback>400</onback>
       </control>
-      <control type="fixedlist" id="550">
+      <include content="TravelingDrawerLens">
+        <param name="id" value="550" />
+        <param name="x" value="8" />
+        <param name="y" value="824" />
+        <param name="width" value="368" />
+        <param name="height" value="92" />
+        <param name="glow_height" value="188" />
+        <param name="stride" value="420" />
+        <param name="visible" value="Control.HasFocus(550) + Integer.IsGreater(Container(550).NumItems,0) + !String.IsEqual(Window.Property(Starlight.Info.Provider),true) + $EXP[InfoSeriesType] + !String.IsEmpty(Window.Property(Starlight.Info.Ready)) + !String.IsEqual(Window.Property(Starlight.Info.Cast),true)" />
+      </include>
+      <control type="list" id="550">
         <left>-56</left>
         <top>552</top>
         <width>1700</width>
         <height>376</height>
         <orientation>horizontal</orientation>
-        <focusposition>0</focusposition>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup>400</onup>
         <ondown>560</ondown>
         <include content="HubLeftNav">
@@ -444,8 +472,15 @@
           </include>
         </focusedlayout>
         <onclick>RunScript(special://skin/resources/info.py,play-episode)</onclick>
-        <animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(250)">Conditional</animation>
+        <animation effect="fade" start="100" end="0" time="200" tween="cubic" easing="out" condition="Control.HasFocus(250)">Conditional</animation>
       </control>
+      <include content="TravelingOrbLens">
+        <param name="id" value="550" />
+        <param name="x" value="345" />
+        <param name="y" value="814" />
+        <param name="stride" value="420" />
+        <param name="visible" value="Control.HasFocus(550) + Integer.IsGreater(Container(550).NumItems,0) + !String.IsEqual(Window.Property(Starlight.Info.Provider),true) + $EXP[InfoSeriesType] + !String.IsEmpty(Window.Property(Starlight.Info.Ready)) + !String.IsEqual(Window.Property(Starlight.Info.Cast),true)" />
+      </include>
       <include content="EmptyInfoRow">
         <param name="label" value="$LOCALIZE[31061]" />
         <param name="visible" value="!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + $EXP[InfoSeriesType] + String.IsEqual(Window.Property(Starlight.Info.Ready),true) + !Container(550).IsUpdating + Integer.IsEqual(Container(550).NumItems,0)" />
@@ -480,12 +515,21 @@
           <visible>Control.HasFocus(560)</visible>
           <texture border="tab_border">tab_capsule.png</texture>
         </control>
+        <include content="TravelingTabLens">
+          <param name="id" value="560" />
+          <param name="x" value="0" />
+          <param name="y" value="0" />
+          <param name="width" value="118" />
+          <param name="height" value="48" />
+          <param name="stride" value="126" />
+        </include>
         <control type="list" id="560">
           <left>0</left>
           <top>0</top>
           <width>1500</width>
           <height>48</height>
           <orientation>horizontal</orientation>
+          <scrolltime tween="cubic" easing="out">260</scrolltime>
           <onup>550</onup>
           <ondown>250</ondown>
           <include content="HubLeftNav">
@@ -520,22 +564,6 @@
               <height>48</height>
               <visible>!Control.HasFocus(560) + String.IsEqual(ListItem.Property(Starlight.Season),Window.Property(Starlight.Info.Season))</visible>
               <texture border="tab_border" colordiffuse="highlight">tab_fill.png</texture>
-            </control>
-            <control type="image">
-              <left>0</left>
-              <top>0</top>
-              <width>118</width>
-              <height>48</height>
-              <visible>Control.HasFocus(560)</visible>
-              <texture border="tab_border">tab_focus.png</texture>
-            </control>
-            <control type="image">
-              <left>0</left>
-              <top>0</top>
-              <width>118</width>
-              <height>48</height>
-              <visible>Control.HasFocus(560)</visible>
-              <texture border="tab_border" colordiffuse="$VAR[ColorAccent]">tab_focus_accent.png</texture>
             </control>
             <control type="label">
               <left>0</left>

@@ -76,9 +76,9 @@
       <top>0</top>
       <width>1644</width>
       <height>1080</height>
-      <animation effect="slide" start="0,0" end="204,0" time="220" condition="ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)">Conditional</animation>
-      <animation effect="zoom" start="100" end="87.5" center="196,210" time="220" condition="ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)">Conditional</animation>
-      <animation effect="slide" start="0,0" end="-116,0" time="220" condition="Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)">Conditional</animation>
+      <animation effect="slide" start="0,0" end="204,0" time="240" tween="cubic" easing="out" condition="ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)">Conditional</animation>
+      <animation effect="zoom" start="100" end="87.5" center="196,210" time="240" tween="cubic" easing="out" condition="ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)">Conditional</animation>
+      <animation effect="slide" start="0,0" end="-116,0" time="240" tween="cubic" easing="out" condition="Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)">Conditional</animation>
       <control type="label">
         <left>0</left>
         <top>50</top>
@@ -94,7 +94,7 @@
         <height>870</height>
         <orientation>vertical</orientation>
         <itemgap>0</itemgap>
-        <scrolltime>260</scrolltime>
+        <scrolltime tween="cubic" easing="out">280</scrolltime>
         <usecontrolcoords>true</usecontrolcoords>
         <include content="HubLeftNav" />
         <include content="HubUpNav" />

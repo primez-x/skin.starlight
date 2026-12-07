@@ -53,7 +53,7 @@ WINDOW_IDS = {
                            309: 'button', 310: 'button', 311: 'label', 312: 'edit',
                            313: 'label', 314: 'label'},
     'DialogTextViewer.xml': {1: 'label', 5: 'textbox'},
-    'Custom_1103.xml': {700: 'fixedlist', 710: 'fixedlist'},
+    'Custom_1103.xml': {700: 'list', 710: 'list'},
 }
 
 

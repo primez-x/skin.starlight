@@ -144,6 +144,7 @@
     <param name="visible" default="true" />
     <param name="enable" default="true" />
     <param name="top" default="0" />
+    <param name="glider" default="false" />
     <definition>
       <control type="group">
         <left>0</left>
@@ -157,7 +158,7 @@
           <width>164</width>
           <height>164</height>
           <texture colordiffuse="$VAR[ColorFocusGlow]">player/focus_circle_glow.png</texture>
-          <visible>Control.HasFocus($PARAM[id])</visible>
+          <visible>!$PARAM[glider] + Control.HasFocus($PARAM[id])</visible>
         </control>
         <control type="image">
           <left>0</left>
@@ -165,7 +166,7 @@
           <width>68</width>
           <height>68</height>
           <texture>player/focus_circle.png</texture>
-          <visible>Control.HasFocus($PARAM[id])</visible>
+          <visible>!$PARAM[glider] + Control.HasFocus($PARAM[id])</visible>
         </control>
         <control type="image">
           <left>0</left>
@@ -173,7 +174,7 @@
           <width>68</width>
           <height>68</height>
           <texture colordiffuse="$VAR[ColorAccent]">player/focus_circle_accent.png</texture>
-          <visible>Control.HasFocus($PARAM[id])</visible>
+          <visible>!$PARAM[glider] + Control.HasFocus($PARAM[id])</visible>
         </control>
         <control type="button" id="$PARAM[id]">
           <left>0</left>
@@ -197,8 +198,17 @@
           <top>24</top>
           <width>28</width>
           <height>28</height>
+          <visible>!Control.HasFocus($PARAM[id])</visible>
           <texture>$PARAM[icon]</texture>
           <colordiffuse>$PARAM[color]</colordiffuse>
+        </control>
+        <control type="image">
+          <left>20</left>
+          <top>24</top>
+          <width>28</width>
+          <height>28</height>
+          <visible>Control.HasFocus($PARAM[id])</visible>
+          <texture colordiffuse="$VAR[ColorAccent]">$PARAM[icon]</texture>
         </control>
         <control type="image">
           <left>-14</left>
@@ -307,6 +317,43 @@
           <height>90</height>
           <texture border="transport_border">player/transport_capsule.png</texture>
         </control>
+        <!-- Single circular Traveling Lens gliding smoothly across all 7 Music OSD buttons -->
+        <control type="group">
+          <left>11</left>
+          <top>11</top>
+          <width>68</width>
+          <height>68</height>
+          <visible>ControlGroup(400).HasFocus</visible>
+          <animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out">Visible</animation>
+          <animation effect="fade" start="100" end="0" time="150" tween="cubic" easing="out">Hidden</animation>
+          <animation effect="slide" start="0,0" end="100,0" time="240" tween="cubic" easing="out" condition="Control.HasFocus(411) | Control.HasFocus(412) | Control.HasFocus(413) | Control.HasFocus(414) | Control.HasFocus(415) | Control.HasFocus(416)">Conditional</animation>
+          <animation effect="slide" start="0,0" end="78,0" time="240" tween="cubic" easing="out" condition="Control.HasFocus(412) | Control.HasFocus(413) | Control.HasFocus(414) | Control.HasFocus(415) | Control.HasFocus(416)">Conditional</animation>
+          <animation effect="slide" start="0,0" end="78,0" time="240" tween="cubic" easing="out" condition="Control.HasFocus(413) | Control.HasFocus(414) | Control.HasFocus(415) | Control.HasFocus(416)">Conditional</animation>
+          <animation effect="slide" start="0,0" end="78,0" time="240" tween="cubic" easing="out" condition="Control.HasFocus(414) | Control.HasFocus(415) | Control.HasFocus(416)">Conditional</animation>
+          <animation effect="slide" start="0,0" end="78,0" time="240" tween="cubic" easing="out" condition="Control.HasFocus(415) | Control.HasFocus(416)">Conditional</animation>
+          <animation effect="slide" start="0,0" end="100,0" time="240" tween="cubic" easing="out" condition="Control.HasFocus(416)">Conditional</animation>
+          <control type="image">
+            <left>-48</left>
+            <top>-48</top>
+            <width>164</width>
+            <height>164</height>
+            <texture colordiffuse="$VAR[ColorFocusGlow]">player/focus_circle_glow.png</texture>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>68</width>
+            <height>68</height>
+            <texture>player/focus_circle.png</texture>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>68</width>
+            <height>68</height>
+            <texture colordiffuse="$VAR[ColorAccent]">player/focus_circle_accent.png</texture>
+          </control>
+        </control>
         <control type="grouplist">
           <left>-37</left>
           <top>-41</top>
@@ -318,6 +365,7 @@
           <usecontrolcoords>true</usecontrolcoords>
           <include content="PlayerButton">
             <param name="id" value="410" />
+            <param name="glider" value="true" />
             <param name="icon" value="$VAR[PlayerHeartIcon]" />
             <param name="label" value="$LOCALIZE[31207]" />
             <param name="left" value="416" />
@@ -347,6 +395,7 @@
           </control>
           <include content="PlayerButton">
             <param name="id" value="411" />
+            <param name="glider" value="true" />
             <param name="icon" value="icons/shuffle.png" />
             <param name="label" value="$LOCALIZE[31203]" />
             <param name="left" value="410" />
@@ -359,6 +408,7 @@
           </include>
           <include content="PlayerButton">
             <param name="id" value="412" />
+            <param name="glider" value="true" />
             <param name="icon" value="player/previous.png" />
             <param name="label" value="$LOCALIZE[31204]" />
             <param name="left" value="411" />
@@ -371,6 +421,7 @@
           </include>
           <include content="PlayerButton">
             <param name="id" value="413" />
+            <param name="glider" value="true" />
             <param name="icon" value="$VAR[PlayerPlayIcon]" />
             <param name="label" value="$VAR[PlayerPlayLabel]" />
             <param name="left" value="412" />
@@ -383,6 +434,7 @@
           </include>
           <include content="PlayerButton">
             <param name="id" value="414" />
+            <param name="glider" value="true" />
             <param name="icon" value="player/next.png" />
             <param name="label" value="$LOCALIZE[31205]" />
             <param name="left" value="413" />
@@ -395,6 +447,7 @@
           </include>
           <include content="PlayerButton">
             <param name="id" value="415" />
+            <param name="glider" value="true" />
             <param name="icon" value="$VAR[PlayerRepeatIcon]" />
             <param name="label" value="$LOCALIZE[31206]" />
             <param name="left" value="414" />
@@ -421,6 +474,7 @@
           </control>
           <include content="PlayerButton">
             <param name="id" value="416" />
+            <param name="glider" value="true" />
             <param name="icon" value="icons/more.png" />
             <param name="label" value="$LOCALIZE[31208]" />
             <param name="left" value="415" />
@@ -665,9 +719,9 @@
         <top>60</top>
         <width>$PARAM[size]</width>
         <height>$PARAM[size]</height>
-        <animation effect="zoom" start="100" end="110" center="115,230" time="180" condition="$PARAM[focus] + Control.HasFocus($PARAM[row])">Conditional</animation>
-        <animation effect="fade" start="100" end="40" time="180" condition="!Control.HasFocus($PARAM[row]) + !$PARAM[focus]">Conditional</animation>
-        <animation effect="fade" start="100" end="80" time="180" condition="!Control.HasFocus($PARAM[row]) + $PARAM[focus]">Conditional</animation>
+        <animation effect="zoom" start="100" end="109" center="115,230" time="240" tween="cubic" easing="out" condition="$PARAM[focus] + Control.HasFocus($PARAM[row])">Conditional</animation>
+        <animation effect="fade" start="100" end="40" time="200" tween="cubic" easing="out" condition="!Control.HasFocus($PARAM[row]) + !$PARAM[focus]">Conditional</animation>
+        <animation effect="fade" start="100" end="80" time="200" tween="cubic" easing="out" condition="!Control.HasFocus($PARAM[row]) + $PARAM[focus]">Conditional</animation>
         <include content="QueueCardFocusGlow" condition="$PARAM[focus]">
           <param name="row" value="$PARAM[row]" />
         </include>
@@ -680,25 +734,59 @@
           <param name="row" value="$PARAM[row]" />
         </include>
       </control>
-      <control type="label">
+      <control type="group">
         <left>60</left>
         <top>304</top>
         <width>$PARAM[size]</width>
         <height>31</height>
-        <label>$INFO[ListItem.Label]</label>
-        <font>font_label_semibold</font>
-        <textcolor>frost</textcolor>
-        <animation effect="fade" start="100" end="70" time="180" condition="!Control.HasFocus($PARAM[row])">Conditional</animation>
+        <control type="label">
+          <left>14</left>
+          <top>0</top>
+          <right>14</right>
+          <height>31</height>
+          <label>$INFO[ListItem.Label]</label>
+          <font>font_label_semibold</font>
+          <textcolor>FFFFFFFF</textcolor>
+          <visible>$PARAM[focus] + Control.HasFocus($PARAM[row])</visible>
+        </control>
+        <control type="label">
+          <left>14</left>
+          <top>0</top>
+          <right>14</right>
+          <height>31</height>
+          <label>$INFO[ListItem.Label]</label>
+          <font>font_label_semibold</font>
+          <textcolor>frost</textcolor>
+          <visible>![$PARAM[focus] + Control.HasFocus($PARAM[row])]</visible>
+          <animation effect="fade" start="100" end="70" time="200" tween="cubic" easing="out" condition="!Control.HasFocus($PARAM[row])">Conditional</animation>
+        </control>
       </control>
-      <control type="label">
+      <control type="group">
         <left>60</left>
         <top>335</top>
         <width>$PARAM[size]</width>
         <height>28</height>
-        <label>$INFO[ListItem.Label2]</label>
-        <font>font_label_small</font>
-        <textcolor>$VAR[ColorMist]</textcolor>
-        <animation effect="fade" start="100" end="70" time="180" condition="!Control.HasFocus($PARAM[row])">Conditional</animation>
+        <control type="label">
+          <left>14</left>
+          <top>0</top>
+          <right>14</right>
+          <height>28</height>
+          <label>$INFO[ListItem.Label2]</label>
+          <font>font_label_small</font>
+          <textcolor>$VAR[ColorGold]</textcolor>
+          <visible>$PARAM[focus] + Control.HasFocus($PARAM[row])</visible>
+        </control>
+        <control type="label">
+          <left>14</left>
+          <top>0</top>
+          <right>14</right>
+          <height>28</height>
+          <label>$INFO[ListItem.Label2]</label>
+          <font>font_label_small</font>
+          <textcolor>$VAR[ColorMist]</textcolor>
+          <visible>![$PARAM[focus] + Control.HasFocus($PARAM[row])]</visible>
+          <animation effect="fade" start="100" end="70" time="200" tween="cubic" easing="out" condition="!Control.HasFocus($PARAM[row])">Conditional</animation>
+        </control>
       </control>
     </definition>
   </include>

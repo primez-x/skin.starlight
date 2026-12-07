@@ -273,7 +273,7 @@
             <width>300</width>
             <height>1000</height>
             <texture border="rail_border" colordiffuse="$VAR[ColorSurface]">glass_rail_base.png</texture>
-            <animation effect="zoom" start="32,100" end="100,100" time="220" center="0,0" reversible="true">Visible</animation>
+            <animation effect="zoom" start="32,100" end="100,100" time="240" tween="cubic" easing="out" center="0,0" reversible="true">Visible</animation>
             <visible>ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)</visible>
           </control>
           <control type="image">
@@ -282,8 +282,78 @@
             <width>300</width>
             <height>1000</height>
             <texture border="rail_border">glass_rail.png</texture>
-            <animation effect="zoom" start="32,100" end="100,100" time="220" center="0,0" reversible="true">Visible</animation>
+            <animation effect="zoom" start="32,100" end="100,100" time="240" tween="cubic" easing="out" center="0,0" reversible="true">Visible</animation>
             <visible>ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)</visible>
+          </control>
+          <!-- Single shared vertical Traveling Lens gliding smoothly across all Hub Rail slots -->
+          <control type="group">
+            <left>14</left>
+            <top>26</top>
+            <width>272</width>
+            <height>64</height>
+            <visible>ControlGroup(9000).HasFocus + ![Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]</visible>
+            <animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out">Visible</animation>
+            <animation effect="fade" start="100" end="0" time="150" tween="cubic" easing="out">Hidden</animation>
+            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="Control.HasFocus(902) | Control.HasFocus(921) | Control.HasFocus(922) | Control.HasFocus(923) | Control.HasFocus(924) | Control.HasFocus(925) | Control.HasFocus(926) | Control.HasFocus(927) | Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930) | Control.HasFocus(907)">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="Control.HasFocus(921) | Control.HasFocus(922) | Control.HasFocus(923) | Control.HasFocus(924) | Control.HasFocus(925) | Control.HasFocus(926) | Control.HasFocus(927) | Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930) | Control.HasFocus(907)">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="Control.HasFocus(922) | Control.HasFocus(923) | Control.HasFocus(924) | Control.HasFocus(925) | Control.HasFocus(926) | Control.HasFocus(927) | Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930) | Control.HasFocus(907)">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="Control.HasFocus(923) | Control.HasFocus(924) | Control.HasFocus(925) | Control.HasFocus(926) | Control.HasFocus(927) | Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930) | Control.HasFocus(907)">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="Control.HasFocus(924) | Control.HasFocus(925) | Control.HasFocus(926) | Control.HasFocus(927) | Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930) | Control.HasFocus(907)">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="Control.HasFocus(925) | Control.HasFocus(926) | Control.HasFocus(927) | Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930) | Control.HasFocus(907)">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="Control.HasFocus(926) | Control.HasFocus(927) | Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930) | Control.HasFocus(907)">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="Control.HasFocus(927) | Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930) | Control.HasFocus(907)">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="Control.HasFocus(928) | Control.HasFocus(929) | Control.HasFocus(930) | Control.HasFocus(907)">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="Control.HasFocus(929) | Control.HasFocus(930) | Control.HasFocus(907)">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,70" time="240" tween="cubic" easing="out" condition="Control.HasFocus(930) | Control.HasFocus(907)">Conditional</animation>
+            <animation effect="slide" start="0,0" end="0,114" time="240" tween="cubic" easing="out" condition="Control.HasFocus(907)">Conditional</animation>
+            <control type="image">
+              <left>-48</left>
+              <top>-48</top>
+              <width>368</width>
+              <height>160</height>
+              <visible>!Skin.String(Hub.Navigation,icons)</visible>
+              <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
+            </control>
+            <control type="image">
+              <left>-48</left>
+              <top>-48</top>
+              <width>164</width>
+              <height>160</height>
+              <visible>Skin.String(Hub.Navigation,icons)</visible>
+              <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>272</width>
+              <height>64</height>
+              <visible>!Skin.String(Hub.Navigation,icons)</visible>
+              <texture border="focus_border">focus_button.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>272</width>
+              <height>64</height>
+              <visible>!Skin.String(Hub.Navigation,icons)</visible>
+              <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>68</width>
+              <height>64</height>
+              <visible>Skin.String(Hub.Navigation,icons)</visible>
+              <texture border="focus_border">focus_button.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>68</width>
+              <height>64</height>
+              <visible>Skin.String(Hub.Navigation,icons)</visible>
+              <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
+            </control>
           </control>
           <include content="HubRailItem">
             <param name="y" value="26" />
@@ -744,7 +814,7 @@
           <top>14</top>
           <width>22</width>
           <height>22</height>
-          <texture colordiffuse="highlight">icons/play.png</texture>
+          <texture colordiffuse="$VAR[ColorAccent]">icons/play.png</texture>
         </control>
         <control type="label">
           <left>48</left>
@@ -995,7 +1065,7 @@
           <param name="active" value="$PARAM[active] | $PARAM[selected]" />
           <param name="opacity" value="40" />
         </include>
-        <animation effect="zoom" start="100" end="110" time="180" condition="Control.HasFocus($PARAM[id]) + $PARAM[selected]" center="$PARAM[center]">Conditional</animation>
+        <animation effect="zoom" start="100" end="110" time="240" tween="cubic" easing="out" condition="Control.HasFocus($PARAM[id]) + $PARAM[selected]" center="$PARAM[center]">Conditional</animation>
         <include content="HomeCardFocusGlow" condition="$PARAM[selected]">
           <param name="id" value="$PARAM[id]" />
           <param name="glow_width" value="$PARAM[glow_width]" />
@@ -1011,14 +1081,6 @@
           <aspectratio scalediffuse="false">scale</aspectratio>
           <texture background="true" diffuse="$PARAM[mask]">$PARAM[art]</texture>
         </control>
-        <include content="HomeCardFocusShade" condition="$PARAM[selected]">
-          <param name="id" value="$PARAM[id]" />
-          <param name="width" value="$PARAM[width]" />
-          <param name="height" value="$PARAM[height]" />
-          <param name="mask" value="$PARAM[mask]" />
-          <param name="feature" value="$PARAM[feature]" />
-          <param name="circle" value="$PARAM[circle]" />
-        </include>
         <control type="image">
           <left>0</left>
           <top>0</top>
@@ -1090,13 +1152,6 @@
         <include content="HomeCardLandingGlint" condition="$PARAM[selected] + $PARAM[feature]">
           <param name="id" value="$PARAM[id]" />
         </include>
-        <include content="HomePlayCapsule" condition="$PARAM[selected] + !$PARAM[feature] + $PARAM[playable]">
-          <param name="id" value="$PARAM[id]" />
-          <param name="y" value="$PARAM[capsule_y]" />
-          <param name="width" value="$PARAM[capsule]" />
-          <param name="selected" value="$PARAM[selected]" />
-          <param name="compact" value="$PARAM[compact]" />
-        </include>
         <control type="progress">
           <left>14</left>
           <top>$PARAM[progress_y]</top>
@@ -1110,33 +1165,176 @@
           <righttexture />
           <overlaytexture />
         </control>
+        <control type="progress">
+          <left>14</left>
+          <top>$PARAM[progress_y]</top>
+          <width>$PARAM[capsule]</width>
+          <height>5</height>
+          <info>$PARAM[progress]</info>
+          <visible>Integer.IsGreater($PARAM[progress],0) + Control.HasFocus($PARAM[id]) + $PARAM[selected] + !$PARAM[feature]</visible>
+          <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
+          <lefttexture />
+          <midtexture border="progress_border" colordiffuse="$VAR[ColorAccent]">progress_gold.png</midtexture>
+          <righttexture colordiffuse="$VAR[ColorFocusGlow]">progress_playhead.png</righttexture>
+          <overlaytexture />
+        </control>
       </control>
-      <control type="label">
+      <control type="group">
         <left>$PARAM[x]</left>
         <top>$PARAM[label_y]</top>
         <width>$PARAM[width]</width>
-        <height>28</height>
-        <label>$PARAM[title]</label>
-        <font>font_label_semibold</font>
-        <visible>!$PARAM[feature]</visible>
-        <include content="InactiveRowFade">
-          <param name="active" value="$PARAM[active]" />
-          <param name="opacity" value="70" />
-        </include>
+        <height>58</height>
+        <visible>!$PARAM[feature] + !$PARAM[circle]</visible>
+        <control type="label">
+          <left>14</left>
+          <top>0</top>
+          <right>14</right>
+          <height>28</height>
+          <label>$PARAM[title]</label>
+          <font>font_label_semibold</font>
+          <textcolor>FFFFFFFF</textcolor>
+          <visible>Control.HasFocus($PARAM[id]) + $PARAM[selected]</visible>
+        </control>
+        <control type="label">
+          <left>14</left>
+          <top>0</top>
+          <right>14</right>
+          <height>28</height>
+          <label>$PARAM[title]</label>
+          <font>font_label_semibold</font>
+          <textcolor>frost</textcolor>
+          <visible>![Control.HasFocus($PARAM[id]) + $PARAM[selected]]</visible>
+          <include content="InactiveRowFade">
+            <param name="active" value="$PARAM[active]" />
+            <param name="opacity" value="70" />
+          </include>
+        </control>
       </control>
-      <control type="label">
+      <control type="group">
         <left>$PARAM[x]</left>
         <top>$PARAM[detail_y]</top>
         <width>$PARAM[width]</width>
         <height>28</height>
-        <label>$PARAM[detail]</label>
-        <font>font_label_small</font>
-        <visible>!$PARAM[feature]</visible>
-        <include content="InactiveRowFade">
-          <param name="active" value="$PARAM[active]" />
-          <param name="opacity" value="70" />
-        </include>
-        <textcolor>$VAR[ColorMist]</textcolor>
+        <visible>!$PARAM[feature] + !$PARAM[circle]</visible>
+        <control type="label">
+          <left>14</left>
+          <top>0</top>
+          <right>14</right>
+          <height>28</height>
+          <label>$PARAM[detail]</label>
+          <font>font_label_small</font>
+          <textcolor>$VAR[ColorGold]</textcolor>
+          <visible>Control.HasFocus($PARAM[id]) + $PARAM[selected]</visible>
+        </control>
+        <control type="label">
+          <left>14</left>
+          <top>0</top>
+          <right>14</right>
+          <height>28</height>
+          <label>$PARAM[detail]</label>
+          <font>font_label_small</font>
+          <textcolor>$VAR[ColorGold]</textcolor>
+          <visible>!Control.HasFocus($PARAM[id]) + $PARAM[selected]</visible>
+          <include content="InactiveRowFade">
+            <param name="active" value="false" />
+            <param name="opacity" value="72" />
+          </include>
+        </control>
+        <control type="label">
+          <left>14</left>
+          <top>0</top>
+          <right>14</right>
+          <height>28</height>
+          <label>$PARAM[detail]</label>
+          <font>font_label_small</font>
+          <textcolor>$VAR[ColorMist]</textcolor>
+          <visible>!$PARAM[selected]</visible>
+          <include content="InactiveRowFade">
+            <param name="active" value="$PARAM[active]" />
+            <param name="opacity" value="70" />
+          </include>
+        </control>
+      </control>
+      <control type="group">
+        <left>$PARAM[x]</left>
+        <top>$PARAM[label_y]</top>
+        <width>$PARAM[width]</width>
+        <height>28</height>
+        <visible>!$PARAM[feature] + $PARAM[circle]</visible>
+        <control type="label">
+          <left>-8</left>
+          <top>0</top>
+          <right>-8</right>
+          <height>28</height>
+          <align>center</align>
+          <label>$PARAM[title]</label>
+          <font>font_label_semibold</font>
+          <textcolor>FFFFFFFF</textcolor>
+          <visible>Control.HasFocus($PARAM[id]) + $PARAM[selected]</visible>
+        </control>
+        <control type="label">
+          <left>-8</left>
+          <top>0</top>
+          <right>-8</right>
+          <height>28</height>
+          <align>center</align>
+          <label>$PARAM[title]</label>
+          <font>font_label_semibold</font>
+          <textcolor>frost</textcolor>
+          <visible>![Control.HasFocus($PARAM[id]) + $PARAM[selected]]</visible>
+          <include content="InactiveRowFade">
+            <param name="active" value="$PARAM[active]" />
+            <param name="opacity" value="70" />
+          </include>
+        </control>
+      </control>
+      <control type="group">
+        <left>$PARAM[x]</left>
+        <top>$PARAM[detail_y]</top>
+        <width>$PARAM[width]</width>
+        <height>28</height>
+        <visible>!$PARAM[feature] + $PARAM[circle]</visible>
+        <control type="label">
+          <left>-8</left>
+          <top>0</top>
+          <right>-8</right>
+          <height>28</height>
+          <align>center</align>
+          <label>$PARAM[detail]</label>
+          <font>font_label_small</font>
+          <textcolor>$VAR[ColorGold]</textcolor>
+          <visible>Control.HasFocus($PARAM[id]) + $PARAM[selected]</visible>
+        </control>
+        <control type="label">
+          <left>-8</left>
+          <top>0</top>
+          <right>-8</right>
+          <height>28</height>
+          <align>center</align>
+          <label>$PARAM[detail]</label>
+          <font>font_label_small</font>
+          <textcolor>$VAR[ColorGold]</textcolor>
+          <visible>!Control.HasFocus($PARAM[id]) + $PARAM[selected]</visible>
+          <include content="InactiveRowFade">
+            <param name="active" value="false" />
+            <param name="opacity" value="72" />
+          </include>
+        </control>
+        <control type="label">
+          <left>-8</left>
+          <top>0</top>
+          <right>-8</right>
+          <height>28</height>
+          <align>center</align>
+          <label>$PARAM[detail]</label>
+          <font>font_label_small</font>
+          <textcolor>$VAR[ColorMist]</textcolor>
+          <visible>!$PARAM[selected]</visible>
+          <include content="InactiveRowFade">
+            <param name="active" value="$PARAM[active]" />
+            <param name="opacity" value="70" />
+          </include>
+        </control>
       </control>
     </definition>
     <param name="compact" default="false" />
@@ -1314,6 +1512,11 @@
         <param name="glow_height" value="336" />
         <param name="compact" value="true" />
         <param name="progress_y" value="222" />
+        <param name="drawer_x" value="3" />
+        <param name="drawer_y" value="308" />
+        <param name="drawer_width" value="154" />
+        <param name="orb_x" value="115" />
+        <param name="orb_y" value="298" />
       </include>
     </definition>
   </include>
@@ -1368,6 +1571,11 @@
         <param name="glow_height" value="328" />
         <param name="compact" value="false" />
         <param name="progress_y" value="214" />
+        <param name="drawer_x" value="8" />
+        <param name="drawer_y" value="300" />
+        <param name="drawer_width" value="400" />
+        <param name="orb_x" value="379" />
+        <param name="orb_y" value="290" />
       </include>
     </definition>
   </include>
@@ -1422,6 +1630,11 @@
         <param name="glow_height" value="326" />
         <param name="compact" value="false" />
         <param name="progress_y" value="212" />
+        <param name="drawer_x" value="5" />
+        <param name="drawer_y" value="298" />
+        <param name="drawer_width" value="220" />
+        <param name="orb_x" value="186" />
+        <param name="orb_y" value="288" />
       </include>
     </definition>
   </include>
@@ -1820,6 +2033,16 @@
             <param name="onclick" value="$PARAM[onclick_provider]" />
           </include>
         </control>
+        <include content="TravelingBoardDrawerLens">
+          <param name="id" value="$PARAM[tiles]" />
+          <param name="x" value="951" />
+          <param name="y" value="229" />
+          <param name="width" value="321" />
+          <param name="height" value="84" />
+          <param name="glow_height" value="180" />
+          <param name="col_stride" value="365" />
+          <param name="row_stride" value="268" />
+        </include>
         <control type="panel" id="$PARAM[tiles]">
           <left>920</left>
           <top>12</top>
@@ -1835,7 +2058,7 @@
             <param name="target" value="$PARAM[up]" />
           </include>
           <ondown>$PARAM[down]</ondown>
-          <scrolltime>220</scrolltime>
+          <scrolltime tween="cubic" easing="out">260</scrolltime>
           <onfocus>SetProperty(Starlight.Container,$PARAM[tiles],home)</onfocus>
           <onback>9000</onback>
           <content target="$PARAM[target]" browse="never">$PARAM[tiles_url]$PARAM[source]$PARAM[tiles_part]</content>
@@ -1870,6 +2093,13 @@
             <param name="onclick" value="$PARAM[onclick_provider]" />
           </include>
         </control>
+        <include content="TravelingBoardOrbLens" condition="$PARAM[playable]">
+          <param name="id" value="$PARAM[tiles]" />
+          <param name="x" value="1238" />
+          <param name="y" value="219" />
+          <param name="col_stride" value="365" />
+          <param name="row_stride" value="268" />
+        </include>
         <include content="HomeEmptyState">
           <param name="container" value="$PARAM[feature]" />
           <param name="empty" value="$PARAM[empty]" />
@@ -1995,13 +2225,21 @@
           <label>$INFO[Container($PARAM[row]).ListItem.$PARAM[time_label]]</label>
           <font>font_body</font>
         </control>
-        <control type="fixedlist" id="$PARAM[row]">
+        <include content="TravelingDrawerLens">
+          <param name="id" value="$PARAM[row]" />
+          <param name="x" value="8" />
+          <param name="y" value="590" />
+          <param name="width" value="400" />
+          <param name="height" value="92" />
+          <param name="glow_height" value="188" />
+          <param name="stride" value="456" />
+        </include>
+        <control type="list" id="$PARAM[row]">
           <left>-24</left>
           <top>330</top>
           <width>1692</width>
           <height>352</height>
           <orientation>horizontal</orientation>
-          <focusposition>0</focusposition>
           <include content="HubLeftNav">
             <param name="fallback" value="$PARAM[row]" />
           </include>
@@ -2013,7 +2251,7 @@
             <param name="target" value="$PARAM[up]" />
           </include>
           <ondown>$PARAM[down]</ondown>
-          <scrolltime>220</scrolltime>
+          <scrolltime tween="cubic" easing="out">260</scrolltime>
           <onfocus>SetProperty(Starlight.Container,$PARAM[row],home)</onfocus>
           <onback>9000</onback>
           <content target="$PARAM[target]" browse="never">$PARAM[row_url]$PARAM[source]$PARAM[row_part]</content>
@@ -2070,6 +2308,12 @@
             <param name="onclick" value="$PARAM[onclick_provider]" />
           </include>
         </control>
+        <include content="TravelingOrbLens" condition="$PARAM[playable]">
+          <param name="id" value="$PARAM[row]" />
+          <param name="x" value="379" />
+          <param name="y" value="580" />
+          <param name="stride" value="456" />
+        </include>
         <include content="HomeEmptyState">
           <param name="container" value="$PARAM[row]" />
           <param name="empty" value="$PARAM[empty]" />
@@ -2112,13 +2356,21 @@
           <label>$PARAM[label]</label>
           <font>font_heading_small</font>
         </control>
-        <control type="fixedlist" id="$PARAM[row]">
+        <include content="TravelingDrawerLens">
+          <param name="id" value="$PARAM[row]" />
+          <param name="x" value="$PARAM[drawer_x]" />
+          <param name="y" value="$PARAM[drawer_y]" />
+          <param name="width" value="$PARAM[drawer_width]" />
+          <param name="height" value="92" />
+          <param name="glow_height" value="188" />
+          <param name="stride" value="$PARAM[stride]" />
+        </include>
+        <control type="list" id="$PARAM[row]">
           <left>-24</left>
           <top>40</top>
           <width>1692</width>
           <height>$PARAM[container_height]</height>
           <orientation>horizontal</orientation>
-          <focusposition>0</focusposition>
           <include content="HubLeftNav">
             <param name="fallback" value="$PARAM[row]" />
           </include>
@@ -2130,7 +2382,7 @@
             <param name="target" value="$PARAM[up]" />
           </include>
           <ondown>$PARAM[down]</ondown>
-          <scrolltime>220</scrolltime>
+          <scrolltime tween="cubic" easing="out">260</scrolltime>
           <onfocus>SetProperty(Starlight.Container,$PARAM[row],home)</onfocus>
           <onback>9000</onback>
           <content target="$PARAM[target]" browse="never">$PARAM[row_url]$PARAM[source]$PARAM[row_part]</content>
@@ -2189,6 +2441,12 @@
             <param name="onclick" value="$PARAM[onclick_provider]" />
           </include>
         </control>
+        <include content="TravelingOrbLens" condition="$PARAM[playable]">
+          <param name="id" value="$PARAM[row]" />
+          <param name="x" value="$PARAM[orb_x]" />
+          <param name="y" value="$PARAM[orb_y]" />
+          <param name="stride" value="$PARAM[stride]" />
+        </include>
         <include content="HomeEmptyState">
           <param name="container" value="$PARAM[row]" />
           <param name="empty" value="$PARAM[empty]" />
@@ -2238,6 +2496,11 @@
     <param name="glow_height" default="328" />
     <param name="compact" default="false" />
     <param name="progress_y" default="214" />
+    <param name="drawer_x" default="8" />
+    <param name="drawer_y" default="300" />
+    <param name="drawer_width" default="400" />
+    <param name="orb_x" default="379" />
+    <param name="orb_y" default="290" />
   </include>
   <include name="HubRailItem">
     <param name="visible" default="true" />
@@ -2251,28 +2514,12 @@
         <width>272</width>
         <height>64</height>
         <control type="image">
-          <left>-48</left>
-          <top>-48</top>
-          <width>368</width>
-          <height>160</height>
-          <visible>Control.HasFocus($PARAM[id]) + [ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
-          <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
-        </control>
-        <control type="image">
-          <left>-48</left>
-          <top>-48</top>
-          <width>164</width>
-          <height>160</height>
-          <visible>Control.HasFocus($PARAM[id]) + ![ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
-          <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
-        </control>
-        <control type="image">
           <left>0</left>
           <top>0</top>
           <width>68</width>
           <height>64</height>
           <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
-          <visible>[$PARAM[active]] + ![ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
+          <visible>[$PARAM[active]] + !Control.HasFocus($PARAM[id]) + ![ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
         </control>
         <control type="image">
           <left>0</left>
@@ -2280,49 +2527,24 @@
           <width>272</width>
           <height>64</height>
           <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
-          <visible>[$PARAM[active]] + [ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
-          <animation effect="fade" start="0" end="100" time="160">Visible</animation>
-        </control>
-        <control type="image">
-          <left>0</left>
-          <top>0</top>
-          <width>68</width>
-          <height>64</height>
-          <texture border="focus_border">focus_button.png</texture>
-          <visible>[Control.HasFocus($PARAM[id])] + ![ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
-        </control>
-        <control type="image">
-          <left>0</left>
-          <top>0</top>
-          <width>68</width>
-          <height>64</height>
-          <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
-          <visible>[Control.HasFocus($PARAM[id])] + ![ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
-        </control>
-        <control type="image">
-          <left>0</left>
-          <top>0</top>
-          <width>272</width>
-          <height>64</height>
-          <texture border="focus_border">focus_button.png</texture>
-          <visible>[Control.HasFocus($PARAM[id])] + [ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
-          <animation effect="fade" start="0" end="100" time="160">Visible</animation>
-        </control>
-        <control type="image">
-          <left>0</left>
-          <top>0</top>
-          <width>272</width>
-          <height>64</height>
-          <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
-          <visible>[Control.HasFocus($PARAM[id])] + [ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
-          <animation effect="fade" start="0" end="100" time="160">Visible</animation>
+          <visible>[$PARAM[active]] + !Control.HasFocus($PARAM[id]) + [ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
+          <animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out">Visible</animation>
         </control>
         <control type="image">
           <left>21</left>
           <top>19</top>
           <width>26</width>
           <height>26</height>
+          <visible>!Control.HasFocus($PARAM[id])</visible>
           <texture>$PARAM[icon]</texture>
+        </control>
+        <control type="image">
+          <left>21</left>
+          <top>19</top>
+          <width>26</width>
+          <height>26</height>
+          <visible>Control.HasFocus($PARAM[id])</visible>
+          <texture colordiffuse="$VAR[ColorAccent]">$PARAM[icon]</texture>
         </control>
         <control type="label">
           <left>64</left>
@@ -2332,7 +2554,7 @@
           <label>$PARAM[label]</label>
           <font>font_label_large</font>
           <visible>ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)</visible>
-          <animation effect="slide" start="-18,0" end="0,0" time="220" condition="ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)">Conditional</animation>
+          <animation effect="slide" start="-18,0" end="0,0" time="240" tween="cubic" easing="out" condition="ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)">Conditional</animation>
         </control>
         <control type="button" id="$PARAM[id]">
           <left>0</left>

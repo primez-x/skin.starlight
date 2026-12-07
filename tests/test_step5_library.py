@@ -183,7 +183,7 @@ class LibraryTests(unittest.TestCase):
         for identity in range(1510, 1520):
             group = page.find(f".//control[@id='{identity}']")
             heading = group.find("control[@type='label']")
-            row = group.find("control[@type='fixedlist']")
+            row = group.find("control[@type='list']")
             self.assertGreaterEqual(int(row.findtext('top')) + poster_art_top - int(heading.findtext('height')), 40)
 
     def test_provider_info_has_one_primary_and_one_cast_action(self):

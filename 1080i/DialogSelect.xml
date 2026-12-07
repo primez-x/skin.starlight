@@ -31,6 +31,24 @@
         <textcolor>$VAR[ColorMist]</textcolor>
         <align>right</align>
       </control>
+      <include content="TravelingRowLens">
+        <param name="id" value="3" />
+        <param name="x" value="32" />
+        <param name="y" value="116" />
+        <param name="width" value="696" />
+        <param name="height" value="64" />
+        <param name="glow_height" value="160" />
+        <param name="stride" value="68" />
+      </include>
+      <include content="TravelingRowLens">
+        <param name="id" value="6" />
+        <param name="x" value="32" />
+        <param name="y" value="116" />
+        <param name="width" value="696" />
+        <param name="height" value="64" />
+        <param name="glow_height" value="160" />
+        <param name="stride" value="68" />
+      </include>
       <control type="list" id="3">
         <left>-16</left>
         <top>116</top>
@@ -47,6 +65,7 @@
             <param name="width" value="696" />
             <param name="detailed" value="false" />
             <param name="check_x" value="650" />
+            <param name="glider" value="true" />
           </include>
         </itemlayout>
         <focusedlayout width="792" height="68">
@@ -56,6 +75,7 @@
             <param name="width" value="696" />
             <param name="detailed" value="false" />
             <param name="check_x" value="650" />
+            <param name="glider" value="true" />
           </include>
         </focusedlayout>
       </control>
@@ -75,6 +95,7 @@
             <param name="width" value="696" />
             <param name="detailed" value="true" />
             <param name="check_x" value="650" />
+            <param name="glider" value="true" />
           </include>
         </itemlayout>
         <focusedlayout width="792" height="68">
@@ -84,6 +105,7 @@
             <param name="width" value="696" />
             <param name="detailed" value="true" />
             <param name="check_x" value="650" />
+            <param name="glider" value="true" />
           </include>
         </focusedlayout>
       </control>

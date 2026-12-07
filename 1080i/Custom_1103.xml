@@ -109,13 +109,23 @@
           <param name="right" value="703" />
         </include>
       </control>
-      <control type="fixedlist" id="700">
+      <include content="TravelingDrawerLens">
+        <param name="id" value="700" />
+        <param name="x" value="4" />
+        <param name="y" value="919" />
+        <param name="width" value="181" />
+        <param name="height" value="92" />
+        <param name="glow_height" value="188" />
+        <param name="stride" value="229" />
+        <param name="visible" value="Control.HasFocus(700) + Integer.IsGreater(Container(700).NumItems,0) + String.IsEqual(Window.Property(Starlight.Person.Tab),library)" />
+      </include>
+      <control type="list" id="700">
         <left>-24</left>
         <top>608</top>
         <width>1644</width>
         <height>410</height>
         <orientation>horizontal</orientation>
-        <focusposition>0</focusposition>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup>701</onup>
         <ondown>700</ondown>
         <include content="HubLeftNav">
@@ -146,13 +156,23 @@
         <param name="x" value="0" />
         <param name="y" value="656" />
       </include>
-      <control type="fixedlist" id="710">
+      <include content="TravelingDrawerLens">
+        <param name="id" value="710" />
+        <param name="x" value="4" />
+        <param name="y" value="919" />
+        <param name="width" value="181" />
+        <param name="height" value="92" />
+        <param name="glow_height" value="188" />
+        <param name="stride" value="229" />
+        <param name="visible" value="Control.HasFocus(710) + Integer.IsGreater(Container(710).NumItems,0) + String.IsEqual(Window.Property(Starlight.Person.Tab),credits)" />
+      </include>
+      <control type="list" id="710">
         <left>-24</left>
         <top>608</top>
         <width>1644</width>
         <height>410</height>
         <orientation>horizontal</orientation>
-        <focusposition>0</focusposition>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup>702</onup>
         <ondown>710</ondown>
         <include content="HubLeftNav">
@@ -182,13 +202,23 @@
         <param name="x" value="0" />
         <param name="y" value="656" />
       </include>
-      <control type="fixedlist" id="720">
+      <include content="TravelingDrawerLens">
+        <param name="id" value="720" />
+        <param name="x" value="4" />
+        <param name="y" value="919" />
+        <param name="width" value="181" />
+        <param name="height" value="92" />
+        <param name="glow_height" value="188" />
+        <param name="stride" value="229" />
+        <param name="visible" value="Control.HasFocus(720) + Integer.IsGreater(Container(720).NumItems,0) + String.IsEqual(Window.Property(Starlight.Person.Tab),images)" />
+      </include>
+      <control type="list" id="720">
         <left>-24</left>
         <top>608</top>
         <width>1644</width>
         <height>410</height>
         <orientation>horizontal</orientation>
-        <focusposition>0</focusposition>
+        <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup>703</onup>
         <ondown>720</ondown>
         <include content="HubLeftNav">
