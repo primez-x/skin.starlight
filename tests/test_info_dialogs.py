@@ -491,6 +491,18 @@ class EpisodeSeriesViewTests(unittest.TestCase):
         home = (ROOT / 'resources/home.py').read_text()
         self.assertIn("tag.setPlot(row.get('plot', ''))", home)
 
+    def test_series_actions_have_no_shuffle_and_watched_leads_to_the_rail(self):
+        """A TV page never offers shuffle; Watched is the first action, so Left reaches the rail."""
+        dialog = (ROOT / '1080i/DialogVideoInfo.xml').read_text()
+        self.assertNotIn('shuffle', dialog)
+        self.assertNotIn('Control.HasFocus(402)', dialog)
+        self.assertNotIn("'shuffle'", (ROOT / 'resources/info.py').read_text())
+        includes = (ROOT / '1080i/Includes_Info.xml').read_text()
+        left = re.search(r'<variable name="InfoWatchedLeft">(.*?)</variable>', includes, re.S).group(1)
+        self.assertIn('$EXP[InfoSeriesType] + ![Skin.String(Hub.Navigation,top_left) | '
+                      'Skin.String(Hub.Navigation,top_centre)]">9000<', left)
+        self.assertIn('$EXP[InfoSeriesType]">401<', left)
+
     def test_the_dialog_treats_library_episodes_as_series(self):
         includes = (ROOT / '1080i/Includes_Info.xml').read_text()
         expression = re.search(r'<expression name="InfoSeriesType">(.*?)</expression>', includes).group(1)

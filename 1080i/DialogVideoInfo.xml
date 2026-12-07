@@ -472,16 +472,6 @@
           <param name="expanded_glow" value="416" />
         </include>
         <include content="InfoAction">
-          <param name="id" value="402" />
-          <param name="icon" value="shuffle" />
-          <param name="label" value="$LOCALIZE[31054]" />
-          <param name="visible" value="!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + $EXP[InfoSeriesType]" />
-          <param name="onclick" value="RunScript(special://skin/resources/info.py,shuffle)" />
-          <param name="left_edge" value="true" />
-          <param name="right" value="401" />
-          <param name="down" value="550" />
-        </include>
-        <include content="InfoAction">
           <param name="id" value="401" />
           <param name="visible" value="!String.IsEqual(Window.Property(Starlight.Info.Provider),true)" />
           <param name="icon" value="watched" />
@@ -490,7 +480,6 @@
           <param name="left" value="SetFocus($VAR[InfoWatchedLeft])" />
           <param name="right" value="403" />
           <param name="down_auto" value="true" />
-          <param name="shift" value="Control.HasFocus(402)" />
           <param name="expanded" value="280" />
           <param name="expanded_text" value="214" />
           <param name="expanded_glow" value="376" />
@@ -505,7 +494,6 @@
           <param name="left" value="401" />
           <param name="right" value="403" />
           <param name="down_auto" value="true" />
-          <param name="shift" value="Control.HasFocus(402)" />
           <param name="onclick2" value="" />
           <param name="shift_medium" value="Control.HasFocus(401)" />
           <param name="shift_wide" value="Control.HasFocus(408)" />

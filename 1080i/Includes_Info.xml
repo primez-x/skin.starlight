@@ -623,7 +623,8 @@
     <value>$INFO[ListItem.Genre]</value>
   </variable>
   <variable name="InfoWatchedLeft">
-    <value condition="$EXP[InfoSeriesType]">402</value>
+    <value condition="$EXP[InfoSeriesType] + ![Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">9000</value>
+    <value condition="$EXP[InfoSeriesType]">401</value>
     <value condition="ListItem.IsResumable">408</value>
     <value>8</value>
   </variable>

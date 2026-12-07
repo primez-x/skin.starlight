@@ -292,15 +292,6 @@ def play_episode():
     play('episode', str(dbid))
 
 
-def shuffle():
-    showid = library_id(xbmcgui.Window(INFO).getProperty('Starlight.Info.ShowID'))
-    rpc('Playlist.Clear', {'playlistid': 1})
-    rpc('Playlist.Add', {'playlistid': 1, 'item': {
-        'directory': f'videodb://tvshows/titles/{showid}/', 'recursive': True, 'media': 'video'}})
-    xbmc.executebuiltin('Dialog.Close(movieinformation)')
-    rpc('Player.Open', {'item': {'playlistid': 1}, 'options': {'shuffled': True}})
-
-
 def show_more():
     window = xbmcgui.Window(INFO)
     window.setProperty('Starlight.Info.More', 'true')
@@ -421,7 +412,7 @@ def context_anchor(window):
 
 if __name__ == '__main__':
     actions = {'initialize': initialize, 'person': open_person, 'credit': open_credit,
-               'watched': watched, 'shuffle': shuffle, 'context': context,
+               'watched': watched, 'context': context,
                'more': show_more, 'cast': show_cast, 'play-episode': play_episode}
     try:
         if len(sys.argv) == 2 and sys.argv[1] in actions:

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.starlight" name="Starlight" version="2.8.0" provider-name="primez-x">
+<addon id="skin.starlight" name="Starlight" version="2.9.0" provider-name="primez-x">
   <requires>
     <import addon="xbmc.gui" version="5.17.0"/>
     <import addon="xbmc.python" version="3.0.0"/>
@@ -17,7 +17,10 @@
     <description lang="en_GB">Starlight brings smoked glass, warm gold focus, and Manrope type to Kodi. Home presents a library board and a shared hub rail.</description>
     <platform>all</platform>
     <license>GPL-2.0-or-later</license>
-    <news>v2.8.0
+    <news>v2.9.0
+Remove Shuffle from TV show, season and episode pages. Watched is now the first action, and Left from Watched moves to the rail.
+
+v2.8.0
 TV episodes open the combined series view instead of a single-episode page: the show logo and details, then the selected episode (season, episode, title and plot), the episode row of that season with focus on the opened episode, and the season tabs. Show and season pages use the same view, and the header follows the episode you select.
 
 v2.7.0

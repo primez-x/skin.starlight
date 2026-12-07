@@ -218,10 +218,6 @@ msgctxt "#31053"
 msgid "More"
 msgstr ""
 
-msgctxt "#31054"
-msgid "Shuffle"
-msgstr ""
-
 msgctxt "#31055"
 msgid "Loading"
 msgstr ""
