@@ -219,23 +219,23 @@ def geodesics():
 # ------------------------------------------------------------ disk texture
 
 @lru_cache(maxsize=4)
-def disk_texture(seed=7):
+def disk_texture(seed=7, turbulence=TURBULENCE):
     """Turbulence in (log radius, azimuth): long sheared streaks with fine grain."""
     shape = (512, 4096)
     streaks = fractal_noise(shape, seed, beta=2.4, stretch=(1.0, 1 / 14), low=2)
     grain = fractal_noise(shape, seed + 1, beta=1.6, stretch=(1.0, 1 / 5), low=6)
     rings = fractal_noise((shape[0], 8), seed + 2, beta=1.2, stretch=(1, 1), low=3)
     rings = np.repeat(rings.mean(axis=1, keepdims=True), shape[1], axis=1)
-    field = TURBULENCE[0] * streaks + TURBULENCE[1] * grain + TURBULENCE[2] * rings
-    return np.exp(TURBULENCE[3] * field).astype(np.float32)
+    field = turbulence[0] * streaks + turbulence[1] * grain + turbulence[2] * rings
+    return np.exp(turbulence[3] * field).astype(np.float32)
 
 
-def disk_emission(r, theta, time=0.0, detail=1.0, seed=7):
+def disk_emission(r, theta, time=0.0, detail=1.0, seed=7, turbulence=TURBULENCE):
     """Rest-frame disk light at radius r and azimuth theta (radians)."""
     flux = np.where(r > R_IN, (1 - np.sqrt(R_IN / np.maximum(r, R_IN))) / r ** 3, 0)
     flux = flux / 2.63e-4 * np.power(np.maximum(r, R_IN) / R_IN, SPREAD)
     edge = smoothstep(R_IN, R_IN + 0.8, r) * (1 - smoothstep(R_OUT - 6.5, R_OUT, r))
-    texture = disk_texture(seed)
+    texture = disk_texture(seed, turbulence)
     rho = (np.log(np.maximum(r, R_IN)) - math.log(R_IN)) / math.log(R_OUT / R_IN)
     omega = np.power(np.maximum(r, R_IN), -1.5)
     # Keplerian shear winds the pattern into trailing spirals as time passes.
@@ -250,7 +250,8 @@ def disk_emission(r, theta, time=0.0, detail=1.0, seed=7):
 # ------------------------------------------------------------ black hole
 
 def trace(width, height, scale, centre=None, elevation=10.0, roll=8.0, beaming=1.2,
-          times=(0.0,), details=(1.0,), lens_strength=16.0, hotspot=None, front=2.0, ring=1.4, chunk=256):
+          times=(0.0,), details=(1.0,), lens_strength=16.0, hotspot=None, front=2.0, ring=1.4, chunk=256,
+          turbulence=TURBULENCE):
     """Trace one view. Lengths are in hole masses; ``scale`` is pixels per mass.
 
     Returns a dict of linear float arrays:
@@ -301,7 +302,7 @@ def trace(width, height, scale, centre=None, elevation=10.0, roll=8.0, beaming=1
             g = 1 / np.maximum(shift, 1e-3)
             boost = np.power(g, beaming)
             for k, (time, detail) in enumerate(zip(times, details)):
-                light, edge = disk_emission(np.where(valid, r, R_IN), theta, time, detail)
+                light, edge = disk_emission(np.where(valid, r, R_IN), theta, time, detail, turbulence=turbulence)
                 if hotspot is not None:
                     spot_r, spot_theta, spot_size, spot_gain = hotspot
                     d_theta = np.angle(np.exp(1j * (theta - spot_theta)))
@@ -674,76 +675,63 @@ def script_icon(path, size=512):
 # ------------------------------------------------------------ screensaver art
 
 SKY = (2048, 1152)            # 64 px drift margin on every side of 1920 x 1080
-HOLE = (960, 600)             # event horizon sprite
-HOLE_SCALE = 15.0             # pixels per hole mass on screen
-NEAR_BOXES = 9
+HOLE = (672, 420)             # event horizon sprite
+HOLE_SCALE = 10.5             # pixels per hole mass on screen
+CALM = (.40, .03, .30, .5)    # quieter disk than the skin art: soft long streaks, almost no grain
+NEAR_GRID = (4, 3)            # twinkling near-star sprites, one per grid cell
+NEAR_BOX = (160, 120)
+
+
+def oled_rgb(display, seed):
+    """Opaque 8-bit RGB whose black stays exactly 0, so OLED pixels switch off."""
+    pixels = encode(display, seed)
+    pixels[display.max(axis=2) < .5 / 255] = 0
+    return Image.fromarray(pixels, 'RGB')
+
+
+def oled_mask(coverage, seed, grey=None):
+    """``mask_image`` with exactly zero alpha where the coverage rounds to nothing."""
+    pixels = np.array(mask_image(coverage, seed, grey))
+    pixels[..., 3][coverage < .5 / 255] = 0
+    return Image.fromarray(pixels, 'RGBA')
 
 
 def sky_layer(style):
+    """Display-space OLED sky: true black with sparse, crisp stars and no faint grain."""
     width, height = SKY
-    yy, xx = np.mgrid[0:height, 0:width].astype(np.float32)
-    void = np.array((0.0009, 0.0013, 0.0028), np.float32)
     deep = style == 'deep'
-    band_rgb, density = galaxy_band(width, height, 31 if deep else 37)
-    lift = np.exp(-(((xx / width - .68) / .6) ** 2 + ((yy / height - .3) / .55) ** 2) * 1.2)
-    sky = void + lift[..., None] * np.array((0.0018, 0.0026, 0.0065), np.float32)
-    sky = sky + band_rgb * (0.028 if deep else 0.009)
-    sky = sky + starfield(width, height, 41 if deep else 43, density=1.0 if deep else .35,
-                          brightness=1.0 if deep else .85, band=density if deep else None)
-    # Vignette: a quiet frame that keeps the eye on the hole.
-    vx, vy = (xx / width - .5) * 2, (yy / height - .5) * 2
-    vignette = 1 - .42 * smoothstep(.35, 1.45, np.sqrt(vx * vx * .8 + vy * vy * 1.1))
-    return sky * vignette[..., None]
+    light = starfield(width, height, 41 if deep else 43, density=.06 if deep else .045,
+                      brightness=1.6, spikes=False)
+    return np.clip(to_display(tonemap(light, 1.0)), 0, 1) ** 1.6
 
 
 def near_stars(seed=51):
-    """Bright parallax stars grouped into a few sprite boxes."""
+    """Small groups of brighter stars, one sprite box per grid cell, so each group twinkles alone."""
     width, height = SKY
     rng = np.random.default_rng(seed)
     layer = np.zeros((height, width, 3), np.float32)
     boxes = []
-    cells = [(c, r) for c in range(3) for r in range(3)]
-    for column, row in cells:
-        bw, bh = 200, 150
-        left, top = column * width / 3, row * height / 3
-        x0 = int(left + rng.uniform(40, width / 3 - bw - 40))
-        y0 = int(top + rng.uniform(30, height / 3 - bh - 30))
-        # Keep the hole's neighbourhood clear; boxes stay inside their own cell.
-        for _ in range(64):
-            if abs(x0 + bw / 2 - 1404) > 440 or abs(y0 + bh / 2 - 366) > 300:
-                break
-            x0 = int(left + rng.uniform(40, width / 3 - bw - 40))
-            y0 = int(top + rng.uniform(30, height / 3 - bh - 30))
-        else:
-            x0, y0 = int(left + width / 3 - bw - 20), int(top + height / 3 - bh - 10)
-        boxes.append((x0, y0, x0 + bw, y0 + bh))
-        for _ in range(int(rng.integers(2, 5))):
-            sx, sy = rng.uniform(x0 + 36, x0 + bw - 36), rng.uniform(y0 + 36, y0 + bh - 36)
-            flux = float(rng.uniform(.6, 2.2) ** 2)
-            colour = star_colours(rng, 1)[0]
-            patch = bright_star(72, 72, 36 + sx % 1, 36 + sy % 1, flux,
-                                spike=float(min(1.0, flux / 3)) if flux > 1.4 else 0)
-            px, py = int(sx) - 36, int(sy) - 36
-            layer[py:py + 72, px:px + 72] += patch[..., None] * colour
+    columns, rows = NEAR_GRID
+    bw, bh = NEAR_BOX
+    for row in range(rows):
+        for column in range(columns):
+            cell_w, cell_h = width / columns, height / rows
+            x0 = int(column * cell_w + rng.uniform(24, cell_w - bw - 24))
+            y0 = int(row * cell_h + rng.uniform(24, cell_h - bh - 24))
+            boxes.append((x0, y0, x0 + bw, y0 + bh))
+            for _ in range(int(rng.integers(2, 5))):
+                sx, sy = rng.uniform(x0 + 30, x0 + bw - 30), rng.uniform(y0 + 30, y0 + bh - 30)
+                flux = float(rng.uniform(.45, 1.25) ** 2)
+                colour = star_colours(rng, 1)[0]
+                patch = bright_star(60, 60, 30 + sx % 1, 30 + sy % 1, flux,
+                                    spike=.4 if flux > 1.2 else 0)
+                px, py = int(sx) - 30, int(sy) - 30
+                layer[py:py + 60, px:px + 60] += patch[..., None] * colour
     return layer, boxes
 
 
 def hole_layers(times=(0.0, 46.0)):
-    return mask_layers(HOLE[0], HOLE[1], HOLE_SCALE, times=times, roll=18.0, calm=.55)
-
-
-def comet_mask():
-    width, height, s = 640, 32, 4
-    yy, xx = np.mgrid[0:height * s, 0:width * s].astype(np.float32) / s
-    head = width - 26
-    along = np.clip((head - xx) / head, 0, 1)
-    dust_y = height / 2 + 5 * along ** 1.6           # curved dust tail
-    dust = np.exp(-((yy - dust_y) ** 2) / (2 * (1.4 + 6.5 * along) ** 2)) * np.exp(-along * 2.2) * (xx < head)
-    ion = np.exp(-((yy - height / 2) ** 2) / (2 * (0.7 + 2.2 * along) ** 2)) * np.exp(-along * 4.2) * (xx < head)
-    r2 = (xx - head) ** 2 + (yy - height / 2) ** 2
-    coma = np.exp(-r2 / (2 * 2.0 ** 2)) + .45 * np.exp(-r2 / (2 * 6 ** 2))
-    light = .5 * dust + .45 * ion + 1.6 * coma
-    return downsample(tonemap(light.astype(np.float32), 1.6), s)
+    return mask_layers(HOLE[0], HOLE[1], HOLE_SCALE, times=times, roll=18.0, calm=.55, turbulence=CALM)
 
 
 def meteor_mask():
@@ -757,8 +745,8 @@ def meteor_mask():
     return downsample(tonemap(light.astype(np.float32), 1.8), s)
 
 
-def planet_rgba(size=96, s=4):
-    """A small ice world lit by the disk on its right, with a thin blue atmosphere."""
+def planet_rgba(size=96, s=4, light=(.86, .34, .38)):
+    """A small ice world with a thin blue atmosphere. ``light`` points to the light (x right, y up, z out)."""
     n = size * s
     yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
     radius = n * .36
@@ -766,8 +754,7 @@ def planet_rgba(size=96, s=4):
     rr = dx * dx + dy * dy
     inside = rr < 1
     z = np.sqrt(np.clip(1 - rr, 0, 1))
-    light = np.array((.86, .34, .38))
-    light = light / np.linalg.norm(light)
+    light = np.array(light) / np.linalg.norm(light)
     lambert = np.clip(dx * light[0] - dy * light[1] + z * light[2], 0, 1)
     bands = 1 + .10 * np.sin(dy * 9 + .8 * fractal_noise((n, n), 61, beta=2.4, low=3) * .6)
     surface = np.stack([.30 * bands, .42 * bands, .58 * bands], -1) * lambert[..., None] ** .9
@@ -783,30 +770,37 @@ def planet_rgba(size=96, s=4):
 
 
 def screensaver_art(root):
+    """OLED masters: true black, sparse light, and a calm, high-contrast event horizon."""
     art = root / 'tools/art'
-    for style in ('deep', 'quiet'):
-        save(rgb_image(tonemap(sky_layer(style), 1.0), 70 if style == 'deep' else 71), art / f'sky-{style}.png')
+    for style, seed in (('deep', 70), ('quiet', 71)):
+        save(oled_rgb(sky_layer(style), seed), art / f'sky-{style}.png')
     width, height = SKY[0] // 2, SKY[1] // 2
     primary = nebula(width, height, 81, (.30, .42), (.55, .42), 1.0)
     secondary = nebula(width, height, 91, (.76, .80), (.38, .30), .9)
-    save(mask_image(primary * .32, 82), art / 'nebula.png')
-    save(mask_image(secondary * .27, 92), art / 'nebula-secondary.png')
+    save(oled_mask(primary * .045, 82), art / 'nebula.png')
+    save(oled_mask(secondary * .03, 92), art / 'nebula-secondary.png')
     layer, boxes = near_stars()
-    alpha = np.clip(tonemap(layer, 1.4).max(axis=2), 0, 1)
-    colour = np.where(alpha[..., None] > 1e-4, to_display(tonemap(layer, 1.4)) / np.maximum(alpha[..., None], 1e-4), 1)
-    save(Image.fromarray(np.dstack([encode(np.clip(colour, 0, 1), 52), encode(alpha, 53)]), 'RGBA'), art / 'stars-near.png')
+    alpha = np.clip(tonemap(layer, 1.0).max(axis=2), 0, 1)
+    colour = np.where(alpha[..., None] > 1e-4, to_display(tonemap(layer, 1.0)) / np.maximum(alpha[..., None], 1e-4), 1)
+    stars = Image.fromarray(np.dstack([encode(np.clip(colour, 0, 1), 52), encode(alpha, 53)]), 'RGBA')
+    pixels = np.array(stars)
+    pixels[..., 3][alpha < .5 / 255] = 0
+    save(Image.fromarray(pixels, 'RGBA'), art / 'stars-near.png')
     (art / 'stars-near.json').write_text(__import__('json').dumps(boxes) + '\n')
+    # Contrast curves keep the photon ring and inner disk bright and let the outer disk fall to black.
     layers = hole_layers()
     base, shade = layers['base']
-    save(base_image(base, shade, 101), art / 'horizon-base.png')
-    save(mask_image(layers['flow0'], 102), art / 'horizon-flow-a.png')
-    save(mask_image(layers['flow1'], 103), art / 'horizon-flow-b.png')
-    save(mask_image(layers['core'], 104), art / 'horizon-core.png')
+    light = .85 * base ** 1.8
+    pixels = np.array(base_image(light, shade, 101))
+    pixels[..., 3][1 - (1 - light) * (1 - shade) < .5 / 255] = 0
+    save(Image.fromarray(pixels, 'RGBA'), art / 'horizon-base.png')
+    save(oled_mask(.85 * layers['flow0'] ** 1.6, 102), art / 'horizon-flow-a.png')
+    save(oled_mask(.85 * layers['flow1'] ** 1.6, 103), art / 'horizon-flow-b.png')
+    save(oled_mask(.80 * layers['core'] ** 1.2, 104), art / 'horizon-core.png')
     twinkle = bright_star(96, 96, 48, 48, 1.0, spike=1.4, halo=2.0)
     save(mask_image(tonemap(twinkle, 1.6), 111), art / 'twinkle.png')
-    save(mask_image(comet_mask(), 112), art / 'comet.png')
     save(mask_image(meteor_mask(), 113), art / 'meteor.png')
-    save(planet_rgba(), art / 'planet.png')
+    save(planet_rgba(light=(.30, .45, .84)), art / 'planet.png')
     save(icon(512), art / 'icon.png')
     scene = emblem_scene(1280, 720, 15.0, (880, 330), sky_seed=7)
     words = text_mask('STARLIGHT', (1280, 720), 50, tracking=.28, anchor=(.11, .47))
