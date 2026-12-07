@@ -150,9 +150,9 @@
             <param name="info" value="ListItem.Art(thumb)" />
           </include>
           <control type="label">
-            <left>12</left>
+            <left>14</left>
             <top>184</top>
-            <width>146</width>
+            <width>104</width>
             <height>31</height>
             <label>$INFO[ListItem.Label]</label>
             <font>font_label_semibold</font>
@@ -185,7 +185,7 @@
               <top>-48</top>
               <width>266</width>
               <height>266</height>
-              <texture border="card_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_card_glow.png</texture>
+              <texture border="card_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_lift_glow.png</texture>
               <visible>Control.HasFocus(520)</visible>
             </control>
             <include content="PlayerArt">
@@ -210,9 +210,9 @@
             </control>
           </control>
           <control type="label">
-            <left>12</left>
+            <left>14</left>
             <top>184</top>
-            <width>146</width>
+            <width>104</width>
             <height>31</height>
             <label>$INFO[ListItem.Label]</label>
             <font>font_label_semibold</font>
@@ -220,9 +220,9 @@
             <visible>Control.HasFocus(520)</visible>
           </control>
           <control type="label">
-            <left>12</left>
+            <left>14</left>
             <top>184</top>
-            <width>146</width>
+            <width>104</width>
             <height>31</height>
             <label>$INFO[ListItem.Label]</label>
             <font>font_label_semibold</font>

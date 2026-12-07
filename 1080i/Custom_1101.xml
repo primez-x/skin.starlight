@@ -140,8 +140,8 @@
             <param name="x" value="4" />
             <param name="y" value="351" />
             <param name="width" value="181" />
-            <param name="height" value="92" />
-            <param name="glow_height" value="188" />
+            <param name="height" value="97" />
+            <param name="glow_height" value="193" />
             <param name="stride" value="229" />
           </include>
           <control type="list" id="512">
@@ -163,6 +163,7 @@
               <include content="LibraryCard">
                 <param name="id" value="512" />
                 <param name="selected" value="false" />
+                <param name="lift" value="true" />
                 <param name="detail" value="$VAR[DiscoverDetail]" />
                 <param name="metadata" value="$INFO[ListItem.Year,,   ][COLOR mist]$INFO[ListItem.Property(Starlight.Duration),,   ]$INFO[ListItem.Genre][/COLOR]" />
                 <param name="active" value="Control.HasFocus(512)" />
@@ -172,6 +173,7 @@
               <include content="LibraryCard">
                 <param name="id" value="512" />
                 <param name="selected" value="true" />
+                <param name="lift" value="true" />
                 <param name="detail" value="$VAR[DiscoverDetail]" />
                 <param name="metadata" value="$INFO[ListItem.Year,,   ][COLOR mist]$INFO[ListItem.Property(Starlight.Duration),,   ]$INFO[ListItem.Genre][/COLOR]" />
                 <param name="active" value="Control.HasFocus(512)" />

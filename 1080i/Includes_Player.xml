@@ -674,7 +674,7 @@
         <top>-48</top>
         <width>326</width>
         <height>326</height>
-        <texture border="card_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_card_glow.png</texture>
+        <texture border="card_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_lift_glow.png</texture>
         <visible>Control.HasFocus($PARAM[row])</visible>
       </control>
     </definition>
@@ -719,20 +719,26 @@
         <top>60</top>
         <width>$PARAM[size]</width>
         <height>$PARAM[size]</height>
-        <animation effect="zoom" start="100" end="109" center="115,230" time="240" tween="cubic" easing="out" condition="$PARAM[focus] + Control.HasFocus($PARAM[row])">Conditional</animation>
         <animation effect="fade" start="100" end="40" time="200" tween="cubic" easing="out" condition="!Control.HasFocus($PARAM[row]) + !$PARAM[focus]">Conditional</animation>
         <animation effect="fade" start="100" end="80" time="200" tween="cubic" easing="out" condition="!Control.HasFocus($PARAM[row]) + $PARAM[focus]">Conditional</animation>
-        <include content="QueueCardFocusGlow" condition="$PARAM[focus]">
-          <param name="row" value="$PARAM[row]" />
-        </include>
-        <include content="PlayerArt">
-          <param name="size" value="$PARAM[size]" />
-          <param name="info" value="ListItem.Art(thumb)" />
-        </include>
-        <include content="QueueCardFocusOverlay" condition="$PARAM[focus]">
-          <param name="size" value="$PARAM[size]" />
-          <param name="row" value="$PARAM[row]" />
-        </include>
+        <control type="group">
+          <left>0</left>
+          <top>0</top>
+          <width>$PARAM[size]</width>
+          <height>$PARAM[size]</height>
+          <animation effect="zoom" start="100" end="109" center="115,230" time="240" tween="cubic" easing="out" condition="$PARAM[focus] + Control.HasFocus($PARAM[row])">Conditional</animation>
+          <include content="QueueCardFocusGlow" condition="$PARAM[focus]">
+            <param name="row" value="$PARAM[row]" />
+          </include>
+          <include content="PlayerArt">
+            <param name="size" value="$PARAM[size]" />
+            <param name="info" value="ListItem.Art(thumb)" />
+          </include>
+          <include content="QueueCardFocusOverlay" condition="$PARAM[focus]">
+            <param name="size" value="$PARAM[size]" />
+            <param name="row" value="$PARAM[row]" />
+          </include>
+        </control>
       </control>
       <control type="group">
         <left>60</left>
@@ -740,9 +746,9 @@
         <width>$PARAM[size]</width>
         <height>31</height>
         <control type="label">
-          <left>14</left>
+          <left>16</left>
           <top>0</top>
-          <right>14</right>
+          <right>54</right>
           <height>31</height>
           <label>$INFO[ListItem.Label]</label>
           <font>font_label_semibold</font>
@@ -750,9 +756,9 @@
           <visible>$PARAM[focus] + Control.HasFocus($PARAM[row])</visible>
         </control>
         <control type="label">
-          <left>14</left>
+          <left>16</left>
           <top>0</top>
-          <right>14</right>
+          <right>54</right>
           <height>31</height>
           <label>$INFO[ListItem.Label]</label>
           <font>font_label_semibold</font>

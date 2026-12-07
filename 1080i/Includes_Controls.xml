@@ -301,7 +301,7 @@
     <param name="height" default="86" />
     <param name="glow_height" default="182" />
     <param name="col_stride" default="365" />
-    <param name="row_stride" default="268" />
+    <param name="row_stride" default="284" />
     <param name="visible" default="true" />
     <definition>
       <control type="group">
@@ -343,7 +343,7 @@
     <param name="x" default="1238" />
     <param name="y" default="218" />
     <param name="col_stride" default="365" />
-    <param name="row_stride" default="268" />
+    <param name="row_stride" default="284" />
     <param name="visible" default="true" />
     <definition>
       <control type="group">
@@ -501,10 +501,12 @@
         <top>$PARAM[y]</top>
         <width>300</width>
         <height>220</height>
-        <animation effect="zoom" start="100" end="110" center="150,168" time="180" condition="Control.HasFocus($PARAM[id])">Conditional</animation>
         <control type="group">
+          <left>0</left>
+          <top>0</top>
           <width>300</width>
           <height>168</height>
+          <animation effect="zoom" start="100" end="110" center="150,168" time="180" condition="Control.HasFocus($PARAM[id])">Conditional</animation>
           <include content="InactiveRowFade">
             <param name="active" value="[$PARAM[active]] | ![$PARAM[selected]]" />
             <param name="opacity" value="80" />

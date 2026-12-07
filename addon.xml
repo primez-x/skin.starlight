@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.starlight" name="Starlight" version="2.12.0" provider-name="primez-x">
+<addon id="skin.starlight" name="Starlight" version="2.12.1" provider-name="primez-x">
   <requires>
     <import addon="xbmc.gui" version="5.17.0"/>
     <import addon="xbmc.python" version="3.0.0"/>
@@ -17,7 +17,13 @@
     <description lang="en_GB">Starlight brings smoked glass, warm gold focus, and Manrope type to Kodi. Home presents a library board and a shared hub rail.</description>
     <platform>all</platform>
     <license>GPL-2.0-or-later</license>
-    <news>v2.12.0
+    <news>v2.12.1
+Fix card zoom anchor groups so focused cards align cleanly with drawers, seam play orbs, and cast pills on Kodi.
+Replace hard rim cuts with tapered crescent rims, make the seam play orb opaque, and fade card glows at the bottom edge.
+Scale cast circle glows cleanly, widen the cast pill and Board row spacing, and reserve progress and title room beside the orb.
+Remove the fallback wordmark behind info screen plots and expand Board panel bounds so zoomed tiles never clip.
+
+v2.12.0
 Upgrade buttons, tabs, rail items, popovers, and player controls to Event Horizon glass with a bottom accretion rim and glowing accent icons.
 Replace card overlays with a tucked glass drawer and a 44 px seam play orb, plus a detached pill under circular cast portraits.
 Add Traveling Lens glides and cubic-out scroll motion across Home, Board tiles, Video Info, Library, Search, Discover, Person, Music Queue, dialogs, and OSD controls.

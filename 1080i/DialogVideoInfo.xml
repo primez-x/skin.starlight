@@ -395,9 +395,9 @@
         <animation effect="slide" start="0,0" end="0,262" time="0" condition="$EXP[InfoSeries]">Conditional</animation>
         <include content="TravelingC2Lens">
           <param name="id" value="250" />
-          <param name="x" value="-12" />
-          <param name="y" value="978" />
-          <param name="width" value="164" />
+          <param name="x" value="-16" />
+          <param name="y" value="984" />
+          <param name="width" value="172" />
           <param name="height" value="66" />
           <param name="glow_height" value="162" />
           <param name="stride" value="180" />
@@ -408,7 +408,7 @@
         <left>-24</left>
         <top>794</top>
         <width>1644</width>
-        <height>250</height>
+        <height>256</height>
         <orientation>horizontal</orientation>
         <scrolltime tween="cubic" easing="out">260</scrolltime>
         <onup condition="!$EXP[InfoSeries]">400</onup>
@@ -421,12 +421,12 @@
         <visible>[String.IsEqual(Window.Property(Starlight.Info.Provider),true) | !$EXP[InfoSeriesType] | [$EXP[InfoSeries] + [Control.HasFocus(560) | Control.HasFocus(250)]]] + !String.IsEmpty(Window.Property(Starlight.Info.Ready))</visible>
         <animation effect="slide" start="0,0" end="0,262" time="0" condition="$EXP[InfoSeries]">Conditional</animation>
         <content target="videos" browse="never">$VAR[InfoCastContent]</content>
-        <itemlayout width="180" height="250">
+        <itemlayout width="180" height="256">
           <include content="InfoCastLayout">
             <param name="selected" value="false" />
           </include>
         </itemlayout>
-        <focusedlayout width="180" height="250">
+        <focusedlayout width="180" height="256">
           <include content="InfoCastLayout">
             <param name="selected" value="true" />
           </include>

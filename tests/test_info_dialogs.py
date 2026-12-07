@@ -622,7 +622,7 @@ class CardAnchorTests(unittest.TestCase):
         hero = {'id': 'continue', 'title': 'Continue', 'layout': 'hero', 'shape': 'landscape', 'mode': 'adapter',
                 'target': 'videos', 'path': 'p', 'feature_path': 'f', 'tiles_path': 't'}
         cases = [({}, 6011, 0, 0, (152,212,968,545)),
-                 ({}, 6012, 3, 0, (1488,511,369,208)),
+                 ({}, 6012, 3, 0, (1488,527,369,208)),
                  ({}, 6023, 0, 300, (188,568,176,264)),
                  ({'widgets': [hero]}, 6013, 0, 0, (175,556,458,256)),
                  ({'navigation': 'top_centre'}, 6011, 0, 0, (36,212,968,545))]

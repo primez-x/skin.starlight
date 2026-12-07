@@ -90,6 +90,12 @@ def card_rect(tree, control_id, position, scroll, constants, condition):
             x += number(card.findtext('left', '0'))
             y += number(card.findtext('top', '0'))
             width, height = number(card.findtext('width')), number(card.findtext('height'))
+            inner = card.find("control[@type='group']")
+            if inner is not None and any(a.get('effect') == 'zoom' for a in inner.findall('animation')):
+                x += number(inner.findtext('left', '0'))
+                y += number(inner.findtext('top', '0'))
+                width, height = number(inner.findtext('width')), number(inner.findtext('height'))
+                card = inner
             for animation in card.findall('animation'):
                 if animation.get('effect') == 'zoom' and condition(animation.get('condition', 'true')):
                     scale = float(animation.get('end')) / 100

@@ -1,22 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
   <include name="LibraryCardFocusGlow">
+    <param name="glow_x" default="-48" />
+    <param name="glow_y" default="-48" />
+    <param name="lift" default="false" />
     <definition>
       <control type="image">
-        <left>-48</left>
-        <top>-48</top>
+        <left>$PARAM[glow_x]</left>
+        <top>$PARAM[glow_y]</top>
         <width>$PARAM[glow_width]</width>
         <height>$PARAM[glow_height]</height>
-        <visible>$PARAM[circle] + $PARAM[active]</visible>
+        <visible>$PARAM[circle] + !$PARAM[lift] + $PARAM[active]</visible>
         <texture colordiffuse="$VAR[ColorFocusGlow]">library/circle_glow.png</texture>
       </control>
       <control type="image">
-        <left>-48</left>
-        <top>-48</top>
+        <left>$PARAM[glow_x]</left>
+        <top>$PARAM[glow_y]</top>
         <width>$PARAM[glow_width]</width>
         <height>$PARAM[glow_height]</height>
-        <visible>!$PARAM[circle] + $PARAM[active]</visible>
+        <visible>$PARAM[circle] + $PARAM[lift] + $PARAM[active]</visible>
+        <texture colordiffuse="$VAR[ColorFocusGlow]">library/circle_lift_glow.png</texture>
+      </control>
+      <control type="image">
+        <left>$PARAM[glow_x]</left>
+        <top>$PARAM[glow_y]</top>
+        <width>$PARAM[glow_width]</width>
+        <height>$PARAM[glow_height]</height>
+        <visible>!$PARAM[circle] + !$PARAM[lift] + $PARAM[active]</visible>
         <texture border="card_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_card_glow.png</texture>
+      </control>
+      <control type="image">
+        <left>$PARAM[glow_x]</left>
+        <top>$PARAM[glow_y]</top>
+        <width>$PARAM[glow_width]</width>
+        <height>$PARAM[glow_height]</height>
+        <visible>!$PARAM[circle] + $PARAM[lift] + $PARAM[active]</visible>
+        <texture border="card_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_lift_glow.png</texture>
       </control>
     </definition>
   </include>
@@ -123,7 +142,12 @@
     <param name="title" default="$INFO[ListItem.Label]" />
     <param name="label_y" default="340" />
     <param name="detail_y" default="370" />
+    <param name="text_left" default="14" />
+    <param name="text_right" default="14" />
     <param name="card_left" default="24" />
+    <param name="glow_x" default="-48" />
+    <param name="glow_y" default="-48" />
+    <param name="lift" default="false" />
     <definition>
       <control type="group">
         <left>$PARAM[card_left]</left>
@@ -138,52 +162,61 @@
           <param name="active" value="$PARAM[active] | $PARAM[selected]" />
           <param name="opacity" value="40" />
         </include>
-        <animation effect="zoom" start="100" end="110" time="240" tween="cubic" easing="out" center="$PARAM[center]" condition="$PARAM[active] + $PARAM[selected]">Conditional</animation>
-        <include content="LibraryCardFocusGlow" condition="$PARAM[selected]">
-          <param name="glow_width" value="$PARAM[glow_width]" />
-          <param name="glow_height" value="$PARAM[glow_height]" />
-          <param name="circle" value="$PARAM[circle]" />
-          <param name="active" value="$PARAM[active]" />
-        </include>
-        <control type="image">
+        <control type="group">
           <left>0</left>
           <top>0</top>
           <width>$PARAM[width]</width>
           <height>$PARAM[height]</height>
-          <texture background="true" diffuse="$PARAM[mask]">$PARAM[art]</texture>
-          <aspectratio scalediffuse="false">scale</aspectratio>
-        </control>
-        <include content="LibraryCardFocusRim" condition="$PARAM[selected]">
-          <param name="width" value="$PARAM[width]" />
-          <param name="height" value="$PARAM[height]" />
-          <param name="circle" value="$PARAM[circle]" />
-          <param name="active" value="$PARAM[active]" />
-        </include>
-        <control type="progress">
-          <left>12</left>
-          <top>$PARAM[progress_bar_y]</top>
-          <right>12</right>
-          <height>4</height>
-          <info>ListItem.PercentPlayed</info>
-          <visible>!$PARAM[circle] + Integer.IsGreater(ListItem.PercentPlayed,0) + ![$PARAM[active] + $PARAM[selected]]</visible>
-          <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
-          <lefttexture />
-          <midtexture border="progress_border" colordiffuse="highlight">progress_frost.png</midtexture>
-          <righttexture />
-          <overlaytexture />
-        </control>
-        <control type="progress">
-          <left>12</left>
-          <top>$PARAM[progress_bar_y]</top>
-          <right>12</right>
-          <height>4</height>
-          <info>ListItem.PercentPlayed</info>
-          <visible>!$PARAM[circle] + Integer.IsGreater(ListItem.PercentPlayed,0) + $PARAM[active] + $PARAM[selected]</visible>
-          <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
-          <lefttexture />
-          <midtexture border="progress_border" colordiffuse="$VAR[ColorAccent]">progress_gold.png</midtexture>
-          <righttexture colordiffuse="$VAR[ColorFocusGlow]">progress_playhead.png</righttexture>
-          <overlaytexture />
+          <animation effect="zoom" start="100" end="110" time="240" tween="cubic" easing="out" center="$PARAM[center]" condition="$PARAM[active] + $PARAM[selected]">Conditional</animation>
+          <include content="LibraryCardFocusGlow" condition="$PARAM[selected]">
+            <param name="glow_x" value="$PARAM[glow_x]" />
+            <param name="glow_y" value="$PARAM[glow_y]" />
+            <param name="glow_width" value="$PARAM[glow_width]" />
+            <param name="glow_height" value="$PARAM[glow_height]" />
+            <param name="circle" value="$PARAM[circle]" />
+            <param name="lift" value="$PARAM[lift]" />
+            <param name="active" value="$PARAM[active]" />
+          </include>
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>$PARAM[width]</width>
+            <height>$PARAM[height]</height>
+            <texture background="true" diffuse="$PARAM[mask]">$PARAM[art]</texture>
+            <aspectratio scalediffuse="false">scale</aspectratio>
+          </control>
+          <include content="LibraryCardFocusRim" condition="$PARAM[selected]">
+            <param name="width" value="$PARAM[width]" />
+            <param name="height" value="$PARAM[height]" />
+            <param name="circle" value="$PARAM[circle]" />
+            <param name="active" value="$PARAM[active]" />
+          </include>
+          <control type="progress">
+            <left>12</left>
+            <top>$PARAM[progress_bar_y]</top>
+            <right>12</right>
+            <height>4</height>
+            <info>ListItem.PercentPlayed</info>
+            <visible>!$PARAM[circle] + Integer.IsGreater(ListItem.PercentPlayed,0) + ![$PARAM[active] + $PARAM[selected]]</visible>
+            <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
+            <lefttexture />
+            <midtexture border="progress_border" colordiffuse="highlight">progress_frost.png</midtexture>
+            <righttexture />
+            <overlaytexture />
+          </control>
+          <control type="progress">
+            <left>12</left>
+            <top>$PARAM[progress_bar_y]</top>
+            <right>12</right>
+            <height>4</height>
+            <info>ListItem.PercentPlayed</info>
+            <visible>!$PARAM[circle] + Integer.IsGreater(ListItem.PercentPlayed,0) + $PARAM[active] + $PARAM[selected]</visible>
+            <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
+            <lefttexture />
+            <midtexture border="progress_border" colordiffuse="$VAR[ColorAccent]">progress_gold.png</midtexture>
+            <righttexture colordiffuse="$VAR[ColorFocusGlow]">progress_playhead.png</righttexture>
+            <overlaytexture />
+          </control>
         </control>
       </control>
       <control type="group">
@@ -193,9 +226,9 @@
         <height>28</height>
         <visible>!$PARAM[circle]</visible>
         <control type="label">
-          <left>14</left>
+          <left>$PARAM[text_left]</left>
           <top>0</top>
-          <right>14</right>
+          <right>$PARAM[text_right]</right>
           <height>28</height>
           <label>$PARAM[title]</label>
           <font>font_label_semibold</font>
@@ -203,9 +236,9 @@
           <visible>$PARAM[active] + $PARAM[selected]</visible>
         </control>
         <control type="label">
-          <left>14</left>
+          <left>$PARAM[text_left]</left>
           <top>0</top>
-          <right>14</right>
+          <right>$PARAM[text_left]</right>
           <height>28</height>
           <label>$PARAM[title]</label>
           <font>font_label_semibold</font>
@@ -224,9 +257,9 @@
         <height>28</height>
         <visible>!$PARAM[circle]</visible>
         <control type="label">
-          <left>14</left>
+          <left>$PARAM[text_left]</left>
           <top>0</top>
-          <right>14</right>
+          <right>$PARAM[text_left]</right>
           <height>28</height>
           <label>$PARAM[detail]</label>
           <font>font_label_small</font>
@@ -234,9 +267,9 @@
           <visible>$PARAM[active] + $PARAM[selected]</visible>
         </control>
         <control type="label">
-          <left>14</left>
+          <left>$PARAM[text_left]</left>
           <top>0</top>
-          <right>14</right>
+          <right>$PARAM[text_left]</right>
           <height>28</height>
           <label>$PARAM[detail]</label>
           <font>font_label_small</font>
@@ -248,9 +281,9 @@
           </include>
         </control>
         <control type="label">
-          <left>14</left>
+          <left>$PARAM[text_left]</left>
           <top>0</top>
-          <right>14</right>
+          <right>$PARAM[text_left]</right>
           <height>28</height>
           <label>$PARAM[detail]</label>
           <font>font_label_small</font>
@@ -658,6 +691,9 @@
           <include content="LibraryCard">
             <param name="id" value="4206" />
             <param name="selected" value="false" />
+            <param name="lift" value="true" />
+            <param name="text_left" value="16" />
+            <param name="text_right" value="16" />
             <param name="card_left" value="56" />
             <param name="art_top" value="60" />
             <param name="width" value="230" />
@@ -681,6 +717,9 @@
           <include content="LibraryCard">
             <param name="id" value="4206" />
             <param name="selected" value="true" />
+            <param name="lift" value="true" />
+            <param name="text_left" value="16" />
+            <param name="text_right" value="16" />
             <param name="card_left" value="56" />
             <param name="art_top" value="60" />
             <param name="width" value="230" />
@@ -742,6 +781,9 @@
           <include content="LibraryCard">
             <param name="id" value="4207" />
             <param name="selected" value="false" />
+            <param name="lift" value="true" />
+            <param name="text_left" value="28" />
+            <param name="text_right" value="28" />
             <param name="card_left" value="56" />
             <param name="art_top" value="60" />
             <param name="width" value="416" />
@@ -765,6 +807,9 @@
           <include content="LibraryCard">
             <param name="id" value="4207" />
             <param name="selected" value="true" />
+            <param name="lift" value="true" />
+            <param name="text_left" value="28" />
+            <param name="text_right" value="28" />
             <param name="card_left" value="56" />
             <param name="art_top" value="60" />
             <param name="width" value="416" />
@@ -826,6 +871,9 @@
           <include content="LibraryCard">
             <param name="id" value="4208" />
             <param name="selected" value="false" />
+            <param name="lift" value="true" />
+            <param name="text_left" value="14" />
+            <param name="text_right" value="14" />
             <param name="card_left" value="56" />
             <param name="art_top" value="60" />
             <param name="width" value="189" />
@@ -849,6 +897,9 @@
           <include content="LibraryCard">
             <param name="id" value="4208" />
             <param name="selected" value="true" />
+            <param name="lift" value="true" />
+            <param name="text_left" value="14" />
+            <param name="text_right" value="14" />
             <param name="card_left" value="56" />
             <param name="art_top" value="60" />
             <param name="width" value="189" />
@@ -910,6 +961,7 @@
           <include content="LibraryCard">
             <param name="id" value="4209" />
             <param name="selected" value="false" />
+            <param name="lift" value="true" />
             <param name="width" value="210" />
             <param name="height" value="210" />
             <param name="mask" value="library/circle_mask.png" />
@@ -931,6 +983,7 @@
           <include content="LibraryCard">
             <param name="id" value="4209" />
             <param name="selected" value="true" />
+            <param name="lift" value="true" />
             <param name="width" value="210" />
             <param name="height" value="210" />
             <param name="mask" value="library/circle_mask.png" />
@@ -990,6 +1043,9 @@
           <include content="LibraryCard">
             <param name="id" value="4210" />
             <param name="selected" value="false" />
+            <param name="lift" value="true" />
+            <param name="text_left" value="33" />
+            <param name="text_right" value="33" />
             <param name="width" value="488" />
             <param name="height" value="275" />
             <param name="mask" value="library/row-board_mask.png" />
@@ -1011,6 +1067,9 @@
           <include content="LibraryCard">
             <param name="id" value="4210" />
             <param name="selected" value="true" />
+            <param name="lift" value="true" />
+            <param name="text_left" value="33" />
+            <param name="text_right" value="33" />
             <param name="width" value="488" />
             <param name="height" value="275" />
             <param name="mask" value="library/row-board_mask.png" />
@@ -2505,6 +2564,9 @@
           <include content="LibraryCard">
             <param name="id" value="4217" />
             <param name="selected" value="false" />
+            <param name="lift" value="true" />
+            <param name="text_left" value="16" />
+            <param name="text_right" value="16" />
             <param name="width" value="230" />
             <param name="height" value="230" />
             <param name="mask" value="library/square_mask.png" />
@@ -2526,6 +2588,9 @@
           <include content="LibraryCard">
             <param name="id" value="4217" />
             <param name="selected" value="true" />
+            <param name="lift" value="true" />
+            <param name="text_left" value="16" />
+            <param name="text_right" value="16" />
             <param name="width" value="230" />
             <param name="height" value="230" />
             <param name="mask" value="library/square_mask.png" />
@@ -2585,6 +2650,9 @@
           <include content="LibraryCard">
             <param name="id" value="4218" />
             <param name="selected" value="false" />
+            <param name="lift" value="true" />
+            <param name="text_left" value="28" />
+            <param name="text_right" value="28" />
             <param name="width" value="416" />
             <param name="height" value="232" />
             <param name="mask" value="library/row-landscape_mask.png" />
@@ -2606,6 +2674,9 @@
           <include content="LibraryCard">
             <param name="id" value="4218" />
             <param name="selected" value="true" />
+            <param name="lift" value="true" />
+            <param name="text_left" value="28" />
+            <param name="text_right" value="28" />
             <param name="width" value="416" />
             <param name="height" value="232" />
             <param name="mask" value="library/row-landscape_mask.png" />
@@ -2665,6 +2736,9 @@
           <include content="LibraryCard">
             <param name="id" value="4219" />
             <param name="selected" value="false" />
+            <param name="lift" value="true" />
+            <param name="text_left" value="14" />
+            <param name="text_right" value="14" />
             <param name="width" value="189" />
             <param name="height" value="283" />
             <param name="mask" value="library/poster_mask.png" />
@@ -2686,6 +2760,9 @@
           <include content="LibraryCard">
             <param name="id" value="4219" />
             <param name="selected" value="true" />
+            <param name="lift" value="true" />
+            <param name="text_left" value="14" />
+            <param name="text_right" value="14" />
             <param name="width" value="189" />
             <param name="height" value="283" />
             <param name="mask" value="library/poster_mask.png" />
@@ -2745,6 +2822,7 @@
           <include content="LibraryCard">
             <param name="id" value="4220" />
             <param name="selected" value="false" />
+            <param name="lift" value="true" />
             <param name="width" value="210" />
             <param name="height" value="210" />
             <param name="mask" value="library/circle_mask.png" />
@@ -2766,6 +2844,7 @@
           <include content="LibraryCard">
             <param name="id" value="4220" />
             <param name="selected" value="true" />
+            <param name="lift" value="true" />
             <param name="width" value="210" />
             <param name="height" value="210" />
             <param name="mask" value="library/circle_mask.png" />
@@ -2825,6 +2904,9 @@
           <include content="LibraryCard">
             <param name="id" value="4221" />
             <param name="selected" value="false" />
+            <param name="lift" value="true" />
+            <param name="text_left" value="33" />
+            <param name="text_right" value="33" />
             <param name="width" value="488" />
             <param name="height" value="275" />
             <param name="mask" value="library/row-board_mask.png" />
@@ -2846,6 +2928,9 @@
           <include content="LibraryCard">
             <param name="id" value="4221" />
             <param name="selected" value="true" />
+            <param name="lift" value="true" />
+            <param name="text_left" value="33" />
+            <param name="text_right" value="33" />
             <param name="width" value="488" />
             <param name="height" value="275" />
             <param name="mask" value="library/row-board_mask.png" />
@@ -3742,9 +3827,13 @@
             <param name="width" value="416" />
             <param name="height" value="232" />
             <param name="mask" value="library/row-landscape_mask.png" />
+            <param name="capsule" value="388" />
+            <param name="progress_focus" value="341" />
             <param name="capsule_y" value="168" />
             <param name="label_y" value="314" />
             <param name="detail_y" value="342" />
+            <param name="text_left" value="28" />
+            <param name="text_right" value="47" />
             <param name="center" value="208,232" />
             <param name="glow_width" value="512" />
             <param name="glow_height" value="328" />
@@ -3759,9 +3848,13 @@
             <param name="width" value="416" />
             <param name="height" value="232" />
             <param name="mask" value="library/row-landscape_mask.png" />
+            <param name="capsule" value="388" />
+            <param name="progress_focus" value="341" />
             <param name="capsule_y" value="168" />
             <param name="label_y" value="314" />
             <param name="detail_y" value="342" />
+            <param name="text_left" value="28" />
+            <param name="text_right" value="47" />
             <param name="center" value="208,232" />
             <param name="glow_width" value="512" />
             <param name="glow_height" value="328" />
@@ -3802,6 +3895,7 @@
           <param name="detail_y" value="359" />
           <param name="glow_width" value="285" />
           <param name="glow_height" value="379" />
+          <param name="lift" value="true" />
           <param name="active" value="Control.HasFocus($PARAM[id])" />
           <param name="center" value="94.5,283" />
           <param name="art_top" value="36" />
@@ -3830,6 +3924,7 @@
           <param name="detail_y" value="359" />
           <param name="glow_width" value="285" />
           <param name="glow_height" value="202" />
+          <param name="lift" value="true" />
           <param name="active" value="Control.HasFocus($PARAM[id])" />
           <param name="center" value="94.5,106" />
           <param name="art_top" value="213" />
@@ -3858,6 +3953,7 @@
           <param name="detail_y" value="359" />
           <param name="glow_width" value="285" />
           <param name="glow_height" value="285" />
+          <param name="lift" value="true" />
           <param name="active" value="Control.HasFocus($PARAM[id])" />
           <param name="center" value="94.5,189" />
           <param name="art_top" value="130" />
@@ -3884,8 +3980,10 @@
           <param name="detail" value="$INFO[ListItem.Label2]" />
           <param name="label_y" value="331" />
           <param name="detail_y" value="359" />
-          <param name="glow_width" value="285" />
-          <param name="glow_height" value="285" />
+          <param name="glow_x" value="-43" />
+          <param name="glow_y" value="-43" />
+          <param name="glow_width" value="275" />
+          <param name="glow_height" value="275" />
           <param name="active" value="Control.HasFocus($PARAM[id])" />
           <param name="center" value="94.5,189" />
           <param name="art_top" value="130" />
@@ -4521,8 +4619,10 @@
           <param name="detail" value="$INFO[ListItem.Label2]" />
           <param name="label_y" value="246" />
           <param name="detail_y" value="274" />
-          <param name="glow_width" value="229" />
-          <param name="glow_height" value="229" />
+          <param name="glow_x" value="-30" />
+          <param name="glow_y" value="-30" />
+          <param name="glow_width" value="194" />
+          <param name="glow_height" value="194" />
           <param name="active" value="Control.HasFocus($PARAM[id])" />
           <param name="center" value="66.5,133" />
           <param name="art_top" value="107" />

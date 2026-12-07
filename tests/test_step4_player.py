@@ -75,7 +75,7 @@ class PlayerWindowTests(unittest.TestCase):
             self.assertIn('queue-play', row.findtext('onclick'))
             focused_xml = ET.tostring(row.find('focusedlayout')).decode()
             self.assertIn('focus_card.png', focused_xml)
-            self.assertIn('focus_card_glow.png', focused_xml)
+            self.assertIn('focus_lift_glow.png', focused_xml)
 
     def test_missing_cover_placeholder_follows_the_theme(self):
         from PIL import Image

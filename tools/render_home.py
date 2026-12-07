@@ -91,13 +91,14 @@ class HomePreview:
         self.properties = {'Starlight.Container': '6011', 'Starlight.Hub': 'home',
                            **getattr(self, 'properties', {}), **(properties or {})}
         self.item = {}
-        self.includes, self.defaults, self.constants, self.variables = {}, {}, {}, {}
+        self.includes, self.defaults, self.constants, self.variables, self.expressions = {}, {}, {}, {}, {}
         for path in (ROOT / '1080i').glob('Includes*.xml'):
             tree = ET.parse(path)
             self.includes.update({n.get('name'): n for n in tree.iter('include') if n.get('name')})
             self.defaults.update({n.get('type'): n for n in tree.iter('default')})
             self.constants.update({n.get('name'): n.text for n in tree.iter('constant')})
             self.variables.update({n.get('name'): n for n in tree.iter('variable')})
+            self.expressions.update({n.get('name'): n.text for n in tree.iter('expression') if n.get('name')})
         self.colors = {n.get('name'): n.text for n in ET.parse(ROOT / 'colors/defaults.xml').iter('color')}
         from themes import THEMES, colors
         self.theme = next(row for row in THEMES if row['name'] == self.theme_name)
@@ -192,16 +193,35 @@ class HomePreview:
         match = re.fullmatch(r'Container\((\d+)\)\.(.*)', text)
         item = self.item
         if match:
-            rows = self.containers.get(int(match[1]), [])
-            if match[2] == 'NumItems': return str(len(rows))
-            if match[2] == 'Position': return '0'
-            item = rows[0] if rows else {}; text = match[2]
+            cid = int(match[1])
+            rows = self.containers.get(cid, [])
+            rest = match[2]
+            if rest == 'NumItems': return str(len(rows))
+            pos = getattr(self, 'selected', {}).get(cid, 0)
+            if rest == 'Position': return str(pos)
+            indexed = re.fullmatch(r'ListItem\((-?\d+)\)\.(.*)', rest)
+            if indexed:
+                idx = pos + int(indexed[1])
+                item = rows[idx] if 0 <= idx < len(rows) else {}
+                text = 'ListItem.' + indexed[2]
+            else:
+                item = rows[pos] if 0 <= pos < len(rows) else {}
+                text = rest
         elif text.startswith('Container.'):
-            rows = self.containers.get(self.focus, [])
+            cid = self.focus
+            rows = self.containers.get(cid, [])
             rest = text[10:]
             if rest == 'NumItems': return str(len(rows))
-            if rest == 'Position': return '0'
-            item = rows[0] if rows else {}; text = rest
+            pos = getattr(self, 'selected', {}).get(cid, 0)
+            if rest == 'Position': return str(pos)
+            indexed = re.fullmatch(r'ListItem\((-?\d+)\)\.(.*)', rest)
+            if indexed:
+                idx = pos + int(indexed[1])
+                item = rows[idx] if 0 <= idx < len(rows) else {}
+                text = 'ListItem.' + indexed[2]
+            else:
+                item = rows[pos] if 0 <= pos < len(rows) else {}
+                text = rest
         if text.startswith('ListItem.'):
             text = text[9:]
             for kind, key in [('Art', 'art'), ('Property', 'properties')]:
@@ -229,6 +249,8 @@ class HomePreview:
         if expression.startswith('!'): return not self.condition(expression[1:])
         if expression.startswith('[') and expression.endswith(']'): return self.condition(expression[1:-1])
         if expression in ('true', 'false'): return expression == 'true'
+        exp = re.fullmatch(r'\$EXP\[([^]]+)\]', expression)
+        if exp: return self.condition(self.expressions[exp[1]])
         match = re.fullmatch(r'Control.HasFocus\((\d+)\)', expression)
         if match: return self.focus == int(match[1])
         match = re.fullmatch(r'ControlGroup\((\d+)\).HasFocus', expression)
@@ -236,9 +258,17 @@ class HomePreview:
         match = re.fullmatch(r'Container\((\d+)\)\.IsUpdating', expression)
         if match: return int(match[1]) in self.updating
         match = re.fullmatch(r'Container\((\d+)\)\.Position\((\d+)\)', expression)
-        if match: return int(match[2]) == 0
+        if match: return int(match[2]) == getattr(self, 'selected', {}).get(int(match[1]), 0)
         if expression.startswith('System.Time('): return expression == 'System.Time(12:00,18:00)'
         if expression.startswith('System.HasAddon('): return True
+        match = re.fullmatch(r'Container\((\d+)\)\.ListItem\.(IsResumable|IsFolder|IsPlayable)', expression)
+        if match:
+            cid = int(match[1]); rows = self.containers.get(cid, [])
+            pos = getattr(self, 'selected', {}).get(cid, 0)
+            row = rows[pos] if 0 <= pos < len(rows) else {}
+            if match[2] == 'IsResumable':
+                return bool(row.get('properties', {}).get('Starlight.Resume') or float(row.get('PercentPlayed') or 0) > 0)
+            return row.get(match[2]) == 'true'
         match = re.fullmatch(r'ListItem\.(IsFolder|IsPlayable)', expression)
         if match: return self.item.get(match[1]) == 'true'
         match = re.fullmatch(r'Skin.HasSetting\(([^)]+)\)', expression)
@@ -297,18 +327,37 @@ class HomePreview:
         x += origin[0]; y += origin[1]
         w, h = [self.extent(node, key, parent[i]) for i, key in enumerate(('width', 'height'))]
         if node.find('right') is not None: w = origin[0] + parent[0] - x - self.number(node.findtext('right'))
-        zooms = []
+        ax, tx, ay, ty = 1.0, 0.0, 1.0, 0.0
         for anim in node.findall('animation'):
+            if anim.text == 'WindowOpen' and anim.get('effect') == 'fade' and float(anim.get('end', '100')) == 0:
+                return
             if anim.text != 'Conditional' or not self.condition(anim.get('condition', 'true')): continue
             if anim.get('effect') == 'fade': opacity *= float(anim.get('end')) / 100
             if anim.get('effect') == 'slide':
-                dx, dy = map(float, anim.get('end').split(',')); x += round(dx); y += round(dy)
-            if anim.get('effect') == 'zoom': zooms.append(anim)
+                dx, dy = map(float, anim.get('end').split(','))
+                tx += ax * dx; ty += ay * dy
+            if anim.get('effect') == 'zoom':
+                end = [float(a) / 100 for a in anim.get('end').split(',')]
+                zx, zy = end if len(end) == 2 else end * 2
+                cx, cy = map(float, anim.get('center', '0,0').split(','))
+                px, py = origin[0] + cx, origin[1] + cy
+                tx += ax * px * (1 - zx); ty += ay * py * (1 - zy)
+                ax *= zx; ay *= zy
+        has_zoom = (ax != 1.0 or ay != 1.0)
         background = self.canvas
-        # Retain edge pixels until the group transform places those pixels onscreen.
-        if zooms: self.canvas = Image.new('RGBA', (background.width + 256, background.height + 256))
+        clip_box = None
+        if not has_zoom:
+            x += round(tx); y += round(ty)
+        pad = 256 if has_zoom else 0
+        if has_zoom:
+            self.canvas = Image.new('RGBA', (background.width + pad * 2, background.height + pad * 2))
+            x += pad; y += pad
+        elif kind in ('list', 'fixedlist', 'panel', 'grouplist'):
+            clip_box = (max(0, x), max(0, y), min(background.width, x + w), min(background.height, y + h))
+            self.canvas = Image.new('RGBA', background.size)
         if kind in ('group', 'grouplist'):
-            offset = 0
+            cid = int(node.get('id', '0') or 0)
+            offset = -getattr(self, 'scroll', {}).get(cid, 0) if kind == 'grouplist' else 0
             horizontal = node.findtext('orientation') == 'horizontal'
             if kind == 'grouplist' and horizontal and node.findtext('align') == 'center':
                 children = [child for child in node.findall('control') if self.condition(child.findtext('visible', 'true'))]
@@ -321,14 +370,19 @@ class HomePreview:
                     axis = 'width' if horizontal else 'height'
                     offset += self.extent(child, axis, 0) + self.number(node.findtext('itemgap', '5'))
         elif kind in ('list', 'fixedlist', 'panel'):
-            old = self.item; rows = self.containers[int(node.get('id'))]
-            for index, item in enumerate(rows):
-                self.item = item
-                selected = getattr(self, 'selected', {}).get(int(node.get('id')), 0)
+            old = self.item; cid = int(node.get('id')); rows = self.containers[cid]
+            selected = getattr(self, 'selected', {}).get(cid, 0)
+            scroll_px = getattr(self, 'scroll', {}).get(cid, 0)
+            order = [i for i in range(len(rows)) if i != selected]
+            if 0 <= selected < len(rows): order.append(selected)
+            for index in order:
+                self.item = rows[index]
                 layout = node.find('focusedlayout' if index == selected else 'itemlayout')
                 lw, lh = self.number(layout.get('width')), self.number(layout.get('height'))
-                columns = max(1, w // lw) if kind == 'panel' else 1 if node.findtext('orientation') == 'vertical' else len(rows)
-                xx, yy = x + (index % columns) * lw, y + (index // columns) * lh
+                vertical = node.findtext('orientation') == 'vertical'
+                columns = max(1, w // lw) if kind == 'panel' else 1 if vertical else len(rows)
+                xx = x + (index % columns) * lw - (0 if vertical else scroll_px)
+                yy = y + (index // columns) * lh - (scroll_px if vertical else 0)
                 for child in layout.findall('control'): self.draw(child, (xx, yy), (lw, lh), opacity)
             self.item = old
         else:
@@ -385,12 +439,19 @@ class HomePreview:
                 else:
                     ImageDraw.Draw(layer).text((tx,h/2),text,font=font,fill=color,anchor=anchor)
                 self.canvas.alpha_composite(layer.resize((w,h), Image.Resampling.BICUBIC), (x,y))
-        for anim in zooms:
-            end = [float(a)/100 for a in anim.get('end').split(',')]; zx,zy = end if len(end)==2 else end*2
-            cx,cy = map(float,anim.get('center','0,0').split(',')); cx+=x;cy+=y
-            self.canvas=self.canvas.transform(self.canvas.size,Image.Transform.AFFINE,
-                (1/zx,0,cx*(1-1/zx),0,1/zy,cy*(1-1/zy)),Image.Resampling.BICUBIC)
-        if zooms:self.canvas=Image.alpha_composite(background,self.canvas.crop((0,0,*background.size)))
+        if has_zoom:
+            tx_p = tx + pad * (1 - ax)
+            ty_p = ty + pad * (1 - ay)
+            self.canvas = self.canvas.transform(
+                self.canvas.size, Image.Transform.AFFINE,
+                (1 / ax, 0, -tx_p / ax, 0, 1 / ay, -ty_p / ay), Image.Resampling.BICUBIC)
+            self.canvas = Image.alpha_composite(
+                background, self.canvas.crop((pad, pad, pad + background.width, pad + background.height)))
+        elif clip_box is not None:
+            x0, y0, x1, y1 = clip_box
+            if x1 > x0 and y1 > y0:
+                background.alpha_composite(self.canvas.crop(clip_box), (x0, y0))
+            self.canvas = background
 
     def save(self, output):
         for node in self.home.findall('controls/control'): self.draw(node)

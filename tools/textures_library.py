@@ -2,7 +2,7 @@
 from PIL import Image
 
 
-def build_library_textures(textures, mask, surface, glow, card_focus=None, focus_accent=None, card_focus_accent=None):
+def build_library_textures(textures, mask, surface, glow, card_focus=None, focus_accent=None, card_focus_accent=None, lift_glow=None):
     sizes = {'square': (230, 230), 'landscape': (380, 214),
              'poster': (189, 283), 'circle': (210, 210),
              'board': (520, 293), 'expanded': (736, 312),
@@ -27,3 +27,6 @@ def build_library_textures(textures, mask, surface, glow, card_focus=None, focus
     if card_focus_accent:
         textures['library/circle_focus_accent.png'] = card_focus_accent((210, 210), 105)
     textures['library/circle_glow.png'] = glow((210, 210), 105)
+    if lift_glow:
+        textures['library/circle_lift_glow.png'] = lift_glow(
+            (210, 210), 105, y_shift=-6, blur=15, strength=.68, ramp_start=234, ramp_end=258)

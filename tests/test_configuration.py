@@ -641,7 +641,7 @@ class WidgetContractTests(unittest.TestCase):
             return card_rect(base.home, int(identity), position, scroll, base.constants, base.condition)
         first, second, fifth = slot_ids(1), slot_ids(2), slot_ids(5)
         self.assertEqual(rect(first['feature'], 0), (152, 212, 968, 545))
-        self.assertEqual(rect(first['tiles'], 3), (1488, 511, 369, 208))
+        self.assertEqual(rect(first['tiles'], 3), (1488, 527, 369, 208))
         self.assertEqual(rect(second['row'], 0, 300), (188, 568, 176, 264))
         base.focus = int(first['feature'])
         self.assertEqual(card_rect(base.home, int(fifth['row']), 0, 0, base.constants, base.condition),
@@ -658,9 +658,9 @@ class WidgetContractTests(unittest.TestCase):
     def test_discover_board_geometry_is_unchanged(self):
         from skin_xml import card_rect
         for navigation, expected in {
-                'rail': {(510, 0): (152, 224, 968, 545), (511, 3): (1505, 530, 335, 189),
+                'rail': {(510, 0): (152, 224, 968, 545), (511, 3): (1505, 546, 335, 189),
                          (512, 0): (196, 892, 189, 283)},
-                'top_centre': {(510, 0): (158, 313, 833, 469), (511, 3): (1321, 575, 289, 163),
+                'top_centre': {(510, 0): (158, 313, 833, 469), (511, 3): (1321, 589, 289, 163),
                                (512, 0): (196, 887, 163, 244)}}.items():
             base = scenario(navigation)
             base.focus = 510
@@ -755,7 +755,7 @@ class WidgetContractTests(unittest.TestCase):
         panel = tree.find(f".//control[@id='{ids['tiles']}']")
         self.assertEqual(panel.get('type'), 'panel')
         self.assertEqual(panel.find('itemlayout').get('width'), '365')
-        self.assertEqual(panel.findtext('width'), '730')
+        self.assertEqual(panel.findtext('width'), '826')
 
     def test_live_tv_row_keeps_its_presentation(self):
         tree = scenario().home
@@ -1355,10 +1355,10 @@ class ContractDocumentTests(unittest.TestCase):
 
     def test_candidate_versions_are_preserved_without_ambiguous_pronouns(self):
         addon = ET.parse(ROOT / 'addon.xml').getroot()
-        self.assertEqual(addon.get('version'), '2.12.0')
+        self.assertEqual(addon.get('version'), '2.12.1')
         self.assertEqual(addon.find(".//import[@addon='script.starlight']").get('version'), '2.2.0')
         news = addon.findtext('.//news')
-        self.assertEqual(news.splitlines()[0], 'v2.12.0')
+        self.assertEqual(news.splitlines()[0], 'v2.12.1')
         self.assertNotRegex(news, r'\b(?:it|its)\b')
 
 
