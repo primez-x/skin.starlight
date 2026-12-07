@@ -697,11 +697,15 @@ def oled_mask(coverage, seed, grey=None):
 
 
 def sky_layer(style):
-    """Display-space OLED sky: true black with sparse, crisp stars and no faint grain."""
+    """Display-space OLED sky: true black with sparse, crisp stars and no faint grain.
+
+    Deep field adds a dark Milky Way band with dust lanes, and more stars along the band.
+    """
     width, height = SKY
     deep = style == 'deep'
+    band, density = galaxy_band(width, height, 31) if deep else (0, None)
     light = starfield(width, height, 41 if deep else 43, density=.06 if deep else .045,
-                      brightness=1.6, spikes=False)
+                      brightness=1.6, band=density, spikes=False) + .018 * band
     return np.clip(to_display(tonemap(light, 1.0)), 0, 1) ** 1.6
 
 
@@ -732,6 +736,56 @@ def near_stars(seed=51):
 
 def hole_layers(times=(0.0, 46.0)):
     return mask_layers(HOLE[0], HOLE[1], HOLE_SCALE, times=times, roll=18.0, calm=.55, turbulence=CALM)
+
+
+def shadow_front(light, shade):
+    """Opaque black where the shadow shows and no near-disk light crosses it.
+
+    Drawn over the orbiting hot spots, so they pass behind the hole on the far
+    side and in front of it with the near disk.
+    """
+    return shade * (1 - smoothstep(.04, .25, light))
+
+
+def hotspot_mask(size=48, s=4):
+    """A glowing clump of disk gas: a hot core in a soft halo."""
+    n = size * s
+    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32) / s - size / 2
+    r2 = xx * xx + yy * yy
+    light = 1.8 * np.exp(-r2 / (2 * 2.4 ** 2)) + .45 * np.exp(-r2 / (2 * 7.5 ** 2))
+    return downsample(tonemap(light.astype(np.float32), 1.5), s)
+
+
+def jet_mask(width=64, height=880, s=2):
+    """Both polar jets through the centre: a narrow beam that widens, flickers in knots and fades."""
+    yy, xx = np.mgrid[0:height * s, 0:width * s].astype(np.float32) / s
+    along = np.abs(yy - height / 2) / (height / 2)
+    spread = 1.6 + 9.0 * along
+    knots = .75 + .25 * np.cos(along * 31) * np.exp(-along * 1.5)
+    light = np.exp(-((xx - width / 2) ** 2) / (2 * spread ** 2)) * np.exp(-along * 3.2) * knots
+    light *= smoothstep(.02, .10, along)                     # the root hides behind the shadow
+    return downsample(tonemap(light.astype(np.float32), .85), s)
+
+
+def knot_mask(width=24, height=72, s=4):
+    """A blob of jet plasma, stretched along the jet."""
+    yy, xx = np.mgrid[0:height * s, 0:width * s].astype(np.float32) / s
+    light = np.exp(-((xx - width / 2) ** 2) / (2 * 2.6 ** 2) - ((yy - height / 2) ** 2) / (2 * 11.0 ** 2))
+    return downsample(tonemap(1.6 * light.astype(np.float32), 1.4), s)
+
+
+def comet_mask():
+    width, height, s = 640, 32, 4
+    yy, xx = np.mgrid[0:height * s, 0:width * s].astype(np.float32) / s
+    head = width - 26
+    along = np.clip((head - xx) / head, 0, 1)
+    dust_y = height / 2 + 5 * along ** 1.6           # curved dust tail
+    dust = np.exp(-((yy - dust_y) ** 2) / (2 * (1.4 + 6.5 * along) ** 2)) * np.exp(-along * 2.2) * (xx < head)
+    ion = np.exp(-((yy - height / 2) ** 2) / (2 * (0.7 + 2.2 * along) ** 2)) * np.exp(-along * 4.2) * (xx < head)
+    r2 = (xx - head) ** 2 + (yy - height / 2) ** 2
+    coma = np.exp(-r2 / (2 * 2.0 ** 2)) + .45 * np.exp(-r2 / (2 * 6 ** 2))
+    light = .5 * dust + .45 * ion + 1.6 * coma
+    return downsample(tonemap(light.astype(np.float32), 1.6), s)
 
 
 def meteor_mask():
@@ -770,15 +824,15 @@ def planet_rgba(size=96, s=4, light=(.86, .34, .38)):
 
 
 def screensaver_art(root):
-    """OLED masters: true black, sparse light, and a calm, high-contrast event horizon."""
+    """OLED masters: true black, sparse light, and a high-contrast event horizon with jets and hot spots."""
     art = root / 'tools/art'
     for style, seed in (('deep', 70), ('quiet', 71)):
         save(oled_rgb(sky_layer(style), seed), art / f'sky-{style}.png')
     width, height = SKY[0] // 2, SKY[1] // 2
     primary = nebula(width, height, 81, (.30, .42), (.55, .42), 1.0)
     secondary = nebula(width, height, 91, (.76, .80), (.38, .30), .9)
-    save(oled_mask(primary * .045, 82), art / 'nebula.png')
-    save(oled_mask(secondary * .03, 92), art / 'nebula-secondary.png')
+    save(oled_mask(primary * .085, 82), art / 'nebula.png')
+    save(oled_mask(secondary * .06, 92), art / 'nebula-secondary.png')
     layer, boxes = near_stars()
     alpha = np.clip(tonemap(layer, 1.0).max(axis=2), 0, 1)
     colour = np.where(alpha[..., None] > 1e-4, to_display(tonemap(layer, 1.0)) / np.maximum(alpha[..., None], 1e-4), 1)
@@ -797,8 +851,16 @@ def screensaver_art(root):
     save(oled_mask(.85 * layers['flow0'] ** 1.6, 102), art / 'horizon-flow-a.png')
     save(oled_mask(.85 * layers['flow1'] ** 1.6, 103), art / 'horizon-flow-b.png')
     save(oled_mask(.80 * layers['core'] ** 1.2, 104), art / 'horizon-core.png')
+    front = shadow_front(light, shade)
+    pixels = np.array(mask_image(front, 105, np.zeros_like(front)))
+    pixels[..., 3][front < .5 / 255] = 0
+    save(Image.fromarray(pixels, 'RGBA'), art / 'horizon-front.png')
+    save(oled_mask(hotspot_mask(), 106), art / 'hotspot.png')
+    save(oled_mask(jet_mask(), 107), art / 'jet.png')
+    save(oled_mask(knot_mask(), 108), art / 'knot.png')
     twinkle = bright_star(96, 96, 48, 48, 1.0, spike=1.4, halo=2.0)
     save(mask_image(tonemap(twinkle, 1.6), 111), art / 'twinkle.png')
+    save(mask_image(comet_mask(), 112), art / 'comet.png')
     save(mask_image(meteor_mask(), 113), art / 'meteor.png')
     save(planet_rgba(light=(.30, .45, .84)), art / 'planet.png')
     save(icon(512), art / 'icon.png')
