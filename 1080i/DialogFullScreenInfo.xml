@@ -7,35 +7,96 @@
       <width>1920</width>
       <height>1080</height>
       <texture colordiffuse="$VAR[ColorVoid]">player/video_shade.png</texture>
+      <animation effect="fade" start="0" end="100" time="200" tween="cubic" easing="out">WindowOpen</animation>
+      <animation effect="fade" start="100" end="0" time="150" tween="cubic" easing="out">WindowClose</animation>
     </control>
     <include content="PlayerVideoHeader" />
-    <control type="label">
+    <control type="group">
       <left>80</left>
-      <top>694</top>
-      <width>1300</width>
-      <height>76</height>
-      <label>$VAR[PlayerVideoTitle]</label>
-      <font>font_heading_large</font>
-      <textcolor>frost</textcolor>
-    </control>
-    <control type="label">
-      <left>80</left>
-      <top>778</top>
-      <width>1400</width>
-      <height>42</height>
-      <label>$VAR[PlayerVideoPeople]</label>
-      <font>font_body_large</font>
-      <textcolor>$VAR[ColorMist]</textcolor>
-    </control>
-    <control type="textbox">
-      <left>80</left>
-      <top>840</top>
-      <width>1320</width>
-      <height>120</height>
-      <label>$INFO[VideoPlayer.Plot]</label>
-      <font>font_body</font>
-      <textcolor>frost</textcolor>
-      <autoscroll>false</autoscroll>
+      <top>648</top>
+      <width>1760</width>
+      <height>368</height>
+      <animation effect="fade" start="0" end="100" time="220" tween="cubic" easing="out">WindowOpen</animation>
+      <animation effect="slide" start="0,28" end="0,0" time="240" tween="cubic" easing="out">WindowOpen</animation>
+      <animation effect="fade" start="100" end="0" time="150" tween="cubic" easing="out">WindowClose</animation>
+      <include content="DialogSheet">
+        <param name="width" value="1760" />
+        <param name="height" value="368" />
+      </include>
+      <control type="image">
+        <left>28</left>
+        <top>28</top>
+        <width>208</width>
+        <height>312</height>
+        <texture background="true" diffuse="home_poster_mask.png">$VAR[PlayerInfoArt]</texture>
+        <aspectratio align="center" aligny="center" scalediffuse="false">scale</aspectratio>
+        <visible>!String.IsEmpty(Player.Art(poster)) | !String.IsEmpty(Player.Art(tvshow.poster)) | !String.IsEmpty(Player.Art(thumb)) | !String.IsEmpty(Player.Art(fanart))</visible>
+      </control>
+      <control type="group">
+        <left>268</left>
+        <top>28</top>
+        <width>1460</width>
+        <height>312</height>
+        <animation effect="slide" start="0,0" end="-236,0" time="0" condition="String.IsEmpty(Player.Art(poster)) + String.IsEmpty(Player.Art(tvshow.poster)) + String.IsEmpty(Player.Art(thumb)) + String.IsEmpty(Player.Art(fanart))">Conditional</animation>
+        <control type="label">
+          <left>0</left>
+          <top>0</top>
+          <width>1460</width>
+          <height>60</height>
+          <label>$VAR[PlayerVideoTitle]</label>
+          <font>font_heading_large</font>
+          <textcolor>frost</textcolor>
+        </control>
+        <control type="label">
+          <left>0</left>
+          <top>64</top>
+          <width>1460</width>
+          <height>36</height>
+          <label>$VAR[PlayerVideoPeople]</label>
+          <font>font_label_large</font>
+          <textcolor>$VAR[ColorGold]</textcolor>
+        </control>
+        <control type="textbox">
+          <left>0</left>
+          <top>116</top>
+          <width>1460</width>
+          <height>132</height>
+          <label>$INFO[VideoPlayer.Plot]</label>
+          <font>font_body</font>
+          <textcolor>frost</textcolor>
+          <autoscroll delay="4500" time="2400" repeat="6000">true</autoscroll>
+        </control>
+        <control type="progress">
+          <left>0</left>
+          <top>270</top>
+          <width>1460</width>
+          <height>6</height>
+          <info>Player.Progress</info>
+          <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
+          <midtexture border="progress_border" colordiffuse="$VAR[ColorAccent]">progress_gold.png</midtexture>
+          <lefttexture />
+          <righttexture />
+        </control>
+        <control type="label">
+          <left>0</left>
+          <top>284</top>
+          <width>360</width>
+          <height>30</height>
+          <label>$VAR[PlayerTime] / $INFO[Player.Duration]</label>
+          <font>font_label</font>
+          <textcolor>$VAR[ColorMist]</textcolor>
+        </control>
+        <control type="label">
+          <left>980</left>
+          <top>284</top>
+          <width>480</width>
+          <height>30</height>
+          <label>$INFO[Player.TimeRemaining,−,]</label>
+          <font>font_label</font>
+          <textcolor>$VAR[ColorMist]</textcolor>
+          <align>right</align>
+        </control>
+      </control>
     </control>
   </controls>
 </window>

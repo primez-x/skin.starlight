@@ -1361,3 +1361,31 @@ msgstr ""
 msgctxt "#31926"
 msgid "Classic full-height"
 msgstr ""
+
+msgctxt "#31927"
+msgid "Video settings"
+msgstr ""
+
+msgctxt "#31928"
+msgid "Information"
+msgstr ""
+
+msgctxt "#31929"
+msgid "Paused"
+msgstr ""
+
+msgctxt "#31930"
+msgid "Seek timeline"
+msgstr ""
+
+msgctxt "#31931"
+msgid "Signal"
+msgstr ""
+
+msgctxt "#31932"
+msgid "Rewind"
+msgstr ""
+
+msgctxt "#31933"
+msgid "Fast forward"
+msgstr ""

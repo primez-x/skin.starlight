@@ -193,9 +193,12 @@ class SettingsPreview(HomePreview):
             return
         if kind=='slider':
             x=origin[0]+self.number(node.findtext('left','0'));y=origin[1]+self.number(node.findtext('top','0'))
-            w=self.number(node.findtext('width','864'))
-            self.draw(self.control('image',x,y+8,w,8,texture='progress_track.png'))
-            self.draw(self.control('image',x+w//2-12,y,24,24,texture='palette_frost.png'))
+            w=self.number(node.findtext('width','864'));h=self.number(node.findtext('height','24'))
+            bar=node.findtext('texturesliderbar','')
+            if bar != 'player/slider_track.png':
+                self.draw(self.control('image',x,y+(h-8)//2,w,8,texture='progress_track.png'))
+            nib=node.findtext('textureslidernibfocus','') or 'playhead_glow.png'
+            self.draw(self.control('image',x+w//2-32,y+(h-64)//2,64,64,texture=nib))
             return
         super().draw(node,origin,parent,opacity)
 

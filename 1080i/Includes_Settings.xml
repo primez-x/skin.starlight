@@ -133,6 +133,7 @@
         <height>760</height>
         <orientation>vertical</orientation>
         <itemgap>6</itemgap>
+        <visible>!Window.IsActive(fullscreenvideo)</visible>
         <include content="HubUpNav" />
         <include content="HubLeftNav" />
         <onright>5</onright>
@@ -172,6 +173,7 @@
         <height>56</height>
         <orientation>horizontal</orientation>
         <itemgap>20</itemgap>
+        <animation effect="slide" start="0,0" end="504,20" time="0" condition="Window.IsActive(fullscreenvideo)">Conditional</animation>
         <control type="label" id="2">
           <width min="1" max="900">auto</width>
           <height>56</height>
@@ -185,6 +187,7 @@
           <font>font_body_large</font>
           <textcolor>$VAR[ColorMist]</textcolor>
           <label>$LOCALIZE[31625]</label>
+          <visible>!Window.IsActive(fullscreenvideo)</visible>
         </control>
       </control>
       <control type="textbox" id="6">
@@ -260,6 +263,7 @@
         <top>972</top>
         <width>440</width>
         <height>56</height>
+        <visible>!Window.IsActive(fullscreenvideo)</visible>
         <label />
         <font>font_label</font>
         <align>left</align>

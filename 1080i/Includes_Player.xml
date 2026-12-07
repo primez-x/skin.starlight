@@ -69,6 +69,96 @@
     <value condition="!String.IsEmpty(VideoPlayer.Genre)">$INFO[VideoPlayer.Genre]$INFO[VideoPlayer.Director, · ,]</value>
     <value>$INFO[VideoPlayer.Director]</value>
   </variable>
+  <variable name="PlayerVideoResolution">
+    <value condition="String.IsEqual(VideoPlayer.VideoResolution,4K) | Integer.IsGreaterOrEqual(VideoPlayer.VideoResolution,2160)">$LOCALIZE[31800]</value>
+    <value condition="String.IsEqual(VideoPlayer.VideoResolution,1080)">$LOCALIZE[31801]</value>
+    <value condition="String.IsEqual(VideoPlayer.VideoResolution,720)">$LOCALIZE[31802]</value>
+    <value condition="!String.IsEmpty(VideoPlayer.VideoResolution)">$LOCALIZE[31803]</value>
+  </variable>
+  <variable name="PlayerVideoHdr">
+    <value condition="String.IsEqual(VideoPlayer.HdrType,dolbyvision)">Dolby Vision</value>
+    <value condition="String.IsEqual(VideoPlayer.HdrType,hdr10)">HDR10</value>
+    <value condition="String.IsEqual(VideoPlayer.HdrType,hlg)">HLG</value>
+    <value>$INFO[VideoPlayer.HdrType]</value>
+  </variable>
+  <variable name="PlayerVideoFormat">
+    <value condition="!String.IsEmpty(VideoPlayer.VideoResolution) + !String.IsEmpty(VideoPlayer.HdrType)">$VAR[PlayerVideoResolution] · $VAR[PlayerVideoHdr]</value>
+    <value condition="!String.IsEmpty(VideoPlayer.VideoResolution)">$VAR[PlayerVideoResolution]</value>
+    <value>$VAR[PlayerVideoHdr]</value>
+  </variable>
+  <variable name="PlayerAudioCodec">
+    <value condition="String.Contains(VideoPlayer.AudioCodec,atmos)">$LOCALIZE[31804]</value>
+    <value condition="String.IsEqual(VideoPlayer.AudioCodec,truehd)">$LOCALIZE[31805]</value>
+    <value condition="String.IsEqual(VideoPlayer.AudioCodec,dtshd_ma)">$LOCALIZE[31806]</value>
+    <value condition="String.IsEqual(VideoPlayer.AudioCodec,dtshd_hra)">$LOCALIZE[31807]</value>
+    <value condition="String.IsEqual(VideoPlayer.AudioCodec,dts)">DTS</value>
+    <value condition="String.IsEqual(VideoPlayer.AudioCodec,eac3)">$LOCALIZE[31808]</value>
+    <value condition="String.IsEqual(VideoPlayer.AudioCodec,ac3)">$LOCALIZE[31809]</value>
+    <value condition="String.IsEqual(VideoPlayer.AudioCodec,aac)">AAC</value>
+    <value condition="String.IsEqual(VideoPlayer.AudioCodec,flac)">FLAC</value>
+    <value>$INFO[VideoPlayer.AudioCodec]</value>
+  </variable>
+  <variable name="PlayerAudioLayout">
+    <value condition="String.IsEqual(VideoPlayer.AudioChannels,8)">7.1</value>
+    <value condition="String.IsEqual(VideoPlayer.AudioChannels,6)">5.1</value>
+    <value condition="String.IsEqual(VideoPlayer.AudioChannels,2)">$LOCALIZE[31810]</value>
+    <value condition="String.IsEqual(VideoPlayer.AudioChannels,1)">$LOCALIZE[31811]</value>
+    <value condition="String.IsEqual(VideoPlayer.AudioChannels,4)">4.0</value>
+    <value condition="String.IsEqual(VideoPlayer.AudioChannels,5)">5.0</value>
+    <value condition="String.IsEqual(VideoPlayer.AudioChannels,7)">6.1</value>
+  </variable>
+  <variable name="PlayerAudioFormat">
+    <value condition="!String.IsEmpty(VideoPlayer.AudioCodec) + !String.IsEmpty(VideoPlayer.AudioChannels)">$VAR[PlayerAudioCodec] $VAR[PlayerAudioLayout]</value>
+    <value condition="!String.IsEmpty(VideoPlayer.AudioCodec)">$VAR[PlayerAudioCodec]</value>
+    <value>$VAR[PlayerAudioLayout]</value>
+  </variable>
+  <variable name="PlayerVideoSpecs">
+    <value condition="[!String.IsEmpty(VideoPlayer.VideoResolution) | !String.IsEmpty(VideoPlayer.HdrType)] + [!String.IsEmpty(VideoPlayer.AudioCodec) | !String.IsEmpty(VideoPlayer.AudioChannels)]">$VAR[PlayerVideoFormat] · $VAR[PlayerAudioFormat]</value>
+    <value condition="!String.IsEmpty(VideoPlayer.VideoResolution) | !String.IsEmpty(VideoPlayer.HdrType)">$VAR[PlayerVideoFormat]</value>
+    <value>$VAR[PlayerAudioFormat]</value>
+  </variable>
+  <variable name="PlayerEpisodeTag">
+    <value condition="!String.IsEmpty(VideoPlayer.Season) + !String.IsEmpty(VideoPlayer.Episode) + !String.IsEmpty(VideoPlayer.Title)">S$INFO[VideoPlayer.Season] E$INFO[VideoPlayer.Episode] · $INFO[VideoPlayer.Title]</value>
+    <value condition="!String.IsEmpty(VideoPlayer.Season) + !String.IsEmpty(VideoPlayer.Episode)">S$INFO[VideoPlayer.Season] E$INFO[VideoPlayer.Episode]</value>
+    <value>$INFO[VideoPlayer.Title]</value>
+  </variable>
+  <variable name="PlayerVideoSubtitle">
+    <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle) + [!String.IsEmpty(VideoPlayer.VideoResolution) | !String.IsEmpty(VideoPlayer.HdrType) | !String.IsEmpty(VideoPlayer.AudioCodec)]">$VAR[PlayerEpisodeTag] · $VAR[PlayerVideoSpecs]</value>
+    <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$VAR[PlayerEpisodeTag]</value>
+    <value condition="[Integer.IsGreater(VideoPlayer.Year,0) | !String.IsEmpty(VideoPlayer.VideoVersionName)] + [!String.IsEmpty(VideoPlayer.VideoResolution) | !String.IsEmpty(VideoPlayer.HdrType) | !String.IsEmpty(VideoPlayer.AudioCodec)]">$VAR[PlayerVideoEdition] · $VAR[PlayerVideoSpecs]</value>
+    <value condition="Integer.IsGreater(VideoPlayer.Year,0) | !String.IsEmpty(VideoPlayer.VideoVersionName)">$VAR[PlayerVideoEdition]</value>
+    <value>$VAR[PlayerVideoSpecs]</value>
+  </variable>
+  <variable name="PlayerSeekBadge">
+    <value condition="!String.IsEmpty(Player.SeekOffset)">$INFO[Player.SeekOffset]</value>
+    <value condition="Player.Forwarding">$LOCALIZE[31933] $INFO[Player.PlaySpeed]</value>
+    <value condition="Player.Rewinding">$LOCALIZE[31932] $INFO[Player.PlaySpeed]</value>
+    <value condition="Player.Paused">$LOCALIZE[31929]</value>
+  </variable>
+  <variable name="PlayerProcessSignal">
+    <value condition="!String.IsEmpty(Player.Process(videopixfmt)) + [!String.IsEmpty(VideoPlayer.VideoResolution) | !String.IsEmpty(VideoPlayer.HdrType)]">$INFO[Player.Process(videopixfmt)] · $VAR[PlayerVideoFormat]</value>
+    <value condition="!String.IsEmpty(Player.Process(videopixfmt))">$INFO[Player.Process(videopixfmt)]</value>
+    <value condition="!String.IsEmpty(VideoPlayer.VideoResolution) | !String.IsEmpty(VideoPlayer.HdrType)">$VAR[PlayerVideoFormat]</value>
+    <value>$INFO[VideoPlayer.VideoCodec]</value>
+  </variable>
+  <variable name="PlayerInfoArt">
+    <value condition="!String.IsEmpty(Player.Art(poster))">$INFO[Player.Art(poster)]</value>
+    <value condition="!String.IsEmpty(Player.Art(tvshow.poster))">$INFO[Player.Art(tvshow.poster)]</value>
+    <value condition="!String.IsEmpty(Player.Art(thumb))">$INFO[Player.Art(thumb)]</value>
+    <value>$INFO[Player.Art(fanart)]</value>
+  </variable>
+  <variable name="VideoOSDFocusLabel">
+    <value condition="Control.HasFocus(401)">$LOCALIZE[31930]</value>
+    <value condition="Control.HasFocus(418)">$LOCALIZE[31928]</value>
+    <value condition="Control.HasFocus(410)">$LOCALIZE[31220]</value>
+    <value condition="Control.HasFocus(415)">$LOCALIZE[31223]</value>
+    <value condition="Control.HasFocus(411)">$LOCALIZE[31221]</value>
+    <value condition="Control.HasFocus(413)">$VAR[PlayerPlayLabel]</value>
+    <value condition="Control.HasFocus(414)">$LOCALIZE[31222]</value>
+    <value condition="Control.HasFocus(417)">$LOCALIZE[31927]</value>
+    <value condition="Control.HasFocus(416)">$LOCALIZE[31224]</value>
+    <value condition="Control.HasFocus(412)">$LOCALIZE[31234]</value>
+  </variable>
   <include name="PlayerArt">
     <param name="left" default="0" />
     <param name="top" default="0" />
@@ -231,6 +321,8 @@
     <param name="up" default="401" />
     <param name="down" default="401" />
     <param name="interactive" default="false" />
+    <param name="timewidth" default="68" />
+    <param name="focustracky" default="27" />
     <definition>
       <control type="group">
         <left>$PARAM[x]</left>
@@ -240,11 +332,22 @@
         <control type="label">
           <left>0</left>
           <top>$PARAM[labely]</top>
-          <width>68</width>
+          <width>$PARAM[timewidth]</width>
+          <height>40</height>
+          <label>$VAR[PlayerTime]</label>
+          <font>font_label_semibold</font>
+          <textcolor>$VAR[ColorGold]</textcolor>
+          <visible>Control.HasFocus($PARAM[id]) | Player.Seeking</visible>
+        </control>
+        <control type="label">
+          <left>0</left>
+          <top>$PARAM[labely]</top>
+          <width>$PARAM[timewidth]</width>
           <height>40</height>
           <label>$VAR[PlayerTime]</label>
           <font>font_label</font>
           <textcolor>$VAR[ColorMist]</textcolor>
+          <visible>![Control.HasFocus($PARAM[id]) | Player.Seeking]</visible>
         </control>
         <control type="label">
           <left>0</left>
@@ -261,9 +364,46 @@
           <left>$PARAM[barleft]</left>
           <top>$PARAM[tracky]</top>
           <height>6</height>
+          <info>Player.ProgressCache</info>
+          <right>$PARAM[barright]</right>
+          <visible>!Control.HasFocus($PARAM[id])</visible>
+          <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
+          <midtexture border="progress_border" colordiffuse="38FFFFFF">progress_frost.png</midtexture>
+          <lefttexture />
+          <righttexture />
+        </control>
+        <control type="progress">
+          <left>$PARAM[barleft]</left>
+          <top>$PARAM[tracky]</top>
+          <height>6</height>
           <info>Player.Progress</info>
           <right>$PARAM[barright]</right>
+          <visible>!Control.HasFocus($PARAM[id])</visible>
+          <texturebg>player/slider_track.png</texturebg>
+          <midtexture border="progress_border" colordiffuse="$VAR[ColorAccent]">progress_gold.png</midtexture>
+          <lefttexture />
+          <righttexture />
+        </control>
+        <control type="progress">
+          <left>$PARAM[barleft]</left>
+          <top>$PARAM[focustracky]</top>
+          <height>10</height>
+          <info>Player.ProgressCache</info>
+          <right>$PARAM[barright]</right>
+          <visible>Control.HasFocus($PARAM[id])</visible>
           <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
+          <midtexture border="progress_border" colordiffuse="48FFFFFF">progress_frost.png</midtexture>
+          <lefttexture />
+          <righttexture />
+        </control>
+        <control type="progress">
+          <left>$PARAM[barleft]</left>
+          <top>$PARAM[focustracky]</top>
+          <height>10</height>
+          <info>Player.Progress</info>
+          <right>$PARAM[barright]</right>
+          <visible>Control.HasFocus($PARAM[id])</visible>
+          <texturebg>player/slider_track.png</texturebg>
           <midtexture border="progress_border" colordiffuse="$VAR[ColorAccent]">progress_gold.png</midtexture>
           <lefttexture />
           <righttexture />
@@ -283,7 +423,7 @@
           <texturesliderbarfocus>player/slider_track.png</texturesliderbarfocus>
           <texturesliderbardisabled>player/slider_track.png</texturesliderbardisabled>
           <textureslidernib colordiffuse="$VAR[ColorFocusGlow]">playhead_glow.png</textureslidernib>
-          <textureslidernibfocus colordiffuse="$VAR[ColorFocusGlow]">playhead_glow.png</textureslidernibfocus>
+          <textureslidernibfocus colordiffuse="$VAR[ColorFocusGlow]">player/playhead_focus.png</textureslidernibfocus>
           <textureslidernibdisabled colordiffuse="$VAR[ColorFocusGlow]">playhead_glow.png</textureslidernibdisabled>
         </control>
       </control>
@@ -594,64 +734,67 @@
   </include>
   <include name="PlayerVideoHeader">
     <definition>
-      <control type="image">
-        <left>80</left>
-        <top>56</top>
-        <width>320</width>
-        <height>70</height>
-        <texture background="true">$VAR[PlayerVideoLogo]</texture>
-        <aspectratio align="left" aligny="center">keep</aspectratio>
-        <visible>!String.IsEmpty(Player.Art(clearlogo)) | !String.IsEmpty(Player.Art(tvshow.clearlogo))</visible>
-      </control>
-      <control type="label">
-        <left>80</left>
-        <top>56</top>
-        <width>1100</width>
-        <height>70</height>
-        <label>$VAR[PlayerVideoTitle]</label>
-        <font>font_heading_large</font>
-        <textcolor>frost</textcolor>
-        <visible>String.IsEmpty(Player.Art(clearlogo)) + String.IsEmpty(Player.Art(tvshow.clearlogo))</visible>
-      </control>
-      <control type="label">
-        <left>430</left>
-        <top>56</top>
-        <width>700</width>
-        <height>70</height>
-        <label>$VAR[PlayerVideoEdition]</label>
-        <font>font_body</font>
-        <textcolor>$VAR[ColorMist]</textcolor>
-        <visible>!String.IsEmpty(Player.Art(clearlogo)) | !String.IsEmpty(Player.Art(tvshow.clearlogo))</visible>
-      </control>
-      <control type="label">
-        <left>80</left>
-        <top>124</top>
-        <width>900</width>
-        <height>38</height>
-        <label>$VAR[PlayerVideoEdition]</label>
-        <font>font_body</font>
-        <textcolor>$VAR[ColorMist]</textcolor>
-        <visible>String.IsEmpty(Player.Art(clearlogo)) + String.IsEmpty(Player.Art(tvshow.clearlogo))</visible>
-      </control>
-      <control type="label">
-        <left>1450</left>
-        <top>48</top>
-        <width>390</width>
-        <height>60</height>
-        <label>$INFO[System.Time]</label>
-        <font>font_clock</font>
-        <textcolor>frost</textcolor>
-        <align>right</align>
-      </control>
-      <control type="label">
-        <left>1400</left>
-        <top>106</top>
-        <width>440</width>
-        <height>30</height>
-        <label>$LOCALIZE[31215] $INFO[Player.FinishTime]</label>
-        <font>font_label</font>
-        <textcolor>$VAR[ColorMist]</textcolor>
-        <align>right</align>
+      <control type="group">
+        <left>0</left>
+        <top>0</top>
+        <width>1920</width>
+        <height>180</height>
+        <animation effect="fade" start="0" end="100" time="200" tween="cubic" easing="out">WindowOpen</animation>
+        <animation effect="slide" start="0,-16" end="0,0" time="220" tween="cubic" easing="out">WindowOpen</animation>
+        <animation effect="fade" start="100" end="0" time="150" tween="cubic" easing="out">WindowClose</animation>
+        <control type="image">
+          <left>80</left>
+          <top>48</top>
+          <width>380</width>
+          <height>64</height>
+          <texture background="true">$VAR[PlayerVideoLogo]</texture>
+          <aspectratio align="left" aligny="center">keep</aspectratio>
+          <visible>!String.IsEmpty(Player.Art(clearlogo)) | !String.IsEmpty(Player.Art(tvshow.clearlogo))</visible>
+        </control>
+        <control type="label">
+          <left>80</left>
+          <top>48</top>
+          <width>1180</width>
+          <height>64</height>
+          <label>$VAR[PlayerVideoTitle]</label>
+          <font>font_heading_large</font>
+          <textcolor>frost</textcolor>
+          <shadowcolor>$VAR[ColorShadowDark]</shadowcolor>
+          <visible>String.IsEmpty(Player.Art(clearlogo)) + String.IsEmpty(Player.Art(tvshow.clearlogo))</visible>
+        </control>
+        <control type="label">
+          <left>80</left>
+          <top>118</top>
+          <width>1180</width>
+          <height>34</height>
+          <label>$VAR[PlayerVideoSubtitle]</label>
+          <font>font_label</font>
+          <textcolor>$VAR[ColorMist]</textcolor>
+          <shadowcolor>$VAR[ColorShadowDark]</shadowcolor>
+        </control>
+        <control type="label">
+          <left>1450</left>
+          <top>44</top>
+          <width>390</width>
+          <height>58</height>
+          <label>$INFO[System.Time]</label>
+          <font>font_clock</font>
+          <textcolor>frost</textcolor>
+          <shadowcolor>$VAR[ColorShadowDark]</shadowcolor>
+          <align>right</align>
+        </control>
+        <control type="label">
+          <left>1400</left>
+          <top>104</top>
+          <width>440</width>
+          <height>32</height>
+          <label>$LOCALIZE[31215] $INFO[Player.FinishTime]</label>
+          <font>font_label</font>
+          <textcolor>$VAR[ColorMist]</textcolor>
+          <shadowcolor>$VAR[ColorShadowDark]</shadowcolor>
+          <align>right</align>
+          <visible>!String.IsEmpty(Player.FinishTime)</visible>
+        </control>
       </control>
     </definition>
   </include>

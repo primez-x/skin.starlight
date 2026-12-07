@@ -23,7 +23,10 @@ def player_textures():
     textures['player/cover_rim.png'] = rim.resize((324, 324), Image.Resampling.LANCZOS)
     shade = Image.new('RGBA', (4, 270))
     for y in range(270):
-        alpha = max(.6 * max(0, 1 - y / 65), .92 * max(0, (y - 140) / 130))
+        top_t = max(0.0, 1.0 - y / 74.0)
+        bot_t = max(0.0, (y - 152.0) / 118.0)
+        alpha = max(0.78 * top_t * top_t * (3.0 - 2.0 * top_t),
+                    0.94 * bot_t * bot_t * (3.0 - 2.0 * bot_t))
         ImageDraw.Draw(shade).line((0, y, 4, y), fill=(255, 255, 255, round(255 * alpha)))
     textures['player/video_shade.png'] = shade
     paths = {
@@ -40,6 +43,8 @@ def player_textures():
         'forward': '<path d="M20 9a8 8 0 1 0 0 6M20 3v6h-6"/>',
         'subtitles': '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 12h4m2 0h4M7 16h10"/>',
         'chapters': '<path d="M4 6h16M4 12h16M4 18h10"/>',
+        'video_settings': '<path d="M4 7h6m4 0h6M4 12h10m4 0h2M4 17h4m4 0h8"/><circle cx="12" cy="7" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="17" r="2"/>',
+        'info': '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".7" fill="#ffffff"/>',
         'album': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/>',
         'playlist': '<path d="M3 6h12M3 12h12M3 18h7M18 13v8M14 17h8"/>',
         'radio': '<circle cx="12" cy="12" r="2"/><path d="M8 16a6 6 0 0 1 0-8m8 0a6 6 0 0 1 0 8M5 19a10 10 0 0 1 0-14m14 0a10 10 0 0 1 0 14"/>',

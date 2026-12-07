@@ -7,6 +7,8 @@
       <width>1920</width>
       <height>1080</height>
       <visible>!Window.IsVisible(videoosd) + !Window.IsVisible(musicosd) + !Window.IsActive(visualisation)</visible>
+      <animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out">WindowOpen</animation>
+      <animation effect="fade" start="100" end="0" time="150" tween="cubic" easing="out">WindowClose</animation>
       <control type="image">
         <left>0</left>
         <top>0</top>
@@ -14,29 +16,106 @@
         <height>1080</height>
         <texture colordiffuse="$VAR[ColorVoid]">player/video_shade.png</texture>
       </control>
+      <control type="group">
+        <visible>Player.Paused</visible>
+        <include content="PlayerVideoHeader" />
+      </control>
+      <control type="group">
+        <visible>!Player.Paused</visible>
+        <control type="label">
+          <left>1450</left>
+          <top>44</top>
+          <width>390</width>
+          <height>58</height>
+          <label>$INFO[System.Time]</label>
+          <font>font_clock</font>
+          <textcolor>frost</textcolor>
+          <shadowcolor>$VAR[ColorShadowDark]</shadowcolor>
+          <align>right</align>
+        </control>
+        <control type="label">
+          <left>1400</left>
+          <top>104</top>
+          <width>440</width>
+          <height>32</height>
+          <label>$LOCALIZE[31215] $INFO[Player.FinishTime]</label>
+          <font>font_label</font>
+          <textcolor>$VAR[ColorMist]</textcolor>
+          <shadowcolor>$VAR[ColorShadowDark]</shadowcolor>
+          <align>right</align>
+          <visible>!String.IsEmpty(Player.FinishTime)</visible>
+        </control>
+      </control>
+      <!-- Smoked Event Horizon status pill (SeekOffset / Paused / FF / RW) -->
+      <control type="group">
+        <left>80</left>
+        <top>892</top>
+        <width>168</width>
+        <height>48</height>
+        <visible>!String.IsEmpty(Player.SeekOffset) | Player.Paused | Player.Forwarding | Player.Rewinding</visible>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>168</width>
+          <height>48</height>
+          <texture border="tab_border" colordiffuse="$VAR[ColorSurface]">tab_capsule_base.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>168</width>
+          <height>48</height>
+          <texture border="tab_border">tab_capsule.png</texture>
+        </control>
+        <control type="label">
+          <left>16</left>
+          <top>0</top>
+          <width>136</width>
+          <height>48</height>
+          <label>$VAR[PlayerSeekBadge]</label>
+          <font>font_label_semibold</font>
+          <textcolor>$VAR[ColorGold]</textcolor>
+          <align>center</align>
+        </control>
+      </control>
+      <control type="label">
+        <left>268</left>
+        <top>898</top>
+        <width>1060</width>
+        <height>36</height>
+        <label>$INFO[Player.ChapterName]</label>
+        <font>font_label</font>
+        <textcolor>$VAR[ColorMist]</textcolor>
+        <shadowcolor>$VAR[ColorShadowDark]</shadowcolor>
+        <visible>!String.IsEmpty(Player.ChapterName)</visible>
+      </control>
+      <control type="label">
+        <left>1360</left>
+        <top>898</top>
+        <width>480</width>
+        <height>36</height>
+        <label>$INFO[Player.Duration]</label>
+        <font>font_label</font>
+        <textcolor>$VAR[ColorMist]</textcolor>
+        <shadowcolor>$VAR[ColorShadowDark]</shadowcolor>
+        <align>right</align>
+      </control>
       <include content="PlayerSeek">
         <param name="x" value="80" />
-        <param name="y" value="976" />
+        <param name="y" value="964" />
         <param name="width" value="1760" />
         <param name="id" value="401" />
         <param name="barleft" value="0" />
         <param name="barright" value="0" />
-        <param name="labely" value="22" />
+        <param name="labely" value="20" />
         <param name="tracky" value="0" />
-        <param name="slidery" value="-28" />
+        <param name="focustracky" value="-2" />
+        <param name="slidery" value="-29" />
+        <param name="timewidth" value="180" />
         <param name="endlabel" value="$INFO[Player.TimeRemaining,−,]" />
       </include>
-      <control type="label">
-        <left>80</left>
-        <top>886</top>
-        <width>600</width>
-        <height>40</height>
-        <label>$INFO[Player.SeekOffset]</label>
-        <font>font_body</font>
-        <textcolor>$VAR[ColorGold]</textcolor>
-      </control>
     </control>
     <include content="PlayerBuffering" />
   </controls>
-  <visible>[Player.Seeking | Player.DisplayAfterSeek | Player.Paused | Player.Caching] + [Window.IsActive(fullscreenvideo) | Window.IsActive(visualisation)]</visible>
+  <visible>[Player.Seeking | Player.DisplayAfterSeek | Player.Paused | Player.Caching | Player.Forwarding | Player.Rewinding] + [Window.IsActive(fullscreenvideo) | Window.IsActive(visualisation)]</visible>
 </window>

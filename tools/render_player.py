@@ -40,12 +40,20 @@ class PlayerPreview(HomePreview):
                        'Player.SeekTime': '0:52:10', 'Player.SeekOffset': '+00:30', 'Player.FinishTime': '2:58 PM',
                        'VideoPlayer.Title': 'Blade Runner', 'VideoPlayer.Year': '1982',
                        'VideoPlayer.VideoVersionName': 'Final Cut', 'VideoPlayer.TVShowTitle': '',
+                       'VideoPlayer.VideoResolution': '2160', 'VideoPlayer.HdrType': 'dolbyvision',
+                       'VideoPlayer.AudioCodec': 'truehd', 'VideoPlayer.AudioChannels': '8',
+                       'VideoPlayer.VideoCodec': 'hevc',
                        'VideoPlayer.Genre': 'Science fiction, thriller', 'VideoPlayer.Director': 'Ridley Scott',
                        'VideoPlayer.Plot': 'In the smog-choked Los Angeles of 2019, blade runner Rick Deckard returns to hunt four escaped replicants.',
                        'Player.Art(clearlogo)': str(art / 'Blade_Runner-clearlogo.png'),
                        'Player.Art(tvshow.clearlogo)': '',
+                       'Player.Art(poster)': str(art / 'Blade_Runner-poster.jpg') if (art / 'Blade_Runner-poster.jpg').exists() else str(art / 'disc/Blade_Runner_2049-poster.jpg'),
+                       'Player.Art(fanart)': str(art / 'Blade_Runner-fanart.jpg'),
+                       'Player.ChapterName': 'Chapter 6 · The Snake Pit',
+                       'Player.ProgressCache': '68', 'Player.CacheLevel': '100',
                        'Player.Process(videodecoder)': 'am-h265 (HW)', 'Player.Process(videowidth)': '3840',
                        'Player.Process(videoheight)': '2160', 'Player.Process(videofps)': '23.976',
+                       'Player.Process(videopixfmt)': 'yuv420p10le',
                        'Player.Process(audiodecoder)': 'TrueHD', 'Player.Process(audiochannels)': '7.1',
                        'Player.Process(audiosamplerate)': '48000'}
         self.properties.update({'Starlight.Player.Blurred': blurred_art(self.labels['MusicPlayer.Cover']),
@@ -75,7 +83,8 @@ class PlayerPreview(HomePreview):
             self.active.add('visualisation')
         if state.startswith('video') or state.startswith('player'):
             self.active.discard('visualisation')
-            self.labels.update({'Player.Time': '0:52:10', 'Player.Duration': '1:57:00', 'Player.TimeRemaining':'1:04:50', 'Player.Progress': '44.6'})
+            self.labels.update({'Player.Time': '0:52:10', 'Player.Duration': '1:57:00', 'Player.TimeRemaining':'1:04:50', 'Player.Progress': '44.6',
+                                'Player.SeekOffset': '+00:30' if state == 'video-seek' else ''})
         if state == 'video-osd': self.active.add('videoosd')
         self.documents = []
         if state.startswith('music'):
@@ -117,12 +126,17 @@ class PlayerPreview(HomePreview):
         if expression == 'ListItem.IsSelected': return False
         if expression == 'System.HasAddon(script.starlight)': return self.state != 'music-no-helper'
         if expression in ('Player.Paused','Player.Caching','Player.Seeking','Player.DisplayAfterSeek',
+                          'Player.Forwarding','Player.Rewinding',
                           'Player.SeekEnabled','Visualisation.Enabled','Playlist.IsRandom','Playlist.IsRepeat','Playlist.IsRepeatOne'):
-            return {'Player.Paused': self.state == 'music-paused',
+            return {'Player.Paused': self.state in ('music-paused', 'video-paused'),
                     'Player.Caching': self.state == 'player-buffering',
                     'Player.Seeking': self.state == 'video-seek',
                     'Player.DisplayAfterSeek': self.state == 'video-seek',
                     'Player.SeekEnabled': True, 'Visualisation.Enabled': True}.get(expression,False)
+        match = re.fullmatch(r'String\.Contains\((.*)\)', expression)
+        if match:
+            args = [self.info(a) for a in self.split(match[1], ',')]
+            return args[1].lower() in args[0].lower()
         match = re.fullmatch(r'Integer.IsLess\((.*),(\d+)\)',expression)
         if match: return float(self.info(match[1]) or 0) < int(match[2])
         return super().condition(expression)
@@ -158,7 +172,9 @@ class PlayerPreview(HomePreview):
             width=self.number(raw.findtext('width','1000'))
             if raw.find('right') is not None: width=parent[0]-left-self.number(raw.findtext('right'))
             progress=float(self.info(raw.findtext('info','Player.Progress')) or 0)/100
-            point=self.texture('playhead_glow.png')
+            focused = raw.get('id') and int(raw.get('id')) == self.focus
+            nib = raw.find('textureslidernibfocus' if focused else 'textureslidernib')
+            point=self.texture(self.resolve(nib.text) if nib is not None and nib.text else 'playhead_glow.png')
             self.canvas.alpha_composite(point,(round(origin[0]+left+width*progress-32),origin[1]+top))
             return
         if raw.get('id') == '600':

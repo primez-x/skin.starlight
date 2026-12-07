@@ -276,6 +276,7 @@ MASKS = {
     'player/repeat_one.png': 'highlight',
     'player/rewind.png': 'highlight',
     'player/subtitles.png': 'highlight',
+    'player/playhead_focus.png': 'focus_glow',
     'player/toggle_off.png': 'text_muted',
     'player/toggle_on.png': 'accent',
     'player/transport_capsule_base.png': 'surface',

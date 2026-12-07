@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.starlight" name="Starlight" version="2.13.0" provider-name="primez-x">
+<addon id="skin.starlight" name="Starlight" version="2.14.0" provider-name="primez-x">
   <requires>
     <import addon="xbmc.gui" version="5.17.0"/>
     <import addon="xbmc.python" version="3.0.0"/>
@@ -17,7 +17,12 @@
     <description lang="en_GB">Starlight brings smoked glass, warm gold focus, and Manrope type to Kodi. Home presents a library board and a shared hub rail.</description>
     <platform>all</platform>
     <license>GPL-2.0-or-later</license>
-    <news>v2.13.0
+    <news>v2.14.0
+Revamp the Video OSD with a symmetric 3-3-3 Event Horizon transport pill, concentric 90 px glass capsule, Video settings and Information buttons, a focused action caption, and Stop moved safely to the far right.
+Upgrade the video header and seek bar with TV episode titles, stream quality specs (resolution, HDR, audio codec), buffer progress, an elevated focused timeline with a ringed playhead, and wide non-clipping timestamps.
+Redesign Full-screen Info, Player Process Info, Seek/Paused status pills, OSD Video/Audio/Subtitle settings drawers, and sync sliders so video frames and subtitles stay clear and readable.
+
+v2.13.0
 Add a Left rail style setting under Skin Settings > Hub with four layouts: Condensed top-left (default), Condensed + Settings orb, Slim full-height, and Classic full-height.
 Size the condensed left rail to hug active hubs dynamically with concentric 40 px outer corners and exact Traveling Lens glides across every layout and Icons only mode.
 Upgrade the Top left and Top centre navigation bars to an 80 px concentric glass pill with Event Horizon focus states.

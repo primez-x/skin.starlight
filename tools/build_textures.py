@@ -282,6 +282,19 @@ def lift_glow(size, radius, y_shift=-4, blur=13, strength=.52, ramp_start=None, 
     return canvas
 
 
+def playhead_focus_sprite():
+    size = 64
+    canvas = Image.new('RGBA', (size * SCALE, size * SCALE))
+    halo = Image.new('RGBA', canvas.size)
+    draw = ImageDraw.Draw(halo)
+    draw.ellipse((14 * SCALE, 14 * SCALE, 50 * SCALE, 50 * SCALE), fill=rgba(WHITE, .85))
+    canvas = Image.alpha_composite(canvas, halo.filter(ImageFilter.GaussianBlur(9 * SCALE)))
+    draw = ImageDraw.Draw(canvas)
+    draw.ellipse((21 * SCALE, 21 * SCALE, 43 * SCALE, 43 * SCALE), outline=rgba(WHITE, .92), width=2 * SCALE)
+    draw.ellipse((25 * SCALE, 25 * SCALE, 39 * SCALE, 39 * SCALE), fill=(255, 255, 255, 255))
+    return canvas.resize((size, size), Image.Resampling.LANCZOS)
+
+
 def point_sprite(twinkle=False):
     size = 64
     canvas = Image.new('RGBA', (size * SCALE, size * SCALE))
@@ -447,7 +460,7 @@ def build(output):
         'tab_bar.png': glass_sheen((112, 60), CONSTANTS['tab_bar_border']),
         'tab_bar_base.png': glass_base((112, 60), CONSTANTS['tab_bar_border'], opacity=.42),
         'player/transport_capsule.png': glass_sheen((180, 90), CONSTANTS['transport_border']),
-        'player/transport_capsule_base.png': glass_base((180, 90), CONSTANTS['transport_border'], opacity=.42),
+        'player/transport_capsule_base.png': glass_base((180, 90), CONSTANTS['transport_border'], opacity=.62),
         'player/next_pill.png': glass_sheen((160, 80), CONSTANTS['next_pill_border']),
         'player/next_pill_base.png': glass_base((160, 80), CONSTANTS['next_pill_border'], opacity=.42),
         'focus_button.png': focus_glass((132, 68), CONSTANTS['focus_border']),
@@ -482,6 +495,7 @@ def build(output):
         'focus_feature_glow.png': glow((104, 104), CONSTANTS['feature_border']),
         'frost_fill.png': surface((132, 68), CONSTANTS['capsule_border'], selected=True),
         'playhead_glow.png': point_sprite(),
+        'player/playhead_focus.png': playhead_focus_sprite(),
         'progress_playhead.png': point_sprite().crop((16, 16, 48, 48)).resize((8, 8), Image.Resampling.LANCZOS),
         'star_soft.png': point_sprite(),
         'star_twinkle.png': point_sprite(twinkle=True),

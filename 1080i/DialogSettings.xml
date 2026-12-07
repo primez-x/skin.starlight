@@ -1,12 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
   <defaultcontrol always="true">5</defaultcontrol>
-  <onload>SetProperty(Starlight.Hub,settings,home)</onload>
+  <onload condition="!Window.IsActive(fullscreenvideo)">SetProperty(Starlight.Hub,settings,home)</onload>
   <controls>
-    <include content="SettingsBackdrop" />
-    <include content="HubRail">
-      <param name="return" value="5" />
-    </include>
+    <control type="group">
+      <visible>!Window.IsActive(fullscreenvideo)</visible>
+      <include content="SettingsBackdrop" />
+      <include content="HubRail">
+        <param name="return" value="5" />
+      </include>
+    </control>
+    <control type="group">
+      <visible>Window.IsActive(fullscreenvideo)</visible>
+      <include content="DialogDim">
+        <param name="soft" value="true" />
+      </include>
+      <control type="group">
+        <left>660</left>
+        <top>44</top>
+        <width>1216</width>
+        <height>996</height>
+        <animation effect="fade" start="0" end="100" time="200" tween="cubic" easing="out">WindowOpen</animation>
+        <animation effect="slide" start="40,0" end="0,0" time="220" tween="cubic" easing="out">WindowOpen</animation>
+        <animation effect="fade" start="100" end="0" time="150" tween="cubic" easing="out">WindowClose</animation>
+        <include content="DialogSheet">
+          <param name="width" value="1216" />
+          <param name="height" value="996" />
+        </include>
+      </control>
+    </control>
     <control type="group" id="8050">
       <include content="InfoContentMotion" />
       <include content="SettingsNativeBody">
