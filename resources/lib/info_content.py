@@ -22,7 +22,7 @@ def episode_items(showid, season, rpc):
         raise ValueError('A non-negative Kodi season number is required')
     result = rpc('Files.GetDirectory', {
         'directory': f'videodb://tvshows/titles/{showid}/{int(season)}/', 'media': 'video',
-        'properties': ['title', 'art', 'resume', 'runtime', 'playcount', 'season', 'episode',
+        'properties': ['title', 'plot', 'art', 'resume', 'runtime', 'playcount', 'season', 'episode',
                        'showtitle', 'streamdetails', 'lastplayed'],
         'sort': {'method': 'episode', 'order': 'ascending'}})
     return [dict(row, media='episode', episodeid=row['id']) for row in result.get('files', [])

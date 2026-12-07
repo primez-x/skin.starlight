@@ -26,7 +26,7 @@
         <top>110</top>
         <width>980</width>
         <height>160</height>
-        <label>$INFO[ListItem.Title]</label>
+        <label>$VAR[InfoHeading]</label>
         <font>font_title_xl</font>
         <visible>String.IsEmpty(ListItem.Art(clearlogo)) + String.IsEmpty(ListItem.Art(tvshow.clearlogo))</visible>
       </control>
@@ -65,7 +65,7 @@
           <label>$INFO[Window.Property(Starlight.Info.Duration)]</label>
           <font>font_body</font>
           <textcolor>$VAR[ColorMist]</textcolor>
-          <visible>String.IsEqual(Window.Property(Starlight.Info.Provider),true) | ![String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)]</visible>
+          <visible>String.IsEqual(Window.Property(Starlight.Info.Provider),true) | !$EXP[InfoSeriesType]</visible>
         </control>
         <control type="label">
           <left>0</left>
@@ -75,7 +75,7 @@
           <label>$VAR[InfoSeasons]</label>
           <font>font_body</font>
           <textcolor>$VAR[ColorMist]</textcolor>
-          <visible>!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + [String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)]</visible>
+          <visible>!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + $EXP[InfoSeriesType]</visible>
         </control>
         <control type="label">
           <left>0</left>
@@ -95,7 +95,7 @@
         <height>36</height>
         <orientation>horizontal</orientation>
         <itemgap>22</itemgap>
-        <visible>String.IsEqual(Window.Property(Starlight.Info.Provider),true) | ![String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)]</visible>
+        <visible>String.IsEqual(Window.Property(Starlight.Info.Provider),true) | !$EXP[InfoSeriesType]</visible>
         <control type="label">
           <left>0</left>
           <top>0</top>
@@ -136,14 +136,36 @@
         <textcolor>frost</textcolor>
         <label>$INFO[ListItem.Plot]</label>
         <autoscroll>false</autoscroll>
-        <animation effect="slide" start="0,0" end="0,-42" time="0" condition="!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + [String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)]">Conditional</animation>
+        <visible>!$EXP[InfoSeries]</visible>
+      </control>
+      <control type="label">
+        <description>Combined series view: the selected episode of the row below</description>
+        <left>0</left>
+        <top>348</top>
+        <width>980</width>
+        <height>40</height>
+        <label>$INFO[Container(550).ListItem.Season,S,]$INFO[Container(550).ListItem.Episode, E,]$INFO[Container(550).ListItem.Title, · ,]</label>
+        <font>font_body_large</font>
+        <textcolor>$VAR[ColorGold]</textcolor>
+        <visible>$EXP[InfoSeries] + Integer.IsGreater(Container(550).NumItems,0)</visible>
+      </control>
+      <control type="textbox">
+        <left>0</left>
+        <top>394</top>
+        <width>780</width>
+        <height>76</height>
+        <font>font_body_large</font>
+        <textcolor>frost</textcolor>
+        <label>$VAR[InfoSeriesPlot]</label>
+        <autoscroll>false</autoscroll>
+        <visible>$EXP[InfoSeries]</visible>
       </control>
       <control type="group">
         <left>0</left>
         <top>528</top>
         <width>900</width>
         <height>74</height>
-        <visible>![String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)]</visible>
+        <visible>!$EXP[InfoSeriesType]</visible>
         <control type="label">
           <left>0</left>
           <top>0</top>
@@ -211,7 +233,7 @@
         <usecontrolcoords>true</usecontrolcoords>
         <include content="HubUpNav" />
         <ondown>250</ondown>
-        <animation effect="slide" start="0,0" end="0,-130" time="0" condition="!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + [String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)]">Conditional</animation>
+        <animation effect="slide" start="0,0" end="0,-130" time="0" condition="!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + $EXP[InfoSeriesType]">Conditional</animation>
         <control type="group">
           <left>0</left>
           <top>0</top>
@@ -223,7 +245,7 @@
           <top>48</top>
           <width>390</width>
           <height>64</height>
-          <visible>![String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)] + ListItem.IsResumable + !String.IsEqual(Window.Property(Starlight.Info.Provider),true)</visible>
+          <visible>!$EXP[InfoSeriesType] + ListItem.IsResumable + !String.IsEqual(Window.Property(Starlight.Info.Provider),true)</visible>
           <control type="image">
             <left>0</left>
             <top>0</top>
@@ -314,7 +336,7 @@
           <top>48</top>
           <width>390</width>
           <height>64</height>
-          <visible>![String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)] + !ListItem.IsResumable + !String.IsEqual(Window.Property(Starlight.Info.Provider),true)</visible>
+          <visible>!$EXP[InfoSeriesType] + !ListItem.IsResumable + !String.IsEqual(Window.Property(Starlight.Info.Provider),true)</visible>
           <control type="image">
             <left>0</left>
             <top>0</top>
@@ -440,7 +462,7 @@
           <param name="id" value="408" />
           <param name="icon" value="restart" />
           <param name="label" value="$LOCALIZE[31051]" />
-          <param name="visible" value="!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + ![String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)] + !String.IsEmpty(Window.Property(Starlight.Info.Resume))" />
+          <param name="visible" value="!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + !$EXP[InfoSeriesType] + !String.IsEmpty(Window.Property(Starlight.Info.Resume))" />
           <param name="left" value="9" />
           <param name="right" value="401" />
           <param name="down" value="250" />
@@ -453,7 +475,7 @@
           <param name="id" value="402" />
           <param name="icon" value="shuffle" />
           <param name="label" value="$LOCALIZE[31054]" />
-          <param name="visible" value="!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + [String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)]" />
+          <param name="visible" value="!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + $EXP[InfoSeriesType]" />
           <param name="onclick" value="RunScript(special://skin/resources/info.py,shuffle)" />
           <param name="left_edge" value="true" />
           <param name="right" value="401" />
@@ -513,7 +535,7 @@
         <height>40</height>
         <label>$LOCALIZE[31041]</label>
         <font>font_heading_small</font>
-        <visible>String.IsEqual(Window.Property(Starlight.Info.Provider),true) | ![String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)]</visible>
+        <visible>String.IsEqual(Window.Property(Starlight.Info.Provider),true) | !$EXP[InfoSeriesType]</visible>
       </control>
       <control type="list" id="250">
         <left>-24</left>
@@ -528,7 +550,7 @@
           <param name="fallback" value="250" />
         </include>
         <onright>250</onright>
-        <visible>[String.IsEqual(Window.Property(Starlight.Info.Provider),true) | ![String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)] | String.IsEqual(Window.Property(Starlight.Info.Cast),true)] + !String.IsEmpty(Window.Property(Starlight.Info.Ready))</visible>
+        <visible>[String.IsEqual(Window.Property(Starlight.Info.Provider),true) | !$EXP[InfoSeriesType] | String.IsEqual(Window.Property(Starlight.Info.Cast),true)] + !String.IsEmpty(Window.Property(Starlight.Info.Ready))</visible>
         <content target="videos" browse="never">$VAR[InfoCastContent]</content>
         <itemlayout width="180" height="250">
           <include content="InfoCastLayout">
@@ -557,7 +579,7 @@
           <param name="fallback" value="550" />
         </include>
         <onright>550</onright>
-        <visible>!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + [String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)] + !String.IsEmpty(Window.Property(Starlight.Info.Ready)) + !String.IsEqual(Window.Property(Starlight.Info.Cast),true)</visible>
+        <visible>!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + $EXP[InfoSeriesType] + !String.IsEmpty(Window.Property(Starlight.Info.Ready)) + !String.IsEqual(Window.Property(Starlight.Info.Cast),true)</visible>
         <content target="videos" browse="never">$VAR[InfoEpisodesContent]</content>
         <itemlayout width="420" height="376">
           <include content="InfoEpisodeLayout">
@@ -573,13 +595,13 @@
       </control>
       <include content="EmptyInfoRow">
         <param name="label" value="$LOCALIZE[31061]" />
-        <param name="visible" value="!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + [String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)] + String.IsEqual(Window.Property(Starlight.Info.Ready),true) + !Container(550).IsUpdating + Integer.IsEqual(Container(550).NumItems,0)" />
+        <param name="visible" value="!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + $EXP[InfoSeriesType] + String.IsEqual(Window.Property(Starlight.Info.Ready),true) + !Container(550).IsUpdating + Integer.IsEqual(Container(550).NumItems,0)" />
         <param name="x" value="0" />
         <param name="y" value="620" />
       </include>
       <include content="EmptyInfoRow">
         <param name="label" value="$LOCALIZE[31083]" />
-        <param name="visible" value="[String.IsEqual(Window.Property(Starlight.Info.Provider),true) | ![String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)]] + String.IsEqual(Window.Property(Starlight.Info.Ready),true) + !Container(250).IsUpdating + Integer.IsEqual(Container(250).NumItems,0)" />
+        <param name="visible" value="[String.IsEqual(Window.Property(Starlight.Info.Provider),true) | !$EXP[InfoSeriesType]] + String.IsEqual(Window.Property(Starlight.Info.Ready),true) + !Container(250).IsUpdating + Integer.IsEqual(Container(250).NumItems,0)" />
         <param name="x" value="0" />
         <param name="y" value="800" />
       </include>
@@ -588,7 +610,7 @@
         <top>944</top>
         <width>1500</width>
         <height>48</height>
-        <visible>!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + [String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)]</visible>
+        <visible>!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + $EXP[InfoSeriesType]</visible>
         <control type="image">
           <left>-8</left>
           <top>-4</top>

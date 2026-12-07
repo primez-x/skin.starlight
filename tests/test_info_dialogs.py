@@ -420,6 +420,87 @@ class ColdBackdropTests(unittest.TestCase):
         self.assertEqual(order, ['lookup', 'land', 'warm'])
 
 
+class EpisodeSeriesViewTests(unittest.TestCase):
+    """A library episode opens the combined series view: its own season, focus on itself.
+
+    Failure cases: the dialog falls back to the single-episode layout; the row loads
+    season 1 or the show's up-next season instead of the episode's season; focus lands
+    on the up-next card instead of the opened episode; the UP NEXT marker moves to the
+    opened episode; a malformed id or a failed query leaves an empty series row.
+    """
+
+    EPISODES = [{'episodeid': 10, 'season': 1, 'episode': 1, 'playcount': 1},
+                {'episodeid': 11, 'season': 1, 'episode': 2, 'playcount': 0},
+                {'episodeid': 20, 'season': 2, 'episode': 1, 'playcount': 0},
+                {'episodeid': 21, 'season': 2, 'episode': 2, 'playcount': 0}]
+
+    def open(self, rawid='21', fail=False):
+        window = InfoWindow()
+        landed = []
+        labels = {'ListItem.DBTYPE': 'episode', 'ListItem.DBID': rawid, 'ListItem.Art(fanart)': ''}
+        xbmc = Mock(getInfoLabel=lambda key: labels.get(key, ''), getLocalizedString=lambda number: 'Season %d',
+                    log=lambda *args: None, LOGERROR=4)
+
+        def rpc(method, params):
+            if fail:
+                raise RuntimeError('library unavailable')
+            if method == 'VideoLibrary.GetEpisodeDetails':
+                self.assertIn('tvshowid', params['properties'])
+                self.assertIn('season', params['properties'])
+                return {'episodedetails': {'cast': [], 'playcount': 0, 'tvshowid': 5, 'season': 2}}
+            if method == 'VideoLibrary.GetEpisodes':
+                self.assertEqual(params['tvshowid'], 5)
+                return {'episodes': self.EPISODES}
+            raise AssertionError(method)
+
+        content = importlib.util.module_from_spec(
+            importlib.util.spec_from_file_location('info_content_ep', ROOT / 'resources/lib/info_content.py'))
+        content.__spec__.loader.exec_module(content)
+        namespace = info_function({'initialize'}, {
+            'xbmc': xbmc, 'xbmcgui': Mock(Window=lambda number: window), 'INFO': 12003, 're': re, 'json': json,
+            'time': Mock(monotonic_ns=lambda: 42), 'blurred_paths': lambda arts, warm=True: {a: None for a in arts},
+            'library_id': content.library_id, 'landing_episode': content.landing_episode, 'rpc': rpc,
+            'playback': lambda detail: {'resume': 0, 'progress': 0, 'minutes': 0},
+            'duration_label': lambda *args: '', 'land': lambda *args, **kwargs: landed.append(args)})
+        namespace['initialize']()
+        return window, landed
+
+    def test_episode_loads_its_own_season_and_lands_on_itself(self):
+        window, landed = self.open()
+        self.assertEqual(window.getProperty('Starlight.Info.ShowID'), '5')
+        self.assertEqual(window.getProperty('Starlight.Info.Season'), '2')
+        self.assertEqual(landed, [(window, 550, 21, '42')])
+        self.assertEqual(json.loads(window.getProperty('Starlight.Info.seasons')),
+                         [{'label': 'Season 1', 'season': 1}, {'label': 'Season 2', 'season': 2}])
+
+    def test_up_next_marker_stays_on_the_shows_next_episode(self):
+        window, _ = self.open()
+        self.assertEqual(window.getProperty('Starlight.Info.NextID'), '11')
+
+    def test_bad_ids_and_failed_queries_show_the_error_state_without_series_rows(self):
+        for rawid, fail in (('0', False), ('21x', False), ('21', True)):
+            with self.subTest(rawid=rawid, fail=fail):
+                window, landed = self.open(rawid, fail)
+                self.assertEqual(window.getProperty('Starlight.Info.Error'), 'true')
+                self.assertEqual(window.getProperty('Starlight.Info.ShowID'), '')
+                self.assertEqual(landed[-1][1], 8)
+
+    def test_episode_rows_carry_the_plot_for_the_selected_episode_header(self):
+        source = (ROOT / 'resources/lib/info_content.py').read_text()
+        self.assertIn("'plot'", source.split('def episode_items', 1)[1].split('def ', 1)[0])
+        home = (ROOT / 'resources/home.py').read_text()
+        self.assertIn("tag.setPlot(row.get('plot', ''))", home)
+
+    def test_the_dialog_treats_library_episodes_as_series(self):
+        includes = (ROOT / '1080i/Includes_Info.xml').read_text()
+        expression = re.search(r'<expression name="InfoSeriesType">(.*?)</expression>', includes).group(1)
+        self.assertIn('String.IsEqual(ListItem.DBTYPE,episode) + Integer.IsGreater(ListItem.DBID,0)', expression)
+        for name in ('DialogVideoInfo.xml', 'Includes_Info.xml'):
+            text = (ROOT / '1080i' / name).read_text()
+            self.assertNotIn('String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)]',
+                             text.replace(expression, ''), name)
+
+
 class InfoContentTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

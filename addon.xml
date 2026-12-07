@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.starlight" name="Starlight" version="2.7.0" provider-name="primez-x">
+<addon id="skin.starlight" name="Starlight" version="2.8.0" provider-name="primez-x">
   <requires>
     <import addon="xbmc.gui" version="5.17.0"/>
     <import addon="xbmc.python" version="3.0.0"/>
@@ -17,7 +17,10 @@
     <description lang="en_GB">Starlight brings smoked glass, warm gold focus, and Manrope type to Kodi. Home presents a library board and a shared hub rail.</description>
     <platform>all</platform>
     <license>GPL-2.0-or-later</license>
-    <news>v2.7.0
+    <news>v2.8.0
+TV episodes open the combined series view instead of a single-episode page: the show logo and details, then the selected episode (season, episode, title and plot), the episode row of that season with focus on the opened episode, and the season tabs. Show and season pages use the same view, and the header follows the episode you select.
+
+v2.7.0
 Home cards follow the Kodi setting Settings > Media > Videos > Default select action. Show information opens the info dialog instead of starting playback, Play asks whether to resume, Resume resumes, Queue item queues, and Choose offers every option.
 
 v2.6.0

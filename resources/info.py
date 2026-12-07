@@ -94,6 +94,8 @@ def initialize():
                 fields.append('genre')
             if media in ('movie', 'episode'):
                 fields += ['runtime', 'resume']
+            if media == 'episode':
+                fields += ['tvshowid', 'season']
             detail = rpc('VideoLibrary.Get' + {'movie': 'Movie', 'episode': 'Episode',
                          'tvshow': 'TVShow'}[media] + 'Details',
                          {media + 'id': dbid, 'properties': fields})[media + 'details']
@@ -117,16 +119,25 @@ def initialize():
             window.setProperty('Starlight.Info.' + key, value)
         for control in (9018, 9019):
             window.getControl(control).setPercent(state['progress'])
-        if media in ('tvshow', 'season'):
-            showid = showid if media == 'season' else dbid
+        # Shows, seasons and library episodes share the combined series view: the selected
+        # episode's details above its season's episode row and the season tabs.
+        if media in ('tvshow', 'season', 'episode'):
+            showid = {'tvshow': dbid, 'season': showid if media == 'season' else 0,
+                      'episode': detail.get('tvshowid', 0)}[media]
+            showid = library_id(str(showid))
             episodes = rpc('VideoLibrary.GetEpisodes', {'tvshowid': showid,
                            'properties': ['season', 'episode', 'playcount', 'resume', 'runtime', 'lastplayed'],
                            'sort': {'method': 'episode', 'order': 'ascending'}}).get('episodes', [])
             if window.getProperty('Starlight.Info.Request') != request:
                 return
-            target = landing_episode(episodes if media == 'tvshow' else
-                                     [row for row in episodes if row['season'] == season])
-            season = target['season'] if target else season if media == 'season' else 1
+            upnext = landing_episode(episodes)
+            if media == 'episode':
+                season = detail['season']
+                target = next((row for row in episodes if row['episodeid'] == dbid), None)
+            else:
+                target = upnext if media == 'tvshow' else landing_episode(
+                    [row for row in episodes if row['season'] == season])
+                season = target['season'] if target else season if media == 'season' else 1
             seasons = sorted({row['season'] for row in episodes})
             season_fmt = xbmc.getLocalizedString(31040)
             window.setProperty('Starlight.Info.SeasonCount', str(sum(number > 0 for number in seasons)))
@@ -134,9 +145,10 @@ def initialize():
                 {'label': season_fmt % number, 'season': number} for number in seasons]))
             window.setProperty('Starlight.Info.ShowID', str(showid))
             window.setProperty('Starlight.Info.Season', str(season))
-            window.setProperty('Starlight.Info.NextID', str(target['episodeid']) if target else '')
+            marker = upnext if media == 'episode' else target
+            window.setProperty('Starlight.Info.NextID', str(marker['episodeid']) if marker else '')
         ready()
-        if media in ('tvshow', 'season'):
+        if media in ('tvshow', 'season', 'episode'):
             land(window, 550, target['episodeid'] if target else None, request)
         else:
             land(window, 9 if state['resume'] else 8, request=request)

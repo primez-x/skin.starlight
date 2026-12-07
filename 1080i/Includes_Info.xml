@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
+  <!-- Shows, seasons and library episodes share the combined series view. -->
+  <expression name="InfoSeriesType">[String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season) | [String.IsEqual(ListItem.DBTYPE,episode) + Integer.IsGreater(ListItem.DBID,0)]]</expression>
+  <expression name="InfoSeries">!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + $EXP[InfoSeriesType]</expression>
+  <variable name="InfoHeading">
+    <value condition="String.IsEqual(ListItem.DBTYPE,episode) + !String.IsEmpty(ListItem.TVShowTitle)">$INFO[ListItem.TVShowTitle]</value>
+    <value>$INFO[ListItem.Title]</value>
+  </variable>
+  <variable name="InfoSeriesPlot">
+    <value condition="Integer.IsGreater(Container(550).NumItems,0) + !String.IsEmpty(Container(550).ListItem.Plot)">$INFO[Container(550).ListItem.Plot]</value>
+    <value condition="Integer.IsGreater(Container(550).NumItems,0)" />
+    <value>$INFO[ListItem.Plot]</value>
+  </variable>
   <variable name="InfoSeasons">
     <value condition="Integer.IsEqual(Window.Property(Starlight.Info.SeasonCount),1)">$INFO[Window.Property(Starlight.Info.SeasonCount)] $LOCALIZE[31085]</value>
     <value>$INFO[Window.Property(Starlight.Info.SeasonCount)] $LOCALIZE[31081]</value>
@@ -11,8 +23,8 @@
   </variable>
   <variable name="InfoReturn">
     <value condition="String.IsEqual(Window.Property(Starlight.Info.Provider),true)">418</value>
-    <value condition="[String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)] + Integer.IsGreater(Container(550).NumItems,0)">550</value>
-    <value condition="String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)">400</value>
+    <value condition="$EXP[InfoSeriesType] + Integer.IsGreater(Container(550).NumItems,0)">550</value>
+    <value condition="$EXP[InfoSeriesType]">400</value>
     <value>$VAR[InfoPrimary]</value>
   </variable>
   <variable name="InfoLogo">
@@ -237,8 +249,8 @@
   </include>
   <include name="InfoActionDownNav">
     <definition>
-      <ondown condition="!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + [String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)] + !String.IsEqual(Window.Property(Starlight.Info.Cast),true)">550</ondown>
-      <ondown condition="String.IsEqual(Window.Property(Starlight.Info.Provider),true) | ![String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)] | String.IsEqual(Window.Property(Starlight.Info.Cast),true)">250</ondown>
+      <ondown condition="!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + $EXP[InfoSeriesType] + !String.IsEqual(Window.Property(Starlight.Info.Cast),true)">550</ondown>
+      <ondown condition="String.IsEqual(Window.Property(Starlight.Info.Provider),true) | !$EXP[InfoSeriesType] | String.IsEqual(Window.Property(Starlight.Info.Cast),true)">250</ondown>
     </definition>
   </include>
   <include name="InfoAction">
@@ -599,7 +611,7 @@
   </variable>
   <variable name="InfoCastOrEpisodes">
     <value condition="String.IsEqual(Window.Property(Starlight.Info.Provider),true)">250</value>
-    <value condition="String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)">550</value>
+    <value condition="$EXP[InfoSeriesType]">550</value>
     <value>250</value>
   </variable>
   <variable name="InfoYear">
@@ -611,20 +623,20 @@
     <value>$INFO[ListItem.Genre]</value>
   </variable>
   <variable name="InfoWatchedLeft">
-    <value condition="String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)">402</value>
+    <value condition="$EXP[InfoSeriesType]">402</value>
     <value condition="ListItem.IsResumable">408</value>
     <value>8</value>
   </variable>
   <variable name="InfoCastContent">
-    <value condition="[String.IsEqual(Window.Property(Starlight.Info.Provider),true) | ![String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)] | String.IsEqual(Window.Property(Starlight.Info.Cast),true)] + !String.IsEmpty(Window.Property(Starlight.Info.CastPath))">$INFO[Window.Property(Starlight.Info.CastPath)]</value>
+    <value condition="[String.IsEqual(Window.Property(Starlight.Info.Provider),true) | !$EXP[InfoSeriesType] | String.IsEqual(Window.Property(Starlight.Info.Cast),true)] + !String.IsEmpty(Window.Property(Starlight.Info.CastPath))">$INFO[Window.Property(Starlight.Info.CastPath)]</value>
     <value />
   </variable>
   <variable name="InfoEpisodesContent">
-    <value condition="!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + [String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)] + !String.IsEmpty(Window.Property(Starlight.Info.ShowID)) + !String.IsEmpty(Window.Property(Starlight.Info.Season))">plugin://skin.starlight/?source=infoepisodes&amp;showid=$INFO[Window.Property(Starlight.Info.ShowID)]&amp;season=$INFO[Window.Property(Starlight.Info.Season)]&amp;revision=$INFO[Window.Property(Starlight.Info.Revision)]&amp;request=$INFO[Window.Property(Starlight.Info.Request)]</value>
+    <value condition="!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + $EXP[InfoSeriesType] + !String.IsEmpty(Window.Property(Starlight.Info.ShowID)) + !String.IsEmpty(Window.Property(Starlight.Info.Season))">plugin://skin.starlight/?source=infoepisodes&amp;showid=$INFO[Window.Property(Starlight.Info.ShowID)]&amp;season=$INFO[Window.Property(Starlight.Info.Season)]&amp;revision=$INFO[Window.Property(Starlight.Info.Revision)]&amp;request=$INFO[Window.Property(Starlight.Info.Request)]</value>
     <value />
   </variable>
   <variable name="InfoSeasonsContent">
-    <value condition="!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + [String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,season)] + !String.IsEmpty(Window.Property(Starlight.Info.Ready))">plugin://skin.starlight/?source=seasons&amp;record=$INFO[Window.Property(Starlight.Info.DBID)]&amp;request=$INFO[Window.Property(Starlight.Info.Request)]</value>
+    <value condition="!String.IsEqual(Window.Property(Starlight.Info.Provider),true) + $EXP[InfoSeriesType] + !String.IsEmpty(Window.Property(Starlight.Info.Ready))">plugin://skin.starlight/?source=seasons&amp;record=$INFO[Window.Property(Starlight.Info.DBID)]&amp;request=$INFO[Window.Property(Starlight.Info.Request)]</value>
     <value />
   </variable>
 </includes>

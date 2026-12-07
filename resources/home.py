@@ -259,6 +259,7 @@ def add_videos(handle, rows, source, blur=True, request=''):
         tag.setMediaType(row['media'])
         tag.setDbId(row[row['media'] + 'id'])
         tag.setTitle(row.get('title') or row.get('label', ''))
+        tag.setPlot(row.get('plot', ''))
         tag.setYear(row.get('year', 0))
         tag.setMpaa(row.get('mpaa', ''))
         tag.setDuration(row.get('runtime', 0))
