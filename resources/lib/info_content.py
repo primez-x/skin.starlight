@@ -18,8 +18,9 @@ def landing_episode(rows):
 
 def episode_items(showid, season, rpc):
     showid = library_id(showid)
-    if not str(season).isascii() or not str(season).isdecimal():
-        raise ValueError('A non-negative Kodi season number is required')
+    # -1 is Kodi's "All seasons" folder.
+    if not str(season).isascii() or not (str(season).isdecimal() or str(season) == '-1'):
+        raise ValueError('A Kodi season number or -1 is required')
     result = rpc('Files.GetDirectory', {
         'directory': f'videodb://tvshows/titles/{showid}/{int(season)}/', 'media': 'video',
         'properties': ['title', 'plot', 'art', 'resume', 'runtime', 'playcount', 'season', 'episode',

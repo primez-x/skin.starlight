@@ -17,7 +17,7 @@ from home_content import (
     clear_snapshots, duration_label, library_items, native_cache_key, native_items,
     partition, playback, resolve_blurred, rpc_result, shared_snapshot, validate_native_path,
 )
-from info_content import episode_items, library_id, person_items
+from info_content import episode_items, landing_episode, library_id, person_items
 
 BOARD_TOKEN = 'Starlight.Board.Token'
 BOARD_TTL = 15
@@ -310,7 +310,12 @@ def info_listing(handle, source, args):
             showid = args.get('showid', [''])[0]
             season = args.get('season', [''])[0]
             rows = episode_items(showid, season, rpc) if showid and season else []
-            nextid = xbmcgui.Window(12003).getProperty('Starlight.Info.NextID')
+            if args.get('mark', [''])[0] == 'next':
+                # The library Combined view marks this season's resume or next episode itself.
+                target = landing_episode(rows)
+                nextid = str(target['episodeid']) if target else ''
+            else:
+                nextid = xbmcgui.Window(12003).getProperty('Starlight.Info.NextID')
             add_videos(handle, [dict(row, next=str(row['episodeid']) == nextid) for row in rows], source,
                        blur=False, request=request)
         else:

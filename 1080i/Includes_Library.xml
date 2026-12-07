@@ -491,6 +491,7 @@
         <animation effect="slide" start="0,0" end="0,-310" time="0" condition="Control.IsVisible(4224) | Control.IsVisible(4225)">Conditional</animation>
       </control>
       <control type="fixedlist" id="4206">
+        <visible>!Container.Content(seasons)</visible>
         <left>-56</left>
         <top>540</top>
         <width>1720</width>
@@ -565,6 +566,7 @@
         <param name="visible" value="Control.IsVisible(4206)" />
       </include>
       <control type="fixedlist" id="4207">
+        <visible>!Container.Content(seasons)</visible>
         <left>-56</left>
         <top>540</top>
         <width>1720</width>
@@ -639,6 +641,7 @@
         <param name="visible" value="Control.IsVisible(4207)" />
       </include>
       <control type="fixedlist" id="4208">
+        <visible>!Container.Content(seasons)</visible>
         <left>-56</left>
         <top>540</top>
         <width>1720</width>
@@ -713,6 +716,7 @@
         <param name="visible" value="Control.IsVisible(4208)" />
       </include>
       <control type="fixedlist" id="4209">
+        <visible>!Container.Content(seasons)</visible>
         <left>-24</left>
         <top>560</top>
         <width>1680</width>
@@ -783,6 +787,7 @@
         <param name="visible" value="Control.IsVisible(4209)" />
       </include>
       <control type="fixedlist" id="4210">
+        <visible>!Container.Content(seasons)</visible>
         <left>-24</left>
         <top>560</top>
         <width>1680</width>
@@ -853,6 +858,7 @@
         <param name="visible" value="Control.IsVisible(4210)" />
       </include>
       <control type="fixedlist" id="4211">
+        <visible>!Container.Content(seasons)</visible>
         <left>-24</left>
         <top>560</top>
         <width>1680</width>
@@ -923,6 +929,7 @@
         <param name="visible" value="Control.IsVisible(4211)" />
       </include>
       <control type="list" id="4212">
+        <visible>!Container.Content(seasons)</visible>
         <left>-64</left>
         <top>150</top>
         <width>766</width>
@@ -1082,6 +1089,7 @@
         <param name="visible" value="Control.IsVisible(4212)" />
       </include>
       <control type="list" id="4213">
+        <visible>!Container.Content(seasons)</visible>
         <left>-64</left>
         <top>150</top>
         <width>1256</width>
@@ -1284,6 +1292,7 @@
         <param name="visible" value="Control.IsVisible(4213)" />
       </include>
       <control type="list" id="4215">
+        <visible>!Container.Content(seasons)</visible>
         <left>-64</left>
         <top>150</top>
         <width>1256</width>
@@ -1468,6 +1477,7 @@
         <param name="visible" value="Control.IsVisible(4215)" />
       </include>
       <control type="panel" id="4200">
+        <visible>!Container.Content(seasons)</visible>
         <left>-24</left>
         <top>110</top>
         <width>1680</width>
@@ -1529,6 +1539,7 @@
         <param name="visible" value="Control.IsVisible(4200)" />
       </include>
       <control type="panel" id="4201">
+        <visible>!Container.Content(seasons)</visible>
         <left>-24</left>
         <top>110</top>
         <width>1680</width>
@@ -1590,6 +1601,7 @@
         <param name="visible" value="Control.IsVisible(4201)" />
       </include>
       <control type="panel" id="4202">
+        <visible>!Container.Content(seasons)</visible>
         <left>-24</left>
         <top>110</top>
         <width>1680</width>
@@ -1651,6 +1663,7 @@
         <param name="visible" value="Control.IsVisible(4202)" />
       </include>
       <control type="panel" id="4203">
+        <visible>!Container.Content(seasons)</visible>
         <left>-24</left>
         <top>110</top>
         <width>1680</width>
@@ -1712,6 +1725,7 @@
         <param name="visible" value="Control.IsVisible(4203)" />
       </include>
       <control type="panel" id="4204">
+        <visible>!Container.Content(seasons)</visible>
         <left>-24</left>
         <top>110</top>
         <width>1680</width>
@@ -1773,6 +1787,7 @@
         <param name="visible" value="Control.IsVisible(4204)" />
       </include>
       <control type="panel" id="4205">
+        <visible>!Container.Content(seasons)</visible>
         <left>480</left>
         <top>110</top>
         <width>1176</width>
@@ -1842,6 +1857,7 @@
         <param name="visible" value="Control.IsVisible(4205)" />
       </include>
       <control type="list" id="4214">
+        <visible>!Container.Content(seasons)</visible>
         <left>-64</left>
         <top>150</top>
         <width>1756</width>
@@ -2107,6 +2123,7 @@
         <param name="visible" value="Control.IsVisible(4214)" />
       </include>
       <control type="list" id="4216">
+        <visible>!Container.Content(seasons)</visible>
         <left>-64</left>
         <top>150</top>
         <width>1756</width>
@@ -2276,6 +2293,7 @@
         <param name="visible" value="Control.IsVisible(4216)" />
       </include>
       <control type="fixedlist" id="4217">
+        <visible>!Container.Content(seasons)</visible>
         <left>-24</left>
         <top>550</top>
         <width>1680</width>
@@ -2346,6 +2364,7 @@
         <param name="visible" value="Control.IsVisible(4217)" />
       </include>
       <control type="fixedlist" id="4218">
+        <visible>!Container.Content(seasons)</visible>
         <left>-24</left>
         <top>550</top>
         <width>1680</width>
@@ -2416,6 +2435,7 @@
         <param name="visible" value="Control.IsVisible(4218)" />
       </include>
       <control type="fixedlist" id="4219">
+        <visible>!Container.Content(seasons)</visible>
         <left>-24</left>
         <top>550</top>
         <width>1680</width>
@@ -2486,6 +2506,7 @@
         <param name="visible" value="Control.IsVisible(4219)" />
       </include>
       <control type="fixedlist" id="4220">
+        <visible>!Container.Content(seasons)</visible>
         <left>-24</left>
         <top>550</top>
         <width>1680</width>
@@ -2556,6 +2577,7 @@
         <param name="visible" value="Control.IsVisible(4220)" />
       </include>
       <control type="fixedlist" id="4221">
+        <visible>!Container.Content(seasons)</visible>
         <left>-24</left>
         <top>550</top>
         <width>1680</width>
@@ -2626,6 +2648,7 @@
         <param name="visible" value="Control.IsVisible(4221)" />
       </include>
       <control type="list" id="4222">
+        <visible>!Container.Content(seasons)</visible>
         <left>440</left>
         <top>200</top>
         <width>1230</width>
@@ -2795,6 +2818,7 @@
         <param name="visible" value="Control.IsVisible(4222)" />
       </include>
       <control type="panel" id="4223">
+        <visible>!Container.Content(seasons)</visible>
         <left>480</left>
         <top>160</top>
         <width>1176</width>
@@ -2856,6 +2880,7 @@
         <param name="visible" value="Control.IsVisible(4223)" />
       </include>
       <control type="list" id="4224">
+        <visible>!Container.Content(seasons)</visible>
         <left>-64</left>
         <top>220</top>
         <width>1256</width>
@@ -3040,6 +3065,7 @@
         <param name="visible" value="Control.IsVisible(4224)" />
       </include>
       <control type="list" id="4225">
+        <visible>!Container.Content(seasons)</visible>
         <left>-64</left>
         <top>220</top>
         <width>1756</width>
@@ -3362,6 +3388,149 @@
         <onright>SetFocus($INFO[Window.Property(Starlight.Library.Container)])</onright>
         <onclick>RunScript(special://skin/resources/library.py,category,701)</onclick>
       </control>
+      <!-- Combined (seasons): season tabs, the selected episode's details and the selected season's episodes. -->
+      <control type="list" id="4226">
+        <left>0</left>
+        <top>150</top>
+        <width>1600</width>
+        <height>48</height>
+        <orientation>horizontal</orientation>
+        <viewtype label="$LOCALIZE[31481]">list</viewtype>
+        <visible>Container.Content(seasons)</visible>
+        <onup>22</onup>
+        <ondown>4227</ondown>
+        <include content="HubLeftNav" />
+        <onright>4226</onright>
+        <itemlayout width="150" height="48">
+            <control type="label">
+              <left>0</left>
+              <top>0</top>
+              <width>142</width>
+              <height>48</height>
+              <label>$INFO[ListItem.Label]</label>
+              <font>font_label</font>
+              <align>center</align>
+            </control>
+        </itemlayout>
+        <focusedlayout width="150" height="48">
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>142</width>
+              <height>48</height>
+              <visible>!Control.HasFocus(4226)</visible>
+              <texture border="tab_border" colordiffuse="highlight">tab_fill.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>142</width>
+              <height>48</height>
+              <visible>Control.HasFocus(4226)</visible>
+              <texture border="tab_border">tab_focus.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left>
+              <top>0</top>
+              <width>142</width>
+              <height>48</height>
+              <visible>Control.HasFocus(4226)</visible>
+              <texture border="tab_border" colordiffuse="$VAR[ColorAccent]">tab_focus_accent.png</texture>
+            </control>
+            <control type="label">
+              <left>0</left>
+              <top>0</top>
+              <width>142</width>
+              <height>48</height>
+              <label>$INFO[ListItem.Label]</label>
+              <font>font_label</font>
+              <align>center</align>
+            </control>
+        </focusedlayout>
+      </control>
+      <control type="group">
+        <left>0</left>
+        <top>0</top>
+        <visible>Control.IsVisible(4226) + Integer.IsGreater(Container(4227).NumItems,0)</visible>
+        <control type="label">
+          <left>0</left>
+          <top>236</top>
+          <width>1100</width>
+          <height>40</height>
+          <label>$INFO[Container(4227).ListItem.Season,S,]$INFO[Container(4227).ListItem.Episode, E,]$INFO[Container(4227).ListItem.Title, · ,]</label>
+          <font>font_body_large</font>
+          <textcolor>$VAR[ColorGold]</textcolor>
+        </control>
+        <control type="label">
+          <left>0</left>
+          <top>280</top>
+          <width>1100</width>
+          <height>36</height>
+          <label>$INFO[Container(4227).ListItem.Property(Starlight.Detail)]</label>
+          <font>font_body</font>
+          <textcolor>$VAR[ColorMist]</textcolor>
+        </control>
+        <control type="textbox">
+          <left>0</left>
+          <top>324</top>
+          <width>1000</width>
+          <height>114</height>
+          <label>$INFO[Container(4227).ListItem.Plot]</label>
+          <font>font_body_large</font>
+          <textcolor>frost</textcolor>
+          <autoscroll>false</autoscroll>
+        </control>
+      </control>
+      <control type="fixedlist" id="4227">
+        <left>-56</left>
+        <top>452</top>
+        <width>1700</width>
+        <height>400</height>
+        <orientation>horizontal</orientation>
+        <focusposition>0</focusposition>
+        <visible>Control.IsVisible(4226)</visible>
+        <onup>4226</onup>
+        <include content="HubLeftNav">
+          <param name="fallback" value="4227" />
+        </include>
+        <onright>4227</onright>
+        <onback>4226</onback>
+        <content target="videos" browse="never">$VAR[LibraryCombinedEpisodes]</content>
+        <itemlayout width="452" height="400">
+          <include content="InfoEpisodeLayout">
+            <param name="id" value="4227" />
+            <param name="active" value="Control.HasFocus(4227)" />
+            <param name="width" value="416" />
+            <param name="height" value="232" />
+            <param name="mask" value="library/row-landscape_mask.png" />
+            <param name="capsule_y" value="168" />
+            <param name="label_y" value="314" />
+            <param name="detail_y" value="342" />
+            <param name="center" value="208,232" />
+            <param name="glow_width" value="512" />
+            <param name="glow_height" value="328" />
+            <param name="progress_y" value="214" />
+          </include>
+        </itemlayout>
+        <focusedlayout width="452" height="400">
+          <include content="InfoEpisodeLayout">
+            <param name="id" value="4227" />
+            <param name="selected" value="true" />
+            <param name="active" value="Control.HasFocus(4227) | Control.HasFocus(4226)" />
+            <param name="width" value="416" />
+            <param name="height" value="232" />
+            <param name="mask" value="library/row-landscape_mask.png" />
+            <param name="capsule_y" value="168" />
+            <param name="label_y" value="314" />
+            <param name="detail_y" value="342" />
+            <param name="center" value="208,232" />
+            <param name="glow_width" value="512" />
+            <param name="glow_height" value="328" />
+            <param name="progress_y" value="214" />
+          </include>
+        </focusedlayout>
+        <onclick>RunScript(special://skin/resources/home.py,select,episode,$INFO[ListItem.DBID])</onclick>
+      </control>
     </definition>
   </include>
   <include name="SearchResultCard">
@@ -3616,6 +3785,10 @@
     <value condition="String.IsEqual(Window(home).Property(Starlight.Container),511)">$INFO[Container(511).Position]</value>
     <value condition="String.IsEqual(Window(home).Property(Starlight.Container),512)">$INFO[Container(512).Position]</value>
     <value>0</value>
+  </variable>
+  <variable name="LibraryCombinedEpisodes">
+    <value condition="Container.Content(seasons) + !String.IsEmpty(Container(4226).ListItem.TvShowDBID)">plugin://skin.starlight/?source=infoepisodes&amp;showid=$INFO[Container(4226).ListItem.TvShowDBID]&amp;season=$INFO[Container(4226).ListItem.Season]&amp;mark=next&amp;request=library</value>
+    <value />
   </variable>
   <variable name="LibraryPlayLabel">
     <value condition="ListItem.IsResumable">$LOCALIZE[31016]</value>

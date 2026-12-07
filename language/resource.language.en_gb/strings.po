@@ -1333,3 +1333,7 @@ msgstr ""
 msgctxt "#31711"
 msgid "Channel group"
 msgstr ""
+
+msgctxt "#31481"
+msgid "Combined"
+msgstr ""

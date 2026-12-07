@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'resources/lib'))
 sys.path.insert(0, str(ROOT / 'tools'))
 VIEWS = set(range(4200, 4226))
+COMBINED = 4226  # the seasons-only view, outside the picker registry
 
 
 class LibraryTests(unittest.TestCase):
@@ -63,7 +64,7 @@ class LibraryTests(unittest.TestCase):
             with self.subTest(window=name):
                 tree = self.expanded(name)
                 declared = {int(value) for value in tree.findtext('views').split(',')}
-                self.assertEqual(declared, VIEWS)
+                self.assertEqual(declared, VIEWS | ({COMBINED} if name == 'MyVideoNav.xml' else set()))
                 controls = {int(n.get('id')): n for n in tree.iter('control') if n.get('id')}
                 self.assertLessEqual(VIEWS | {2, 3, 4, 9000}, controls.keys())
                 for identity in VIEWS:
@@ -127,6 +128,7 @@ class LibraryTests(unittest.TestCase):
             view = node.find('viewtype')
             if view is not None:
                 xml_labels[int(node.get('id'))] = int(re.fullmatch(r'\$LOCALIZE\[(\d+)\]', view.get('label')).group(1))
+        self.assertEqual(xml_labels.pop(COMBINED), 31481)
         self.assertEqual(static_labels, xml_labels)
 
     def test_grid_masks_match_card_geometry(self):

@@ -29,6 +29,8 @@ DISCOVER = 11101
 SOURCES = ('top', 'movies', 'tvshows', 'episodes', 'music', 'spotify',
            'people', 'collections', 'genres', 'plex')
 VIEW_IDS = tuple(range(4200, 4226))
+# Combined is the only view for a show's seasons: season tabs (4226) over an episode row (4227).
+COMBINED, COMBINED_EPISODES = 4226, 4227
 VIEW_LABELS = (
     (4200, 31414), (4201, 31415), (4202, 31416), (4203, 31417), (4204, 31418),
     (4205, 31419), (4206, 31405), (4207, 31406), (4208, 31407), (4209, 31408),
@@ -504,6 +506,10 @@ def discover_tab():
 
 
 def views():
+    if xbmc.getCondVisibility('Container.Content(seasons)'):
+        # Seasons always use Combined; there is nothing else to pick.
+        xbmcgui.Window(xbmcgui.getCurrentWindowId()).setFocusId(COMBINED)
+        return
     names = [xbmc.getLocalizedString(string_id) for _, string_id in VIEW_LABELS]
     window = xbmcgui.Window(xbmcgui.getCurrentWindowId())
     current = window.getProperty('Starlight.Library.Container')
@@ -526,6 +532,34 @@ def category(control):
         window.setFocusId(int(window.getProperty('Starlight.Library.Container') or 4212))
 
 
+def select_next_episode(done):
+    """Select the season's resume or next episode in the Combined row once per season listing.
+
+    Returns the season folder whose row has been handled. The row first holds the previous
+    season's episodes, so the selection waits until the listing matches the selected tab.
+    """
+    if not xbmc.getCondVisibility(f'Control.IsVisible({COMBINED})'):
+        return None
+    key = selected(COMBINED, 'FolderPath')
+    if not key or key == done:
+        return done
+    count = int(xbmc.getInfoLabel(f'Container({COMBINED_EPISODES}).NumItems') or 0)
+    season = selected(COMBINED, 'Season')
+    first = xbmc.getInfoLabel(f'Container({COMBINED_EPISODES}).ListItemAbsolute(0).Season')
+    if (xbmc.getCondVisibility(f'Container({COMBINED_EPISODES}).IsUpdating') or not count
+            or (season not in ('', '-1') and first != season)):
+        return done
+    index = next((n for n in range(count) if xbmc.getInfoLabel(
+        f'Container({COMBINED_EPISODES}).ListItemAbsolute({n}).Property(Starlight.Next)') == 'true'), None)
+    if index is not None:
+        # Control.Move shifts the selection without focus. A Python ControlList wrapper for this
+        # media-window list crashed Kodi 21 (p3i) on the first selectItem.
+        current = int(xbmc.getInfoLabel(f'Container({COMBINED_EPISODES}).CurrentItem') or 1) - 1
+        if index != current:
+            xbmc.executebuiltin(f'Control.Move({COMBINED_EPISODES},{index - current})', True)
+    return key
+
+
 def page_monitor(kind):
     window_id = xbmcgui.getCurrentWindowId()
     window = xbmcgui.Window(window_id)
@@ -537,13 +571,14 @@ def page_monitor(kind):
     pending_record = None
     pending_since = 0.0
     previous_container = window.getProperty('Starlight.Library.Container')
+    combined_key = None
     hours_fmt = xbmc.getLocalizedString(31039)
     mins_fmt = xbmc.getLocalizedString(31019)
     left_fmt = xbmc.getLocalizedString(31018)
     expected = (DISCOVER,) if kind == 'discover' else (10025, 10502)
     while window_id in expected and xbmcgui.getCurrentWindowId() == window_id and window.getProperty('Starlight.Library.Monitor') == token:
         focused = window.getFocusId()
-        if focused in VIEW_IDS and kind != 'discover':
+        if (focused in VIEW_IDS or focused == COMBINED) and kind != 'discover':
             focused_str = str(focused)
             if focused_str != previous_container:
                 window.setProperty('Starlight.Library.Container', focused_str)
@@ -553,6 +588,8 @@ def page_monitor(kind):
         if art != previous:
             previous = art
             window.setProperty('Starlight.Library.Blurred', cached_blurred_art(art))
+        if kind == 'library' and focused != COMBINED_EPISODES:
+            combined_key = select_next_episode(combined_key)
         if kind == 'library':
             record = (control, selected(control, 'DBTYPE'), selected(control, 'DBID'))
             if record != previous_record:
