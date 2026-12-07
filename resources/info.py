@@ -194,7 +194,8 @@ def land(window, control, target=None, request=None):
             index = next((n for n in range(count)
                           if xbmc.getInfoLabel(f'Container({control}).ListItemAbsolute({n}).DBID') == str(target)), 0)
             listing.selectItem(index)
-            window.setFocusId(control)
+            # Focus starts on Play; the row already selects the episode that Play starts.
+            window.setFocusId(420)
             return
         if monitor.waitForAbort(.05):
             return
@@ -274,22 +275,34 @@ def watched():
         ]
         for start in range(0, len(calls), 100):
             rpc_batch(calls[start:start + 100])
-    elif media in ('movie', 'episode'):
-        rpc('VideoLibrary.Set' + ('Movie' if media == 'movie' else 'Episode') + 'Details',
-            {media + 'id': dbid, 'playcount': value})
+    elif media == 'episode':
+        # An episode page marks the episode selected in the row; the header follows that episode.
+        episode = selected_episode()
+        if episode is None:
+            return
+        value = 0 if int(xbmc.getInfoLabel('Container(550).ListItem.PlayCount') or 0) else 1
+        rpc('VideoLibrary.SetEpisodeDetails', {'episodeid': episode, 'playcount': value})
+    elif media == 'movie':
+        rpc('VideoLibrary.SetMovieDetails', {'movieid': dbid, 'playcount': value})
     window.setProperty('Starlight.Info.Watched', 'true' if value else '')
     window.setProperty('Starlight.Info.Revision', str(time.monotonic_ns()))
     clear_home_cache()
 
 
-def play_episode():
+def selected_episode():
+    """The episode selected in the row, or None while the row still holds the previous title."""
     request = xbmcgui.Window(INFO).getProperty('Starlight.Info.Request')
     if xbmc.getInfoLabel('Container(550).ListItem.Property(Starlight.Request)') != request:
-        # A row of the previous title is still on screen until the new listing replaces the rows.
+        return None
+    return library_id(xbmc.getInfoLabel('Container(550).ListItem.DBID'))
+
+
+def play_episode(resume=True):
+    dbid = selected_episode()
+    if dbid is None:
         return
-    dbid = library_id(xbmc.getInfoLabel('Container(550).ListItem.DBID'))
     xbmc.executebuiltin('Dialog.Close(movieinformation)', wait=True)
-    play('episode', str(dbid))
+    play('episode', str(dbid), resume)
 
 
 def show_more():
@@ -413,7 +426,8 @@ def context_anchor(window):
 if __name__ == '__main__':
     actions = {'initialize': initialize, 'person': open_person, 'credit': open_credit,
                'watched': watched, 'context': context,
-               'more': show_more, 'cast': show_cast, 'play-episode': play_episode}
+               'more': show_more, 'cast': show_cast, 'play-episode': play_episode,
+               'restart-episode': lambda: play_episode(resume=False)}
     try:
         if len(sys.argv) == 2 and sys.argv[1] in actions:
             actions[sys.argv[1]]()

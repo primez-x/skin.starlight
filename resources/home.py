@@ -17,7 +17,7 @@ from home_content import (
     clear_snapshots, duration_label, library_items, native_cache_key, native_items,
     partition, playback, resolve_blurred, rpc_result, shared_snapshot, validate_native_path,
 )
-from info_content import episode_items, person_items
+from info_content import episode_items, library_id, person_items
 
 BOARD_TOKEN = 'Starlight.Board.Token'
 BOARD_TTL = 15
@@ -94,7 +94,7 @@ def listing():
         from library import discover_listing
         discover_listing(handle, args)
         return
-    if source in ('infoepisodes', 'person', 'cast', 'seasons'):
+    if source in ('infoepisodes', 'person', 'cast', 'episodecast', 'seasons'):
         info_listing(handle, source, args)
         return
     if source == 'native':
@@ -315,7 +315,13 @@ def info_listing(handle, source, args):
                        blur=False, request=request)
         else:
             info = xbmcgui.Window(12003)
-            records = json.loads(info.getProperty('Starlight.Info.' + source) or '[]')
+            if source == 'episodecast':
+                # The selected episode's own cast, guest stars included.
+                episodeid = library_id(args.get('episodeid', [''])[0])
+                cast = rpc('VideoLibrary.GetEpisodeDetails', {'episodeid': episodeid, 'properties': ['cast']})
+                records = [dict(actor, label=actor['name']) for actor in cast['episodedetails'].get('cast', [])]
+            else:
+                records = json.loads(info.getProperty('Starlight.Info.' + source) or '[]')
             for record in records:
                 item = xbmcgui.ListItem(label=record['label'], label2=record.get('role', ''))
                 item.setArt({'thumb': record.get('thumbnail') or 'special://skin/media/person_placeholder.png'})

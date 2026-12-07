@@ -37,6 +37,8 @@
     <value>$VAR[ThemeFallback]</value>
   </variable>
   <variable name="InfoWatchedLabel">
+    <value condition="String.IsEqual(Window.Property(Starlight.Info.Media),episode) + Integer.IsGreater(Container(550).ListItem.PlayCount,0)">$LOCALIZE[31062]</value>
+    <value condition="String.IsEqual(Window.Property(Starlight.Info.Media),episode)">$LOCALIZE[31052]</value>
     <value condition="String.IsEqual(Window.Property(Starlight.Info.Watched),true)">$LOCALIZE[31062]</value>
     <value>$LOCALIZE[31052]</value>
   </variable>
@@ -253,6 +255,109 @@
       <ondown condition="String.IsEqual(Window.Property(Starlight.Info.Provider),true) | !$EXP[InfoSeriesType] | String.IsEqual(Window.Property(Starlight.Info.Cast),true)">250</ondown>
     </definition>
   </include>
+  <include name="InfoPlayPill">
+    <param name="onclick" default="" />
+    <param name="right_alt" default="401" />
+    <param name="down" default="250" />
+    <param name="progress_info" default="" />
+    <param name="time" default="$INFO[Window.Property(Starlight.Info.Time)]" />
+    <definition>
+      <control type="group">
+        <left>0</left>
+        <top>48</top>
+        <width>390</width>
+        <height>64</height>
+        <visible>$PARAM[visible]</visible>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>390</width>
+          <height>64</height>
+          <visible>ControlGroup(400).HasFocus + !Control.HasFocus($PARAM[id])</visible>
+          <texture border="capsule_border" colordiffuse="$VAR[ColorSurface]">glass_capsule_base.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>390</width>
+          <height>64</height>
+          <visible>ControlGroup(400).HasFocus + !Control.HasFocus($PARAM[id])</visible>
+          <texture border="capsule_border">glass_capsule.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>390</width>
+          <height>64</height>
+          <visible>!ControlGroup(400).HasFocus</visible>
+          <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
+        </control>
+        <control type="button" id="$PARAM[id]">
+          <left>0</left>
+          <top>0</top>
+          <width>390</width>
+          <height>64</height>
+          <label>$PARAM[label]</label>
+          <textcolor>transparent</textcolor>
+          <focusedcolor>transparent</focusedcolor>
+          <onclick>$PARAM[onclick]</onclick>
+          <include content="HubLeftNav">
+            <param name="fallback" value="$PARAM[id]" />
+          </include>
+          <onright condition="Control.IsVisible($PARAM[right])">$PARAM[right]</onright>
+        <onright condition="!Control.IsVisible($PARAM[right])">$PARAM[right_alt]</onright>
+          <include content="HubUpNav" />
+          <ondown>$PARAM[down]</ondown>
+        </control>
+        <control type="image">
+          <left>20</left>
+          <top>20</top>
+          <width>24</width>
+          <height>24</height>
+          <texture colordiffuse="highlight">icons/play.png</texture>
+        </control>
+        <control type="label">
+          <left>56</left>
+          <top>0</top>
+          <width>100</width>
+          <height>64</height>
+          <label>$PARAM[label]</label>
+          <font>font_label_large</font>
+        </control>
+        <control type="progress" id="$PARAM[progress_id]">
+          <left>168</left>
+          <top>30</top>
+          <width>90</width>
+          <height>5</height>
+          <visible>$PARAM[progress_visible]</visible>
+          <info>$PARAM[progress_info]</info>
+          <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
+          <midtexture border="progress_border" colordiffuse="$VAR[ColorAccent]">progress_gold.png</midtexture>
+          <lefttexture />
+          <righttexture colordiffuse="$VAR[ColorFocusGlow]">progress_playhead.png</righttexture>
+          <overlaytexture />
+        </control>
+        <control type="label">
+          <left>274</left>
+          <top>0</top>
+          <width>100</width>
+          <height>64</height>
+          <label>$PARAM[time]</label>
+          <font>font_label</font>
+        </control>
+        <control type="image">
+          <left>24</left>
+          <top>57</top>
+          <width>96</width>
+          <height>16</height>
+          <visible>Control.HasFocus($PARAM[id]) + !Skin.HasSetting(AmbientEffects.Disabled)</visible>
+          <texture colordiffuse="$VAR[ColorFocusGlow]">landing_glint.png</texture>
+          <animation effect="slide" start="0,0" end="260,0" time="650" delay="450">WindowOpen</animation>
+          <animation effect="fade" start="100" end="0" time="100" delay="1000">WindowOpen</animation>
+        </control>
+      </control>
+    </definition>
+  </include>
   <include name="InfoAction">
     <param name="id" default="0" />
     <param name="icon" default="more" />
@@ -395,10 +500,11 @@
   </include>
   <include name="InfoEpisodeLayout">
     <param name="selected" default="false" />
+    <param name="active" default="Control.HasFocus(550)" />
     <definition>
       <include content="HomeLibraryCard">
         <param name="id" value="550" />
-        <param name="active" value="Control.HasFocus(550)" />
+        <param name="active" value="$PARAM[active]" />
         <param name="selected" value="$PARAM[selected]" />
         <param name="x" value="56" />
         <param name="card_top" value="68" />
@@ -605,6 +711,10 @@
     <value condition="String.IsEqual(Window(home).Property(PKC.Watchlist.Detail.Identity),Window.Property(Starlight.Info.ProviderIdentity)) + String.IsEqual(Window(home).Property(PKC.Watchlist.Detail.State),present)">remove</value>
     <value>add</value>
   </variable>
+  <variable name="InfoEpisodePlayLabel">
+    <value condition="Container(550).ListItem.IsResumable">$LOCALIZE[31016]</value>
+    <value>$LOCALIZE[31017]</value>
+  </variable>
   <variable name="InfoPlayLabel">
     <value condition="ListItem.IsResumable">$LOCALIZE[31016]</value>
     <value>$LOCALIZE[31017]</value>
@@ -623,12 +733,13 @@
     <value>$INFO[ListItem.Genre]</value>
   </variable>
   <variable name="InfoWatchedLeft">
-    <value condition="$EXP[InfoSeriesType] + ![Skin.String(Hub.Navigation,top_left) | Skin.String(Hub.Navigation,top_centre)]">9000</value>
-    <value condition="$EXP[InfoSeriesType]">401</value>
+    <value condition="$EXP[InfoSeries] + Control.IsVisible(421)">421</value>
+    <value condition="$EXP[InfoSeries]">420</value>
     <value condition="ListItem.IsResumable">408</value>
     <value>8</value>
   </variable>
   <variable name="InfoCastContent">
+    <value condition="$EXP[InfoSeries] + !String.IsEmpty(Container(550).ListItem.DBID)">plugin://skin.starlight/?source=episodecast&amp;episodeid=$INFO[Container(550).ListItem.DBID]&amp;request=$INFO[Window.Property(Starlight.Info.Request)]</value>
     <value condition="[String.IsEqual(Window.Property(Starlight.Info.Provider),true) | !$EXP[InfoSeriesType] | String.IsEqual(Window.Property(Starlight.Info.Cast),true)] + !String.IsEmpty(Window.Property(Starlight.Info.CastPath))">$INFO[Window.Property(Starlight.Info.CastPath)]</value>
     <value />
   </variable>

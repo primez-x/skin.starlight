@@ -345,7 +345,8 @@ class StaleRowTests(unittest.TestCase):
         self.assertEqual(len(waits), 5, 'Landing acted on rows of the previous show')
         window.controls[550].selectItem.assert_called_once_with(1)
         window.controls[560].selectItem.assert_called_once_with(1)
-        self.assertEqual(window.focus, [550])
+        # Focus starts on Play (420); the row already selects the episode Play starts.
+        self.assertEqual(window.focus, [420])
 
     def test_old_rows_never_select_before_the_deadline(self):
         window, waits = self.land([])
@@ -382,7 +383,7 @@ class StaleRowTests(unittest.TestCase):
         xbmc = Mock(getInfoLabel=lambda key: {'Container(550).ListItem.DBID': '12',
                                               'Container(550).ListItem.Property(Starlight.Request)': 'A'}.get(key, ''))
         play = Mock()
-        namespace = info_function({'play_episode'}, {'xbmc': xbmc, 'xbmcgui': Mock(Window=lambda number: window),
+        namespace = info_function({'play_episode', 'selected_episode'}, {'xbmc': xbmc, 'xbmcgui': Mock(Window=lambda number: window),
                                                      'INFO': 12003, 'library_id': int, 'play': play})
         namespace['play_episode']()
         play.assert_not_called()
@@ -491,17 +492,48 @@ class EpisodeSeriesViewTests(unittest.TestCase):
         home = (ROOT / 'resources/home.py').read_text()
         self.assertIn("tag.setPlot(row.get('plot', ''))", home)
 
-    def test_series_actions_have_no_shuffle_and_watched_leads_to_the_rail(self):
-        """A TV page never offers shuffle; Watched is the first action, so Left reaches the rail."""
+    def test_series_actions_have_no_shuffle_and_watched_leads_to_play(self):
+        """A TV page never offers shuffle; Left from Watched reaches Start over or Play."""
         dialog = (ROOT / '1080i/DialogVideoInfo.xml').read_text()
         self.assertNotIn('shuffle', dialog)
         self.assertNotIn('Control.HasFocus(402)', dialog)
         self.assertNotIn("'shuffle'", (ROOT / 'resources/info.py').read_text())
         includes = (ROOT / '1080i/Includes_Info.xml').read_text()
         left = re.search(r'<variable name="InfoWatchedLeft">(.*?)</variable>', includes, re.S).group(1)
-        self.assertIn('$EXP[InfoSeriesType] + ![Skin.String(Hub.Navigation,top_left) | '
-                      'Skin.String(Hub.Navigation,top_centre)]">9000<', left)
-        self.assertIn('$EXP[InfoSeriesType]">401<', left)
+        self.assertIn('$EXP[InfoSeries] + Control.IsVisible(421)">421<', left)
+        self.assertIn('$EXP[InfoSeries]">420<', left)
+
+    def test_watched_marks_the_pages_subject(self):
+        """Show marks the show, season the season, an episode page the selected episode.
+
+        Failure cases: an episode page marks the opened episode after the selection moved;
+        a stale row of the previous title is marked; a show page marks one episode only.
+        """
+        def run(media, row_request='R', playcount='0'):
+            window = InfoWindow({'Starlight.Info.Media': media, 'Starlight.Info.DBID': '7',
+                                 'Starlight.Info.ShowID': '5', 'Starlight.Info.Season': '2',
+                                 'Starlight.Info.Request': 'R'})
+            labels = {'Container(550).ListItem.Property(Starlight.Request)': row_request,
+                      'Container(550).ListItem.DBID': '21', 'Container(550).ListItem.PlayCount': playcount}
+            calls = []
+
+            def rpc(method, params):
+                calls.append((method, params))
+                return {'episodes': self.EPISODES}
+            namespace = info_function({'watched', 'selected_episode'}, {
+                'xbmc': Mock(getInfoLabel=lambda key: labels.get(key, '')),
+                'xbmcgui': Mock(Window=lambda number: window), 'INFO': 12003, 'library_id': int,
+                'rpc': rpc, 'rpc_batch': lambda batch: calls.extend(batch), 'time': Mock(monotonic_ns=lambda: 1),
+                'clear_home_cache': lambda: None})
+            namespace['watched']()
+            return [call for call in calls if call[0].startswith('VideoLibrary.Set')]
+
+        self.assertEqual(run('episode'), [('VideoLibrary.SetEpisodeDetails', {'episodeid': 21, 'playcount': 1})])
+        self.assertEqual(run('episode', playcount='1'),
+                         [('VideoLibrary.SetEpisodeDetails', {'episodeid': 21, 'playcount': 0})])
+        self.assertEqual(run('episode', row_request='old'), [])
+        self.assertEqual([c[1]['episodeid'] for c in run('tvshow')], [10, 11, 20, 21])
+        self.assertEqual([c[1]['episodeid'] for c in run('season')], [20, 21])
 
     def test_the_dialog_treats_library_episodes_as_series(self):
         includes = (ROOT / '1080i/Includes_Info.xml').read_text()

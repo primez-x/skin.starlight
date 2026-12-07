@@ -12,6 +12,7 @@
       <width>1644</width>
       <height>1080</height>
       <include content="InfoContentMotion" />
+      <animation effect="slide" start="0,0" end="0,-744" time="240" tween="cubic" easing="out" condition="$EXP[InfoSeries] + Control.HasFocus(250)">Conditional</animation>
       <control type="image">
         <left>0</left>
         <top>110</top>
@@ -240,188 +241,34 @@
           <width>32</width>
           <height>1</height>
         </control>
-        <control type="group">
-          <left>0</left>
-          <top>48</top>
-          <width>390</width>
-          <height>64</height>
-          <visible>!$EXP[InfoSeriesType] + ListItem.IsResumable + !String.IsEqual(Window.Property(Starlight.Info.Provider),true)</visible>
-          <control type="image">
-            <left>0</left>
-            <top>0</top>
-            <width>390</width>
-            <height>64</height>
-            <visible>ControlGroup(400).HasFocus + !Control.HasFocus(9)</visible>
-            <texture border="capsule_border" colordiffuse="$VAR[ColorSurface]">glass_capsule_base.png</texture>
-          </control>
-          <control type="image">
-            <left>0</left>
-            <top>0</top>
-            <width>390</width>
-            <height>64</height>
-            <visible>ControlGroup(400).HasFocus + !Control.HasFocus(9)</visible>
-            <texture border="capsule_border">glass_capsule.png</texture>
-          </control>
-          <control type="image">
-            <left>0</left>
-            <top>0</top>
-            <width>390</width>
-            <height>64</height>
-            <visible>!ControlGroup(400).HasFocus</visible>
-            <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
-          </control>
-          <control type="button" id="9">
-            <left>0</left>
-            <top>0</top>
-            <width>390</width>
-            <height>64</height>
-            <label>$VAR[InfoPlayLabel]</label>
-            <textcolor>transparent</textcolor>
-            <focusedcolor>transparent</focusedcolor>
-            <include content="HubLeftNav">
-              <param name="fallback" value="9" />
-            </include>
-            <onright>408</onright>
-            <include content="HubUpNav" />
-            <ondown>250</ondown>
-          </control>
-          <control type="image">
-            <left>20</left>
-            <top>20</top>
-            <width>24</width>
-            <height>24</height>
-            <texture colordiffuse="highlight">icons/play.png</texture>
-          </control>
-          <control type="label">
-            <left>56</left>
-            <top>0</top>
-            <width>100</width>
-            <height>64</height>
-            <label>$VAR[InfoPlayLabel]</label>
-            <font>font_label_large</font>
-          </control>
-          <control type="progress" id="9018">
-            <left>168</left>
-            <top>30</top>
-            <width>90</width>
-            <height>5</height>
-            <visible>!String.IsEmpty(Window.Property(Starlight.Info.Resume))</visible>
-            <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
-            <midtexture border="progress_border" colordiffuse="$VAR[ColorAccent]">progress_gold.png</midtexture>
-            <lefttexture />
-            <righttexture colordiffuse="$VAR[ColorFocusGlow]">progress_playhead.png</righttexture>
-            <overlaytexture />
-          </control>
-          <control type="label">
-            <left>274</left>
-            <top>0</top>
-            <width>100</width>
-            <height>64</height>
-            <label>$INFO[Window.Property(Starlight.Info.Time)]</label>
-            <font>font_label</font>
-          </control>
-          <control type="image">
-            <left>24</left>
-            <top>57</top>
-            <width>96</width>
-            <height>16</height>
-            <visible>Control.HasFocus(9) + !Skin.HasSetting(AmbientEffects.Disabled)</visible>
-            <texture colordiffuse="$VAR[ColorFocusGlow]">landing_glint.png</texture>
-            <animation effect="slide" start="0,0" end="260,0" time="650" delay="450">WindowOpen</animation>
-            <animation effect="fade" start="100" end="0" time="100" delay="1000">WindowOpen</animation>
-          </control>
-        </control>
-        <control type="group">
-          <left>0</left>
-          <top>48</top>
-          <width>390</width>
-          <height>64</height>
-          <visible>!$EXP[InfoSeriesType] + !ListItem.IsResumable + !String.IsEqual(Window.Property(Starlight.Info.Provider),true)</visible>
-          <control type="image">
-            <left>0</left>
-            <top>0</top>
-            <width>390</width>
-            <height>64</height>
-            <visible>ControlGroup(400).HasFocus + !Control.HasFocus(8)</visible>
-            <texture border="capsule_border" colordiffuse="$VAR[ColorSurface]">glass_capsule_base.png</texture>
-          </control>
-          <control type="image">
-            <left>0</left>
-            <top>0</top>
-            <width>390</width>
-            <height>64</height>
-            <visible>ControlGroup(400).HasFocus + !Control.HasFocus(8)</visible>
-            <texture border="capsule_border">glass_capsule.png</texture>
-          </control>
-          <control type="image">
-            <left>0</left>
-            <top>0</top>
-            <width>390</width>
-            <height>64</height>
-            <visible>!ControlGroup(400).HasFocus</visible>
-            <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
-          </control>
-          <control type="button" id="8">
-            <left>0</left>
-            <top>0</top>
-            <width>390</width>
-            <height>64</height>
-            <label>$VAR[InfoPlayLabel]</label>
-            <textcolor>transparent</textcolor>
-            <focusedcolor>transparent</focusedcolor>
-            <include content="HubLeftNav">
-              <param name="fallback" value="8" />
-            </include>
-            <onright>401</onright>
-            <include content="HubUpNav" />
-            <ondown>250</ondown>
-          </control>
-          <control type="image">
-            <left>20</left>
-            <top>20</top>
-            <width>24</width>
-            <height>24</height>
-            <texture colordiffuse="highlight">icons/play.png</texture>
-          </control>
-          <control type="label">
-            <left>56</left>
-            <top>0</top>
-            <width>100</width>
-            <height>64</height>
-            <label>$VAR[InfoPlayLabel]</label>
-            <font>font_label_large</font>
-          </control>
-          <control type="progress" id="9019">
-            <left>168</left>
-            <top>30</top>
-            <width>90</width>
-            <height>5</height>
-            <visible>!String.IsEmpty(Window.Property(Starlight.Info.Resume))</visible>
-            <texturebg border="progress_border" colordiffuse="highlight">progress_track.png</texturebg>
-            <midtexture border="progress_border" colordiffuse="$VAR[ColorAccent]">progress_gold.png</midtexture>
-            <lefttexture />
-            <righttexture colordiffuse="$VAR[ColorFocusGlow]">progress_playhead.png</righttexture>
-            <overlaytexture />
-          </control>
-          <control type="label">
-            <left>274</left>
-            <top>0</top>
-            <width>100</width>
-            <height>64</height>
-            <label>$INFO[Window.Property(Starlight.Info.Time)]</label>
-            <font>font_label</font>
-          </control>
-          <control type="image">
-            <left>24</left>
-            <top>57</top>
-            <width>96</width>
-            <height>16</height>
-            <visible>Control.HasFocus(8) + !Skin.HasSetting(AmbientEffects.Disabled)</visible>
-            <texture colordiffuse="$VAR[ColorFocusGlow]">landing_glint.png</texture>
-            <animation effect="slide" start="0,0" end="260,0" time="650" delay="450">WindowOpen</animation>
-            <animation effect="fade" start="100" end="0" time="100" delay="1000">WindowOpen</animation>
-          </control>
-        </control>
+        <include content="InfoPlayPill">
+          <param name="id" value="9" />
+          <param name="visible" value="!$EXP[InfoSeriesType] + ListItem.IsResumable + !String.IsEqual(Window.Property(Starlight.Info.Provider),true)" />
+          <param name="label" value="$VAR[InfoPlayLabel]" />
+          <param name="right" value="408" />
+          <param name="progress_id" value="9018" />
+          <param name="progress_visible" value="!String.IsEmpty(Window.Property(Starlight.Info.Resume))" />
+        </include>
+        <include content="InfoPlayPill">
+          <param name="id" value="8" />
+          <param name="visible" value="!$EXP[InfoSeriesType] + !ListItem.IsResumable + !String.IsEqual(Window.Property(Starlight.Info.Provider),true)" />
+          <param name="label" value="$VAR[InfoPlayLabel]" />
+          <param name="right" value="401" />
+          <param name="progress_id" value="9019" />
+          <param name="progress_visible" value="!String.IsEmpty(Window.Property(Starlight.Info.Resume))" />
+        </include>
+        <include content="InfoPlayPill">
+          <param name="id" value="420" />
+          <param name="visible" value="$EXP[InfoSeries] + Integer.IsGreater(Container(550).NumItems,0)" />
+          <param name="label" value="$VAR[InfoEpisodePlayLabel]" />
+          <param name="onclick" value="RunScript(special://skin/resources/info.py,play-episode)" />
+          <param name="right" value="421" />
+          <param name="down" value="550" />
+          <param name="progress_id" value="9020" />
+          <param name="progress_visible" value="Container(550).ListItem.IsResumable" />
+          <param name="progress_info" value="Container(550).ListItem.PercentPlayed" />
+          <param name="time" value="$INFO[Container(550).ListItem.Property(Starlight.Time)]" />
+        </include>
         <control type="button" id="418">
           <top>48</top>
           <width>390</width>
@@ -472,6 +319,19 @@
           <param name="expanded_glow" value="416" />
         </include>
         <include content="InfoAction">
+          <param name="id" value="421" />
+          <param name="icon" value="restart" />
+          <param name="label" value="$LOCALIZE[31051]" />
+          <param name="visible" value="$EXP[InfoSeries] + Container(550).ListItem.IsResumable" />
+          <param name="left" value="420" />
+          <param name="right" value="401" />
+          <param name="down" value="550" />
+          <param name="onclick" value="RunScript(special://skin/resources/info.py,restart-episode)" />
+          <param name="expanded" value="320" />
+          <param name="expanded_text" value="254" />
+          <param name="expanded_glow" value="416" />
+        </include>
+        <include content="InfoAction">
           <param name="id" value="401" />
           <param name="visible" value="!String.IsEqual(Window.Property(Starlight.Info.Provider),true)" />
           <param name="icon" value="watched" />
@@ -483,7 +343,7 @@
           <param name="expanded" value="280" />
           <param name="expanded_text" value="214" />
           <param name="expanded_glow" value="376" />
-          <param name="shift_wide" value="Control.HasFocus(408)" />
+          <param name="shift_wide" value="Control.HasFocus(408) | Control.HasFocus(421)" />
         </include>
         <include content="InfoAction">
           <param name="id" value="403" />
@@ -496,7 +356,7 @@
           <param name="down_auto" value="true" />
           <param name="onclick2" value="" />
           <param name="shift_medium" value="Control.HasFocus(401)" />
-          <param name="shift_wide" value="Control.HasFocus(408)" />
+          <param name="shift_wide" value="Control.HasFocus(408) | Control.HasFocus(421)" />
         </include>
       </control>
       <control type="label">
@@ -523,7 +383,8 @@
         <height>40</height>
         <label>$LOCALIZE[31041]</label>
         <font>font_heading_small</font>
-        <visible>String.IsEqual(Window.Property(Starlight.Info.Provider),true) | !$EXP[InfoSeriesType]</visible>
+        <visible>String.IsEqual(Window.Property(Starlight.Info.Provider),true) | !$EXP[InfoSeriesType] | [$EXP[InfoSeries] + [Control.HasFocus(560) | Control.HasFocus(250)] + Integer.IsGreater(Container(250).NumItems,0)]</visible>
+        <animation effect="slide" start="0,0" end="0,280" time="0" condition="$EXP[InfoSeries]">Conditional</animation>
       </control>
       <control type="list" id="250">
         <left>-24</left>
@@ -532,13 +393,15 @@
         <height>250</height>
         <orientation>horizontal</orientation>
         <focusposition>0</focusposition>
-        <onup>400</onup>
+        <onup condition="!$EXP[InfoSeries]">400</onup>
+        <onup condition="$EXP[InfoSeries]">560</onup>
         <ondown>250</ondown>
         <include content="HubLeftNav">
           <param name="fallback" value="250" />
         </include>
         <onright>250</onright>
-        <visible>[String.IsEqual(Window.Property(Starlight.Info.Provider),true) | !$EXP[InfoSeriesType] | String.IsEqual(Window.Property(Starlight.Info.Cast),true)] + !String.IsEmpty(Window.Property(Starlight.Info.Ready))</visible>
+        <visible>[String.IsEqual(Window.Property(Starlight.Info.Provider),true) | !$EXP[InfoSeriesType] | [$EXP[InfoSeries] + [Control.HasFocus(560) | Control.HasFocus(250)]]] + !String.IsEmpty(Window.Property(Starlight.Info.Ready))</visible>
+        <animation effect="slide" start="0,0" end="0,262" time="0" condition="$EXP[InfoSeries]">Conditional</animation>
         <content target="videos" browse="never">$VAR[InfoCastContent]</content>
         <itemlayout width="180" height="250">
           <include content="InfoCastLayout">
@@ -577,9 +440,11 @@
         <focusedlayout width="420" height="376">
           <include content="InfoEpisodeLayout">
             <param name="selected" value="true" />
+            <param name="active" value="Control.HasFocus(550) | ControlGroup(400).HasFocus" />
           </include>
         </focusedlayout>
         <onclick>RunScript(special://skin/resources/info.py,play-episode)</onclick>
+        <animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(250)">Conditional</animation>
       </control>
       <include content="EmptyInfoRow">
         <param name="label" value="$LOCALIZE[31061]" />
@@ -622,7 +487,7 @@
           <height>48</height>
           <orientation>horizontal</orientation>
           <onup>550</onup>
-          <ondown>560</ondown>
+          <ondown>250</ondown>
           <include content="HubLeftNav">
             <param name="fallback" value="560" />
           </include>
@@ -770,6 +635,7 @@
           <width>620</width>
           <height>56</height>
           <label>$LOCALIZE[31041]</label>
+          <visible>!$EXP[InfoSeries]</visible>
           <texturefocus border="tab_border" colordiffuse="$VAR[ColorFocusBtn]">tab_focus_mask.png</texturefocus>
           <onclick>RunScript(special://skin/resources/info.py,cast)</onclick>
         </control>
