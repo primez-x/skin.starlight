@@ -251,7 +251,7 @@
             <top>0</top>
             <width>96</width>
             <height>1000</height>
-            <texture border="rail_border" colordiffuse="$VAR[ColorSurface]">glass_rail_base.png</texture>
+            <texture border="rail_collapsed_border" colordiffuse="$VAR[ColorSurface]">glass_rail_collapsed_base.png</texture>
             <visible>![ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
           </control>
           <control type="image">
@@ -259,7 +259,7 @@
             <top>0</top>
             <width>96</width>
             <height>1000</height>
-            <texture border="rail_border">glass_rail.png</texture>
+            <texture border="rail_collapsed_border">glass_rail_collapsed.png</texture>
             <visible>![ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>
           </control>
           <left>40</left>
@@ -315,9 +315,9 @@
               <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
             </control>
             <control type="image">
-              <left>-48</left>
+              <left>-46</left>
               <top>-48</top>
-              <width>164</width>
+              <width>160</width>
               <height>160</height>
               <visible>Skin.String(Hub.Navigation,icons)</visible>
               <texture border="focus_glow_border" colordiffuse="$VAR[ColorFocusGlow]">focus_glow.png</texture>
@@ -339,17 +339,17 @@
               <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
             </control>
             <control type="image">
-              <left>0</left>
+              <left>2</left>
               <top>0</top>
-              <width>68</width>
+              <width>64</width>
               <height>64</height>
               <visible>Skin.String(Hub.Navigation,icons)</visible>
               <texture border="focus_border">focus_button.png</texture>
             </control>
             <control type="image">
-              <left>0</left>
+              <left>2</left>
               <top>0</top>
-              <width>68</width>
+              <width>64</width>
               <height>64</height>
               <visible>Skin.String(Hub.Navigation,icons)</visible>
               <texture border="focus_border" colordiffuse="$VAR[ColorAccent]">focus_button_accent.png</texture>
@@ -2558,9 +2558,9 @@
         <width>272</width>
         <height>64</height>
         <control type="image">
-          <left>0</left>
+          <left>2</left>
           <top>0</top>
-          <width>68</width>
+          <width>64</width>
           <height>64</height>
           <texture border="capsule_border" colordiffuse="highlight">frost_fill.png</texture>
           <visible>[$PARAM[active]] + !Control.HasFocus($PARAM[id]) + ![ControlGroup(9000).HasFocus + !Skin.String(Hub.Navigation,icons) + !Skin.String(Hub.Navigation,top_left) + !Skin.String(Hub.Navigation,top_centre)]</visible>

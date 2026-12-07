@@ -237,7 +237,7 @@ class FoundationTests(unittest.TestCase):
 
     def test_keyboard_and_composite_radii_and_glows(self):
         constants = {n.get('name'): int(n.text) for n in ET.parse(ROOT / '1080i/Includes_Constants.xml').iter('constant')}
-        self.assertEqual(constants['tab_border'], 22)
+        self.assertEqual(constants['tab_border'], 24)
         dialogs = ET.parse(ROOT / '1080i/Includes_Dialogs.xml').getroot()
         key = next(n for n in dialogs.iter('include') if n.get('name') == 'KeyboardKey')
         key_xml = ET.tostring(key, encoding='unicode')
@@ -253,7 +253,7 @@ class FoundationTests(unittest.TestCase):
         person = ET.parse(ROOT / '1080i/Custom_1103.xml').getroot()
         person_xml = ET.tostring(person, encoding='unicode')
         self.assertNotIn('glass_capsule_base.png', person_xml)
-        self.assertIn('tab_capsule_base.png', person_xml)
+        self.assertIn('tab_bar_base.png', person_xml)
         player = ET.parse(ROOT / '1080i/Includes_Player.xml').getroot()
         pbtn = next(n for n in player.iter('include') if n.get('name') == 'PlayerButton')
         self.assertIn('player/focus_circle_glow.png', ET.tostring(pbtn, encoding='unicode'))

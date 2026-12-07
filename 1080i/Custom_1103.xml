@@ -65,7 +65,7 @@
         <width>796</width>
         <height>56</height>
         <visible>ControlGroup(705).HasFocus</visible>
-        <texture border="tab_border" colordiffuse="$VAR[ColorSurface]">tab_capsule_base.png</texture>
+        <texture border="tab_bar_border" colordiffuse="$VAR[ColorSurface]">tab_bar_base.png</texture>
       </control>
       <control type="image">
         <left>-4</left>
@@ -73,7 +73,7 @@
         <width>796</width>
         <height>56</height>
         <visible>ControlGroup(705).HasFocus</visible>
-        <texture border="tab_border">tab_capsule.png</texture>
+        <texture border="tab_bar_border">tab_bar.png</texture>
       </control>
       <control type="grouplist" id="705">
         <left>0</left>

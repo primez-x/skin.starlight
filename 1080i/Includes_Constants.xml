@@ -1,24 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
   <!-- Single source for renderer geometry and Kodi nine-slice borders: left,top,right,bottom. -->
-  <!-- Panel: 96 square, radius 28. Capsule/focus/selected: 132x68, radius 32. -->
-  <!-- Card: 68 square, radius 16. Glow adds 48 pixels per side. Progress: 132x8, radius 4. -->
+  <!-- Panel/Expanded rail/Feature: radius 28. Pills: radius = height/2 (32 for 64px, 28 for 56px, 24 for 48px, 48 for 96px collapsed rail). -->
+  <!-- Card/Drawer/Cast pill: radius 16. Glow adds 48 pixels per side. Progress: 132x8, radius 4. -->
   <constant name="panel_border">28</constant>
-  <constant name="capsule_border">28</constant>
-  <constant name="tab_border">22</constant>
+  <constant name="capsule_border">32</constant>
+  <constant name="tab_border">24</constant>
+  <constant name="tab_bar_border">28</constant>
   <!-- Music transport bar (90 high) and Up next pill (80 high): radius is half the height. -->
   <constant name="transport_border">45</constant>
   <constant name="next_pill_border">40</constant>
-  <constant name="focus_border">28</constant>
-  <constant name="focus_glow_border">76</constant>
+  <constant name="focus_border">32</constant>
+  <constant name="focus_glow_border">80</constant>
   <constant name="card_border">16</constant>
   <constant name="card_glow_border">64</constant>
   <constant name="progress_border">4</constant>
   <constant name="glow_padding">48</constant>
   <constant name="card_headroom">40</constant>
   <constant name="control_height">64</constant>
-  <constant name="feature_border">26</constant>
-  <constant name="feature_glow_border">74</constant>
+  <constant name="feature_border">28</constant>
+  <constant name="feature_glow_border">76</constant>
   <constant name="rail_left">40</constant>
   <constant name="rail_top">40</constant>
   <constant name="rail_width">96</constant>
@@ -32,9 +33,10 @@
   <constant name="play_capsule_border">25</constant>
   <constant name="drawer_border">20</constant>
   <constant name="drawer_glow_border">68</constant>
-  <constant name="c2_border">20</constant>
-  <constant name="c2_glow_border">68</constant>
-  <constant name="rail_border">34</constant>
+  <constant name="c2_border">16</constant>
+  <constant name="c2_glow_border">64</constant>
+  <constant name="rail_border">28</constant>
+  <constant name="rail_collapsed_border">48</constant>
   <constant name="guide_now_border">8</constant>
   <constant name="guide_cell_border">16</constant>
 </includes>

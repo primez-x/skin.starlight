@@ -377,7 +377,7 @@ def art_falloff():
 
 
 def feature_focus():
-    return card_focus((104, 104), 26)
+    return card_focus((104, 104), CONSTANTS['feature_border'])
 
 
 def feature_shade():
@@ -432,48 +432,52 @@ def build(output):
         'glass_panel_base.png': glass_base((96, 96), CONSTANTS['panel_border'], opacity=.88),
         'glass_tile.png': glass_sheen((96, 96), CONSTANTS['panel_border']),
         'glass_tile_base.png': glass_base((96, 96), CONSTANTS['panel_border'], opacity=.42),
-        'glass_capsule.png': glass_sheen((132, 64), CONSTANTS['capsule_border']),
-        'glass_capsule_base.png': glass_base((132, 64), CONSTANTS['capsule_border'], opacity=.42),
-        'glass_capsule_mask.png': glass_btn_mask((132, 64), CONSTANTS['capsule_border']),
-        'glass_rail.png': glass_sheen((136, 136), 34),
-        'glass_rail_base.png': glass_base((136, 136), 34, opacity=.46),
-        'tab_capsule.png': glass_sheen((96, 48), 22),
-        'tab_capsule_base.png': glass_base((96, 48), 22, opacity=.42),
+        'glass_capsule.png': glass_sheen((132, 68), CONSTANTS['capsule_border']),
+        'glass_capsule_base.png': glass_base((132, 68), CONSTANTS['capsule_border'], opacity=.42),
+        'glass_capsule_mask.png': glass_btn_mask((132, 68), CONSTANTS['capsule_border']),
+        'glass_rail.png': glass_sheen((136, 136), CONSTANTS['rail_border']),
+        'glass_rail_base.png': glass_base((136, 136), CONSTANTS['rail_border'], opacity=.46),
+        'glass_rail_collapsed.png': glass_sheen((100, 192), CONSTANTS['rail_collapsed_border']),
+        'glass_rail_collapsed_base.png': glass_base((100, 192), CONSTANTS['rail_collapsed_border'], opacity=.46),
+        'tab_capsule.png': glass_sheen((96, 52), CONSTANTS['tab_border']),
+        'tab_capsule_base.png': glass_base((96, 52), CONSTANTS['tab_border'], opacity=.42),
+        'tab_bar.png': glass_sheen((112, 60), CONSTANTS['tab_bar_border']),
+        'tab_bar_base.png': glass_base((112, 60), CONSTANTS['tab_bar_border'], opacity=.42),
         'player/transport_capsule.png': glass_sheen((180, 90), CONSTANTS['transport_border']),
         'player/transport_capsule_base.png': glass_base((180, 90), CONSTANTS['transport_border'], opacity=.42),
         'player/next_pill.png': glass_sheen((160, 80), CONSTANTS['next_pill_border']),
         'player/next_pill_base.png': glass_base((160, 80), CONSTANTS['next_pill_border'], opacity=.42),
-        'focus_button.png': focus_glass((132, 64), CONSTANTS['focus_border']),
-        'focus_button_accent.png': focus_accent((132, 64), CONSTANTS['focus_border']),
-        'focus_button_mask.png': focus_btn_mask((132, 64), CONSTANTS['focus_border']),
-        'tab_focus.png': focus_glass((96, 48), 22),
-        'tab_focus_accent.png': focus_accent((96, 48), 22),
-        'tab_focus_mask.png': focus_btn_mask((96, 48), 22),
+        'focus_button.png': focus_glass((132, 68), CONSTANTS['focus_border']),
+        'focus_button_accent.png': focus_accent((132, 68), CONSTANTS['focus_border']),
+        'focus_button_mask.png': focus_btn_mask((132, 68), CONSTANTS['focus_border']),
+        'tab_focus.png': focus_glass((96, 52), CONSTANTS['tab_border']),
+        'tab_focus_accent.png': focus_accent((96, 52), CONSTANTS['tab_border']),
+        'tab_focus_mask.png': focus_btn_mask((96, 52), CONSTANTS['tab_border']),
         'player/focus_circle.png': focus_glass((68, 68), 34),
         'player/focus_circle_accent.png': focus_accent((68, 68), 34),
         'player/focus_circle_glow.png': glow((68, 68), 34),
-        'play_capsule.png': focus_glass((132, 50), 25),
-        'play_capsule_accent.png': focus_accent((132, 50), 25),
-        'drawer_glass.png': drawer_glass((132, 88), 16),
-        'drawer_accent.png': focus_accent((132, 88), 16, glow_peak=.28, flat_top=True),
-        'drawer_glow.png': glow((132, 88), 16, y_shift=10, blur=15, strength=.68, flat_top=True),
+        'play_capsule.png': focus_glass((132, 50), CONSTANTS['play_capsule_border']),
+        'play_capsule_accent.png': focus_accent((132, 50), CONSTANTS['play_capsule_border']),
+        'drawer_glass.png': drawer_glass((132, 88), CONSTANTS['card_border']),
+        'drawer_accent.png': focus_accent((132, 88), CONSTANTS['card_border'], glow_peak=.28, flat_top=True),
+        'drawer_glow.png': glow((132, 88), CONSTANTS['card_border'], y_shift=10, blur=15, strength=.68, flat_top=True),
         'play_orb.png': focus_glass((44, 44), 22, body_alpha=1.0),
         'play_orb_accent.png': focus_accent((44, 44), 22, glow_peak=.36),
         'play_orb_glow.png': glow((44, 44), 22, y_shift=4, blur=12, strength=.65),
-        'c2_pill.png': focus_glass((96, 64), 18, body_alpha=.54),
-        'c2_pill_accent.png': focus_accent((96, 64), 18, glow_peak=.28),
-        'c2_pill_glow.png': glow((96, 64), 18, y_shift=8, blur=14, strength=.66),
-        'tab_fill.png': surface((96, 48), 22, selected=True),
-        'focus_glow.png': glow((132, 64), CONSTANTS['focus_border']),
+        'c2_pill.png': focus_glass((96, 64), CONSTANTS['c2_border'], body_alpha=.54),
+        'c2_pill_accent.png': focus_accent((96, 64), CONSTANTS['c2_border'], glow_peak=.28),
+        'c2_pill_glow.png': glow((96, 64), CONSTANTS['c2_border'], y_shift=8, blur=14, strength=.66),
+        'tab_fill.png': surface((96, 52), CONSTANTS['tab_border'], selected=True),
+        'focus_glow.png': glow((132, 68), CONSTANTS['focus_border']),
         'focus_card.png': card_focus((68, 68), CONSTANTS['card_border']),
         'focus_card_accent.png': card_focus_accent((68, 68), CONSTANTS['card_border']),
         'focus_card_mask.png': card_focus_mask((68, 68), CONSTANTS['card_border']),
         'focus_card_glow.png': glow((68, 68), CONSTANTS['card_border'], y_shift=4, blur=13, strength=.52),
         'focus_lift_glow.png': lift_glow((68, 68), CONSTANTS['card_border'], y_shift=-4, blur=13, strength=.52, ramp_start=100, ramp_end=116),
         'focus_feature.png': feature_focus(),
-        'focus_feature_accent.png': card_focus_accent((104, 104), 26),
-        'focus_feature_glow.png': glow((104, 104), 26),
-        'frost_fill.png': surface((132, 64), CONSTANTS['capsule_border'], selected=True),
+        'focus_feature_accent.png': card_focus_accent((104, 104), CONSTANTS['feature_border']),
+        'focus_feature_glow.png': glow((104, 104), CONSTANTS['feature_border']),
+        'frost_fill.png': surface((132, 68), CONSTANTS['capsule_border'], selected=True),
         'playhead_glow.png': point_sprite(),
         'progress_playhead.png': point_sprite().crop((16, 16, 48, 48)).resize((8, 8), Image.Resampling.LANCZOS),
         'star_soft.png': point_sprite(),
@@ -498,8 +502,8 @@ def build(output):
         'keyboard_done.png': Image.new('RGBA', (132, 68), (255, 255, 255, 255)),
         'busy_horizon.png': art('busy_horizon.png'),
     }
-    textures['feature_mask.png'].putalpha(mask((880, 495), 26).resize((880, 495)))
-    textures['keyboard_done.png'].putalpha(mask((132, 68), 28).resize((132, 68)))
+    textures['feature_mask.png'].putalpha(mask((880, 495), CONSTANTS['feature_border']).resize((880, 495)))
+    textures['keyboard_done.png'].putalpha(mask((132, 68), CONSTANTS['capsule_border']).resize((132, 68)))
     for name, size in [('landscape', (335, 189)), ('poster', (160, 240)), ('wide', (416, 232)), ('square', (230, 230))]:
         shape = Image.new('RGBA', size, (255, 255, 255, 255))
         shape.putalpha(mask(size, 16).resize(size, Image.Resampling.LANCZOS))

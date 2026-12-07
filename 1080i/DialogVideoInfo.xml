@@ -505,7 +505,7 @@
           <width>1000</width>
           <height>56</height>
           <visible>Control.HasFocus(560)</visible>
-          <texture border="tab_border" colordiffuse="$VAR[ColorSurface]">tab_capsule_base.png</texture>
+          <texture border="tab_bar_border" colordiffuse="$VAR[ColorSurface]">tab_bar_base.png</texture>
         </control>
         <control type="image">
           <left>-8</left>
@@ -513,7 +513,7 @@
           <width>1000</width>
           <height>56</height>
           <visible>Control.HasFocus(560)</visible>
-          <texture border="tab_border">tab_capsule.png</texture>
+          <texture border="tab_bar_border">tab_bar.png</texture>
         </control>
         <include content="TravelingTabLens">
           <param name="id" value="560" />
