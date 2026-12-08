@@ -219,23 +219,23 @@ def geodesics():
 # ------------------------------------------------------------ disk texture
 
 @lru_cache(maxsize=4)
-def disk_texture(seed=7, turbulence=TURBULENCE):
+def disk_texture(seed=7):
     """Turbulence in (log radius, azimuth): long sheared streaks with fine grain."""
     shape = (512, 4096)
     streaks = fractal_noise(shape, seed, beta=2.4, stretch=(1.0, 1 / 14), low=2)
     grain = fractal_noise(shape, seed + 1, beta=1.6, stretch=(1.0, 1 / 5), low=6)
     rings = fractal_noise((shape[0], 8), seed + 2, beta=1.2, stretch=(1, 1), low=3)
     rings = np.repeat(rings.mean(axis=1, keepdims=True), shape[1], axis=1)
-    field = turbulence[0] * streaks + turbulence[1] * grain + turbulence[2] * rings
-    return np.exp(turbulence[3] * field).astype(np.float32)
+    field = TURBULENCE[0] * streaks + TURBULENCE[1] * grain + TURBULENCE[2] * rings
+    return np.exp(TURBULENCE[3] * field).astype(np.float32)
 
 
-def disk_emission(r, theta, time=0.0, detail=1.0, seed=7, turbulence=TURBULENCE):
+def disk_emission(r, theta, time=0.0, detail=1.0, seed=7):
     """Rest-frame disk light at radius r and azimuth theta (radians)."""
     flux = np.where(r > R_IN, (1 - np.sqrt(R_IN / np.maximum(r, R_IN))) / r ** 3, 0)
     flux = flux / 2.63e-4 * np.power(np.maximum(r, R_IN) / R_IN, SPREAD)
     edge = smoothstep(R_IN, R_IN + 0.8, r) * (1 - smoothstep(R_OUT - 6.5, R_OUT, r))
-    texture = disk_texture(seed, turbulence)
+    texture = disk_texture(seed)
     rho = (np.log(np.maximum(r, R_IN)) - math.log(R_IN)) / math.log(R_OUT / R_IN)
     omega = np.power(np.maximum(r, R_IN), -1.5)
     # Keplerian shear winds the pattern into trailing spirals as time passes.
@@ -250,8 +250,7 @@ def disk_emission(r, theta, time=0.0, detail=1.0, seed=7, turbulence=TURBULENCE)
 # ------------------------------------------------------------ black hole
 
 def trace(width, height, scale, centre=None, elevation=10.0, roll=8.0, beaming=1.2,
-          times=(0.0,), details=(1.0,), lens_strength=16.0, hotspot=None, front=2.0, ring=1.4, chunk=256,
-          turbulence=TURBULENCE):
+          times=(0.0,), details=(1.0,), lens_strength=16.0, hotspot=None, front=2.0, ring=1.4, chunk=256):
     """Trace one view. Lengths are in hole masses; ``scale`` is pixels per mass.
 
     Returns a dict of linear float arrays:
@@ -302,7 +301,7 @@ def trace(width, height, scale, centre=None, elevation=10.0, roll=8.0, beaming=1
             g = 1 / np.maximum(shift, 1e-3)
             boost = np.power(g, beaming)
             for k, (time, detail) in enumerate(zip(times, details)):
-                light, edge = disk_emission(np.where(valid, r, R_IN), theta, time, detail, turbulence=turbulence)
+                light, edge = disk_emission(np.where(valid, r, R_IN), theta, time, detail)
                 if hotspot is not None:
                     spot_r, spot_theta, spot_size, spot_gain = hotspot
                     d_theta = np.angle(np.exp(1j * (theta - spot_theta)))
